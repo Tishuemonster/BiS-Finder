@@ -2,6 +2,9 @@
 
 Finds the highest-DPS gear set for a World of Warcraft spec. SimulationCraft runs inside the web page, on your own CPU. Nothing is installed, and closing the page stops everything.
 
+> ### Designed by Tishuemonster. Coded by AI (Claude).
+> The ideas and the design are mine. All of the code was written by Claude, Anthropic's AI.
+
 **Early version.** Blood Death Knight only, Midnight Season 2. Other specs come later.
 
 **It only sims damage. It does not measure survival.**
