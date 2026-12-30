@@ -1,0 +1,31 @@
+# BiS Finder
+
+Finds the highest-DPS gear set for a World of Warcraft spec. SimulationCraft runs inside the web page, on your own CPU. Nothing is installed, and closing the page stops everything.
+
+**Early version.** Blood Death Knight only, Midnight Season 2. Other specs come later.
+
+**It only sims damage. It does not measure survival.**
+
+## Good to know
+- A Quick search took 23 minutes on a fast desktop PC. You can minimize the page while it runs.
+- Results have a margin of error, and two runs can end on slightly different sets.
+- Results are saved in your own browser and are not sent anywhere.
+- Works in current versions of Chrome, Edge and Firefox. Safari has not been tested.
+
+## Run it from this folder (Windows)
+You need Python 3.8 or newer. Click **Code > Download ZIP**, unzip it, and double-click `Start BiS Finder.bat`.
+
+## What is in here
+| | |
+|---|---|
+| `site/` | the page itself |
+| `site/season.json` | loot, item levels, runes and other data for the season |
+| `site/simc.js`, `site/simc.bin` | SimulationCraft, compiled for browsers |
+| `tools/` | helpers for a new season, and the script that builds SimulationCraft for browsers |
+| `serve.py`, `Start BiS Finder.bat` | run the page on your own PC |
+
+## Credits and licenses
+- [SimulationCraft](https://github.com/simulationcraft/simc) does all the simulating. This uses commit `9b6f5f75dcd17aace4447b3a1ef0d7d838d23352`, with its source code unchanged. The two `.simc` profiles are also from there.
+- This project is licensed under the GNU General Public License, version 3, the same as SimulationCraft. See `LICENSE`.
+- Fonts: Barlow and Grenze, SIL Open Font License. See `licenses/`.
+- Item icons load from Wowhead. World of Warcraft names and artwork belong to Blizzard Entertainment. This is an unofficial fan project, not connected to Blizzard, Wowhead or SimulationCraft.
