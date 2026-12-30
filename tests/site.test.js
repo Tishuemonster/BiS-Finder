@@ -1,0 +1,94 @@
+/* Checks the files of the website themselves. Run with "npm test". */
+const { test } = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const { readHeaders } = require('./server.js');
+
+const ROOT = path.join(__dirname, '..');
+const SITE = path.join(ROOT, 'site');
+const read = (...name) => fs.readFileSync(path.join(...name), 'utf8');
+const html = read(SITE, 'index.html');
+const season = JSON.parse(read(SITE, 'season.json'));
+const OUR_CODE = ['page.js', 'engine.js', 'search.js', 'worker.js'];
+
+test('the version is the same in all three places', () => {
+  const version = read(SITE, 'version.txt').trim();
+  assert.match(version, /^\d+\.\d+$/);
+  assert.equal(/<meta name="version" content="([^"]+)">/.exec(html)[1], version);
+  assert.equal(/Version ([\d.]+)/.exec(html)[1], version);
+});
+
+test('the page has no code or styles inside it, because the security settings block them', () => {
+  assert.doesNotMatch(html, /<style|\sstyle=|\son\w+=|<script>/);
+  assert.doesNotMatch(read(SITE, 'page.js'), /\sstyle="|\son\w+="/);
+});
+
+test('nothing is loaded from other websites', () => {
+  const loaded = [...html.matchAll(/(?:src|<link[^>]*href)="([^"]+)"/g)].map((match) => match[1]);
+  assert.ok(loaded.length >= 5);
+  for (const address of loaded) assert.doesNotMatch(address, /^(https?:)?\/\//);
+  assert.doesNotMatch(read(SITE, 'style.css'), /url\(["']?(https?:)?\/\//);
+  for (const name of OUR_CODE) {
+    /* links that a visitor can click are fine */
+    const addresses = read(SITE, name).match(/(?<!href=")https?:\/\/[^\s"'`]+/g) || [];
+    assert.deepEqual(addresses, [], name);
+  }
+});
+
+test('the security settings are strict', () => {
+  const headers = readHeaders(SITE);
+  const rules = headers['Content-Security-Policy'];
+  assert.match(rules, /default-src 'none'/);
+  assert.doesNotMatch(rules, /unsafe-inline|'unsafe-eval'|https?:|\*/);
+  assert.equal(headers['X-Content-Type-Options'], 'nosniff');
+  /* SimC cannot use several CPU threads without these two */
+  assert.equal(headers['Cross-Origin-Opener-Policy'], 'same-origin');
+  assert.equal(headers['Cross-Origin-Embedder-Policy'], 'require-corp');
+});
+
+test('the required notices are there', () => {
+  assert.match(html, /unofficial fan project/);
+  assert.match(html, /trademarks of Blizzard Entertainment/);
+  assert.match(html, /Coded by Claude, an AI/);
+  assert.match(html, /does not measure survival/);
+  assert.match(html, /<h2>Privacy<\/h2>/);
+  assert.match(html, /href="licenses\.txt"/);
+  const licenses = read(SITE, 'licenses.txt');
+  for (const name of [
+    'GENERAL PUBLIC LICENSE',
+    'Barlow',
+    'Grenze',
+    'fmt',
+    'RapidJSON',
+    'RapidXml',
+    'musl',
+    'mimalloc',
+  ])
+    assert.ok(licenses.includes(name), name);
+});
+
+test('the SimC version is the same in the build script and the README', () => {
+  const commit = /COMMIT:-([0-9a-f]{40})/.exec(read(ROOT, 'tools', 'build_engine.sh'))[1];
+  assert.ok(read(ROOT, 'README.md').includes(commit));
+});
+
+test('season.json is complete', () => {
+  const SLOTS = 'head neck shoulders back chest wrists hands waist legs feet finger trinket main_hand'.split(
+    ' ',
+  );
+  const all = [...season.items, ...season.crafted];
+  assert.equal(new Set(all.map((item) => item.id)).size, all.length, 'an item is listed twice');
+  for (const item of all) {
+    assert.ok(Number.isInteger(item.id) && Number.isInteger(item.ilevel), item.name);
+    assert.ok(SLOTS.includes(item.slot), `${item.name}: ${item.slot}`);
+    if (season.add_socket[item.slot])
+      assert.ok(Number.isInteger(item.built_in_sockets), `${item.name}: run fill_sockets.py`);
+  }
+  for (const item of season.items) assert.ok(item.source, item.name);
+  for (const drink of [...season.consumables.flask, ...season.consumables.potion]) {
+    assert.ok(season.names.consumables[drink], `${drink} has no name`);
+    assert.ok(season.consumable_item_ids[drink], `${drink} has no item number`);
+  }
+  for (const file of Object.values(season.profiles)) assert.ok(fs.existsSync(path.join(SITE, file)), file);
+});

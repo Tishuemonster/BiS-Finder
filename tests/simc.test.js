@@ -1,0 +1,65 @@
+/* Runs the real SimC from site/simc.bin once, without a browser. Run with "npm run test:simc".
+   It proves that the engine works and that the current season data is something SimC understands. */
+const { test, after } = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const zlib = require('node:zlib');
+
+const SITE = path.join(__dirname, '..', 'site');
+const { findBest } = require('../site/search.js');
+const createSimc = require('../site/simc.js');
+const season = JSON.parse(fs.readFileSync(path.join(SITE, 'season.json'), 'utf8'));
+const code = zlib.gunzipSync(fs.readFileSync(path.join(SITE, 'simc.bin')));
+
+/* SimC's threads would keep the test open */
+after(() => setTimeout(() => process.exit(), 500));
+
+async function runSimc(input) {
+  const wasm = await WebAssembly.compile(code);
+  const log = [];
+  const simc = await createSimc({
+    pool: 4,
+    print: (line) => log.push(line),
+    printErr: (line) => log.push(line),
+    instantiateWasm: (imports, onReady) => {
+      WebAssembly.instantiate(wasm, imports).then((instance) => onReady(instance, wasm));
+      return {};
+    },
+  });
+  simc.FS.writeFile('/input.simc', input);
+  try {
+    simc.callMain(['/input.simc', 'threads=2', 'json2=/result.json']);
+  } catch (error) {
+    if (error?.name !== 'ExitStatus') throw error;
+  }
+  assert.ok(simc.FS.analyzePath('/result.json').exists, log.slice(-20).join('\n'));
+  return { json: JSON.parse(simc.FS.readFile('/result.json', { encoding: 'utf8' })), log };
+}
+
+test('SimC runs the first batch of a real search', { timeout: 600000 }, async () => {
+  let answer;
+  const profile = fs.readFileSync(path.join(SITE, season.profiles.sanlayn), 'utf8');
+  const search = findBest({
+    season,
+    profile,
+    settings: { build: 'sanlayn', prec: 'quick', off: [], targets: 1, length: 60 },
+    say: () => {},
+    sim: async (input) => {
+      /* less precise than a real search, to keep the test short */
+      answer = await runSimc(input.replace(/target_error=.*/, 'target_error=2'));
+      throw new Error('one batch is enough');
+    },
+  });
+  await assert.rejects(search, /one batch is enough/);
+
+  const { players, profilesets } = answer.json.sim;
+  const dps = players[0].collected_data.dps.mean;
+  assert.ok(dps > 50000 && dps < 1000000, `strange DPS: ${dps}`);
+  assert.equal(profilesets.results.length, 1);
+  const problems = answer.log.filter((line) =>
+    /^error|\berror:|unknown (item|option|talent)|unsupported|not implemented/i.test(line),
+  );
+  assert.deepEqual(problems, []);
+  console.log(`SimC ${answer.json.version} ${answer.json.git_revision}: ${Math.round(dps)} DPS`);
+});

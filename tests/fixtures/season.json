@@ -1,0 +1,1234 @@
+{
+ "season": "Midnight Season 2 (12.1.7)",
+ "profiles": {
+  "sanlayn": "MID2_Death_Knight_Blood.simc",
+  "deathbringer": "MID2_Death_Knight_Blood_Deathbringer.simc"
+ },
+ "tier": {
+  "head": 271474,
+  "shoulders": 271472,
+  "chest": 271477,
+  "hands": 271475,
+  "legs": 271473
+ },
+ "tier_token_ilevel": 334,
+ "exclude_sources": [
+  "Delves"
+ ],
+ "add_socket": {
+  "head": 13750,
+  "wrists": 13750,
+  "waist": 13750,
+  "neck": 13668,
+  "finger": 13668
+ },
+ "items": [
+  {
+   "name": "Caustic Keeper-Crusher",
+   "id": 268198,
+   "slot": "main_hand",
+   "source": "The Venomous Abyss",
+   "ilevel": 341,
+   "effect": "none"
+  },
+  {
+   "name": "Maze-roa, Warlord's Fury",
+   "id": 268213,
+   "slot": "main_hand",
+   "source": "The Venomous Abyss",
+   "ilevel": 344,
+   "effect": "modelled"
+  },
+  {
+   "name": "Malignant Toothed Edge",
+   "id": 268214,
+   "slot": "main_hand",
+   "source": "The Venomous Abyss",
+   "ilevel": 341,
+   "effect": "none"
+  },
+  {
+   "name": "Scaleplate Strangulators",
+   "id": 268220,
+   "slot": "hands",
+   "source": "The Venomous Abyss",
+   "ilevel": 334,
+   "effect": "none"
+  },
+  {
+   "name": "Reckless Spirit Breastplate",
+   "id": 268222,
+   "slot": "chest",
+   "source": "The Venomous Abyss",
+   "ilevel": 344,
+   "effect": "none"
+  },
+  {
+   "name": "Venom Warden's Greaves",
+   "id": 268224,
+   "slot": "legs",
+   "source": "The Venomous Abyss",
+   "ilevel": 334,
+   "effect": "none"
+  },
+  {
+   "name": "Swelling Sea Spaulders",
+   "id": 268226,
+   "slot": "shoulders",
+   "source": "The Venomous Abyss",
+   "ilevel": 334,
+   "effect": "none"
+  },
+  {
+   "name": "Skullguard of the Risen Sacrifice",
+   "id": 268229,
+   "slot": "head",
+   "source": "The Venomous Abyss",
+   "ilevel": 334,
+   "effect": "none",
+   "built_in_sockets": 0
+  },
+  {
+   "name": "Shellbound Bracers",
+   "id": 268239,
+   "slot": "wrists",
+   "source": "The Venomous Abyss",
+   "ilevel": 334,
+   "effect": "none",
+   "built_in_sockets": 0
+  },
+  {
+   "name": "Forgotten Grotto Girdle",
+   "id": 268244,
+   "slot": "waist",
+   "source": "The Venomous Abyss",
+   "ilevel": 334,
+   "effect": "none",
+   "built_in_sockets": 0
+  },
+  {
+   "name": "Entombed Cultist's Sabatons",
+   "id": 268245,
+   "slot": "feet",
+   "source": "The Venomous Abyss",
+   "ilevel": 334,
+   "effect": "none"
+  },
+  {
+   "name": "Amani Summoning Shawl",
+   "id": 268248,
+   "slot": "back",
+   "source": "The Venomous Abyss",
+   "ilevel": 334,
+   "effect": "none"
+  },
+  {
+   "name": "Vile Alchemist's Band",
+   "id": 268249,
+   "slot": "finger",
+   "source": "The Venomous Abyss",
+   "ilevel": 334,
+   "effect": "none",
+   "built_in_sockets": 0
+  },
+  {
+   "name": "Sentinel's Vitriolic Chain",
+   "id": 268250,
+   "slot": "neck",
+   "source": "The Venomous Abyss",
+   "ilevel": 341,
+   "effect": "none",
+   "built_in_sockets": 0
+  },
+  {
+   "name": "Amulet of the Twin Fangs",
+   "id": 268251,
+   "slot": "neck",
+   "source": "The Venomous Abyss",
+   "ilevel": 341,
+   "effect": "none",
+   "built_in_sockets": 0
+  },
+  {
+   "name": "Apex Brute's Claw Ring",
+   "id": 268252,
+   "slot": "finger",
+   "source": "The Venomous Abyss",
+   "ilevel": 334,
+   "effect": "none",
+   "built_in_sockets": 0
+  },
+  {
+   "name": "Silken Voodoo Drape",
+   "id": 268253,
+   "slot": "back",
+   "source": "The Venomous Abyss",
+   "ilevel": 344,
+   "effect": "none"
+  },
+  {
+   "name": "Girdle of Toxic Regret",
+   "id": 268259,
+   "slot": "waist",
+   "source": "The Venomous Abyss",
+   "ilevel": 344,
+   "effect": "none",
+   "built_in_sockets": 0
+  },
+  {
+   "name": "Scaled Fiend's Warboots",
+   "id": 268260,
+   "slot": "feet",
+   "source": "The Venomous Abyss",
+   "ilevel": 334,
+   "effect": "none"
+  },
+  {
+   "name": "Aqirbane Reliquary",
+   "id": 268265,
+   "slot": "neck",
+   "source": "The Venomous Abyss",
+   "ilevel": 344,
+   "effect": "modelled",
+   "bonus": [
+    13987
+   ],
+   "built_in_sockets": 1
+  },
+  {
+   "name": "Alluring Bubbleband",
+   "id": 268266,
+   "slot": "finger",
+   "source": "The Venomous Abyss",
+   "ilevel": 334,
+   "effect": "none",
+   "built_in_sockets": 0
+  },
+  {
+   "name": "Chausses of Unbound Rancor",
+   "id": 271878,
+   "slot": "legs",
+   "source": "The Venomous Abyss",
+   "ilevel": 344,
+   "effect": "modelled",
+   "bonus": [
+    13708
+   ]
+  },
+  {
+   "name": "First Mate's Shellward",
+   "id": 270160,
+   "slot": "trinket",
+   "source": "The Venomous Abyss",
+   "ilevel": 341,
+   "effect": "missing"
+  },
+  {
+   "name": "Sszorak's Ferocity",
+   "id": 270163,
+   "slot": "trinket",
+   "source": "The Venomous Abyss",
+   "ilevel": 341,
+   "effect": "modelled"
+  },
+  {
+   "name": "Gebbo's Bottomless Bag",
+   "id": 270164,
+   "slot": "trinket",
+   "source": "The Venomous Abyss",
+   "ilevel": 341,
+   "effect": "modelled"
+  },
+  {
+   "name": "Keeper's Seething Core",
+   "id": 270165,
+   "slot": "trinket",
+   "source": "The Venomous Abyss",
+   "ilevel": 341,
+   "effect": "modelled"
+  },
+  {
+   "name": "Wavecaller's Seastone",
+   "id": 270167,
+   "slot": "trinket",
+   "source": "The Venomous Abyss",
+   "ilevel": 341,
+   "effect": "modelled"
+  },
+  {
+   "name": "Font of Venomous Rage",
+   "id": 270168,
+   "slot": "trinket",
+   "source": "The Venomous Abyss",
+   "ilevel": 344,
+   "effect": "modelled"
+  },
+  {
+   "name": "Hex Lord's Dooming Idol",
+   "id": 270169,
+   "slot": "trinket",
+   "source": "The Venomous Abyss",
+   "ilevel": 344,
+   "effect": "modelled"
+  },
+  {
+   "name": "Preternatural Antivenom",
+   "id": 270171,
+   "slot": "trinket",
+   "source": "The Venomous Abyss",
+   "ilevel": 341,
+   "effect": "missing"
+  },
+  {
+   "name": "Zul'jin's Guillotine Technique",
+   "id": 270173,
+   "slot": "trinket",
+   "source": "The Venomous Abyss",
+   "ilevel": 344,
+   "effect": "modelled"
+  },
+  {
+   "name": "Idol of the Howling Nexus",
+   "id": 270174,
+   "slot": "trinket",
+   "source": "The Venomous Abyss",
+   "ilevel": 341,
+   "effect": "modelled"
+  },
+  {
+   "name": "Voracious Heart of Ula'tek",
+   "id": 270175,
+   "slot": "trinket",
+   "source": "The Venomous Abyss",
+   "ilevel": 344,
+   "effect": "modelled"
+  },
+  {
+   "name": "Band of the Swarmcaller",
+   "id": 281029,
+   "slot": "finger",
+   "source": "The Unbinding of Kith'ix",
+   "ilevel": 334,
+   "effect": "modelled",
+   "built_in_sockets": 0
+  },
+  {
+   "name": "Corroded Hulk's Skullcap",
+   "id": 281239,
+   "slot": "head",
+   "source": "The Unbinding of Kith'ix",
+   "ilevel": 334,
+   "effect": "modelled",
+   "bonus": [
+    14049
+   ],
+   "built_in_sockets": 0
+  },
+  {
+   "name": "Lightbearer's Shield Fragment",
+   "id": 280617,
+   "slot": "trinket",
+   "source": "The Unbinding of Kith'ix",
+   "ilevel": 341,
+   "effect": "missing"
+  },
+  {
+   "name": "Twisted Horror's Tendril",
+   "id": 281215,
+   "slot": "trinket",
+   "source": "The Unbinding of Kith'ix",
+   "ilevel": 341,
+   "effect": "modelled"
+  },
+  {
+   "name": "Lu'selama, Light's Justice",
+   "id": 280799,
+   "slot": "main_hand",
+   "source": "The Unbinding of Kith'ix",
+   "ilevel": 341,
+   "effect": "modelled"
+  },
+  {
+   "name": "Ancient General's Obsidian Pillars",
+   "id": 273776,
+   "slot": "legs",
+   "source": "Altar of Fangs",
+   "ilevel": 334,
+   "effect": "none"
+  },
+  {
+   "name": "Poison-Proof Stompers",
+   "id": 273777,
+   "slot": "feet",
+   "source": "Altar of Fangs",
+   "ilevel": 334,
+   "effect": "none"
+  },
+  {
+   "name": "Strand of Warding Fangs",
+   "id": 273781,
+   "slot": "neck",
+   "source": "Altar of Fangs",
+   "ilevel": 341,
+   "effect": "none",
+   "built_in_sockets": 0
+  },
+  {
+   "name": "Aged Interwoven Scaleplate",
+   "id": 273787,
+   "slot": "chest",
+   "source": "Altar of Fangs",
+   "ilevel": 334,
+   "effect": "none"
+  },
+  {
+   "name": "Band of the Amani Warlord",
+   "id": 273792,
+   "slot": "finger",
+   "source": "Altar of Fangs",
+   "ilevel": 334,
+   "effect": "none",
+   "built_in_sockets": 0
+  },
+  {
+   "name": "Coiled Fangstone",
+   "id": 273795,
+   "slot": "trinket",
+   "source": "Altar of Fangs",
+   "ilevel": 341,
+   "effect": "modelled"
+  },
+  {
+   "name": "Vile Vial of Volatile Venom",
+   "id": 273796,
+   "slot": "trinket",
+   "source": "Altar of Fangs",
+   "ilevel": 341,
+   "effect": "modelled"
+  },
+  {
+   "name": "Tattered Amani War Banner",
+   "id": 273797,
+   "slot": "trinket",
+   "source": "Altar of Fangs",
+   "ilevel": 341,
+   "effect": "modelled"
+  },
+  {
+   "name": "Shard-Tipped Vambraces",
+   "id": 159425,
+   "slot": "wrists",
+   "source": "Temple of Sethraliss",
+   "ilevel": 334,
+   "effect": "none",
+   "built_in_sockets": 0
+  },
+  {
+   "name": "Legplates of Charged Duality",
+   "id": 159435,
+   "slot": "legs",
+   "source": "Temple of Sethraliss",
+   "ilevel": 334,
+   "effect": "none"
+  },
+  {
+   "name": "Sand-Scoured Greatbelt",
+   "id": 159442,
+   "slot": "waist",
+   "source": "Temple of Sethraliss",
+   "ilevel": 334,
+   "effect": "none",
+   "built_in_sockets": 0
+  },
+  {
+   "name": "C'thraxxi Binders Pauldrons",
+   "id": 239037,
+   "slot": "shoulders",
+   "source": "Temple of Sethraliss",
+   "ilevel": 334,
+   "effect": "none"
+  },
+  {
+   "name": "Desert Guardian's Breastplate",
+   "id": 239036,
+   "slot": "chest",
+   "source": "Temple of Sethraliss",
+   "ilevel": 334,
+   "effect": "none"
+  },
+  {
+   "name": "Jade Ophidian Band",
+   "id": 162544,
+   "slot": "finger",
+   "source": "Temple of Sethraliss",
+   "ilevel": 334,
+   "effect": "none",
+   "built_in_sockets": 0
+  },
+  {
+   "name": "Charged Sandstone Band",
+   "id": 158366,
+   "slot": "finger",
+   "source": "Temple of Sethraliss",
+   "ilevel": 334,
+   "effect": "none",
+   "built_in_sockets": 0
+  },
+  {
+   "name": "Merektha's Fang",
+   "id": 158367,
+   "slot": "trinket",
+   "source": "Temple of Sethraliss",
+   "ilevel": 341,
+   "effect": "modelled"
+  },
+  {
+   "name": "Gauntlets of the Avian Sentinel",
+   "id": 159413,
+   "slot": "hands",
+   "source": "Kings' Rest",
+   "ilevel": 334,
+   "effect": "none"
+  },
+  {
+   "name": "Auric Puddle Stompers",
+   "id": 159412,
+   "slot": "feet",
+   "source": "Kings' Rest",
+   "ilevel": 334,
+   "effect": "none"
+  },
+  {
+   "name": "Embalmer's Steadying Bracers",
+   "id": 159409,
+   "slot": "wrists",
+   "source": "Kings' Rest",
+   "ilevel": 334,
+   "effect": "none",
+   "built_in_sockets": 0
+  },
+  {
+   "name": "Girdle of Pestilent Purification",
+   "id": 159418,
+   "slot": "waist",
+   "source": "Kings' Rest",
+   "ilevel": 334,
+   "effect": "none",
+   "built_in_sockets": 0
+  },
+  {
+   "name": "Helm of the Raptor King",
+   "id": 239050,
+   "slot": "head",
+   "source": "Kings' Rest",
+   "ilevel": 334,
+   "effect": "none",
+   "built_in_sockets": 0
+  },
+  {
+   "name": "Pauldrons of the Great Unifier",
+   "id": 239051,
+   "slot": "shoulders",
+   "source": "Kings' Rest",
+   "ilevel": 334,
+   "effect": "none"
+  },
+  {
+   "name": "Cloak of the Restless Tribes",
+   "id": 159288,
+   "slot": "back",
+   "source": "Kings' Rest",
+   "ilevel": 334,
+   "effect": "missing"
+  },
+  {
+   "name": "Ritual Binder's Ring",
+   "id": 159459,
+   "slot": "finger",
+   "source": "Kings' Rest",
+   "ilevel": 334,
+   "effect": "none",
+   "built_in_sockets": 0
+  },
+  {
+   "name": "Mchimba's Ritual Bandages",
+   "id": 159618,
+   "slot": "trinket",
+   "source": "Kings' Rest",
+   "ilevel": 341,
+   "effect": "missing"
+  },
+  {
+   "name": "Geti'ikku, Cut of Death",
+   "id": 159644,
+   "slot": "main_hand",
+   "source": "Kings' Rest",
+   "ilevel": 341,
+   "effect": "modelled"
+  },
+  {
+   "name": "Scaleguard's Stalwart Greatboots",
+   "id": 193728,
+   "slot": "feet",
+   "source": "Ruby Life Pools",
+   "ilevel": 334,
+   "effect": "none"
+  },
+  {
+   "name": "Breastplate of Soaring Terror",
+   "id": 193753,
+   "slot": "chest",
+   "source": "Ruby Life Pools",
+   "ilevel": 334,
+   "effect": "none"
+  },
+  {
+   "name": "Fireproof Drape",
+   "id": 193763,
+   "slot": "back",
+   "source": "Ruby Life Pools",
+   "ilevel": 334,
+   "effect": "none"
+  },
+  {
+   "name": "Ruby Whelp Shell",
+   "id": 193757,
+   "slot": "trinket",
+   "source": "Ruby Life Pools",
+   "ilevel": 341,
+   "effect": "modelled"
+  },
+  {
+   "name": "Blazebinder's Hoof",
+   "id": 193762,
+   "slot": "trinket",
+   "source": "Ruby Life Pools",
+   "ilevel": 341,
+   "effect": "modelled"
+  },
+  {
+   "name": "Backdraft Cleaver",
+   "id": 193755,
+   "slot": "main_hand",
+   "source": "Ruby Life Pools",
+   "ilevel": 341,
+   "effect": "none"
+  },
+  {
+   "name": "Greathelm of Temptation",
+   "id": 251126,
+   "slot": "head",
+   "source": "Murder Row",
+   "ilevel": 334,
+   "effect": "none",
+   "built_in_sockets": 0
+  },
+  {
+   "name": "Overseer's Vambraces",
+   "id": 251133,
+   "slot": "wrists",
+   "source": "Murder Row",
+   "ilevel": 334,
+   "effect": "none",
+   "built_in_sockets": 0
+  },
+  {
+   "name": "Cinderfury Shoulderguards",
+   "id": 251138,
+   "slot": "shoulders",
+   "source": "Murder Row",
+   "ilevel": 334,
+   "effect": "none"
+  },
+  {
+   "name": "Speakeasy Shroud",
+   "id": 251132,
+   "slot": "back",
+   "source": "Murder Row",
+   "ilevel": 334,
+   "effect": "none"
+  },
+  {
+   "name": "Pendant of Malefic Fury",
+   "id": 251142,
+   "slot": "neck",
+   "source": "Murder Row",
+   "ilevel": 341,
+   "effect": "none",
+   "built_in_sockets": 0
+  },
+  {
+   "name": "Signet of Snarling Servitude",
+   "id": 251136,
+   "slot": "finger",
+   "source": "Murder Row",
+   "ilevel": 334,
+   "effect": "none",
+   "built_in_sockets": 0
+  },
+  {
+   "name": "Resonant Bellowstone",
+   "id": 250228,
+   "slot": "trinket",
+   "source": "Murder Row",
+   "ilevel": 341,
+   "effect": "modelled"
+  },
+  {
+   "name": "Xathuux's Cleave",
+   "id": 251134,
+   "slot": "main_hand",
+   "source": "Murder Row",
+   "ilevel": 341,
+   "effect": "none"
+  },
+  {
+   "name": "Autumn's Boon Belt",
+   "id": 251144,
+   "slot": "waist",
+   "source": "Den of Nalorakk",
+   "ilevel": 334,
+   "effect": "none",
+   "built_in_sockets": 0
+  },
+  {
+   "name": "Sentinel Challenger's Prize",
+   "id": 251151,
+   "slot": "chest",
+   "source": "Den of Nalorakk",
+   "ilevel": 334,
+   "effect": "none"
+  },
+  {
+   "name": "Bonds of the Hash'ura",
+   "id": 251214,
+   "slot": "hands",
+   "source": "Den of Nalorakk",
+   "ilevel": 334,
+   "effect": "none"
+  },
+  {
+   "name": "Yoke of the Charging Bear",
+   "id": 251173,
+   "slot": "neck",
+   "source": "Den of Nalorakk",
+   "ilevel": 341,
+   "effect": "none",
+   "built_in_sockets": 0
+  },
+  {
+   "name": "Pilfered Precious Band",
+   "id": 251148,
+   "slot": "finger",
+   "source": "Den of Nalorakk",
+   "ilevel": 334,
+   "effect": "none",
+   "built_in_sockets": 0
+  },
+  {
+   "name": "Permafrost Essence",
+   "id": 250244,
+   "slot": "trinket",
+   "source": "Den of Nalorakk",
+   "ilevel": 341,
+   "effect": "modelled"
+  },
+  {
+   "name": "Idol of the War Loa",
+   "id": 250229,
+   "slot": "trinket",
+   "source": "Den of Nalorakk",
+   "ilevel": 341,
+   "effect": "modelled"
+  },
+  {
+   "name": "Despondent's Gauntlets",
+   "id": 251221,
+   "slot": "hands",
+   "source": "Voidscar Arena",
+   "ilevel": 334,
+   "effect": "none"
+  },
+  {
+   "name": "Visor of the Predator",
+   "id": 251229,
+   "slot": "head",
+   "source": "Voidscar Arena",
+   "ilevel": 334,
+   "effect": "none",
+   "built_in_sockets": 0
+  },
+  {
+   "name": "Graft of the Domanaar",
+   "id": 251234,
+   "slot": "neck",
+   "source": "Voidscar Arena",
+   "ilevel": 341,
+   "effect": "none",
+   "built_in_sockets": 0
+  },
+  {
+   "name": "Sickening Signet of Atroxus",
+   "id": 252258,
+   "slot": "finger",
+   "source": "Voidscar Arena",
+   "ilevel": 334,
+   "effect": "none",
+   "built_in_sockets": 0
+  },
+  {
+   "name": "Tumor of the Swarm",
+   "id": 250245,
+   "slot": "trinket",
+   "source": "Voidscar Arena",
+   "ilevel": 341,
+   "effect": "modelled"
+  },
+  {
+   "name": "Charonic Crescent",
+   "id": 251230,
+   "slot": "main_hand",
+   "source": "Voidscar Arena",
+   "ilevel": 341,
+   "effect": "none"
+  },
+  {
+   "name": "Bedrock Breeches",
+   "id": 251182,
+   "slot": "legs",
+   "source": "The Blinding Vale",
+   "ilevel": 334,
+   "effect": "none"
+  },
+  {
+   "name": "Taproot Ribs",
+   "id": 251193,
+   "slot": "chest",
+   "source": "The Blinding Vale",
+   "ilevel": 334,
+   "effect": "none"
+  },
+  {
+   "name": "Thornspike Gauntlets",
+   "id": 251197,
+   "slot": "hands",
+   "source": "The Blinding Vale",
+   "ilevel": 334,
+   "effect": "none"
+  },
+  {
+   "name": "Bloodthorn Burnous",
+   "id": 251190,
+   "slot": "back",
+   "source": "The Blinding Vale",
+   "ilevel": 334,
+   "effect": "none"
+  },
+  {
+   "name": "Lightwarden's Bind",
+   "id": 251194,
+   "slot": "finger",
+   "source": "The Blinding Vale",
+   "ilevel": 334,
+   "effect": "none",
+   "built_in_sockets": 0
+  },
+  {
+   "name": "Seed of the Devouring Wild",
+   "id": 250238,
+   "slot": "trinket",
+   "source": "The Blinding Vale",
+   "ilevel": 341,
+   "effect": "modelled"
+  },
+  {
+   "name": "Sapling of the Dawnroot",
+   "id": 250259,
+   "slot": "trinket",
+   "source": "The Blinding Vale",
+   "ilevel": 341,
+   "effect": "modelled"
+  },
+  {
+   "name": "Pruning Lance",
+   "id": 251181,
+   "slot": "main_hand",
+   "source": "The Blinding Vale",
+   "ilevel": 341,
+   "effect": "none"
+  },
+  {
+   "name": "Darkmoon Dominion: Hunt",
+   "id": 246304,
+   "slot": "trinket",
+   "source": "Crafted",
+   "ilevel": 337,
+   "effect": "modelled"
+  },
+  {
+   "name": "Darkmoon Dominion: Blood",
+   "id": 246305,
+   "slot": "trinket",
+   "source": "Crafted",
+   "ilevel": 337,
+   "effect": "modelled"
+  },
+  {
+   "name": "Darkmoon Dominion: Rot",
+   "id": 246306,
+   "slot": "trinket",
+   "source": "Crafted",
+   "ilevel": 337,
+   "effect": "modelled"
+  },
+  {
+   "name": "Darkmoon Dominion: Void",
+   "id": 246307,
+   "slot": "trinket",
+   "source": "Crafted",
+   "ilevel": 337,
+   "effect": "modelled"
+  },
+  {
+   "name": "Pyrewalker's Mantle",
+   "id": 272225,
+   "slot": "back",
+   "source": "Delves",
+   "ilevel": 334,
+   "effect": "none"
+  },
+  {
+   "name": "Miststalker's Shroud",
+   "id": 272226,
+   "slot": "back",
+   "source": "Delves",
+   "ilevel": 334,
+   "effect": "none"
+  },
+  {
+   "name": "Galerider's Veil",
+   "id": 272227,
+   "slot": "back",
+   "source": "Delves",
+   "ilevel": 334,
+   "effect": "none"
+  },
+  {
+   "name": "Whispering Periapt",
+   "id": 272228,
+   "slot": "neck",
+   "source": "Delves",
+   "ilevel": 341,
+   "effect": "none",
+   "built_in_sockets": 0
+  },
+  {
+   "name": "Serpentine Talisman",
+   "id": 272229,
+   "slot": "neck",
+   "source": "Delves",
+   "ilevel": 341,
+   "effect": "none",
+   "built_in_sockets": 0
+  },
+  {
+   "name": "Pledgebearer's Pall",
+   "id": 272230,
+   "slot": "back",
+   "source": "Delves",
+   "ilevel": 334,
+   "effect": "none"
+  },
+  {
+   "name": "Pledgebearer's Cuirass",
+   "id": 272255,
+   "slot": "chest",
+   "source": "Delves",
+   "ilevel": 334,
+   "effect": "none"
+  },
+  {
+   "name": "Pledgebearer's Sabatons",
+   "id": 272256,
+   "slot": "feet",
+   "source": "Delves",
+   "ilevel": 334,
+   "effect": "none"
+  },
+  {
+   "name": "Pledgebearer's Gauntlets",
+   "id": 272257,
+   "slot": "hands",
+   "source": "Delves",
+   "ilevel": 334,
+   "effect": "none"
+  },
+  {
+   "name": "Pledgebearer's Mask",
+   "id": 272258,
+   "slot": "head",
+   "source": "Delves",
+   "ilevel": 334,
+   "effect": "none",
+   "built_in_sockets": 0
+  },
+  {
+   "name": "Pledgebearer's Poleyns",
+   "id": 272259,
+   "slot": "legs",
+   "source": "Delves",
+   "ilevel": 334,
+   "effect": "none"
+  },
+  {
+   "name": "Pledgebearer's Pauldrons",
+   "id": 272260,
+   "slot": "shoulders",
+   "source": "Delves",
+   "ilevel": 334,
+   "effect": "none"
+  },
+  {
+   "name": "Pledgebearer's Girdle",
+   "id": 272261,
+   "slot": "waist",
+   "source": "Delves",
+   "ilevel": 334,
+   "effect": "none",
+   "built_in_sockets": 0
+  },
+  {
+   "name": "Pledgebearer's Splints",
+   "id": 272262,
+   "slot": "wrists",
+   "source": "Delves",
+   "ilevel": 334,
+   "effect": "none",
+   "built_in_sockets": 0
+  },
+  {
+   "name": "Realm Splitter",
+   "id": 272274,
+   "slot": "main_hand",
+   "source": "Delves",
+   "ilevel": 341,
+   "effect": "none"
+  },
+  {
+   "name": "Exhumed Soul-Cleaver",
+   "id": 272280,
+   "slot": "main_hand",
+   "source": "Delves",
+   "ilevel": 341,
+   "effect": "none"
+  }
+ ],
+ "crafted": [
+  {
+   "name": "Spellbreaker's March",
+   "id": 237828,
+   "slot": "feet",
+   "ilevel": 331
+  },
+  {
+   "name": "Spellbreaker's Shelter",
+   "id": 237829,
+   "slot": "chest",
+   "ilevel": 331
+  },
+  {
+   "name": "Spellbreaker's Girdle",
+   "id": 237830,
+   "slot": "waist",
+   "ilevel": 331,
+   "built_in_sockets": 0
+  },
+  {
+   "name": "Spellbreaker's Cover",
+   "id": 237832,
+   "slot": "head",
+   "ilevel": 331,
+   "built_in_sockets": 0
+  },
+  {
+   "name": "Spellbreaker's Legguards",
+   "id": 237833,
+   "slot": "legs",
+   "ilevel": 331
+  },
+  {
+   "name": "Spellbreaker's Bracers",
+   "id": 237834,
+   "slot": "wrists",
+   "ilevel": 331,
+   "built_in_sockets": 0
+  },
+  {
+   "name": "Spellbreaker's Mantle",
+   "id": 237835,
+   "slot": "shoulders",
+   "ilevel": 331
+  },
+  {
+   "name": "Spellbreaker's Resolve",
+   "id": 237836,
+   "slot": "hands",
+   "ilevel": 331
+  },
+  {
+   "name": "Bloomforged Greataxe",
+   "id": 237842,
+   "slot": "main_hand",
+   "ilevel": 337
+  },
+  {
+   "name": "Blood Knight's Warblade",
+   "id": 237846,
+   "slot": "main_hand",
+   "ilevel": 337
+  },
+  {
+   "name": "Blood Knight's Impetus",
+   "id": 237847,
+   "slot": "main_hand",
+   "ilevel": 337
+  },
+  {
+   "name": "Blood Knight's Mercy",
+   "id": 237848,
+   "slot": "main_hand",
+   "ilevel": 337
+  },
+  {
+   "name": "Masterwork Sin'dorei Band",
+   "id": 240949,
+   "slot": "finger",
+   "ilevel": 331,
+   "built_in_sockets": 1
+  },
+  {
+   "name": "Masterwork Sin'dorei Amulet",
+   "id": 240950,
+   "slot": "neck",
+   "ilevel": 337,
+   "built_in_sockets": 1
+  },
+  {
+   "name": "Adherent's Silken Shroud",
+   "id": 239656,
+   "slot": "back",
+   "ilevel": 331
+  }
+ ],
+ "embellishments": {
+  "gemstone_bandolier": 13454,
+  "focusing_iris": 13453,
+  "arcanoweave": 12384,
+  "snakeskin": 13764,
+  "adorned_fang": 13767,
+  "ritual_stone": 13771
+ },
+ "omnium_runes": {
+  "count": 7,
+  "everyone": {
+   "rune_of_lingering": 136817,
+   "rune_of_critical_mass": 141198,
+   "rune_of_empowerment": 141294
+  }
+ },
+ "consumables": {
+  "food": "harandar_celebration",
+  "flask": [
+   "flask_of_the_blood_knights_2",
+   "flask_of_the_shattered_sun_2",
+   "flask_of_thalassian_resistance_2",
+   "flask_of_the_magisters_2"
+  ],
+  "potion": [
+   "potion_of_recklessness_2",
+   "liquid_luster_2",
+   "draught_of_rampant_abandon_2",
+   "lights_potential_2"
+  ]
+ },
+ "consumable_item_ids": {
+  "flask_of_the_blood_knights_2": 241324,
+  "flask_of_the_shattered_sun_2": 241326,
+  "flask_of_thalassian_resistance_2": 241320,
+  "flask_of_the_magisters_2": 241322,
+  "potion_of_recklessness_2": 241288,
+  "liquid_luster_2": 271887,
+  "draught_of_rampant_abandon_2": 241292,
+  "lights_potential_2": 241308
+ },
+ "source_groups": [
+  [
+   "Raid",
+   [
+    "The Venomous Abyss",
+    "The Unbinding of Kith'ix"
+   ]
+  ],
+  [
+   "Dungeons",
+   [
+    "Altar of Fangs",
+    "Temple of Sethraliss",
+    "Kings' Rest",
+    "Ruby Life Pools",
+    "Murder Row",
+    "Den of Nalorakk",
+    "Voidscar Arena",
+    "The Blinding Vale"
+   ]
+  ],
+  [
+   "Other",
+   [
+    "Crafted",
+    "Delves"
+   ]
+  ]
+ ],
+ "names": {
+  "enchants": {
+   "7991": "Empowered Blessing of Speed",
+   "7973": "Akil'zon's Swiftness",
+   "8019": "Farstrider's Hunt",
+   "7987": "Mark of the Worldsoul",
+   "8159": "Forest Hunter's Armor Kit",
+   "7967": "Eyes of the Eagle",
+   "6241": "Rune of Sanguination",
+   "mark_of_the_worldsoul_2": "Mark of the Worldsoul",
+   "forest_hunters_armor_kit_2": "Forest Hunter's Armor Kit",
+   "eyes_of_the_eagle_2": "Eyes of the Eagle",
+   "rune_of_sanguination": "Rune of Sanguination"
+  },
+  "gems": {
+   "240983": "Indecipherable Eversong Diamond",
+   "240894": "Flawless Versatile Peridot",
+   "240918": "Flawless Masterful Lapis"
+  },
+  "embellishments": {
+   "gemstone_bandolier": "Stabilizing Gemstone Bandolier",
+   "focusing_iris": "Prismatic Focusing Iris",
+   "arcanoweave": "Arcanoweave Lining",
+   "adorned_fang": "Adorned Fang"
+  },
+  "consumables": {
+   "flask_of_the_blood_knights_2": "Flask of the Blood Knights",
+   "flask_of_the_shattered_sun_2": "Flask of the Shattered Sun",
+   "flask_of_thalassian_resistance_2": "Flask of Thalassian Resistance",
+   "flask_of_the_magisters_2": "Flask of the Magisters",
+   "potion_of_recklessness_2": "Potion of Recklessness",
+   "liquid_luster_2": "Liquid Luster",
+   "draught_of_rampant_abandon_2": "Draught of Rampant Abandon",
+   "lights_potential_2": "Light's Potential"
+  }
+ },
+ "your_choice_enchants": [
+  "7991",
+  "7973",
+  "8019"
+ ]
+}

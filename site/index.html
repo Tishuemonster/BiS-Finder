@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="version" content="0.3">
+<meta name="version" content="0.4">
 <title>BiS Finder</title>
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
@@ -28,13 +28,14 @@
 
 <main id="res" hidden><div class="w"><div class="top"><div><h1 id="s-h"></h1><p class="m" id="s-s"></p><p id="s-a" class="sub"></p></div><button class="btn go" id="copy">Copy for Raidbots</button><button class="btn" id="again">New search</button></div>
 <div class="swr"><div class="sw" id="mode" role="group" aria-label="Which result"><button aria-pressed="true">True BiS</button><button disabled>Good enough<span class="tag">Coming soon</span></button></div><p class="m">The one exact set this search found. "Good enough" will let you pick your own alternatives.</p></div>
+<p class="keepb" id="unsaved" role="alert" hidden><b>This result could not be saved in this browser.</b> It is gone when you close or refresh the page. Use "Copy for Raidbots" to keep the gear.</p>
 <p class="keepb" id="keepb" hidden></p><div class="stage"><div><div class="doll" id="d-res"></div><div id="ord"></div></div><div class="side"><div id="det" aria-live="polite"></div></div></div>
 <div class="low"><section class="soon"><h2 class="hsoon">How much each slot matters <span class="tag">Coming soon</span></h2><p class="s">A bar for each slot, showing what you lose by using the next best item. It needs more precise sims than this search runs. For now, click a slot to see its closest rivals.</p></section>
 <div><section><h2>Changes from the baseline</h2><ul class="chg" id="chg"></ul><p class="s m" id="chn"></p></section></div></div><details id="wrn" hidden></details>
 <p class="m only"><b>This only sims damage. It does not measure survival.</b> The baseline is SimC's own Blood profile, not your character.</p></div></main>
 
 <footer><div class="w">
-<p><b>Designed by Tishuemonster. Coded by Claude, an AI.</b> <a href="https://github.com/Tishuemonster/BiS-Finder" target="_blank" rel="noopener">See the code</a> <span class="m">Version 0.3</span></p>
+<p><b>Designed by Tishuemonster. Coded by Claude, an AI.</b> <a href="https://github.com/Tishuemonster/BiS-Finder" target="_blank" rel="noopener">See the code</a> <span class="m">Version 0.4</span></p>
 <div class="notes">
 <section><h2>Privacy</h2>
 <p>This site has no accounts, ads, cookies or tracking. Searches run on your own PC, and your settings and results are not sent anywhere.</p>

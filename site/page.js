@@ -1,120 +1,759 @@
+/* Everything the visitor sees and clicks. The search itself is in search.js, and engine.js runs it.
+   Anything that comes from a file, from SimC or from storage goes through safe() before it is put on the page. */
 {
-const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';'),fmt=n=>Math.round(n).toLocaleString('en-US');
-const mmss=s=>Math.floor(s/60)+':'+String(Math.round(s%60)).padStart(2,'0'),sec=t=>{const m=/^\s*(\d+):(\d\d)\s*$/.exec(t);return m?+m[1]*60+ +m[2]:null};
-const post=async(p,o)=>Engine[p](o)||{};
-const G={flask:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 3h6M10 3v6L5 19q-1 2 2 2h10q3 0 2-2L14 9V3M8 15h8"/></svg>',potion:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 3h4v5a7 7 0 1 1-4 0zM6 15h12"/></svg>'};
-/* no game pictures: items show the first letters of their name, flask and potion show a drawing of our own */
-const icon=(name,drawing)=>`<span class="ic" aria-hidden="true">${drawing||esc(name.split(/\s+/).filter(w=>/^[A-Z]/.test(w)).slice(0,2).map(w=>w[0]).join(''))}</span>`;
-let D={sources:[],off:[],last:null};
+  const byId = (id) => document.getElementById(id);
+  const safe = (text) => String(text).replace(/[&<>"']/g, (character) => `&#${character.charCodeAt()};`);
+  const whole = (number) => Math.round(number).toLocaleString('en-US');
+  const minutesSeconds = (seconds) =>
+    `${Math.floor(seconds / 60)}:${String(Math.round(seconds % 60)).padStart(2, '0')}`;
+  const plural = (count, one, many) => (count === 1 ? one : many);
 
-/* our own drawings, one for each tank */
-const draw=shapes=>`<svg viewBox="0 0 24 24">${shapes}</svg>`,SHIELD='M12 2 20.500 5v6.500c0 5-3.500 8.500-8.500 10.500-5-2-8.500-5.500-8.500-10.500V5Z';
-const TANK={
- drop:draw('<path d="M12 1.500C9.500 6 5 10.800 5 15.500a7 7 0 0 0 14 0C19 10.800 14.500 6 12 1.500Z"/><path d="M8.300 15.500a3.700 3.700 0 0 0 3.200 3.700" fill="none" stroke="#7d1226" stroke-width="1.600" stroke-linecap="round"/>'),
- blades:draw('<path d="M3 2c-1.500 8 1.500 15.500 7.800 20C7.500 15 7 9 9.500 3.500 7 5 4.800 4.500 3 2Z"/><path d="M21 2c1.500 8-1.500 15.500-7.800 20C16.500 15 17 9 14.500 3.500 17 5 19.200 4.500 21 2Z"/>'),
- paw:draw('<path d="M12 11c3.500 0 6.500 3.300 6.500 6.600 0 2.200-1.600 3.400-3.400 3.400-1.200 0-2-.6-3.100-.6s-1.900.6-3.100.6c-1.800 0-3.400-1.200-3.400-3.400C5.500 14.300 8.500 11 12 11Z"/><ellipse cx="4" cy="10.500" rx="2" ry="2.900"/><ellipse cx="9" cy="6" rx="2.100" ry="3.200"/><ellipse cx="15" cy="6" rx="2.100" ry="3.200"/><ellipse cx="20" cy="10.500" rx="2" ry="2.900"/>'),
- mug:draw('<path d="M4 9h12v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2Z"/><path d="M16 11.500h2a2.500 2.500 0 0 1 2.500 2.500v2.500A2.500 2.500 0 0 1 18 19h-2" fill="none" stroke="var(--c)" stroke-width="2"/><path d="M3 8a3 3 0 0 1 3-4 4 4 0 0 1 7-.5A3 3 0 0 1 17 8Z"/>'),
- star:draw(`<path fill-rule="evenodd" d="${SHIELD}M12 6l1.500 4 4 1.500-4 1.500-1.500 4-1.500-4-4-1.500 4-1.500Z"/>`),
- split:draw(`<path fill-rule="evenodd" d="${SHIELD}M12 4.300v15.500c-3.900-1.800-6.500-4.400-6.500-8.300v-5Z"/>`)};
+  /* ---------- names ---------- */
 
-$('tanks').innerHTML=[['Blood Death Knight','drop'],['Vengeance','blades','#c46be0'],['Guardian','paw','#ff7c0a'],['Brewmaster','mug','#00ff98'],['Protection Paladin','star','#f48cba'],['Protection Warrior','split','#c69b6d']].map(([n,i,c],k)=>k?`<button class="off" aria-disabled="true" title="${n}: coming later" data-c="${c}">${icon(n,TANK[i])}<span><b>${n}</b><span>Coming later</span></span></button>`:`<button class="on" aria-pressed="true">${icon(n,TANK[i])}<span>${n}</span></button>`).join('');
-document.querySelectorAll('#tanks [data-c]').forEach(b=>b.style.setProperty('--c',b.dataset.c));
+  const BUILD_NAMES = { sanlayn: "San'layn", deathbringer: 'Deathbringer' };
+  const SLOT_NAMES = {
+    head: 'Head',
+    neck: 'Neck',
+    shoulders: 'Shoulders',
+    back: 'Back',
+    chest: 'Chest',
+    wrists: 'Wrists',
+    hands: 'Hands',
+    waist: 'Waist',
+    legs: 'Legs',
+    feet: 'Feet',
+    finger1: 'Ring 1',
+    finger2: 'Ring 2',
+    trinket1: 'Trinket 1',
+    trinket2: 'Trinket 2',
+    main_hand: 'Weapon',
+    flask: 'Flask',
+    potion: 'Potion',
+  };
+  const LEFT_SLOTS = ['head', 'neck', 'shoulders', 'back', 'chest', 'wrists', 'flask', 'potion'];
+  const RIGHT_SLOTS = ['hands', 'waist', 'legs', 'feet', 'finger1', 'finger2', 'trinket1', 'trinket2'];
+  const ALL_SLOTS = [...LEFT_SLOTS, 'main_hand', ...RIGHT_SLOTS];
 
-/* ---------- setup ---------- */
-const S={build:'sanlayn',prec:'quick',cpu:'balanced',off:new Set},fx={t:1,l:300},ok={t:1,l:1},BN={sanlayn:"San'layn",deathbringer:'Deathbringer'};
-const SOON='<span class="tag">Coming soon</span>';
-const picks=(id,key,list)=>{const draw=()=>{$(id).innerHTML=list.map(([v,t,d,no])=>`<button class="btn pick" data-v="${v}" ${no?'disabled':''} aria-pressed="${S[key]===v}">${t}<small class="m">${d}</small></button>`).join('')};draw();$(id).onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;S[key]=b.dataset.v;draw();sum()}};
-const fname=t=>t===1?'Single target':t+' enemies';
-$('f-t').value=fx.t;$('f-l').value=mmss(fx.l);
-const len=v=>/^\s*\d+\s*$/.test(v)?+v*60:sec(v),okl=v=>v>=30&&v<=1800;
-$('f-t').oninput=e=>{const v=+e.target.value;ok.t=Number.isInteger(v)&&v>=1&&v<=20;if(ok.t)fx.t=v;sum()};
-$('f-l').oninput=e=>{const v=len(e.target.value);ok.l=okl(v);if(ok.l)fx.l=v;sum()};$('f-l').onchange=e=>{if(ok.l)e.target.value=mmss(fx.l)};
-const all=()=>D.sources.flatMap(([,l])=>l),why=()=>!ok.t?'Enter 1 to 20 enemies':!ok.l?'Enter a fight length from 0:30 to 30:00':!all().some(([s])=>!S.off.has(s))?'Pick at least one loot source':'';
-function sum(){const no=why();$('start').disabled=!!no;$('start').style.opacity=no?.4:1;$('start').style.cursor=no?'not-allowed':'';$('f-t').setAttribute('aria-invalid',!ok.t);$('f-l').setAttribute('aria-invalid',!ok.l);$('sum').innerHTML=no?`<b class="your">${no}</b>`:`<b>${BN[S.build]}</b>, <b>${fname(fx.t)}</b>, <b>${mmss(fx.l)}</b>. ${S.prec==='quick'?'Quick':'Full'} search`}
-picks('builds','build',[['sanlayn',"San'layn","SimC's default build"],['deathbringer','Deathbringer',"SimC's second build"],['mine','Paste my own','Coming soon',1]]);
-picks('prec','prec',[['quick','Quick','Roughly 10 to 30 minutes. Varies with your CPU'],['full','Full','Much longer, with a smaller margin of error']]);
-picks('cpu','cpu',[['quiet','Quiet','About a quarter of your CPU'],['balanced','Balanced','About half of your CPU'],['full','Full','All of it. PC may feel slow']]);
-const loot=()=>{$('srcs').innerHTML=D.sources.map(([g,l])=>`<div class="sg"><h3>${esc(g)}</h3><div class="src">${l.map(([s,n])=>`<label><input type="checkbox" data-src="${esc(s)}" ${S.off.has(s)?'':'checked'}><span>${esc(s)}${s==='Delves'?' <span class="s m">(usually too low)</span>':''}</span><span class="n">${n}</span></label>`).join('')}</div></div>`).join('');pool()};
-const pool=()=>{$('pool').textContent=all().reduce((a,[s,n])=>a+(S.off.has(s)?0:n),0)};
-$('srcs').onchange=e=>{const s=e.target.dataset.src;e.target.checked?S.off.delete(s):S.off.add(s);pool();sum()};
-$('start').onclick=async()=>{$('start').disabled=true;$('sum').textContent='Loading SimC. This takes a moment the first time.';const r=await post('start',{build:S.build,prec:S.prec,cpu:S.cpu,targets:fx.t,length:fx.l,off:[...S.off]});if(r.error){sum();$('sum').innerHTML=`<b class="your">${esc(r.error)}</b>`}};
+  const fightName = (enemies) => (enemies === 1 ? 'Single target' : enemies + ' enemies');
 
-/* ---------- gear board ---------- */
-const L=['head','neck','shoulders','back','chest','wrists','flask','potion'],R=['hands','waist','legs','feet','finger1','finger2','trinket1','trinket2'];
-const SN={head:'Head',neck:'Neck',shoulders:'Shoulders',back:'Back',chest:'Chest',wrists:'Wrists',hands:'Hands',waist:'Waist',legs:'Legs',feet:'Feet',finger1:'Ring 1',finger2:'Ring 2',trinket1:'Trinket 1',trinket2:'Trinket 2',main_hand:'Weapon',flask:'Flask',potion:'Potion'},ORD=[...L,'main_hand',...R];
-const it=(s,set,full)=>{const g=set[s],con=G[s],gm=g.gems&&(g.gems.length>1?g.gems.length+'x ':'')+g.gems[0].replace(/^(Flawless|Indecipherable) /,'');
- return `<button class="sl${con?' con':''}${g.kept?' kept':g.changed?' new':''}" data-slot="${s}">${icon(g.n,con)}<span><b>${esc(g.n)}</b><small>${SN[s]}${g.il?', '+ +g.il:''}${g.stats?', '+esc(g.stats):''}${g.cat?', <i class="cat">catalyze</i>':''}${g.kept?', baseline kept':''}</small>${g.emb?`<span class="ge" title="${esc(g.emb)}">${esc(g.emb)}</span>`:''}${full&&gm?`<span class="ge" title="${esc(g.gems.join(', '))}">${esc(gm)}</span>`:''}${full&&g.enchant&&!g.choice?`<span class="ge" title="${esc(g.enchant)}">${esc(g.enchant)}</span>`:''}</span></button>`};
-const orb='<div class="orb"><div class="fill"><svg viewBox="0 0 200 8" preserveAspectRatio="none"><path fill="#d3203f" d="M0 8V4Q12.500 0 25 4T50 4T75 4T100 4T125 4T150 4T175 4T200 4V8Z"/></svg></div><div><strong class="n"></strong><span class="o1"></span><span class="o2 s"></span></div></div>';
-const doll=(el,set,full)=>{el.innerHTML=`<div class="col">${L.map(s=>it(s,set,full)).join('')}</div><div class="mid">${orb}${it('main_hand',set,full)}</div><div class="col rt">${R.map(s=>it(s,set,full)).join('')}</div>`};
-const setorb=(r,p,d,a,b)=>{const q=c=>r.querySelector(c);q('.fill').style.transform=`translateY(${100-p*100}%)`;q('strong').textContent=d==null?'…':fmt(d);q('.o1').textContent=a;q('.o2').textContent=b};
-const pct=(d,b)=>`${d<b?'−':'+'}${Math.abs((d/b-1)*100).toFixed(2)}% vs baseline`;
+  /* ---------- our own drawings (no game pictures) ---------- */
 
-/* ---------- live run ---------- */
-const ST=['Every item','Best swaps together','Flask and potion','Tier layouts','Trinkets and weapons','Ring pairs','Embellishments'],SS=[null,null,['flask','potion'],['head','shoulders','chest','hands','legs'],['trinket1','trinket2','main_hand'],['finger1','finger2'],['wrists','waist','feet','finger1','finger2']];
-const hm=s=>s<60?Math.floor(s)+' sec':s<3600?Math.floor(s/60)+' min':Math.floor(s/3600)+' h '+Math.floor(s%3600/60)+' min';
-let X=null,at=0,view='',shown=null,boardKey='',leaving=false;const busy=()=>X&&['running','paused','stopping','final'].includes(X.phase);
-const now=()=>X.elapsed+(X.phase==='paused'?0:(Date.now()-at)/1000);
-/* more rounds creep closer to full, so the orb never drops and never pretends to know the end */
-const orbP=()=>X.phase==='final'||X.phase==='stopping'?.95+.05*(X.phase==='final'?X.f:0):X.round?.95*(1-Math.pow(.5,X.round-1+(X.step+X.f)/7)):0;
-const clock=()=>{if(busy()&&view==='run')$('r-s').textContent=`${hm(now())} elapsed. ${fmt(X.sims)} gear sets tried.`};setInterval(clock,1000);
-const drawRun=()=>{const r=X,p=r.phase==='paused';$('r-h').textContent=p?'Paused':r.phase==='stopping'?'Stopping':r.phase==='final'?'Final check':r.b0?'Searching':'Starting';
- if(!r.gear){$('d-run').innerHTML='<p class="m loading">Loading the baseline gear.</p>';boardKey=''}
- else{const k=r.id+JSON.stringify(r.gear);if(k!==boardKey){doll($('d-run'),r.gear);boardKey=k}
-  setorb($('d-run'),orbP(),r.dps,r.dps==null?'Simming the baseline':'DPS so far',r.dps==null?'':pct(r.dps,r.b0));const ts=r.phase!=='running'||!r.round?[]:r.step===0?[r.slot]:SS[r.step]||[];document.querySelectorAll('#d-run .sl').forEach(e=>e.classList.toggle('test',ts.includes(e.dataset.slot)))}
- $('d-run').classList.toggle('pz',p);$('pause').textContent=p?'Resume':'Pause';const lock=r.phase==='stopping'||r.phase==='final';$('pause').hidden=$('stop').hidden=lock;if(lock)$('stopq').hidden=true;
- $('r-r').textContent=lock?'Checking the best set against the baseline':r.round?`Round ${r.round}, up to 8`:'Getting ready';
- $('steps').innerHTML=ST.map((n,i)=>{const e=r.steps[i],on=!lock&&r.round&&i===r.step&&e==null,t=on?Math.round(r.f*100)+'%':e==null?'':e==='done'?'done':e?'+'+fmt(e):'no gain';return `<li class="${on?'now':e!=null?'ok':''}"><span>${n}</span><span class="n ${t[0]==='+'?'g':''}">${t}</span></li>`}).join('');clock();chart()};
-const chart=()=>{const s=$('ch'),r=X;if(!r.pts.length){s.innerHTML='';return}const W=s.clientWidth||320,T=Math.max(now(),r.pts.at(-1)[0]+1),v=[r.b0,...r.pts.map(p=>p[1])],a=Math.min(...v),b=Math.max(...v,a+r.b0*.005),x=t=>4+(W-66)*t/T,y=d=>150-(d-a)/(b-a)*118;let d=`M${x(0)} ${y(r.pts[0][1])}`;r.pts.slice(1).forEach(([t,z])=>d+=`H${x(t)}V${y(z)}`);d+=`H${x(T)}`;const e=r.pts.at(-1)[1];
- s.innerHTML=`<line x1="4" x2="${W-4}" y1="${y(r.b0)}" y2="${y(r.b0)}" stroke="#8d7b80" stroke-dasharray="4 4"/><text x="4" y="${y(r.b0)+18}" fill="#bba9ab" font-size="13">Baseline ${fmt(r.b0)}</text><path d="${d}" fill="none" stroke="#e8405d" stroke-width="3"/><circle cx="${x(T)}" cy="${y(e)}" r="5" fill="#f3eae7"/><text x="${W-4}" y="${y(e)-11}" text-anchor="end" fill="#f3eae7" font-size="14" font-weight="600">${fmt(e)}</text>`};
-let asked=false;
-$('pause').onclick=()=>post(X.phase==='paused'?'resume':'pause');
-$('stop').onclick=()=>{asked=false;$('stopq').hidden=false;$('stopy').focus()};
-$('stopn').onclick=()=>{$('stopq').hidden=true;if(asked)post('resume')};$('stopy').onclick=()=>{$('stopq').hidden=true;post('stop')};
-addEventListener('beforeunload',e=>{if(busy())e.preventDefault()});
+  const drawing = (shapes) => `<svg viewBox="0 0 24 24">${shapes}</svg>`;
+  const lineDrawing = (path) =>
+    `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="${path}"/></svg>`;
+  const SHIELD = 'M12 2 20.500 5v6.500c0 5-3.500 8.500-8.500 10.500-5-2-8.500-5.500-8.500-10.500V5Z';
 
-/* ---------- results ---------- */
-let F=null,sel='main_hand';
-const when=d=>new Date(d).toLocaleString('en-US',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'});
-const load=async id=>{const r=Engine.result(id);if(!r)return false;F=r;results();show('res');return true};
-const detail=s=>{sel=s;const g=F.gear[s],a=F.alts[s]||[];document.querySelectorAll('#d-res .sl').forEach(e=>e.setAttribute('aria-pressed',e.dataset.slot===s));
- const link=(x,t)=>x.id?`<a href="https://www.wowhead.com/item=${+x.id}" target="_blank" rel="noopener">${t}</a>`:t,sub=x=>[x.src,x.stats,x.emb].filter(Boolean).map(esc).join(', ');
- $('det').innerHTML=`<div class="dh">${icon(g.n,G[s])}<div><h3>${esc(g.n)}</h3><p class="s m">${[SN[s],g.il&&'item level '+g.il,g.src,g.stats].filter(Boolean).map(esc).join(', ')}</p></div></div>${link(g,'Open on Wowhead')}
- ${g.cat?'<p class="cat s gap">Needs the Catalyst to become tier. It keeps these stats and effects.</p>':''}
- <dl class="gd">${g.emb?`<dt>Extra</dt><dd>${esc(g.emb)}</dd>`:''}${g.gems?`<dt>${g.gems.length>1?'Gems':'Gem'}</dt><dd>${g.gems.map(esc).join('<br>')}</dd>`:''}${g.enchant?`<dt>Enchant</dt><dd>${g.choice?'Your choice of speed, leech or avoidance. They add no DPS, so they are not tested.':esc(g.enchant)}</dd>`:''}</dl>
- ${g.kept?'<p class="keepn">None of your loot sources has an item for this slot, so the baseline item stays. It is not from a source you ticked.</p>':''}${g.miss?'<p class="keepn">SimC cannot sim this item\'s special effect. It may be better than shown.</p>':''}
- <p class="riv">Closest rivals</p>${a.length?`<p class="s m riv-s">From rough sims, which can be off by about ${fmt(F.noise)} DPS.</p>`+a.map(x=>`<div class="alt"><span>${link(x,esc(x.n))}<br><span class="s m">${sub(x)}</span>${x.miss?'<br><span class="s your">SimC cannot sim its effect. It may be better than shown.</span>':''}</span>${x.close?'<span class="tie">Too close to call</span>':`<span class="n">about ${fmt(Math.round(-x.d/100)*100)} lower</span>`}</div>`).join(''):`<p class="m s">${F.early?'Not available, because the search was stopped early.':'Your loot sources have no other item for this slot.'}</p>`}`};
-const results=()=>{const f=F,k=f.kept.map(s=>SN[s]),t=f.tier,need=Math.max(0,4-t.drops);
- $('s-h').textContent=f.early?'Stopped early: best so far':'Best gear found';
- $('s-s').textContent=`${when(f.date)}. ${fname(f.targets)}, ${mmss(f.length)}, ${BN[f.hero]}. ${f.quick?'Quick':'Full'} search, ${fmt(f.sims)} sets in ${f.minutes<1?'under a minute':Math.round(f.minutes)+' min'}. SimC ${f.simc}.`;
- $('s-a').textContent=f.early?'The search did not finish, so better gear may still be out there.':'This search used one starting point, so another run can end on a slightly different set.';
- $('keepb').hidden=!k.length;$('keepb').innerHTML=`<b>Baseline item kept: ${k.join(', ')}.</b> The loot sources you ticked have nothing for ${k.length>1?'these slots':'this slot'}.`;
- doll($('d-res'),f.gear,1);const tie=Math.abs(f.dps-f.base_dps)<=f.err*1.41;setorb($('d-res'),1,f.dps,'DPS, ± '+fmt(f.err),tie?'tie with the baseline':pct(f.dps,f.base_dps));
- $('ord').innerHTML=`<div><h3>Tier set</h3><p class="m ord-t">Your 4-piece bonus is always counted. ${need?`<span class="cat">Catalyze ${need<t.catalyze?`any ${need} of the ${+t.catalyze}`:`all ${+t.catalyze}`} marked pieces</span> to get it. They keep their stats and special effects.`:'You already have enough tier drops.'}</p></div><div class="soon"><h3>Trinket order <span>Coming soon</span></h3><p class="s">Which on-use trinket to press first, when you wear two.</p></div>`;
- const ch=ORD.filter(s=>f.gear[s].changed),full=x=>esc(x.n)+(x.stats?` <span class="m">(${esc(x.stats)})</span>`:'');
- $('chg').innerHTML=ch.map(s=>`<li><span><span class="m">${SN[s]}:</span> ${full(f.gear[s])}</span><s>instead of ${full(f.baseline[s])}</s></li>`).join('')||'<li>None. The baseline is still the best set found.</li>';
- $('chn').textContent=!ch.length?'':tie?`Together these are a tie with the baseline (${fmt(f.base_dps)} DPS).`:`Together: ${f.dps<f.base_dps?'−':'+'}${fmt(Math.abs(f.dps-f.base_dps))} DPS over the baseline's ${fmt(f.base_dps)}. They were tested together, so there is no fair number for each one.`;
- $('wrn').hidden=!f.warnings.length;$('wrn').open=f.warnings.some(w=>w.startsWith('CHECK'));$('wrn').innerHTML=`<summary>Notes from SimC (${f.warnings.length})</summary><ul class="s m">${f.warnings.map(w=>`<li>${esc(w)}</li>`).join('')}</ul>`;detail(sel)};
-$('d-res').onclick=e=>{const b=e.target.closest('.sl');if(b)detail(b.dataset.slot)};
-$('copy').onclick=async()=>{let good=true;try{await navigator.clipboard.writeText(F.paste)}catch{const a=document.createElement('textarea');a.value=F.paste;document.body.append(a);a.select();good=document.execCommand('copy');a.remove()}$('copy').textContent=good?'Copied':'Copy blocked here';setTimeout(()=>$('copy').textContent='Copy for Raidbots',1800)};
-$('again').onclick=()=>show('setup');$('last').onclick=()=>D.last&&load(D.last);
+  const CONSUMABLE_DRAWINGS = {
+    flask: lineDrawing('M9 3h6M10 3v6L5 19q-1 2 2 2h10q3 0 2-2L14 9V3M8 15h8'),
+    potion: lineDrawing('M10 3h4v5a7 7 0 1 1-4 0zM6 15h12'),
+  };
+  const TANK_DRAWINGS = {
+    drop: drawing(
+      '<path d="M12 1.500C9.500 6 5 10.800 5 15.500a7 7 0 0 0 14 0C19 10.800 14.500 6 12 1.500Z"/>' +
+        '<path d="M8.300 15.500a3.700 3.700 0 0 0 3.200 3.700" fill="none" stroke="#7d1226" stroke-width="1.600" stroke-linecap="round"/>',
+    ),
+    blades: drawing(
+      '<path d="M3 2c-1.500 8 1.500 15.500 7.800 20C7.500 15 7 9 9.500 3.500 7 5 4.800 4.500 3 2Z"/>' +
+        '<path d="M21 2c1.500 8-1.500 15.500-7.800 20C16.500 15 17 9 14.500 3.500 17 5 19.200 4.500 21 2Z"/>',
+    ),
+    paw: drawing(
+      '<path d="M12 11c3.500 0 6.500 3.300 6.500 6.600 0 2.200-1.600 3.400-3.400 3.400-1.200 0-2-.6-3.100-.6s-1.900.6-3.100.6c-1.800 0-3.400-1.200-3.400-3.400C5.500 14.300 8.500 11 12 11Z"/>' +
+        '<ellipse cx="4" cy="10.500" rx="2" ry="2.900"/><ellipse cx="9" cy="6" rx="2.100" ry="3.200"/>' +
+        '<ellipse cx="15" cy="6" rx="2.100" ry="3.200"/><ellipse cx="20" cy="10.500" rx="2" ry="2.900"/>',
+    ),
+    mug: drawing(
+      '<path d="M4 9h12v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2Z"/>' +
+        '<path d="M16 11.500h2a2.500 2.500 0 0 1 2.500 2.500v2.500A2.500 2.500 0 0 1 18 19h-2" fill="none" stroke="var(--c)" stroke-width="2"/>' +
+        '<path d="M3 8a3 3 0 0 1 3-4 4 4 0 0 1 7-.5A3 3 0 0 1 17 8Z"/>',
+    ),
+    star: drawing(
+      `<path fill-rule="evenodd" d="${SHIELD}M12 6l1.500 4 4 1.500-4 1.500-1.500 4-1.500-4-4-1.500 4-1.500Z"/>`,
+    ),
+    split: drawing(
+      `<path fill-rule="evenodd" d="${SHIELD}M12 4.300v15.500c-3.900-1.800-6.500-4.400-6.500-8.300v-5Z"/>`,
+    ),
+  };
 
-/* ---------- delete saved results ---------- */
-const askdel=open=>{$('del-ask').hidden=!open;$('del').hidden=open;if(open)$('del-no').focus()};
-$('del').onclick=()=>{const n=Engine.count();$('del-said').textContent='';if(!n){$('del-said').textContent='There are no saved results in this browser.';return}
- $('del-q').textContent=n===1?'Delete the 1 saved result? This cannot be undone.':`Delete all ${n} saved results? This cannot be undone.`;askdel(true)};
-$('del-no').onclick=()=>{askdel(false);$('del').focus()};
-$('del-yes').onclick=()=>{const gone=Engine.clear();askdel(false);if(gone){D.last=null;$('last').hidden=true}$('del-said').textContent=gone?'Deleted.':'This browser did not allow deleting them.';$('del').focus()};
+  /* items without a drawing show the first letters of their name */
+  function initials(name) {
+    const words = name.split(/\s+/).filter((word) => /^[A-Z]/.test(word));
+    return words
+      .slice(0, 2)
+      .map((word) => word[0])
+      .join('');
+  }
+  const icon = (name, picture) =>
+    `<span class="ic" aria-hidden="true">${picture || safe(initials(name))}</span>`;
 
-/* ---------- moving between pages ---------- */
-function show(s){view=s;['setup','run','res'].forEach(k=>$(k).hidden=k!==s);$('tabs').hidden=s!=='res';if(s==='setup'){$('last').hidden=!D.last;sum()}if(s==='run')drawRun();scrollTo(0,0)}
-const fail=t=>{$('err').hidden=!t;$('errt').textContent=t||''};$('errx').onclick=()=>fail('');
-const apply=async x=>{X=x;at=Date.now();
- if(busy()){fail('');if(view!=='run'){boardKey='';$('stopq').hidden=true;show('run')}else drawRun();return}
- if(x.phase==='done'&&shown!==x.id){shown=x.id;D.last=x.id;if(await load(x.id))return}
- if(x.phase==='error'&&shown!==x.id){shown=x.id;show('setup');fail(x.error);return}
- if(!view)show('setup')};
-(async()=>{const no=Engine.blocked();if(no){$('dead').hidden=false;$('deadt').innerHTML='<b>This tool cannot run here.</b> '+esc(no)}
- D=await Engine.setup();S.off=new Set(D.off);loot();sum();Engine.onchange(apply);show('setup');
- /* asks the browser not to put this tab to sleep while it is in the background */
- if(navigator.locks)navigator.locks.request('tank-bis-page',{mode:'shared'},()=>new Promise(()=>{}))})();
+  /* ---------- the row of tanks ---------- */
+
+  const TANKS = [
+    { name: 'Blood Death Knight', picture: 'drop' },
+    { name: 'Vengeance', picture: 'blades', color: '#c46be0' },
+    { name: 'Guardian', picture: 'paw', color: '#ff7c0a' },
+    { name: 'Brewmaster', picture: 'mug', color: '#00ff98' },
+    { name: 'Protection Paladin', picture: 'star', color: '#f48cba' },
+    { name: 'Protection Warrior', picture: 'split', color: '#c69b6d' },
+  ];
+
+  function drawTanks() {
+    const [active, ...later] = TANKS;
+    const activeButton = `<button class="on" aria-pressed="true">${icon(active.name, TANK_DRAWINGS[active.picture])}<span>${active.name}</span></button>`;
+    const laterButtons = later.map(
+      ({ name, picture, color }) =>
+        `<button class="off" aria-disabled="true" title="${name}: coming later" data-color="${color}">${icon(name, TANK_DRAWINGS[picture])}<span><b>${name}</b><span>Coming later</span></span></button>`,
+    );
+    byId('tanks').innerHTML = activeButton + laterButtons.join('');
+    /* the security settings do not allow styles inside the text, so the colors are set here */
+    for (const button of document.querySelectorAll('#tanks [data-color]'))
+      button.style.setProperty('--c', button.dataset.color);
+  }
+
+  /* ---------- setup ---------- */
+
+  let setup = { sources: [], off: [], last: null }; /* filled in by Engine.setup() */
+  const choices = { build: 'sanlayn', prec: 'quick', cpu: 'balanced', off: new Set() };
+  const fight = { enemies: 1, seconds: 300 };
+  const isValid = { enemies: true, seconds: true };
+
+  /* a row of buttons where one is chosen */
+  function drawPicker(id, choice, options) {
+    const draw = () => {
+      byId(id).innerHTML = options
+        .map(
+          ({ value, title, text, soon }) =>
+            `<button class="btn pick" data-value="${value}" ${soon ? 'disabled' : ''} aria-pressed="${choices[choice] === value}">${title}<small class="m">${text}</small></button>`,
+        )
+        .join('');
+    };
+    draw();
+    byId(id).onclick = (event) => {
+      const button = event.target.closest('button');
+      if (!button || button.disabled) return;
+      choices[choice] = button.dataset.value;
+      draw();
+      /* drawing the buttons again loses the keyboard position, so put it back */
+      byId(id).querySelector('[aria-pressed=true]').focus();
+      drawSummary();
+    };
+  }
+
+  /* "5" means 5 minutes, "4:30" means 4 minutes and 30 seconds */
+  function readLength(text) {
+    if (/^\s*\d+\s*$/.test(text)) return Number(text) * 60;
+    const parts = /^\s*(\d+):(\d\d)\s*$/.exec(text);
+    return parts ? Number(parts[1]) * 60 + Number(parts[2]) : null;
+  }
+
+  const allSources = () => setup.sources.flatMap(([, sources]) => sources);
+
+  function whyNotReady() {
+    if (!isValid.enemies) return 'Enter 1 to 20 enemies';
+    if (!isValid.seconds) return 'Enter a fight length from 0:30 to 30:00';
+    if (!allSources().some(([source]) => !choices.off.has(source))) return 'Pick at least one loot source';
+    return '';
+  }
+
+  function drawSummary() {
+    const problem = whyNotReady();
+    const start = byId('start');
+    start.disabled = Boolean(problem);
+    start.style.opacity = problem ? 0.4 : 1;
+    start.style.cursor = problem ? 'not-allowed' : '';
+    byId('f-t').setAttribute('aria-invalid', !isValid.enemies);
+    byId('f-l').setAttribute('aria-invalid', !isValid.seconds);
+    if (problem) showInBar(problem);
+    else
+      byId('sum').innerHTML =
+        `<b>${BUILD_NAMES[choices.build]}</b>, <b>${fightName(fight.enemies)}</b>, <b>${minutesSeconds(fight.seconds)}</b>. ${choices.prec === 'quick' ? 'Quick' : 'Full'} search`;
+  }
+  const showInBar = (problem) => {
+    byId('sum').innerHTML = `<b class="your">${safe(problem)}</b>`;
+  };
+
+  function drawSources() {
+    byId('srcs').innerHTML = setup.sources
+      .map(([group, sources]) => {
+        const boxes = sources.map(([source, count]) => {
+          const hint = source === 'Delves' ? ' <span class="s m">(usually too low)</span>' : '';
+          const checked = choices.off.has(source) ? '' : 'checked';
+          return `<label><input type="checkbox" data-source="${safe(source)}" ${checked}><span>${safe(source)}${hint}</span><span class="n">${count}</span></label>`;
+        });
+        return `<div class="sg"><h3>${safe(group)}</h3><div class="src">${boxes.join('')}</div></div>`;
+      })
+      .join('');
+    drawItemCount();
+  }
+
+  function drawItemCount() {
+    const counts = allSources().map(([source, count]) => (choices.off.has(source) ? 0 : count));
+    byId('pool').textContent = counts.reduce((total, count) => total + count, 0);
+  }
+
+  async function startSearch() {
+    byId('start').disabled = true;
+    byId('sum').textContent = 'Loading SimC. This takes a moment the first time.';
+    const { error } = await Engine.start({
+      build: choices.build,
+      prec: choices.prec,
+      cpu: choices.cpu,
+      targets: fight.enemies,
+      length: fight.seconds,
+      off: [...choices.off],
+    });
+    if (!error) return;
+    drawSummary();
+    showInBar(error);
+  }
+
+  function prepareSetup() {
+    drawPicker('builds', 'build', [
+      { value: 'sanlayn', title: "San'layn", text: "SimC's default build" },
+      { value: 'deathbringer', title: 'Deathbringer', text: "SimC's second build" },
+      { value: 'mine', title: 'Paste my own', text: 'Coming soon', soon: true },
+    ]);
+    drawPicker('prec', 'prec', [
+      { value: 'quick', title: 'Quick', text: 'Roughly 10 to 30 minutes. Varies with your CPU' },
+      { value: 'full', title: 'Full', text: 'Much longer, with a smaller margin of error' },
+    ]);
+    drawPicker('cpu', 'cpu', [
+      { value: 'quiet', title: 'Quiet', text: 'About a quarter of your CPU' },
+      { value: 'balanced', title: 'Balanced', text: 'About half of your CPU' },
+      { value: 'full', title: 'Full', text: 'All of it. PC may feel slow' },
+    ]);
+
+    byId('f-t').value = fight.enemies;
+    byId('f-l').value = minutesSeconds(fight.seconds);
+    byId('f-t').oninput = (event) => {
+      const enemies = Number(event.target.value);
+      isValid.enemies = Number.isInteger(enemies) && enemies >= 1 && enemies <= 20;
+      if (isValid.enemies) fight.enemies = enemies;
+      drawSummary();
+    };
+    byId('f-l').oninput = (event) => {
+      const seconds = readLength(event.target.value);
+      isValid.seconds = seconds >= 30 && seconds <= 1800;
+      if (isValid.seconds) fight.seconds = seconds;
+      drawSummary();
+    };
+    byId('f-l').onchange = (event) => {
+      if (isValid.seconds) event.target.value = minutesSeconds(fight.seconds);
+    };
+    byId('srcs').onchange = (event) => {
+      const { source } = event.target.dataset;
+      if (event.target.checked) choices.off.delete(source);
+      else choices.off.add(source);
+      drawItemCount();
+      drawSummary();
+    };
+    byId('start').onclick = startSearch;
+  }
+
+  /* ---------- the gear board (used while searching and for the result) ----------
+     The short names of an item (n, il, src and so on) are explained in search.js, describe(). */
+
+  function boardSlot(slot, item, withDetails) {
+    const picture = CONSUMABLE_DRAWINGS[slot];
+    const state = item.kept ? ' kept' : item.changed ? ' new' : '';
+    const facts = [
+      SLOT_NAMES[slot],
+      item.il && Number(item.il),
+      item.stats && safe(item.stats),
+      item.cat && '<i class="cat">catalyze</i>',
+      item.kept && 'baseline kept',
+    ].filter(Boolean);
+
+    const extra = (text, title = text) => `<span class="ge" title="${safe(title)}">${safe(text)}</span>`;
+    const extras = [];
+    if (item.emb) extras.push(extra(item.emb));
+    if (withDetails && item.gems) {
+      const count = item.gems.length > 1 ? item.gems.length + 'x ' : '';
+      const shortName = item.gems[0].replace(/^(Flawless|Indecipherable) /, '');
+      extras.push(extra(count + shortName, item.gems.join(', ')));
+    }
+    if (withDetails && item.enchant && !item.choice) extras.push(extra(item.enchant));
+
+    return `<button class="sl${picture ? ' con' : ''}${state}" data-slot="${slot}">${icon(item.n, picture)}<span><b>${safe(item.n)}</b><small>${facts.join(', ')}</small>${extras.join('')}</span></button>`;
+  }
+
+  const ORB = `<div class="orb"><div class="fill"><svg viewBox="0 0 200 8" preserveAspectRatio="none"><path fill="#d3203f" d="M0 8V4Q12.500 0 25 4T50 4T75 4T100 4T125 4T150 4T175 4T200 4V8Z"/></svg></div><div><strong class="n"></strong><span class="o1"></span><span class="o2 s"></span></div></div>`;
+
+  function drawBoard(board, gear, withDetails) {
+    const column = (slots) => slots.map((slot) => boardSlot(slot, gear[slot], withDetails)).join('');
+    board.innerHTML = `<div class="col">${column(LEFT_SLOTS)}</div><div class="mid">${ORB}${column(['main_hand'])}</div><div class="col rt">${column(RIGHT_SLOTS)}</div>`;
+  }
+
+  function fillOrb(board, { filled, dps, label, note }) {
+    board.querySelector('.fill').style.transform = `translateY(${100 - filled * 100}%)`;
+    board.querySelector('strong').textContent = dps == null ? '…' : whole(dps);
+    board.querySelector('.o1').textContent = label;
+    board.querySelector('.o2').textContent = note;
+  }
+
+  const comparedWith = (dps, baselineDps) => {
+    const percent = Math.abs((dps / baselineDps - 1) * 100).toFixed(2);
+    return `${dps < baselineDps ? '−' : '+'}${percent}% vs baseline`;
+  };
+
+  /* ---------- while searching ---------- */
+
+  const STEPS = [
+    { name: 'Every item' } /* one slot at a time, so the engine says which */,
+    { name: 'Best swaps together' },
+    { name: 'Flask and potion', slots: ['flask', 'potion'] },
+    { name: 'Tier layouts', slots: ['head', 'shoulders', 'chest', 'hands', 'legs'] },
+    { name: 'Trinkets and weapons', slots: ['trinket1', 'trinket2', 'main_hand'] },
+    { name: 'Ring pairs', slots: ['finger1', 'finger2'] },
+    { name: 'Embellishments', slots: ['wrists', 'waist', 'feet', 'finger1', 'finger2'] },
+  ];
+
+  let run = null; /* the newest state from the engine */
+  let runReceived = 0; /* when it came in */
+  let view = ''; /* setup, run or res */
+  let handledRun = null; /* the finished run that was already shown */
+  let drawnBoard = ''; /* the gear on the board now, so it is not drawn again without a reason */
+
+  const isBusy = () => run && ['running', 'paused', 'stopping', 'final'].includes(run.phase);
+  const isFinishing = () => run.phase === 'stopping' || run.phase === 'final';
+
+  function duration(seconds) {
+    if (seconds < 60) return Math.floor(seconds) + ' sec';
+    if (seconds < 3600) return Math.floor(seconds / 60) + ' min';
+    return `${Math.floor(seconds / 3600)} h ${Math.floor((seconds % 3600) / 60)} min`;
+  }
+  const elapsedNow = () => run.elapsed + (run.phase === 'paused' ? 0 : (Date.now() - runReceived) / 1000);
+
+  /* Nobody knows how many rounds it will take. Every round fills half of what is left,
+     so the orb never drops and never pretends to know the end. The last 5% is the final check. */
+  function orbLevel() {
+    if (run.phase === 'final') return 0.95 + 0.05 * run.stepDone;
+    if (run.phase === 'stopping') return 0.95;
+    if (!run.round) return 0;
+    const rounds = run.round - 1 + (run.step + run.stepDone) / STEPS.length;
+    return 0.95 * (1 - Math.pow(0.5, rounds));
+  }
+
+  function drawClock() {
+    if (!isBusy() || view !== 'run') return;
+    byId('r-s').textContent = `${duration(elapsedNow())} elapsed. ${whole(run.sims)} gear sets tried.`;
+  }
+
+  function runTitle() {
+    if (run.phase === 'paused') return 'Paused';
+    if (run.phase === 'stopping') return 'Stopping';
+    if (run.phase === 'final') return 'Final check';
+    return run.baselineDps ? 'Searching' : 'Starting';
+  }
+
+  function slotsBeingTried() {
+    if (run.phase !== 'running' || !run.round) return [];
+    return run.step === 0 ? [run.slot] : STEPS[run.step].slots || [];
+  }
+
+  function drawRunBoard() {
+    const board = byId('d-run');
+    if (!run.gear) {
+      board.innerHTML = '<p class="m loading">Loading the baseline gear.</p>';
+      drawnBoard = '';
+      return;
+    }
+    const wanted = run.id + JSON.stringify(run.gear);
+    if (wanted !== drawnBoard) {
+      drawBoard(board, run.gear);
+      drawnBoard = wanted;
+    }
+    const hasDps = run.dps != null;
+    fillOrb(board, {
+      filled: orbLevel(),
+      dps: run.dps,
+      label: hasDps ? 'DPS so far' : 'Simming the baseline',
+      note: hasDps ? comparedWith(run.dps, run.baselineDps) : '',
+    });
+    const tried = slotsBeingTried();
+    for (const button of board.querySelectorAll('.sl'))
+      button.classList.toggle('test', tried.includes(button.dataset.slot));
+  }
+
+  function drawSteps() {
+    byId('steps').innerHTML = STEPS.map(({ name }, index) => {
+      const result = run.stepResults[index];
+      const isNow = !isFinishing() && run.round && index === run.step && result == null;
+      let text = '';
+      if (isNow) text = Math.round(run.stepDone * 100) + '%';
+      else if (result === 'done') text = 'done';
+      else if (result != null) text = result ? '+' + whole(result) : 'no gain';
+      const state = isNow ? 'now' : result != null ? 'ok' : '';
+      return `<li class="${state}"><span>${name}</span><span class="n ${text[0] === '+' ? 'g' : ''}">${text}</span></li>`;
+    }).join('');
+  }
+
+  function drawRun() {
+    const paused = run.phase === 'paused';
+    byId('r-h').textContent = runTitle();
+    drawRunBoard();
+    byId('d-run').classList.toggle('pz', paused);
+    byId('pause').textContent = paused ? 'Resume' : 'Pause';
+    byId('pause').hidden = isFinishing();
+    byId('stop').hidden = isFinishing();
+    if (isFinishing()) {
+      byId('stopq').hidden = true;
+      byId('r-r').textContent = 'Checking the best set against the baseline';
+    } else byId('r-r').textContent = run.round ? `Round ${run.round}, up to 8` : 'Getting ready';
+    drawSteps();
+    drawClock();
+    drawChart();
+  }
+
+  /* a line that goes up with every better set, above a dashed line for the baseline */
+  function drawChart() {
+    const chart = byId('ch');
+    if (!run.history.length) {
+      chart.innerHTML = '';
+      return;
+    }
+    const { baselineDps, history } = run;
+    const width = chart.clientWidth || 320;
+    const lastSecond = Math.max(elapsedNow(), history.at(-1)[0] + 1);
+    const values = [baselineDps, ...history.map(([, dps]) => dps)];
+    const lowest = Math.min(...values);
+    const highest = Math.max(...values, lowest + baselineDps * 0.005);
+    const x = (seconds) => 4 + ((width - 66) * seconds) / lastSecond;
+    const y = (dps) => 150 - ((dps - lowest) / (highest - lowest)) * 118;
+
+    const [[, firstDps], ...later] = history;
+    const steps = later.map(([seconds, dps]) => `H${x(seconds)}V${y(dps)}`).join('');
+    const line = `M${x(0)} ${y(firstDps)}${steps}H${x(lastSecond)}`;
+    const now = history.at(-1)[1];
+    chart.innerHTML =
+      `<line x1="4" x2="${width - 4}" y1="${y(baselineDps)}" y2="${y(baselineDps)}" stroke="#8d7b80" stroke-dasharray="4 4"/>` +
+      `<text x="4" y="${y(baselineDps) + 18}" fill="#bba9ab" font-size="13">Baseline ${whole(baselineDps)}</text>` +
+      `<path d="${line}" fill="none" stroke="#e8405d" stroke-width="3"/>` +
+      `<circle cx="${x(lastSecond)}" cy="${y(now)}" r="5" fill="#f3eae7"/>` +
+      `<text x="${width - 4}" y="${y(now) - 11}" text-anchor="end" fill="#f3eae7" font-size="14" font-weight="600">${whole(now)}</text>`;
+  }
+
+  function prepareRun() {
+    byId('pause').onclick = () => (run.phase === 'paused' ? Engine.resume() : Engine.pause());
+    byId('stop').onclick = () => {
+      byId('stopq').hidden = false;
+      byId('stopy').focus();
+    };
+    byId('stopn').onclick = () => {
+      byId('stopq').hidden = true;
+    };
+    byId('stopy').onclick = () => {
+      byId('stopq').hidden = true;
+      Engine.stop();
+    };
+    /* the browser asks before a running search is closed by accident */
+    addEventListener('beforeunload', (event) => {
+      if (isBusy()) event.preventDefault();
+    });
+    setInterval(drawClock, 1000);
+  }
+
+  /* ---------- results ---------- */
+
+  let result = null;
+  let chosenSlot = 'main_hand';
+
+  const dateAndTime = (date) =>
+    new Date(date).toLocaleString('en-US', {
+      month: 'short',
+      day: 'numeric',
+      hour: 'numeric',
+      minute: '2-digit',
+    });
+
+  /* The two margins of error together. Anything closer than that is a tie, never a gain. */
+  const isTieWithBaseline = () => Math.abs(result.dps - result.base_dps) <= result.err * 1.41;
+
+  function openResult(id, saved = true) {
+    const found = Engine.result(id);
+    if (!found) return false;
+    result = found;
+    drawResult();
+    byId('unsaved').hidden = saved;
+    show('res');
+    return true;
+  }
+
+  const wowheadLink = (item, text) =>
+    item.id
+      ? `<a href="https://www.wowhead.com/item=${Number(item.id)}" target="_blank" rel="noopener">${text}</a>`
+      : text;
+
+  function rivalRow(rival) {
+    const facts = [rival.src, rival.stats, rival.emb].filter(Boolean).map(safe).join(', ');
+    const warning = rival.miss
+      ? '<br><span class="s your">SimC cannot sim its effect. It may be better than shown.</span>'
+      : '';
+    const loss = rival.close
+      ? '<span class="tie">Too close to call</span>'
+      : `<span class="n">about ${whole(Math.round(-rival.d / 100) * 100)} lower</span>`;
+    return `<div class="alt"><span>${wowheadLink(rival, safe(rival.n))}<br><span class="s m">${facts}</span>${warning}</span>${loss}</div>`;
+  }
+
+  function rivalList(slot) {
+    const rivals = result.alts[slot] || [];
+    if (rivals.length)
+      return (
+        `<p class="s m riv-s">From rough sims, which can be off by about ${whole(result.noise)} DPS.</p>` +
+        rivals.map(rivalRow).join('')
+      );
+    const reason = result.early
+      ? 'Not available, because the search was stopped early.'
+      : 'Your loot sources have no other item for this slot.';
+    return `<p class="m s">${reason}</p>`;
+  }
+
+  /* the panel on the right, for the slot that was clicked */
+  function drawDetails(slot) {
+    chosenSlot = slot;
+    const item = result.gear[slot];
+    for (const button of document.querySelectorAll('#d-res .sl'))
+      button.setAttribute('aria-pressed', button.dataset.slot === slot);
+
+    const facts = [SLOT_NAMES[slot], item.il && 'item level ' + item.il, item.src, item.stats];
+    const extras = [];
+    if (item.emb) extras.push(['Extra', safe(item.emb)]);
+    if (item.gems) extras.push([item.gems.length > 1 ? 'Gems' : 'Gem', item.gems.map(safe).join('<br>')]);
+    if (item.enchant)
+      extras.push([
+        'Enchant',
+        item.choice
+          ? 'Your choice of speed, leech or avoidance. They add no DPS, so they are not tested.'
+          : safe(item.enchant),
+      ]);
+    const notes = [];
+    if (item.kept)
+      notes.push(
+        'None of your loot sources has an item for this slot, so the baseline item stays. It is not from a source you ticked.',
+      );
+    if (item.miss) notes.push("SimC cannot sim this item's special effect. It may be better than shown.");
+
+    byId('det').innerHTML = [
+      `<div class="dh">${icon(item.n, CONSUMABLE_DRAWINGS[slot])}<div><h3>${safe(item.n)}</h3><p class="s m">${facts.filter(Boolean).map(safe).join(', ')}</p></div></div>`,
+      wowheadLink(item, 'Open on Wowhead'),
+      item.cat
+        ? '<p class="cat s gap">Needs the Catalyst to become tier. It keeps these stats and effects.</p>'
+        : '',
+      `<dl class="gd">${extras.map(([name, text]) => `<dt>${name}</dt><dd>${text}</dd>`).join('')}</dl>`,
+      ...notes.map((note) => `<p class="keepn">${note}</p>`),
+      '<p class="riv">Closest rivals</p>',
+      rivalList(slot),
+    ].join('');
+  }
+
+  function drawResultHeader() {
+    const { early } = result;
+    const time = result.minutes < 1 ? 'under a minute' : Math.round(result.minutes) + ' min';
+    const kind = result.quick ? 'Quick' : 'Full';
+    byId('s-h').textContent = early ? 'Stopped early: best so far' : 'Best gear found';
+    byId('s-s').textContent =
+      `${dateAndTime(result.date)}. ${fightName(result.targets)}, ${minutesSeconds(result.length)}, ${BUILD_NAMES[result.hero]}. ` +
+      `${kind} search, ${whole(result.sims)} sets in ${time}. SimC ${result.simc}.`;
+    byId('s-a').textContent = early
+      ? 'The search did not finish, so better gear may still be out there.'
+      : 'This search used one starting point, so another run can end on a slightly different set.';
+
+    const kept = result.kept.map((slot) => SLOT_NAMES[slot]);
+    byId('keepb').hidden = !kept.length;
+    byId('keepb').innerHTML =
+      `<b>Baseline item kept: ${kept.join(', ')}.</b> The loot sources you ticked have nothing for ${plural(kept.length, 'this slot', 'these slots')}.`;
+  }
+
+  function drawTierNote() {
+    const drops = Number(result.tier.drops);
+    const marked = Number(result.tier.catalyze);
+    const needed = Math.max(0, 4 - drops);
+    const pieces = needed < marked ? `any ${needed} of the ${marked}` : `all ${marked}`;
+    const text = needed
+      ? `<span class="cat">Catalyze ${pieces} marked pieces</span> to get it. They keep their stats and special effects.`
+      : 'You already have enough tier drops.';
+    byId('ord').innerHTML =
+      `<div><h3>Tier set</h3><p class="m ord-t">Your 4-piece bonus is always counted. ${text}</p></div>` +
+      `<div class="soon"><h3>Trinket order <span>Coming soon</span></h3><p class="s">Which on-use trinket to press first, when you wear two.</p></div>`;
+  }
+
+  function drawChanges() {
+    const changed = ALL_SLOTS.filter((slot) => result.gear[slot].changed);
+    const fullName = (item) =>
+      safe(item.n) + (item.stats ? ` <span class="m">(${safe(item.stats)})</span>` : '');
+    byId('chg').innerHTML = changed.length
+      ? changed
+          .map(
+            (slot) =>
+              `<li><span><span class="m">${SLOT_NAMES[slot]}:</span> ${fullName(result.gear[slot])}</span><s>instead of ${fullName(result.baseline[slot])}</s></li>`,
+          )
+          .join('')
+      : '<li>None. The baseline is still the best set found.</li>';
+
+    const baseline = whole(result.base_dps);
+    const difference = result.dps - result.base_dps;
+    const amount = whole(Math.abs(difference));
+    let summary = '';
+    if (changed.length && isTieWithBaseline())
+      summary = `Together these are a tie with the baseline (${baseline} DPS).`;
+    else if (changed.length)
+      summary = `Together: ${amount} DPS ${difference < 0 ? 'less' : 'more'} than the baseline's ${baseline}. They were tested together, so there is no fair number for each one.`;
+    byId('chn').textContent = summary;
+  }
+
+  function drawWarnings() {
+    const { warnings } = result;
+    const box = byId('wrn');
+    box.hidden = !warnings.length;
+    box.open = warnings.some((warning) => warning.startsWith('CHECK'));
+    const list = warnings.map((warning) => `<li>${safe(warning)}</li>`).join('');
+    box.innerHTML = `<summary>Notes from SimC (${warnings.length})</summary><ul class="s m">${list}</ul>`;
+  }
+
+  function drawResult() {
+    drawResultHeader();
+    drawBoard(byId('d-res'), result.gear, true);
+    fillOrb(byId('d-res'), {
+      filled: 1,
+      dps: result.dps,
+      label: 'DPS, ± ' + whole(result.err),
+      note: isTieWithBaseline() ? 'tie with the baseline' : comparedWith(result.dps, result.base_dps),
+    });
+    drawTierNote();
+    drawChanges();
+    drawWarnings();
+    drawDetails(chosenSlot);
+  }
+
+  /* the second way is for browsers that do not let a page use the clipboard directly */
+  async function copyText(text) {
+    try {
+      await navigator.clipboard.writeText(text);
+      return true;
+    } catch {
+      const box = document.createElement('textarea');
+      box.value = text;
+      document.body.append(box);
+      box.select();
+      const copied = document.execCommand('copy');
+      box.remove();
+      return copied;
+    }
+  }
+
+  function prepareResults() {
+    byId('d-res').onclick = (event) => {
+      const button = event.target.closest('.sl');
+      if (button) drawDetails(button.dataset.slot);
+    };
+    byId('copy').onclick = async () => {
+      const copied = await copyText(result.paste);
+      byId('copy').textContent = copied ? 'Copied' : 'Copy blocked here';
+      setTimeout(() => (byId('copy').textContent = 'Copy for Raidbots'), 1800);
+    };
+    byId('again').onclick = () => show('setup');
+    byId('last').onclick = () => setup.last && openResult(setup.last);
+  }
+
+  /* ---------- delete saved results ---------- */
+
+  function prepareDelete() {
+    const said = byId('del-said');
+    const ask = (open) => {
+      byId('del-ask').hidden = !open;
+      byId('del').hidden = open;
+      byId(open ? 'del-no' : 'del').focus();
+    };
+    byId('del').onclick = () => {
+      const count = Engine.count();
+      said.textContent = count ? '' : 'There are no saved results in this browser.';
+      if (!count) return;
+      const what = plural(count, 'the 1 saved result', `all ${count} saved results`);
+      byId('del-q').textContent = `Delete ${what}? This cannot be undone.`;
+      ask(true);
+    };
+    byId('del-no').onclick = () => ask(false);
+    byId('del-yes').onclick = () => {
+      const deleted = Engine.deleteSaved();
+      if (deleted) {
+        setup.last = null;
+        byId('last').hidden = true;
+      }
+      ask(false);
+      said.textContent = deleted ? 'Deleted.' : 'This browser did not allow deleting them.';
+    };
+  }
+
+  /* ---------- moving between pages ---------- */
+
+  function show(name) {
+    view = name;
+    for (const page of ['setup', 'run', 'res']) byId(page).hidden = page !== name;
+    byId('tabs').hidden = name !== 'res';
+    if (name === 'setup') {
+      byId('last').hidden = !setup.last;
+      drawSummary();
+    }
+    if (name === 'run') drawRun();
+    scrollTo(0, 0);
+  }
+
+  function showError(text) {
+    byId('err').hidden = !text;
+    byId('errt').textContent = text;
+  }
+
+  /* the engine calls this on every change */
+  function onEngineChange(newRun) {
+    run = newRun;
+    runReceived = Date.now();
+    if (isBusy()) {
+      showError('');
+      if (view === 'run') return drawRun();
+      drawnBoard = '';
+      byId('stopq').hidden = true;
+      return show('run');
+    }
+    if (handledRun === run.id) return;
+    handledRun = run.id;
+    if (run.phase === 'done') {
+      if (run.saved) setup.last = run.id;
+      openResult(run.id, run.saved);
+    }
+    if (run.phase === 'error') {
+      show('setup');
+      showError(run.error);
+    }
+  }
+
+  /* ---------- begin ---------- */
+
+  async function begin() {
+    drawTanks();
+    prepareSetup();
+    prepareRun();
+    prepareResults();
+    prepareDelete();
+    byId('errx').onclick = () => showError('');
+
+    const blocked = Engine.blocked();
+    if (blocked) showBlocked(blocked);
+    try {
+      setup = await Engine.setup();
+    } catch (error) {
+      return showBlocked(`The loot list could not be loaded. Refresh the page. (${error.message})`);
+    }
+    choices.off = new Set(setup.off);
+    drawSources();
+    Engine.onchange(onEngineChange);
+    show('setup');
+    /* holding a lock asks the browser not to put this tab to sleep while it is in the background */
+    navigator.locks?.request('tank-bis-page', { mode: 'shared' }, () => new Promise(() => {}));
+  }
+
+  function showBlocked(reason) {
+    byId('dead').hidden = false;
+    byId('deadt').innerHTML = `<b>This tool cannot run here.</b> ${safe(reason)}`;
+  }
+
+  begin();
 }

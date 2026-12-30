@@ -29,7 +29,19 @@ You need Python 3.8 or newer. Click **Code > Download ZIP**, unzip it, and doubl
 | `site/simc.js`, `site/simc.bin` | SimulationCraft, compiled for browsers |
 | `site/licenses.txt` | every license notice. `tools/make_licenses.py` writes it |
 | `tools/` | helpers for a new season, and the script that builds SimulationCraft for browsers |
+| `tests/` | the automatic tests |
 | `serve.py`, `Start BiS Finder.bat` | run the page on your own PC |
+
+## Tests
+They run by themselves before every publish. If one fails, the website keeps its old version. To run them yourself you need [Node.js](https://nodejs.org) 22 and Chrome:
+
+| | |
+|---|---|
+| `npm ci` | installs the two test tools (once) |
+| `npm test` | the search with a stand-in for SimulationCraft, and the files of the website |
+| `npm run test:simc` | one small batch with the real SimulationCraft |
+| `npm run test:browser` | clicks through the page in Chrome |
+| `npm run record` | records the search again, only after changing it on purpose |
 
 ## Credits and licenses
 - [SimulationCraft](https://github.com/simulationcraft/simc) does all the simulating. This uses commit `9b6f5f75dcd17aace4447b3a1ef0d7d838d23352`, with its source code unchanged. The two `.simc` profiles are also from there.
