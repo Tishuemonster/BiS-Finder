@@ -1,3 +1,4 @@
 * text=auto
 *.bat text eol=crlf
 *.bin binary
+*.woff2 binary

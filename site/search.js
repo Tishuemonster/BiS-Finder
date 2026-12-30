@@ -87,10 +87,10 @@ async function findBest({ SE, profile, o, sim: runSim, say, stopped = () => fals
   /* ---- items in words, for the page ---- */
   const NM = SE.names;
   const info = (s, it) => { const changed = key(it) !== key(start[s]), k = it.kv;
-    if (USE.includes(s)) { const d = { n: NM.consumables[k.id] ?? title(it.name), changed }, i = SE.consumable_item_ids[k.id]; if (i) d.id = d.icon = i; return d }
+    if (USE.includes(s)) { const d = { n: NM.consumables[k.id] ?? title(it.name), changed }, i = SE.consumable_item_ids[k.id]; if (i) d.id = i; return d }
     const i = origin(it), tier = istier(s, it), d = { il: +k.ilevel, changed };
     if (i) Object.assign(d, { n: i.name, id: i.id, src: i.source }); else Object.assign(d, { n: tier ? 'Tier drop' : it.name, id: +k.id, src: 'Raid' });
-    d.icon = +k.id; if (tier) d[i ? 'cat' : 'tok'] = 1; if (k.crafted_stats) d.stats = k.crafted_stats.split('/').map(x => STAT[x]).join('/');
+    if (tier) d[i ? 'cat' : 'tok'] = 1; if (k.crafted_stats) d.stats = k.crafted_stats.split('/').map(x => STAT[x]).join('/');
     const e = emb(it); if (e.length) d.emb = e.map(x => NM.embellishments[x] ?? x).join(', '); if (k.gem_id) d.gems = k.gem_id.split('/').map(g => NM.gems[g] ?? 'Gem ' + g);
     const en = k.enchant_id ?? k.enchant; if (en) { d.enchant = NM.enchants[en] ?? en; d.choice = SE.your_choice_enchants.includes(en) }
     if (KEPT.includes(s) && !changed) d.kept = 1; if (i?.effect === 'missing') d.miss = 1; return d };

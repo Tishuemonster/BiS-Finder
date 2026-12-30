@@ -12,7 +12,7 @@ Finds the highest-DPS gear set for a World of Warcraft spec. SimulationCraft run
 ## Good to know
 - A Quick search took 23 minutes on a fast desktop PC. You can minimize the page while it runs.
 - Results have a margin of error, and two runs can end on slightly different sets.
-- Results are saved in your own browser and are not sent anywhere.
+- Results are saved in your own browser and are not sent anywhere. You can delete them at the bottom of the page.
 - Works in current versions of Chrome, Edge and Firefox. Safari has not been tested.
 
 ## Run it from this folder (Windows)
@@ -22,8 +22,12 @@ You need Python 3.8 or newer. Click **Code > Download ZIP**, unzip it, and doubl
 | | |
 |---|---|
 | `site/` | the page itself |
+| `site/index.html`, `style.css`, `page.js` | what you see |
+| `site/search.js`, `engine.js`, `worker.js` | the search, and what runs SimulationCraft |
+| `site/_headers` | the security settings the website sends |
 | `site/season.json` | loot, item levels, runes and other data for the season |
 | `site/simc.js`, `site/simc.bin` | SimulationCraft, compiled for browsers |
+| `site/licenses.txt` | every license notice. `tools/make_licenses.py` writes it |
 | `tools/` | helpers for a new season, and the script that builds SimulationCraft for browsers |
 | `serve.py`, `Start BiS Finder.bat` | run the page on your own PC |
 
@@ -31,4 +35,6 @@ You need Python 3.8 or newer. Click **Code > Download ZIP**, unzip it, and doubl
 - [SimulationCraft](https://github.com/simulationcraft/simc) does all the simulating. This uses commit `9b6f5f75dcd17aace4447b3a1ef0d7d838d23352`, with its source code unchanged. The two `.simc` profiles are also from there.
 - This project is licensed under the GNU General Public License, version 3, the same as SimulationCraft. See `LICENSE`.
 - Fonts: Barlow and Grenze, SIL Open Font License. See `licenses/`.
-- Item icons load from Wowhead. World of Warcraft names and artwork belong to Blizzard Entertainment. This is an unofficial fan project, not connected to Blizzard, Wowhead or SimulationCraft.
+- Notices for the libraries inside SimulationCraft and its browser build are in `site/licenses.txt`.
+- The drawings on the page are our own. No game artwork is used.
+- This is an unofficial fan project, not made or endorsed by Blizzard Entertainment, and not connected to Wowhead or SimulationCraft. World of Warcraft and Blizzard Entertainment are trademarks or registered trademarks of Blizzard Entertainment, Inc., in the U.S. and/or other countries.

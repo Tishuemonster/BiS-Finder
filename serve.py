@@ -1,6 +1,10 @@
 """Shows the BiS Finder page to this computer only, until the website is online. SimC runs inside the page, not here."""
 import http.server, os, sys, threading, time, webbrowser
-SITE = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'site'); T = {'.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.json': 'application/json', '.simc': 'text/plain; charset=utf-8', '.txt': 'text/plain', '.bin': 'application/octet-stream'}
+SITE = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'site'); T = {'.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.json': 'application/json', '.simc': 'text/plain; charset=utf-8', '.txt': 'text/plain', '.bin': 'application/octet-stream', '.css': 'text/css', '.svg': 'image/svg+xml', '.woff2': 'font/woff2'}
+# the same security settings as the real website, read from site/_headers
+HEADERS = [l.strip().split(': ', 1) for l in open(os.path.join(SITE, '_headers'), encoding='utf-8') if l.startswith('  ')]
+# only these files can be opened, nothing else on this computer
+FILES = {os.path.relpath(os.path.join(d, f), SITE).replace(os.sep, '/') for d, _, fs in os.walk(SITE) for f in fs}
 L = threading.Lock(); OPEN = 0; SEEN = False; GONE = time.time()
 class H(http.server.BaseHTTPRequestHandler):
     protocol_version = 'HTTP/1.1'
@@ -17,11 +21,12 @@ class H(http.server.BaseHTTPRequestHandler):
             except OSError: pass
             with L: OPEN -= 1; GONE = time.time()
             self.close_connection = True; return
-        if u not in os.listdir(SITE): return self.send_error(404)
-        b = open(os.path.join(SITE, u), 'rb').read()
-        if u == 'index.html': b = b.replace(b'<script src="search.js">', b"<script>new EventSource('/alive')</script><script src=\"search.js\">")
+        if u == 'alive.js': b = b"new EventSource('/alive')"
+        elif u not in FILES: return self.send_error(404)
+        else: b = open(os.path.join(SITE, u), 'rb').read()
+        if u == 'index.html': b = b.replace(b'<script src="search.js">', b'<script src="alive.js"></script><script src="search.js">')
         self.send_response(200); self.send_header('Content-Type', T.get(os.path.splitext(u)[1], 'application/octet-stream')); self.send_header('Content-Length', str(len(b)))
-        for k, v in (('Cross-Origin-Opener-Policy', 'same-origin'), ('Cross-Origin-Embedder-Policy', 'require-corp'), ('Cache-Control', 'no-store')): self.send_header(k, v)
+        for k, v in HEADERS + [['Cache-Control', 'no-store']]: self.send_header(k, v)
         self.end_headers(); self.wfile.write(b)
 class S(http.server.ThreadingHTTPServer):
     daemon_threads = True; allow_reuse_address = os.name != 'nt'      # Windows would let two programs share one address
