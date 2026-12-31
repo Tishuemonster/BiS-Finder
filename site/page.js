@@ -1064,7 +1064,7 @@
       ? 'Click a slot and pick another item.'
       : mySim?.gear
         ? `Simmed with the best ${tunedInWords()} for your set.`
-        : `Changes can cost more together than they do one by one. Sim your set to see its real value. This can take 5 to 10 minutes, because it also finds the best ${tunedInWords()} for it.`;
+        : `Changes can cost more together than they do one by one. Sim your set to see its real value. This takes about 2 minutes on a fast desktop PC, because it also finds the best ${tunedInWords()} for it.`;
     const error = mySim?.error ? `<p class="your" role="alert">${safe(mySim.error)}</p>` : '';
     return `<div class="est"><button class="btn go" data-my="sim" ${!count || mySim?.gear ? 'disabled' : ''}>Sim my set</button><p>${text}</p>${error}<button class="btn" data-my="undo" ${count ? '' : 'disabled'}>Undo all swaps</button></div>`;
   }
