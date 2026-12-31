@@ -960,29 +960,55 @@ label.alt {
 }
 .bars button {
   display: grid;
-  grid-template-columns: 86px 1fr 134px;
+  grid-template-columns: 78px minmax(0, 1fr) 138px;
   gap: 12px;
   align-items: center;
   width: 100%;
   border: 0;
   background: none;
   padding: 3px 4px;
-  min-height: 34px;
+  min-height: 38px;
   text-align: left;
   border-radius: 3px;
 }
 .bars button:hover {
   background: var(--pan2);
 }
-.bars i {
-  display: block;
-  height: 18px;
-  border-radius: 0 3px 3px 0;
-  background: var(--c);
-}
-.bars span:last-child {
+.bars button > :last-child {
   text-align: right;
   font-size: 15px;
+}
+/* the name of the item is inside the bar, and runs on past the end of a short one */
+.track {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 30px;
+  background: var(--pan);
+  border-radius: 3px;
+  overflow: hidden;
+}
+.track i {
+  position: absolute;
+  inset: 0 auto 0 0;
+  background: var(--c);
+}
+.track span {
+  position: relative;
+  padding: 0 10px;
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.matters {
+  --c: #2b7f3e;
+}
+.minor {
+  --c: #4f7059;
+}
+.tie-c {
+  --c: #6b5a5f;
 }
 .key {
   display: flex;
@@ -1368,4 +1394,75 @@ footer {
 
 #two p {
   max-width: 85ch;
+}
+
+/* ---------- "Good enough" ---------- */
+.est {
+  width: 250px;
+  margin-top: 18px;
+  display: grid;
+  gap: 10px;
+  text-align: center;
+}
+.est p {
+  font-size: 14px;
+  line-height: 1.35;
+  color: var(--mute);
+}
+.est .your {
+  color: #ffc46b;
+}
+.est button:disabled,
+#cmp-go:disabled {
+  opacity: 0.45;
+}
+.orb.guess {
+  border-style: dashed;
+}
+.sl.mine {
+  background: #ffc46b14;
+  border-color: #ffc46b88;
+}
+.tie.best {
+  background: var(--up);
+}
+
+/* ---------- compare with my gear ---------- */
+.cmp-l {
+  display: block;
+  margin: 10px 0 3px;
+  font-size: 14px;
+  color: var(--mute);
+}
+#cmp-t {
+  width: 100%;
+  padding: 10px;
+  background: #170f12;
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  font: inherit;
+  font-size: 14px;
+  resize: vertical;
+}
+.cmp-b {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  margin-top: 10px;
+}
+.cmp-out {
+  margin-top: 12px;
+  padding: 12px 16px;
+  background: var(--pan);
+  border-radius: 6px;
+}
+.base {
+  margin-top: 22px;
+}
+.base summary {
+  cursor: pointer;
+  min-height: 44px;
+  padding-top: 10px;
 }

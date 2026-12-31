@@ -343,15 +343,17 @@
   /* ---------- the gear board (used while searching and for the result) ----------
      The short names of an item (n, il, src and so on) are explained in search.js, describe(). */
 
-  function boardSlot(slot, item, withDetails, { showChanged, second }) {
+  function boardSlot(slot, item, withDetails, { showChanged, second, level, pick }) {
     const picture = CONSUMABLE_DRAWINGS[slot];
     const state = item.kept ? ' kept' : item.changed && showChanged ? ' new' : '';
+    const marker = level ? `<span class="mk ${level}"></span>` : '';
     const facts = [
-      SLOT_NAMES[slot],
+      marker + SLOT_NAMES[slot],
       item.il && Number(item.il),
       item.stats && safe(item.stats),
       item.cat && '<i class="cat">catalyze</i>',
       item.kept && 'baseline kept',
+      pick && `<span class="your">${pick.close ? 'tie' : rounded(-pick.d) + ' lower'}</span>`,
     ].filter(Boolean);
 
     const extra = (text, title = text) => `<span class="ge" title="${safe(title)}">${safe(text)}</span>`;
@@ -375,21 +377,33 @@
       ? `<span class="or">or</span>${icon(second.n)}<span class="also"><span class="nm">${safe(second.n)}</span><small>${secondFacts}</small></span>`
       : '';
 
-    return `<button class="sl${picture ? ' con' : ''}${state}${isTwo ? ' twin' : ''}" data-slot="${slot}">${icon(item.n, picture)}<span><b>${safe(item.n)}</b><small>${facts.join(', ')}</small>${extras.join('')}</span>${secondItem}</button>`;
+    return `<button class="sl${picture ? ' con' : ''}${state}${isTwo ? ' twin' : ''}${pick ? ' mine' : ''}" data-slot="${slot}">${icon(item.n, picture)}<span><b>${safe(item.n)}</b><small>${facts.join(', ')}</small>${extras.join('')}</span>${secondItem}</button>`;
   }
 
   const ORB = `<div class="orb"><div class="fill"><svg viewBox="0 0 200 8" preserveAspectRatio="none"><path fill="#d3203f" d="M0 8V4Q12.500 0 25 4T50 4T75 4T100 4T125 4T150 4T175 4T200 4V8Z"/></svg></div><div><strong class="n"></strong><span class="o1"></span><span class="o2 s"></span></div></div>`;
 
-  function drawBoard(board, gear, withDetails, { showChanged = true, seconds = {} } = {}) {
+  function drawBoard(
+    board,
+    gear,
+    withDetails,
+    { showChanged = true, seconds = {}, levels = {}, mine = {}, below = '' } = {},
+  ) {
     /* results from before version 0.10 have no runes */
     const column = (slots) =>
       slots
         .filter((slot) => gear[slot])
-        .map((slot) => boardSlot(slot, gear[slot], withDetails, { showChanged, second: seconds[slot] }))
+        .map((slot) =>
+          boardSlot(slot, gear[slot], withDetails, {
+            showChanged,
+            second: seconds[slot],
+            level: levels[slot],
+            pick: mine[slot],
+          }),
+        )
         .join('');
     board.innerHTML =
       `<div class="col">${column(LEFT_SLOTS)}</div>` +
-      `<div class="mid">${ORB}</div>` +
+      `<div class="mid">${ORB}${below}</div>` +
       `<div class="col rt">${column(RIGHT_SLOTS)}</div>` +
       `<div class="extras" role="group" aria-label="Flask, potion, runes and gems">${column(EXTRA_SLOTS)}</div>`;
   }
@@ -592,6 +606,50 @@
   let shown = null; /* the set on the page: the result itself, or its second set when two sets tie */
   let chosenSlot = 'main_hand';
 
+  /* "Good enough": what the visitor changed. Nothing of this is saved. */
+  let mode = 'best'; /* or 'mine' */
+  let picks = {}; /* { slot: the option from shown.alts } */
+  let mySim = null; /* the answer of "Sim my set", until something changes */
+  let taskRunning = null; /* { type, done } while "Sim my set" or "Compare with my gear" runs */
+
+  const GEAR_ONLY = [...LEFT_SLOTS, ...RIGHT_SLOTS];
+  const hasOptions = () => Boolean(shown.mixes && shown.gear.gems?.k); /* results from version 0.13 on */
+  const keysOf = (gear) => Object.fromEntries(Object.entries(gear).map(([slot, item]) => [slot, item.k]));
+  const myKeys = () => ({
+    ...keysOf(shown.gear),
+    ...Object.fromEntries(Object.entries(picks).map(([slot, item]) => [slot, item.k])),
+  });
+
+  /* the set on the board in "Good enough". The gems of a swapped neck are not known before it is simmed,
+     because necks have 1 or 2 sockets. */
+  function myGear() {
+    if (mySim?.gear) return mySim.gear;
+    const swapped = Object.entries(picks).map(([slot, item]) => {
+      const { gems, enchant, choice, enchant_note } = shown.gear[slot];
+      return [slot, { ...item, ...(slot !== 'neck' && { gems }), enchant, choice, enchant_note }];
+    });
+    return { ...shown.gear, ...Object.fromEntries(swapped) };
+  }
+  function forgetMySet() {
+    Engine.cancelTask();
+    mode = 'best';
+    picks = {};
+    mySim = null;
+    byId('cmp-out').hidden = true;
+  }
+
+  const rounded = (dps) => whole(Math.round(dps / 100) * 100);
+  const percentOf = (dps) => ((dps / shown.dps) * 100).toFixed(1) + '%';
+
+  /* how much the next best item costs: a tie, minor (under 1%), or it matters */
+  function nextBest(slot) {
+    const [option] = shown.alts[slot] || [];
+    if (!option || !shown.mixes || shown.gear[slot]?.kept) return null;
+    const loss = option.close ? 0 : Math.max(0, -option.d);
+    const level = !loss ? 'tie-c' : loss < shown.dps * 0.01 ? 'minor' : 'matters';
+    return { option, loss, level };
+  }
+
   const dateAndTime = (date) =>
     new Date(date).toLocaleString('en-US', {
       month: 'short',
@@ -608,6 +666,7 @@
     if (!found) return;
     result = found;
     shown = result;
+    forgetMySet();
     drawResult();
     byId('unsaved').hidden = saved;
     show('res');
@@ -653,8 +712,111 @@
   }
 
   /* the panel on the right, for the slot that was clicked */
+  /* the list to pick from, in "Good enough" */
+  function drawPicks(slot) {
+    if (!GEAR_ONLY.includes(slot)) {
+      const { n } = myGear()[slot];
+      byId('det').innerHTML =
+        `<h3>${SLOT_NAMES[slot]}</h3><p class="gap"><b>${safe(n)}</b></p><p class="m s gap">"Sim my set" picks the best gems, flask, potion and stat rune for your set, so you cannot change them here.</p>`;
+      return;
+    }
+    const gear = myGear();
+    const best = shown.gear[slot];
+    const chosen = picks[slot]?.k ?? best.k;
+    const row = (option) => {
+      const reason = option.k === chosen ? '' : whyNotWear(gear, slot, option);
+      const facts = [option.src, option.stats, option.emb].filter(Boolean).map(safe).join(', ');
+      const cost =
+        option === best
+          ? '<span class="tie best">Best</span>'
+          : option.close
+            ? '<span class="tie">Tie</span>'
+            : `<span class="n">${option.rough ? '~' : ''}${rounded(Math.max(100, -option.d))} lower</span>`;
+      return `<label class="alt"><input type="radio" name="my-pick" value="${safe(option.k)}" ${option.k === chosen ? 'checked' : ''} ${reason || taskRunning ? 'disabled' : ''}><span>${safe(option.n)}<br><span class="s m">${facts}</span>${reason ? `<br><span class="s your">${reason}</span>` : ''}</span>${cost}</label>`;
+    };
+    byId('det').innerHTML =
+      `<h3>${SLOT_NAMES[slot]}</h3><p class="s m riv-s gap">Pick the one you want to wear. The cost is for this swap alone, and can be off by about ${whole(result.noise)} DPS.</p>` +
+      [best, ...(shown.alts[slot] || [])].map(row).join('');
+  }
+
+  function onPick(event) {
+    const { name, value } = event.target;
+    if (name !== 'my-pick') return;
+    const option = shown.alts[chosenSlot].find(({ k }) => k === value);
+    if (option) picks[chosenSlot] = option;
+    else delete picks[chosenSlot]; /* the best one again */
+    mySim = null;
+    drawResult();
+    /* drawing the list again loses the keyboard position, so put it back */
+    byId('det').querySelector('input:checked')?.focus();
+  }
+
+  /* ---------- "Sim my set" and "Compare with my gear" ---------- */
+
+  async function runTask(task, onDone) {
+    const ofResult = result;
+    taskRunning = { type: task.type, done: 0 };
+    drawResult();
+    const answer = await Engine.task({ ...task, best: keysOf(shown.gear) }, result, choices.cpu, (done) => {
+      if (!taskRunning) return;
+      taskRunning.done = done;
+      for (const id of ['my-progress', 'cmp-s']) if (byId(id)) byId(id).textContent = PROGRESS();
+    });
+    taskRunning = null;
+    /* not when the visitor opened another result in the meantime */
+    if (result === ofResult && !answer.cancelled) onDone(answer);
+    drawResult();
+  }
+  function drawCompareButton() {
+    const comparing = taskRunning?.type === 'compare';
+    byId('cmp-go').textContent = comparing ? 'Cancel' : 'Sim my gear';
+    byId('cmp-go').disabled = taskRunning?.type === 'mine';
+    byId('cmp-s').textContent = comparing ? PROGRESS() : 'Same race, talents and fight as this run.';
+  }
+
+  function onMySetClick(what) {
+    if (what === 'cancel') return Engine.cancelTask();
+    if (what === 'undo') {
+      picks = {};
+      mySim = null;
+      return drawResult();
+    }
+    return runTask({ type: 'mine', mine: myKeys() }, (answer) => (mySim = answer));
+  }
+
+  function compareGear() {
+    if (taskRunning) return Engine.cancelTask();
+    const out = byId('cmp-out');
+    const showProblem = (problem) => {
+      out.hidden = false;
+      out.innerHTML = `<p class="your">${safe(problem)}.</p>`;
+    };
+    const { gear, error } = readGearText(byId('cmp-t').value, 'deathknight');
+    if (error) return showProblem(error);
+    out.hidden = true;
+    return runTask({ type: 'compare', gear }, (answer) => {
+      if (answer.error) return showProblem(answer.error.replace(/\.$/, ''));
+      const difference = answer.bestDps - answer.dps;
+      const percent = ((Math.abs(difference) / answer.dps) * 100).toFixed(1);
+      const words = answer.tie
+        ? 'This is a tie with the best set.'
+        : difference > 0
+          ? `The best set does ${whole(difference)} more (${percent}%).`
+          : `That is ${whole(-difference)} more than the best set (${percent}%).`;
+      out.hidden = false;
+      out.innerHTML =
+        `<p><b>Your gear: ${whole(answer.dps)} DPS</b> <span class="m">± ${whole(answer.err)}</span></p><p>${words}</p>` +
+        '<p class="s m">This compares your gear today with a full set of perfect drops. It does not say what to upgrade first. Flask, potion and runes are the ones of the best set.</p>';
+    });
+  }
+
   function drawDetails(slot) {
     chosenSlot = slot;
+    if (mode === 'mine') {
+      for (const button of document.querySelectorAll('#d-res .sl'))
+        button.setAttribute('aria-pressed', button.dataset.slot === slot);
+      return drawPicks(slot);
+    }
     const item = shown.gear[slot];
     for (const button of document.querySelectorAll('#d-res .sl'))
       button.setAttribute('aria-pressed', button.dataset.slot === slot);
@@ -734,6 +896,12 @@
   function drawMixNote() {
     const { mixes, seconds } = shown;
     const box = byId('mix');
+    if (mode === 'mine') {
+      const swaps = Object.keys(picks).length;
+      box.hidden = !swaps;
+      box.innerHTML = `<b>${swaps} ${plural(swaps, 'swap', 'swaps')}.</b> The yellow slots are the ones you changed. Your set is not saved when you leave this page, so copy it first.`;
+      return;
+    }
     const count = Object.keys(seconds || {}).length;
     box.hidden = !mixes;
     if (!mixes) return;
@@ -812,24 +980,121 @@
       button.setAttribute('aria-pressed', (button.dataset.set === '2') === (shown !== result));
   }
 
+  const PROGRESS = () => `Simming, ${Math.round((taskRunning?.done || 0) * 100)}%`;
+
+  /* the buttons below the circle in "Good enough" */
+  function mySetButtons() {
+    if (mode !== 'mine') return '';
+    const count = Object.keys(picks).length;
+    if (taskRunning?.type === 'mine')
+      return `<div class="est"><p role="status" id="my-progress">${PROGRESS()}</p><button class="btn" data-my="cancel">Cancel</button></div>`;
+    const text = !count
+      ? 'Click a slot and pick another item.'
+      : mySim?.gear
+        ? 'Simmed with the best gems, flask, potion and stat rune for your set.'
+        : 'Changes can cost more together than they do one by one. Sim your set to see its real value. This can take 5 to 10 minutes, because it also finds the best gems, flask, potion and stat rune for it.';
+    const error = mySim?.error ? `<p class="your" role="alert">${safe(mySim.error)}</p>` : '';
+    return `<div class="est"><button class="btn go" data-my="sim" ${!count || mySim?.gear ? 'disabled' : ''}>Sim my set</button><p>${text}</p>${error}<button class="btn" data-my="undo" ${count ? '' : 'disabled'}>Undo all swaps</button></div>`;
+  }
+
+  /* what the circle says in "Good enough" */
+  function myOrb() {
+    if (!Object.keys(picks).length)
+      return {
+        filled: 1,
+        dps: shown.dps,
+        label: 'DPS, ± ' + whole(shown.err),
+        note: 'the best set, no swaps yet',
+      };
+    if (mySim?.gear) {
+      const loss = mySim.bestDps - mySim.dps;
+      const note = mySim.tie
+        ? 'a tie with True BiS'
+        : `${whole(Math.abs(loss))} ${loss > 0 ? 'below' : 'above'} True BiS (${percentOf(Math.abs(loss))})`;
+      return { filled: 1, dps: mySim.dps, label: 'DPS, ± ' + whole(mySim.err), note };
+    }
+    const loss = estimatedLoss(picks);
+    const note = loss
+      ? `about ${rounded(loss)} below True BiS (${percentOf(loss)})`
+      : 'about the same as True BiS';
+    return { filled: 1, dps: Math.round((shown.dps - loss) / 100) * 100, label: 'estimate', note };
+  }
+
   function drawResult() {
+    const isMine = mode === 'mine';
+    const seconds = Object.fromEntries(
+      Object.entries(shown.seconds || {}).filter(([slot]) => !isMine || !picks[slot]),
+    );
+    const levels = Object.fromEntries(GEAR_ONLY.map((slot) => [slot, nextBest(slot)?.level]));
     drawResultHeader();
     drawSetPicker();
+    drawMode();
     /* almost everything differs from a plain set, so marking that would say nothing */
-    drawBoard(byId('d-res'), shown.gear, true, { showChanged: !result.plain, seconds: shown.seconds });
-    fillOrb(byId('d-res'), {
-      filled: 1,
-      dps: shown.dps,
-      label: 'DPS, ± ' + whole(shown.err),
-      note: isTieWithBaseline()
-        ? 'tie with the baseline'
-        : comparedWith(shown.dps, result.base_dps, Boolean(result.plain)),
+    drawBoard(byId('d-res'), isMine ? myGear() : shown.gear, true, {
+      showChanged: !result.plain && !isMine,
+      seconds,
+      levels,
+      mine: isMine ? picks : {},
+      below: mySetButtons(),
     });
+    fillOrb(
+      byId('d-res'),
+      isMine
+        ? myOrb()
+        : {
+            filled: 1,
+            dps: shown.dps,
+            label: 'DPS, ± ' + whole(shown.err),
+            note: isTieWithBaseline()
+              ? 'tie with the baseline'
+              : comparedWith(shown.dps, result.base_dps, Boolean(result.plain)),
+          },
+    );
+    byId('d-res')
+      .querySelector('.orb')
+      .classList.toggle('guess', isMine && Object.keys(picks).length > 0 && !mySim?.gear);
     drawMixNote();
     drawTierNote();
+    drawBars();
     drawChanges();
     drawWarnings();
     drawDetails(chosenSlot);
+  }
+
+  function drawMode() {
+    const isMine = mode === 'mine';
+    for (const button of byId('mode').children)
+      button.setAttribute('aria-pressed', button.dataset.mode === mode);
+    byId('mode-mine').disabled = !hasOptions();
+    byId('mode-t').textContent = isMine
+      ? 'Swap any piece for one you already have or can get more easily, and see what it costs.'
+      : 'The best set this search found. Several sets can be almost equally good, so small stat changes and crit luck can swap a few pieces between runs.' +
+        (hasOptions() ? '' : ' "Good enough" needs a finished search from version 0.13 or newer.');
+    byId('copy').textContent = copyLabel();
+    byId('cmp').hidden = !hasOptions();
+    drawCompareButton();
+  }
+  const copyLabel = () => (mode === 'mine' ? 'Copy my set' : 'Copy for Raidbots');
+
+  /* one bar for each slot, the biggest loss first */
+  function drawBars() {
+    const rows = GEAR_ONLY.map((slot) => ({ slot, ...nextBest(slot) }))
+      .filter(({ option }) => option)
+      .sort((a, b) => b.loss - a.loss);
+    byId('bars').hidden = !rows.length;
+    if (!rows.length) return;
+    const largest = Math.max(...rows.map(({ loss }) => loss), shown.dps * 0.01);
+    byId('bars-l').innerHTML = rows
+      .map(({ slot, option, loss, level }) => {
+        const cost = loss
+          ? `${option.rough ? '~' : ''}${rounded(Math.max(loss, 100))} lower <span class="m">(${percentOf(loss)})</span>`
+          : 'Tie';
+        return `<button data-slot="${slot}" data-part="${loss / largest}"><span>${SLOT_NAMES[slot]}</span><span class="track"><i class="${level}"></i><span>${safe(option.n)}</span></span><span class="n">${cost}</span></button>`;
+      })
+      .join('');
+    /* the security settings do not allow styles inside the text, so the widths are set here */
+    for (const row of byId('bars-l').children)
+      row.querySelector('i').style.width = Math.max(1, row.dataset.part * 100) + '%';
   }
 
   /* the second way is for browsers that do not let a page use the clipboard directly */
@@ -850,21 +1115,51 @@
 
   function prepareResults() {
     byId('d-res').onclick = (event) => {
+      const mine = event.target.closest('[data-my]');
+      if (mine) return onMySetClick(mine.dataset.my);
       const button = event.target.closest('.sl');
       if (button) drawDetails(button.dataset.slot);
     };
+    byId('det').onchange = onPick;
+    byId('bars-l').onclick = (event) => {
+      const row = event.target.closest('[data-slot]');
+      if (!row) return;
+      drawDetails(row.dataset.slot);
+      byId('det').scrollIntoView({ block: 'nearest' });
+    };
+    byId('mode').onclick = (event) => {
+      const button = event.target.closest('[data-mode]');
+      if (!button || button.disabled) return;
+      mode = button.dataset.mode;
+      drawResult();
+    };
+    byId('cmp-go').onclick = compareGear;
     byId('copy').onclick = async () => {
-      const copied = await copyText(shown.paste);
-      byId('copy').textContent = copied ? 'Copied' : 'Copy blocked here';
-      setTimeout(() => (byId('copy').textContent = 'Copy for Raidbots'), 1800);
+      let text = shown.paste;
+      let problem = '';
+      if (mode === 'mine' && Object.keys(picks).length) {
+        const answer = mySim?.paste
+          ? mySim
+          : await Engine.task({ type: 'text', mine: myKeys() }, result, choices.cpu, () => {});
+        text = answer.paste;
+        problem = answer.error;
+      }
+      const copied = !problem && (await copyText(text));
+      byId('copy').textContent = copied ? 'Copied' : problem ? 'Not possible' : 'Copy blocked here';
+      setTimeout(() => (byId('copy').textContent = copyLabel()), 1800);
     };
     byId('pick-set').onclick = (event) => {
       const { set } = event.target.dataset;
       if (!set) return;
-      shown = set === '2' ? { ...result, ...result.second } : result;
+      /* the second set can have fewer parts than the first, so do not mix them up */
+      shown = set === '2' ? { ...result, seconds: undefined, mixes: undefined, ...result.second } : result;
+      forgetMySet();
       drawResult();
     };
-    byId('again').onclick = () => show('setup');
+    byId('again').onclick = () => {
+      Engine.cancelTask();
+      show('setup');
+    };
     byId('last').onclick = () => setup.last && openResult(setup.last);
   }
 

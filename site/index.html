@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="version" content="0.12">
+<meta name="version" content="0.13">
 <title>BiS Finder</title>
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
@@ -31,19 +31,22 @@
 <div class="stage"><div class="doll" id="d-run"></div><div class="side"><div><h3 id="r-r"></h3><ol class="steps" id="steps"></ol></div><div><h3>Best set so far</h3><svg id="ch" role="img" aria-label="Best DPS over time"></svg><p class="s m">A starting point ends when a full round finds nothing better, so the total time is not known in advance.</p></div></div></div></div></main>
 
 <main id="res" hidden><div class="w"><div class="top"><div><h1 id="s-h"></h1><p class="m" id="s-s"></p><p id="s-a" class="sub"></p></div><button class="btn go" id="copy">Copy for Raidbots</button><button class="btn" id="again">New search</button></div>
-<div class="swr"><div class="sw" id="mode" role="group" aria-label="Which result"><button aria-pressed="true">True BiS</button><button disabled>Good enough<span class="tag">Coming soon</span></button></div><p class="m">The best set this search found. Several sets can be almost equally good, so small stat changes and crit luck can swap a few pieces between runs. "Good enough" will let you pick your own alternatives.</p></div>
+<div class="swr"><div class="sw" id="mode" role="group" aria-label="Which result"><button data-mode="best" aria-pressed="true">True BiS</button><button data-mode="mine" id="mode-mine" aria-pressed="false">Good enough</button></div><p class="m" id="mode-t"></p></div>
 <p class="keepb" id="unsaved" role="alert" hidden><b>This result could not be saved in this browser.</b> It is gone when you close or refresh the page. Use "Copy for Raidbots" to keep the gear.</p>
 <div class="swr" id="two" hidden><div class="sw" id="pick-set" role="group" aria-label="Which of the two tied sets"><button data-set="1">Set 1</button><button data-set="2">Set 2</button></div><p><b>Two sets tie.</b> <span id="two-t"></span></p></div>
 <p class="keepb" id="keepb" hidden></p><div class="stage"><div><div class="doll" id="d-res"></div><p class="mix" id="mix" hidden></p><div id="ord"></div></div><div class="side"><div id="det" aria-live="polite"></div></div></div>
-<div class="low"><section class="soon"><h2 class="hsoon">How much each slot matters <span class="tag">Coming soon</span></h2><p class="s">A bar for each slot, showing what you lose by using the next best item. For now, click a slot to see what every option costs.</p></section>
-<div><section><h2>Changes from the baseline</h2><p class="s m" id="base-t"></p><ul class="chg" id="chg"></ul><p class="s m" id="chn"></p></section></div></div><details id="wrn" hidden></details>
+<div class="low"><section id="bars"><h2>How much each slot matters</h2><p class="s m">What you lose by wearing the next best item instead. 1% is hard to notice in a real fight, so if you don't want to hyper-optimize, you can ignore the ones under 1%.</p>
+<div class="key"><span class="matters">Matters: 1% or more</span><span class="minor">Minor: under 1%</span><span class="tie-c">Tie</span></div><div class="bars" id="bars-l"></div></section>
+<div><section id="cmp"><h2>Compare with my gear</h2><p class="s m">Paste the text from the in-game SimC addon (type /simc). Only the gear you wear is read. Your name and realm are ignored, and nothing is saved.</p>
+<label class="cmp-l" for="cmp-t">Your SimC text</label><textarea id="cmp-t" rows="4" spellcheck="false" autocomplete="off"></textarea><div class="cmp-b"><button class="btn go" id="cmp-go">Sim my gear</button><span class="s m" id="cmp-s" role="status"></span></div><div class="cmp-out" id="cmp-out" role="status" hidden></div></section>
+<details class="base"><summary>See the changes from the baseline</summary><p class="s m" id="base-t"></p><ul class="chg" id="chg"></ul><p class="s m" id="chn"></p></details></div></div><details id="wrn" hidden></details>
 <p class="m only"><b>This only sims damage. It does not measure survival.</b> The baseline has the race, talents and fight of this run. It is not your character.</p></div></main>
 
 <main id="past" hidden><div class="w"><div class="top"><div><h1>Past runs</h1><p class="m">Your newest 20 runs are kept in this browser. After that, the oldest one is deleted automatically, but never one that you marked with "Keep".</p></div><button class="btn" id="past-new">New search</button></div>
 <p class="m" id="past-none" hidden>There are no past runs in this browser yet.</p><p class="keepb" id="past-err" role="alert" hidden>This browser did not allow the change.</p><ul class="runs" id="runs"></ul></div></main>
 
 <footer><div class="w">
-<p><b>Designed by Tishuemonster. Coded by Claude, an AI.</b> <a href="https://github.com/Tishuemonster/BiS-Finder" target="_blank" rel="noopener">See the code</a> <span class="m">Version 0.12</span></p>
+<p><b>Designed by Tishuemonster. Coded by Claude, an AI.</b> <a href="https://github.com/Tishuemonster/BiS-Finder" target="_blank" rel="noopener">See the code</a> <span class="m">Version 0.13</span></p>
 <div class="notes">
 <section><h2>Privacy</h2>
 <p>This site has no accounts, ads, cookies or tracking. Searches run on your own PC, and your settings and results are not sent anywhere.</p>
@@ -55,5 +58,5 @@
 <p>World of Warcraft and Blizzard Entertainment are trademarks or registered trademarks of Blizzard Entertainment, Inc., in the U.S. and/or other countries.</p>
 <p>The sims are run by <a href="https://github.com/simulationcraft/simc" target="_blank" rel="noopener">SimulationCraft</a>. This site is free software under the GNU General Public License, version 3. It comes with no warranty. <a href="licenses.txt" target="_blank" rel="noopener">Read the licenses</a></p></section>
 </div></div></footer>
-<script src="search.js"></script><script src="talents.js"></script><script src="race-list.js"></script><script src="storage.js"></script><script src="engine.js"></script>
+<script src="search.js"></script><script src="talents.js"></script><script src="race-list.js"></script><script src="storage.js"></script><script src="my-set.js"></script><script src="gear-text.js"></script><script src="engine.js"></script>
 <script src="page.js"></script></body></html>

@@ -16,6 +16,8 @@ const OUR_CODE = [
   'storage.js',
   'talents.js',
   'race-list.js',
+  'my-set.js',
+  'gear-text.js',
   'search.js',
   'worker.js',
 ];

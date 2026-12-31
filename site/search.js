@@ -144,9 +144,10 @@ function simcLines(set) {
   const lines = {};
   for (const slot of GEAR_SLOTS) {
     const options = { ...set[slot].options };
+    const { asItIs } = set[slot]; /* gear that the visitor pasted */
     const gems = gemsIn(slot, set);
-    if (gems.length && !options.gem_id) options.gem_id = gems.join('/');
-    if (slotType(slot) === 'finger' && !options.enchant_id && !options.enchant)
+    if (gems.length && !options.gem_id && !asItIs) options.gem_id = gems.join('/');
+    if (slotType(slot) === 'finger' && !options.enchant_id && !options.enchant && !asItIs)
       options.enchant_id = ringEnchant(slot, set);
     const written = Object.entries(options).map(([name, value]) => `${name}=${value}`);
     lines[slot] = `${slot}=,${written.join(',')}`;
@@ -249,6 +250,7 @@ async function findBest({
   clearStop = () => {},
   chunk = 128,
   clock = () => 0,
+  task = null /* something small instead of a search, see runTask() */,
 }) {
   const [ROUGH, MIDDLE, PRECISE, FINAL] = PRECISION[settings.prec === 'quick' ? 'quick' : 'full'];
   let baseline = null; /* made by plainSet() */
@@ -641,8 +643,19 @@ async function findBest({
     if (loot?.effect === 'missing') words.miss = 1; /* SimC cannot sim its effect */
     return words;
   }
+  /* A short name for an item, so the page can ask for the same one later: "268245", or "237834/36-49/gemstone_bandolier".
+     The page never keeps or gives SimC's own options, because saved results could have been changed. */
+  function keyFor(slot, item) {
+    if (!GEAR_SLOTS.includes(slot)) return item.options.id;
+    const stats = item.options.crafted_stats?.replace('/', '-') || '';
+    return [lootOf(item)?.id ?? 'tier', stats, embellishmentsOn(item).join('+')]
+      .join('/')
+      .replace(/\/+$/, '');
+  }
   const describeSet = (set) =>
-    Object.fromEntries(SLOTS.map((slot) => [slot, describe(slot, set[slot], set)]));
+    Object.fromEntries(
+      SLOTS.map((slot) => [slot, { ...describe(slot, set[slot], set), k: keyFor(slot, set[slot]) }]),
+    );
 
   /* ----- comparing sets ----- */
 
@@ -1400,10 +1413,102 @@ async function findBest({
     point.mixes = { count: 2 ** chosen.length, worst: Math.max(0, worst[0]), margin: worst[1] };
   }
 
+  /* what Raidbots can read */
+  const pasteText = (set) =>
+    [
+      ...profileLines.filter((line) => line && !/^(#|actions)/.test(line)),
+      ...Object.values(simcLines(set)),
+    ].join('\n');
+
+  /* ----- small tasks for the results page ----- */
+
+  /* Makes a set again from the short names of its items, see keyFor(). */
+  function setFromKeys(keys) {
+    const find = (slot, list) => {
+      const item = list.find((other) => keyFor(slot, other) === keys[slot]);
+      if (!item) throw new Error('This item is not in the loot list any more. Please run a new search.');
+      return item;
+    };
+    const set = {};
+    for (const slot of GEAR_SLOTS)
+      set[slot] = find(slot, [...candidates[slot], ...embellishedCandidates[slot], ...itemsNotTicked(slot)]);
+    for (const slot of [...CONSUMABLES, RUNES]) set[slot] = find(slot, candidates[slot]);
+    const [diamond, ...gems] = String(keys[GEMS]).split('/');
+    const enchantIds = String(keys[RING_ENCHANTS]).split('/');
+    const areKnown =
+      DIAMONDS.includes(diamond) &&
+      gems.length === GEM_COUNT &&
+      gems.every((gem) => ALL_GEMS.includes(gem)) &&
+      enchantIds.length === 2 &&
+      enchantIds.every((enchant) => season.ring_enchants.includes(enchant));
+    if (!areKnown) throw new Error('The gems or enchants are not known. Please run a new search.');
+    set[GEMS] = gemsItem(diamond, gems);
+    set[RING_ENCHANTS] = ringEnchantsItem(...enchantIds);
+    if (!isAllowed(set)) throw new Error('This set breaks the rules of the game.');
+    return set;
+  }
+
+  /* The gems, flask, potion and stat rune were chosen for the best set. Another set can need others, and the wrong
+     gems can cost thousands of DPS. So they are chosen again, until nothing changes. */
+  async function tuneExtras(set) {
+    let current = set;
+    const point = { ranking: {} };
+    for (const [from, middle, to] of [
+      [0, 0.17, 0.4],
+      [0.4, 0.52, 0.68],
+      [0.68, 0.76, 0.86],
+    ]) {
+      const before = current;
+      startPart('tune', from, middle);
+      startStep(null);
+      const options = [
+        ...onePerList([candidates.flask, candidates.potion]).map(([flask, potion]) => ({ flask, potion })),
+        ...onePerList([candidates.flask, statRunesFor(current)]).map(([flask, runes]) => ({ flask, runes })),
+      ];
+      current = await pickBest(
+        current,
+        options.map((changed) => change(current, changed)),
+        6,
+        { from: MIDDLE },
+      );
+      startPart('tune', middle, to);
+      current = await tryGems(current, point);
+      if (sameSet(current, before)) break;
+    }
+    return current;
+  }
+
+  /* task: { type: 'text', mine }      only gives the text for Raidbots
+           { type: 'mine', mine, best }   sims a set with the best gems, flask, potion and rune for it
+           { type: 'compare', gear, best } sims gear that the visitor pasted, exactly as it is
+     "mine" and "best" are short names (see keyFor), "gear" comes from readGearText(). */
+  async function runTask() {
+    if (task.type === 'text') return { paste: pasteText(setFromKeys(task.mine)) };
+    const bestSet = setFromKeys(task.best);
+    let mine;
+    if (task.type === 'mine') mine = await tuneExtras(setFromKeys(task.mine));
+    else {
+      mine = { ...bestSet };
+      for (const slot of GEAR_SLOTS) mine[slot] = { name: slot, options: task.gear[slot], asItIs: true };
+    }
+    startPart('final', task.type === 'mine' ? 0.86 : 0, 1);
+    startStep(null);
+    progressSpan = [0, 1];
+    const [ofBest, ofMine] = await simAll([bestSet, mine], FINAL);
+    return {
+      dps: ofMine[0],
+      err: ofMine[1],
+      bestDps: ofBest[0],
+      tie: Math.abs(ofBest[0] - ofMine[0]) <= marginOf(ofBest, ofMine),
+      ...(task.type === 'mine' && { gear: describeSet(mine), paste: pasteText(mine) }),
+    };
+  }
+
   /* ----- run it ----- */
 
   baseline = plainSet();
   best.set = baseline;
+  if (task) return runTask();
   if (!isAllowed(baseline)) throw new Error('The baseline gear breaks the rules.');
   let finalSet;
   let main = null; /* the starting points that ended on the best set, and on a set that ties with it */
@@ -1482,6 +1587,7 @@ async function findBest({
         seen.add(nameOf(words));
         rivals[slot].push({
           ...words,
+          k: keyFor(slot, item),
           d: Math.round(gain),
           close: !isRough && gain >= -margin,
           ...(isRough && { rough: 1 }),
@@ -1497,7 +1603,9 @@ async function findBest({
     const { count, worst, margin } = point.mixes;
     const seconds = Object.entries(point.seconds).filter(([, item]) => item);
     return {
-      seconds: Object.fromEntries(seconds.map(([slot, item]) => [slot, describe(slot, item)])),
+      seconds: Object.fromEntries(
+        seconds.map(([slot, item]) => [slot, { ...describe(slot, item), k: keyFor(slot, item) }]),
+      ),
       mixes: { count, worst: Math.round(worst), tie: worst <= margin },
     };
   }
@@ -1509,13 +1617,6 @@ async function findBest({
     const drops = pieces.filter((slot) => !lootOf(set[slot])).length;
     return { drops, catalyze: pieces.length - drops };
   }
-  /* what Raidbots can read */
-  const pasteText = (set) =>
-    [
-      ...profileLines.filter((line) => line && !/^(#|actions)/.test(line)),
-      ...Object.values(simcLines(set)),
-    ].join('\n');
-
   /* visitors have results in this form saved in their browser: add to it, but do not rename anything */
   return {
     format: 1,

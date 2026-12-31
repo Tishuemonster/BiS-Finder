@@ -98,7 +98,7 @@ const Engine = (() => {
   }
 
   /* Gives SimC's answer, or null when the batch was ended by Pause or Stop. */
-  function runBatch(input, count, onProgress) {
+  function runBatch(input, count, onProgress, cpu = run.settings.cpu) {
     return new Promise((resolve, reject) => {
       const finish = (report, { endsItself = false } = {}) => {
         if (!endsItself) worker?.terminate();
@@ -119,7 +119,7 @@ const Engine = (() => {
         wasm: simc.wasm,
         simcUrl: simc.simcUrl,
         input,
-        threads: threadsFor(run.settings.cpu),
+        threads: threadsFor(cpu),
       });
     });
   }
@@ -318,6 +318,7 @@ const Engine = (() => {
   /* "earlier" is the unfinished search to continue, or null for a new one */
   async function begin(settings, earlier) {
     if (isRunning() || isStarting) return { error: 'A search is already running.' };
+    await cancelTask();
     const blocked = whyBlocked();
     if (blocked) return { error: blocked };
     isStarting = true;
@@ -372,8 +373,77 @@ const Engine = (() => {
     return {};
   }
 
+  /* ---------- small tasks on the results page ----------
+     "Sim my set" and "Compare with my gear", see runTask() in search.js. They are not saved. */
+
+  let runningTask = null; /* { cancelled, ended } */
+
+  function cancelTask() {
+    if (!runningTask) return Promise.resolve();
+    runningTask.cancelled = true;
+    endBatch?.();
+    return runningTask.ended;
+  }
+
+  /* Gives what runTask() gives, { error }, or { cancelled }. onProgress gets a number from 0 to 1. */
+  async function doTask(task, result, cpu, onProgress) {
+    if (isRunning() || isStarting) return { error: 'A search is running.' };
+    await cancelTask();
+    const settings = {
+      build: result.hero,
+      race: result.race,
+      prec: result.quick ? 'quick' : 'full',
+      cpu,
+      targets: result.targets,
+      length: result.length,
+      off: result.off,
+      ...(result.own && { talents: result.talents }),
+    };
+    /* the result comes from storage, and these end up in the text for SimC */
+    let isGood = false;
+    try {
+      isGood = Saved.isGoodSettings(settings);
+    } catch {
+      /* something is missing */
+    }
+    if (!isGood) return { error: 'The settings of this result cannot be read. Please run a new search.' };
+
+    let end;
+    const mine = { cancelled: false, ended: new Promise((resolve) => (end = resolve)) };
+    runningTask = mine;
+    let part = { from: 0, to: 1 };
+    let shownProgress = 0;
+    try {
+      profiles[settings.build] ||= await getFile(season.profiles[settings.build], 'text');
+      if (task.type !== 'text') await loadSimc();
+      return await findBest({
+        season,
+        profile: profiles[settings.build],
+        settings,
+        task,
+        sim: (input, count, report) => runBatch(input, count, report, cpu),
+        say: (message) => {
+          if (message.type === 'part') part = message;
+          if (message.type !== 'progress') return;
+          shownProgress = Math.max(shownProgress, part.from + (part.to - part.from) * message.done);
+          onProgress(shownProgress);
+        },
+        stopped: () => mine.cancelled,
+      });
+    } catch (error) {
+      if (mine.cancelled) return { cancelled: true };
+      const offline = 'Could not load SimC. Check your internet connection and try again.';
+      return { error: error instanceof TypeError && !simc ? offline : String(error?.message || error) };
+    } finally {
+      if (runningTask === mine) runningTask = null;
+      end();
+    }
+  }
+
   return {
     blocked: whyBlocked,
+    task: doTask,
+    cancelTask,
 
     onchange(listener) {
       tellPage = listener;

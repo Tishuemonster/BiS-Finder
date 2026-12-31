@@ -147,6 +147,7 @@ const Saved = (() => {
   }
 
   return {
+    isGoodSettings,
     results,
     addResult,
     changeResult,

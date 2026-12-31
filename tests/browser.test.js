@@ -452,6 +452,89 @@ test('the second item of a slot, the note about mixing, and every option', async
   await finish(tab);
 });
 
+test('"Good enough": swap, estimate, sim, copy, undo', async () => {
+  const tab = await openPage();
+  const { page } = tab;
+  await tab.context.grantPermissions(['clipboard-read', 'clipboard-write']);
+  await page.click('#start');
+  await page.waitForSelector('#res:not([hidden])', { timeout: 60000 });
+  assert.ok((await page.locator('#bars-l button').count()) >= 14);
+  await page.click('#mode-mine');
+  assert.equal(await page.isDisabled('[data-my=sim]'), true, 'nothing is swapped yet');
+  await page.click('#d-res [data-slot=back]');
+  const choice = page.locator('#det input:not(:checked):not(:disabled)').nth(2);
+  const key = await choice.getAttribute('value');
+  await page.click(`#det input[value="${key}"]`);
+  const chosen = () => page.evaluate(() => document.querySelector('#det input:checked').value);
+  assert.equal(await chosen(), key);
+  assert.equal(await page.innerText('#d-res .o1'), 'estimate');
+  assert.equal(await page.locator('#d-res .sl.mine').count(), 1);
+  assert.match(await page.innerText('#mix'), /^1 swap\. /);
+
+  /* the text for Raidbots has the swapped item, also before the sim */
+  await page.click('#copy');
+  await page.waitForSelector('#copy:has-text("Copied")');
+  const copied = await page.evaluate(() => navigator.clipboard.readText());
+  assert.match(copied, new RegExp(`^back=,id=${key.split('/')[0]}`, 'm'));
+
+  await page.click('[data-my=sim]');
+  await page.waitForSelector('#d-res .o1:has-text("DPS, ±")', { timeout: 60000 });
+  assert.match(await page.innerText('#d-res .o2'), /True BiS/);
+  /* another swap makes it an estimate again */
+  await page.click('#d-res [data-slot=trinket1]');
+  await page.locator('#det input:not(:checked):not(:disabled)').first().click();
+  assert.equal(await page.innerText('#d-res .o1'), 'estimate');
+
+  /* cancel, and New search during a sim */
+  await page.evaluate(() => (window.holdBatches = true));
+  await page.click('[data-my=sim]');
+  await page.click('[data-my=cancel]');
+  await page.waitForSelector('[data-my=sim]');
+  assert.equal(await page.evaluate(() => window.workersOpen), 0);
+  await page.click('[data-my=undo]');
+  assert.equal(await page.locator('#d-res .sl.mine').count(), 0);
+  await page.click('#mode [data-mode=best]');
+  assert.match(await page.innerText('#d-res .o1'), /^DPS/);
+  await finish(tab);
+});
+
+test('"Compare with my gear": a problem is explained, good text gives a number', async () => {
+  const tab = await openPage();
+  const { page } = tab;
+  await page.click('#start');
+  await page.waitForSelector('#res:not([hidden])', { timeout: 60000 });
+  const saved = await page.evaluate(() => JSON.stringify(localStorage));
+  await page.fill('#cmp-t', 'hello <img src=x>');
+  await page.click('#cmp-go');
+  assert.match(await page.innerText('#cmp-out'), /no gear in this text/);
+  await page.fill('#cmp-t', fs.readFileSync(path.join(SITE, season.profiles.sanlayn), 'utf8'));
+  await page.click('#cmp-go');
+  await page.waitForSelector('#cmp-out:has-text("Your gear:")', { timeout: 60000 });
+  assert.match(await page.innerText('#cmp-out'), /does not say what to upgrade/);
+  /* nothing of it is kept */
+  assert.equal(await page.evaluate(() => JSON.stringify(localStorage)), saved);
+  await page.setViewportSize({ width: 390, height: 800 });
+  assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false);
+  await finish(tab);
+});
+
+test('"Good enough" is off for older results', async () => {
+  const tab = await openPage();
+  const { page } = tab;
+  await page.click('#start');
+  await page.waitForSelector('#res:not([hidden])', { timeout: 60000 });
+  await page.evaluate(() => {
+    const runs = JSON.parse(localStorage.getItem('tank-bis-runs'));
+    for (const item of Object.values(runs[0].gear)) delete item.k;
+    localStorage.setItem('tank-bis-runs', JSON.stringify(runs));
+  });
+  await page.reload();
+  await page.click('#last');
+  assert.equal(await page.isDisabled('#mode-mine'), true);
+  assert.equal(await page.isVisible('#cmp'), false);
+  await finish(tab);
+});
+
 test('the orb never drops, and every starting point is shown', async () => {
   const tab = await openPage();
   const { page } = tab;
@@ -597,7 +680,7 @@ test('Start waits for a race, and the race reaches every sim and the result', as
   });
   assert.equal(await page.isVisible('#d-res [data-slot=runes]'), true);
   assert.match(await page.innerText('#d-res .o2'), /vs a plain set/);
-  assert.match(await page.innerText('#base-t'), /^Your baseline is a plain set/);
+  assert.match(await page.textContent('#base-t'), /^Your baseline is a plain set/);
   await page.click('#d-res [data-slot=legs]');
   assert.match(await page.innerText('#det'), /Blood Knight's Armor Kit does the same damage/);
   await page.click('#d-res [data-slot=gems]');
@@ -622,7 +705,7 @@ test('Start waits for a race, and the race reaches every sim and the result', as
   await row(page, 0).locator('.open').click();
   assert.equal(await page.locator('#d-res .sl').count(), 17);
   assert.match(await page.innerText('#d-res .o2'), /SimC's set/);
-  assert.match(await page.innerText('#base-t'), /older run/);
+  assert.match(await page.textContent('#base-t'), /older run/);
   await finish(tab);
 });
 
