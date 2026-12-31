@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="version" content="0.5">
+<meta name="version" content="0.6">
 <title>BiS Finder</title>
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
@@ -8,12 +8,12 @@
 <div id="dead" class="alert" role="alert" hidden><p class="w" id="deadt"></p></div>
 <div id="err" class="alert" role="alert" hidden><div class="w"><p><b>The search stopped because of a problem.</b> Send this text to get it fixed:</p><pre id="errt"></pre><button class="btn" id="errx">Close this message</button></div></div>
 <div class="tanks" id="tanks"></div>
-<nav id="tabs" aria-label="Results and past runs" hidden><div class="w"><button aria-current="true">Results</button><button disabled>Past runs<span class="tag">Coming soon</span></button></div></nav>
+<nav id="tabs" aria-label="Results and past runs" hidden><div class="w"><button id="tab-res">Results</button><button id="tab-past">Past runs</button></div></nav>
 
 <main id="setup">
 <div class="w cont" id="cont" hidden><div class="stopq"><p><b>Continue your search?</b> <span id="cont-t"></span></p><button class="btn go" id="cont-y">Continue</button></div></div>
 <div class="w cont" id="cont-old" hidden><p class="keepb"><b>Your unfinished search cannot be continued.</b> This website was updated since then, and old and new numbers must not be mixed. Please start it again.</p></div>
-<section><div class="w"><div class="hd"><h1>Set up your search</h1><p class="m">This only sims damage. It does not measure survival.</p><button class="lnk" id="last" hidden>See the last result</button></div>
+<section><div class="w"><div class="hd"><h1>Set up your search</h1><p class="m">This only sims damage. It does not measure survival.</p><button class="lnk" id="last" hidden>See the last result</button><button class="lnk" id="topast" hidden>See past runs</button></div>
 <div class="fg"><div>
 <div class="fr"><div><h2>Fight</h2><div class="flds"><label>Enemies<input id="f-t" type="number" min="1" max="20"></label><label>Length (min:sec)<input id="f-l"></label></div></div>
 <div><h2>Talents</h2><div class="two" id="builds"></div></div></div>
@@ -36,12 +36,15 @@
 <div><section><h2>Changes from the baseline</h2><ul class="chg" id="chg"></ul><p class="s m" id="chn"></p></section></div></div><details id="wrn" hidden></details>
 <p class="m only"><b>This only sims damage. It does not measure survival.</b> The baseline is SimC's own Blood profile, not your character.</p></div></main>
 
+<main id="past" hidden><div class="w"><div class="top"><div><h1>Past runs</h1><p class="m">Your newest 20 runs are kept in this browser. After that, the oldest one is deleted automatically, but never one that you marked with "Keep".</p></div><button class="btn" id="past-new">New search</button></div>
+<p class="m" id="past-none" hidden>There are no past runs in this browser yet.</p><p class="keepb" id="past-err" role="alert" hidden>This browser did not allow the change.</p><ul class="runs" id="runs"></ul></div></main>
+
 <footer><div class="w">
-<p><b>Designed by Tishuemonster. Coded by Claude, an AI.</b> <a href="https://github.com/Tishuemonster/BiS-Finder" target="_blank" rel="noopener">See the code</a> <span class="m">Version 0.5</span></p>
+<p><b>Designed by Tishuemonster. Coded by Claude, an AI.</b> <a href="https://github.com/Tishuemonster/BiS-Finder" target="_blank" rel="noopener">See the code</a> <span class="m">Version 0.6</span></p>
 <div class="notes">
 <section><h2>Privacy</h2>
 <p>This site has no accounts, ads, cookies or tracking. Searches run on your own PC, and your settings and results are not sent anywhere.</p>
-<p>Your newest 20 results, and a search that did not finish, are kept in this browser until you delete them. Cloudflare hosts this site and sees your IP address, as any web host does.</p>
+<p>Your newest 20 results, the ones you mark with "Keep", and a search that did not finish are kept in this browser until you delete them. Cloudflare hosts this site and sees your IP address, as any web host does.</p>
 <p id="del-ask" hidden><b id="del-q"></b> <button class="btn" id="del-yes">Delete</button> <button class="btn" id="del-no">Keep them</button></p>
 <p><button class="btn" id="del">Delete saved results</button> <span id="del-said" role="status"></span></p></section>
 <section><h2>About</h2>

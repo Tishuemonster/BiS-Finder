@@ -394,8 +394,12 @@ const Engine = (() => {
     },
 
     last: () => Saved.results()[0]?.id,
+    pastRuns: () => Saved.results(),
+    changeRun: Saved.changeResult,
+    deleteRun: Saved.deleteResult,
     saved: () => ({
       results: Saved.results().length,
+      kept: Saved.results().filter(({ keep }) => keep).length,
       unfinished: !isRunning() && Boolean(Saved.unfinished()),
     }),
     result: (id) => (lastResult?.id === id ? lastResult : Saved.results().find((saved) => saved.id === id)),

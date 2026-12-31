@@ -33,23 +33,52 @@ const Saved = (() => {
     }
   }
 
-  /* ---------- finished results ---------- */
+  /* ---------- finished results ----------
+     Newest first. The visitor can give a result a "name", and mark it with "keep". */
+
+  const looksLikeResult = (result) =>
+    Boolean(result?.gear && result.baseline && result.alts && result.tier) &&
+    typeof result.id === 'string' &&
+    Number.isFinite(result.dps) &&
+    Array.isArray(result.kept) &&
+    Array.isArray(result.warnings);
 
   function results() {
     const list = read(RESULTS);
-    return Array.isArray(list) ? list : [];
+    return Array.isArray(list) ? list.filter(looksLikeResult) : [];
   }
 
-  /* Keeps the newest results. If the browser has too little room, older ones make way.
-     Returns false when even the new one could not be saved. */
+  /* takes away the oldest result that the visitor did not mark. Gives false when there is none. */
+  function dropOldest(list) {
+    const oldest = list.findLastIndex((result) => !result.keep);
+    if (oldest < 0) return false;
+    list.splice(oldest, 1);
+    return true;
+  }
+
+  /* Adds a result. If there are too many, or the browser has too little room, the oldest ones make way.
+     Returns false when the new one could not be saved. */
   function addResult(result) {
-    const list = [result, ...results()].slice(0, MAX_RESULTS);
-    while (list.length) {
+    const list = [result, ...results()];
+    while (list.filter(({ keep }) => !keep).length > MAX_RESULTS) dropOldest(list);
+    while (list.includes(result)) {
       if (write(RESULTS, list)) return true;
-      list.pop();
+      dropOldest(list);
     }
     return false;
   }
+
+  /* "changes" is a new name or a new "keep". Returns false when it could not be saved. */
+  const changeResult = (id, changes) =>
+    write(
+      RESULTS,
+      results().map((result) => (result.id === id ? { ...result, ...changes } : result)),
+    );
+  const deleteResult = (id) =>
+    write(
+      RESULTS,
+      results().filter((result) => result.id !== id),
+    );
 
   /* ---------- the unfinished search ----------
      { version, id, settings, elapsed, savedAt, answers }
@@ -117,6 +146,8 @@ const Saved = (() => {
   return {
     results,
     addResult,
+    changeResult,
+    deleteResult,
     unfinished,
     saveUnfinished: (search) => write(UNFINISHED, search),
     deleteUnfinished: () => remove(UNFINISHED),

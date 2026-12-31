@@ -500,12 +500,11 @@
 
   function openResult(id, saved = true) {
     const found = Engine.result(id);
-    if (!found) return false;
+    if (!found) return;
     result = found;
     drawResult();
     byId('unsaved').hidden = saved;
     show('res');
-    return true;
   }
 
   const wowheadLink = (item, text) =>
@@ -684,6 +683,101 @@
     byId('last').onclick = () => setup.last && openResult(setup.last);
   }
 
+  /* ---------- past runs ---------- */
+
+  const MAX_NAME_LENGTH = 60;
+  let openRow = null; /* the run that is being renamed or deleted: { id, action } */
+
+  const settingsInWords = (past) =>
+    `${BUILD_NAMES[past.hero]}, ${fightName(past.targets)}, ${minutesSeconds(past.length)}`;
+
+  function pastRow(past) {
+    const action = openRow?.id === past.id ? openRow.action : '';
+    const name = past.name || settingsInWords(past);
+    const facts = [
+      dateAndTime(past.date),
+      past.name && settingsInWords(past),
+      past.early ? 'Stopped early' : past.quick ? 'Quick search' : 'Full search',
+      `${whole(past.sims)} sets`,
+      'SimC ' + past.simc,
+    ].filter(Boolean);
+    const button = (what, text, style = '') =>
+      `<button class="btn ${style}" data-action="${what}" aria-label="${safe(text)}: ${safe(name)}">${text}</button>`;
+
+    const main = `<button class="open" data-action="open"><b>${safe(name)}</b><small>${facts.map(safe).join(', ')}</small></button><p class="dps"><b class="n">${whole(past.dps)}</b> <span class="m s">DPS, ± ${whole(past.err)}</span></p>`;
+    let buttons = `<button class="btn pick" data-action="keep" aria-pressed="${Boolean(past.keep)}" aria-label="Keep: ${safe(name)}">Keep</button>${button('rename', 'Rename')}${button('delete', 'Delete')}`;
+    if (action === 'rename')
+      buttons = `<label class="name">Name<input maxlength="${MAX_NAME_LENGTH}" value="${safe(past.name || '')}" placeholder="${safe(settingsInWords(past))}"></label>${button('rename-yes', 'Save name', 'go')}${button('close', 'Cancel')}`;
+    if (action === 'delete')
+      buttons = `<p><b>Delete this run?</b> This cannot be undone.</p>${button('delete-yes', 'Delete', 'go')}${button('close', 'Cancel')}`;
+    return `<li data-run="${safe(past.id)}">${main}<div class="acts">${buttons}</div></li>`;
+  }
+
+  function drawPast() {
+    const runs = Engine.pastRuns();
+    byId('past-none').hidden = runs.length > 0;
+    byId('runs').innerHTML = runs.map(pastRow).join('');
+  }
+
+  /* drawing the list again loses the keyboard position: put it on this button of this run */
+  function focusInRow(id, action) {
+    const row = [...byId('runs').children].find((item) => item.dataset.run === id);
+    row?.querySelector(action === 'rename' ? 'input' : `[data-action="${action}"]`)?.focus();
+  }
+
+  function onPastClick(event) {
+    const button = event.target.closest('[data-action]');
+    if (!button) return;
+    const row = button.closest('li');
+    const id = row.dataset.run;
+    const { action } = button.dataset;
+    if (action === 'open') return openResult(id);
+
+    let worked = true;
+    let focus = action;
+    let openNext = null;
+    if (action === 'keep') {
+      const { keep } = Engine.pastRuns().find((past) => past.id === id);
+      worked = Engine.changeRun(id, { keep: !keep });
+    }
+    if (action === 'rename') openNext = { id, action };
+    if (action === 'delete') {
+      openNext = { id, action };
+      focus = 'close';
+    }
+    if (action === 'close') focus = openRow.action === 'delete' ? 'delete' : 'keep';
+    if (action === 'rename-yes') {
+      const name = row.querySelector('input').value.trim().slice(0, MAX_NAME_LENGTH);
+      worked = Engine.changeRun(id, { name });
+      focus = 'open';
+    }
+    if (action === 'delete-yes') {
+      worked = Engine.deleteRun(id);
+      setup.last = Engine.last();
+    }
+    openRow = openNext;
+    byId('past-err').hidden = worked;
+    drawPast();
+    if (action === 'delete-yes') byId('past-new').focus();
+    else focusInRow(id, focus);
+  }
+
+  function preparePast() {
+    byId('runs').onclick = onPastClick;
+    byId('runs').onkeydown = (event) => {
+      if (event.target.tagName !== 'INPUT') return;
+      const press = (action) => event.target.closest('li').querySelector(`[data-action="${action}"]`).click();
+      const action = { Enter: 'rename-yes', Escape: 'close' }[event.key];
+      if (!action) return;
+      event.preventDefault(); /* otherwise the same key press also opens the run */
+      press(action);
+    };
+    byId('past-new').onclick = () => show('setup');
+    byId('topast').onclick = () => show('past');
+    byId('tab-past').onclick = () => show('past');
+    byId('tab-res').onclick = () => show('res');
+  }
+
   /* ---------- delete saved results ---------- */
 
   function prepareDelete() {
@@ -694,14 +788,15 @@
       byId(open ? 'del-no' : 'del').focus();
     };
     byId('del').onclick = () => {
-      const { results: count, unfinished } = Engine.saved();
+      const { results: count, kept, unfinished } = Engine.saved();
       const what = [
         count && plural(count, 'the 1 saved result', `all ${count} saved results`),
+        kept && 'also the ones you marked with "Keep"',
         unfinished && 'the unfinished search',
       ].filter(Boolean);
       said.textContent = what.length ? '' : 'There are no saved results in this browser.';
       if (!what.length) return;
-      byId('del-q').textContent = `Delete ${what.join(' and ')}? This cannot be undone.`;
+      byId('del-q').textContent = `Delete ${what.join(', ')}? This cannot be undone.`;
       ask(true);
     };
     byId('del-no').onclick = () => ask(false);
@@ -710,7 +805,10 @@
       if (deleted) {
         setup.last = null;
         byId('last').hidden = true;
+        byId('topast').hidden = true;
         byId('cont').hidden = true;
+        openRow = null;
+        if (view === 'past') drawPast();
       }
       ask(false);
       said.textContent = deleted ? 'Deleted.' : 'This browser did not allow deleting them.';
@@ -721,14 +819,23 @@
 
   function show(name) {
     view = name;
-    for (const page of ['setup', 'run', 'res']) byId(page).hidden = page !== name;
-    byId('tabs').hidden = name !== 'res';
+    for (const page of ['setup', 'run', 'res', 'past']) byId(page).hidden = page !== name;
+    byId('tabs').hidden = !['res', 'past'].includes(name);
+    byId('tab-res').disabled = !result;
+    byId('tab-res').setAttribute('aria-current', name === 'res');
+    byId('tab-past').setAttribute('aria-current', name === 'past');
     if (name === 'setup') {
       byId('last').hidden = !setup.last;
+      byId('topast').hidden = !setup.last;
       drawSummary();
       drawUnfinished();
     }
     if (name === 'run') drawRun();
+    if (name === 'past') {
+      openRow = null;
+      byId('past-err').hidden = true;
+      drawPast();
+    }
     scrollTo(0, 0);
   }
 
@@ -768,6 +875,7 @@
     prepareSetup();
     prepareRun();
     prepareResults();
+    preparePast();
     prepareDelete();
     byId('errx').onclick = () => showError('');
 

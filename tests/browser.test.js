@@ -345,6 +345,78 @@ test('a SimC problem does not lose the search', async () => {
   await finish(tab);
 });
 
+/* Fills the storage with made-up runs, newest first. */
+async function withPastRuns(count) {
+  const tab = await openPage();
+  await tab.page.click('#start');
+  await tab.page.waitForSelector('#res:not([hidden])', { timeout: 60000 });
+  await tab.page.evaluate((total) => {
+    const [first] = JSON.parse(localStorage.getItem('tank-bis-runs'));
+    const runs = Array.from({ length: total }, (_, index) => ({
+      ...first,
+      id: 'run' + index,
+      dps: 150000 - index,
+    }));
+    localStorage.setItem('tank-bis-runs', JSON.stringify(runs));
+  }, count);
+  await tab.page.click('#tab-past');
+  return tab;
+}
+const row = (page, index) => page.locator('#runs li').nth(index);
+
+test('past runs: open, rename, keep and delete', async () => {
+  const tab = await withPastRuns(3);
+  const { page } = tab;
+  assert.equal(await page.locator('#runs li').count(), 3);
+  await row(page, 1).locator('.open').click();
+  assert.equal(await page.innerText('#d-res .orb strong'), '149,999');
+  await page.click('#tab-past');
+
+  await row(page, 1).locator('[data-action=rename]').click();
+  await page.keyboard.type('My <b>raid</b> set');
+  await page.keyboard.press('Enter');
+  assert.equal(await row(page, 1).locator('.open > b').innerText(), 'My <b>raid</b> set');
+  await row(page, 1).locator('[data-action=keep]').click();
+  assert.equal(await row(page, 1).locator('[data-action=keep]').getAttribute('aria-pressed'), 'true');
+
+  await row(page, 0).locator('[data-action=delete]').click();
+  await row(page, 0).locator('[data-action=close]').click();
+  assert.equal(await page.locator('#runs li').count(), 3);
+  await row(page, 0).locator('[data-action=delete]').click();
+  await row(page, 0).locator('[data-action=delete-yes]').click();
+  assert.equal(await page.locator('#runs li').count(), 2);
+
+  await page.reload();
+  await page.click('#topast');
+  assert.equal(await row(page, 0).locator('.open > b').innerText(), 'My <b>raid</b> set');
+  assert.equal(await page.isDisabled('#tab-res'), true);
+  await finish(tab);
+});
+
+test('only the oldest run without "Keep" makes way for a new one', async () => {
+  const tab = await withPastRuns(20);
+  const { page } = tab;
+  await row(page, 19).locator('[data-action=keep]').click();
+  await row(page, 18).locator('[data-action=keep]').click();
+  const ids = () =>
+    page.evaluate(() => JSON.parse(localStorage.getItem('tank-bis-runs')).map(({ id }) => id));
+  const search = async () => {
+    await page.click('#past-new');
+    await page.click('#start');
+    await page.waitForSelector('#res:not([hidden])', { timeout: 60000 });
+    await page.click('#tab-past');
+  };
+  await search();
+  await search();
+  assert.equal((await ids()).length, 22, '20, and the 2 that are kept');
+  await search();
+  const left = await ids();
+  assert.equal(left.length, 22);
+  assert.ok(left.includes('run19') && left.includes('run18'), 'a kept run was deleted');
+  assert.ok(!left.includes('run17'), 'the oldest run was not deleted');
+  await finish(tab);
+});
+
 test('the page fits on a phone', async () => {
   const tab = await openPage();
   await tab.page.setViewportSize({ width: 390, height: 800 });
@@ -361,9 +433,15 @@ test('the real SimC starts in the browser and a pause ends it', { timeout: 30000
   await page.waitForSelector('#d-run .orb', { timeout: 60000 });
   await page.waitForSelector('#d-run .o1:has-text("DPS so far")', { timeout: 240000 });
   await page.click('#pause');
-  /* the browser needs a moment to close SimC's threads */
+  /* Chrome needs a moment to close SimC's threads. It is asked directly: the test tool's own list of workers
+     was wrong now and then. */
+  const chrome = await browser.newBrowserCDPSession();
+  const openThreads = async () => {
+    const { targetInfos } = await chrome.send('Target.getTargets');
+    return targetInfos.filter(({ type }) => type.includes('worker')).map(({ url }) => url);
+  };
   const giveUp = Date.now() + 10000;
-  while (page.workers().length && Date.now() < giveUp) await page.waitForTimeout(50);
-  assert.equal(page.workers().length, 0, 'SimC still runs during a pause');
+  while ((await openThreads()).length && Date.now() < giveUp) await page.waitForTimeout(100);
+  assert.deepEqual(await openThreads(), [], 'SimC still runs during a pause');
   await finish(tab);
 });

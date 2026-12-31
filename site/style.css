@@ -1096,3 +1096,89 @@ footer {
 .cont .keepb {
   margin: 0;
 }
+
+/* ---------- past runs ---------- */
+.runs {
+  list-style: none;
+  margin: 0;
+  padding: 0 0 40px;
+  display: grid;
+  gap: 8px;
+}
+.runs li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  gap: 8px 24px;
+  align-items: center;
+  background: var(--pan);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 8px 14px 8px 4px;
+}
+.runs .open {
+  border: 0;
+  background: none;
+  text-align: left;
+  min-height: 52px;
+  padding: 4px 10px;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+.runs .open b {
+  display: block;
+  font-weight: 600;
+  font-size: 17px;
+  color: var(--epict);
+}
+.runs .open:hover b {
+  text-decoration: underline;
+}
+.runs small {
+  font-size: 13px;
+  color: var(--mute);
+}
+.runs .dps {
+  text-align: right;
+  white-space: nowrap;
+}
+.runs .dps b {
+  font:
+    600 24px/1 Grenze,
+    serif;
+}
+.acts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: end;
+}
+.acts p {
+  align-self: center;
+  margin-right: 8px;
+}
+.acts .btn {
+  padding: 8px 14px;
+}
+.acts .name {
+  font-size: 14px;
+  line-height: 1.3;
+  color: var(--mute);
+  flex: 1 1 220px;
+}
+.acts .name input {
+  color: var(--ink);
+}
+@media (max-width: 960px) {
+  .runs li {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .acts {
+    grid-column: 1/-1;
+    padding-left: 10px;
+  }
+}
+@media (max-width: 600px) {
+  .runs .dps {
+    white-space: normal;
+  }
+}
