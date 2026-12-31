@@ -14,6 +14,10 @@ const SITE = path.join(__dirname, '..', 'site');
 const allSpecs = JSON.parse(fs.readFileSync(path.join(SITE, 'season.json'), 'utf8'));
 const season = seasonFor(allSpecs, 'blood');
 const paladin = seasonFor(allSpecs, 'protection_paladin');
+const warrior = seasonFor(allSpecs, 'protection_warrior');
+/* the season data for the class in this input for SimC */
+const seasonOf = (input) =>
+  /^paladin=/m.test(input) ? paladin : /^warrior=/m.test(input) ? warrior : season;
 const readProfile = (file) => fs.readFileSync(path.join(SITE, file), 'utf8');
 let site;
 let browser;
@@ -44,7 +48,7 @@ function fakeWorker() {
       window.batches += 1;
       if (window.holdAfter && window.batches > window.holdAfter) return;
       if (window.failAfter && window.batches > window.failAfter)
-        return this.onmessage({ data: { error: 'made-up problem' } });
+        return this.onmessage({ data: { error: window.problem || 'made-up problem' } });
       const answer = await window.askStandIn(input);
       if (this.ended || window.holdBatches) return;
       this.onmessage({ data: { progress: 1 } });
@@ -80,7 +84,7 @@ async function openPage({ realWorker = false, race = 'orc', tank = 'blood' } = {
   if (!realWorker) {
     await page.exposeFunction('askStandIn', (input) => {
       asked.push(input);
-      return standIn(/^paladin=/m.test(input) ? paladin : season).sim(input, 0, () => {});
+      return standIn(seasonOf(input)).sim(input, 0, () => {});
     });
     await page.addInitScript(fakeWorker);
   }
@@ -820,7 +824,7 @@ test('the page opens with no tank, and the setup only shows after picking one', 
     'Brewmaster Monk Coming later',
     'Guardian Druid Coming later',
     'Protection Paladin Ready',
-    'Protection Warrior Coming later',
+    'Protection Warrior Ready',
     'Vengeance Demon Hunter Coming later',
   ]);
   await page.click('#tanks [data-tank=guardian]', { force: true });
@@ -926,5 +930,43 @@ test('a whole search for Protection Paladin, and results of two tanks next to ea
   await page.click('#again');
   assert.equal(await tankOnPage(), 'protection_paladin', '"New search" starts with the tank of the result');
   assert.equal(await page.innerText('#race'), 'Pick your race');
+  await finish(tab);
+});
+
+test('the talents say which builds are from SimC, and which one is missing', async () => {
+  const tab = await openPage({ tank: 'protection_warrior', race: 'dracthyr' });
+  const { page } = tab;
+  const groups = () =>
+    page.locator('#builds [role=group]').evaluateAll((all) => all.map((group) => group.ariaLabel));
+  assert.deepEqual(await groups(), ["SimC's default builds", 'Your build']);
+  const missing = page.locator('#builds [data-value=mountain_thane]');
+  assert.equal(await missing.isDisabled(), true);
+  assert.match(await missing.innerText(), /SimC has no default build\. Paste your own/);
+  assert.match(await page.innerText('#builds [data-value=colossus]'), /Made by SimC/);
+  assert.equal(await page.getAttribute('#builds [data-value=colossus]', 'aria-pressed'), 'true');
+  assert.match(await page.innerText('#sum'), /^Dracthyr, Colossus,/);
+  await page.click('#start');
+  await page.waitForSelector('#res:not([hidden])', { timeout: 90000 });
+  assert.match(await page.innerText('#s-s'), /Protection Warrior, Dracthyr, Colossus/);
+  assert.equal(await page.evaluate(() => document.documentElement.dataset.tank), 'protection_warrior');
+  await pickTank(page, 'blood');
+  assert.deepEqual(await groups(), ["SimC's default builds", 'Your build']);
+  assert.equal(await page.locator('#builds :disabled').count(), 0);
+  await finish(tab);
+});
+
+test('talents from an older patch are explained in plain words', async () => {
+  const tab = await openPage();
+  const { page } = tab;
+  await page.evaluate(() => {
+    window.failAfter = 1;
+    window.problem = "Player 'x': Hash 'CkEAA': Selected node 1 entry 2 is not available to player's spec.";
+  });
+  await page.click('#start');
+  await page.waitForSelector('#err:not([hidden])', { timeout: 60000 });
+  assert.match(
+    await page.innerText('#errt'),
+    /^SimC does not accept these talents[^]*older patch[^]*Selected node/,
+  );
   await finish(tab);
 });

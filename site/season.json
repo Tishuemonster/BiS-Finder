@@ -101,6 +101,59 @@
     "7979",
     "8689"
    ]
+  },
+  "protection_warrior": {
+   "name": "Protection Warrior",
+   "class": "warrior",
+   "simc_spec": "protection",
+   "build_names": {
+    "colossus": "Colossus",
+    "mountain_thane": "Mountain Thane"
+   },
+   "profiles": {
+    "colossus": "MID2_Warrior_Protection.simc"
+   },
+   "weapons": [
+    "one_hand",
+    "shield"
+   ],
+   "tier": {
+    "head": 271456,
+    "shoulders": 271454,
+    "chest": 271459,
+    "hands": 271457,
+    "legs": 271455
+   },
+   "talents": {
+    "spec_id": 73,
+    "count": 209,
+    "hero_tree_position": 156,
+    "hero_trees": [
+     "colossus",
+     "mountain_thane"
+    ]
+   },
+   "unused_racials": {
+    "nightborne": "Arcane Pulse"
+   },
+   "enchants": {
+    "head": "7991",
+    "shoulders": "7973",
+    "chest": "7987",
+    "legs": "8159",
+    "feet": "8019",
+    "finger": "7967"
+   },
+   "weapon_enchants": [
+    "8039",
+    "7983",
+    "8041",
+    "7981",
+    "8011",
+    "8037",
+    "7979",
+    "8689"
+   ]
   }
  },
  "tier_token_ilevel": 334,
@@ -1685,7 +1738,8 @@
     "blood_elf",
     "zandalari_troll"
    ]
-  }
+  },
+  "warrior": {}
  },
  "gems": {
   "default": "240894",

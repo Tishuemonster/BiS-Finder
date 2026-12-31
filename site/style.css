@@ -92,6 +92,25 @@
   --fill1: #c25a8a;
   --fill2: #5b2440;
 }
+[data-tank='protection_warrior'] {
+  --bg: #1c1814;
+  --pan: #28221c;
+  --pan2: #352d25;
+  --line: #4d4236;
+  --ink: #f3eee6;
+  --mute: #bfb2a2;
+  --field: #17120d;
+  --head: #130f0b;
+  --tank: #c69b6d;
+  --on-tank: #1f150b;
+  --bright: #d8ad7e;
+  --glow: #c69b6d2e;
+  --deep: #54402a;
+  --icon1: #47382a;
+  --icon2: #231b14;
+  --fill1: #a57c50;
+  --fill2: #4a3621;
+}
 * {
   box-sizing: border-box;
   min-width: 0;
@@ -428,6 +447,48 @@ button:disabled {
 .two .btn {
   flex: 1 1 200px;
   text-align: left;
+}
+/* the talents: SimC's builds on the left, the visitor's own on the right */
+.groups {
+  flex-wrap: nowrap;
+  gap: 16px;
+}
+.pick-g {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+.pick-g[data-count='2'] {
+  flex: 2;
+}
+.pick-g h3 {
+  font:
+    600 14px/1.5 Barlow,
+    sans-serif;
+  color: var(--mute);
+}
+.pick-g > div {
+  flex: 1;
+  display: flex;
+  gap: 10px;
+}
+.pick-g .btn {
+  flex: 1 1 0;
+}
+.pick.missing {
+  opacity: 1;
+  color: var(--mute);
+  border-style: dashed;
+  background: none;
+}
+@media (max-width: 560px) {
+  .groups {
+    flex-wrap: wrap;
+  }
+  .pick-g,
+  .pick-g[data-count='2'] {
+    flex: 1 1 100%;
+  }
 }
 .pick[aria-pressed='true'] {
   background: var(--deep);

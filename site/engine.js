@@ -58,10 +58,16 @@ const Engine = (() => {
 
   const hasOwn = (object, name) => Object.prototype.hasOwnProperty.call(object, name);
   /* the spec and build can come from storage, and storage can have been changed */
-  const isKnown = ({ spec, build }) =>
-    hasOwn(season.specs, spec) && hasOwn(season.specs[spec].profiles, build);
+  function isKnown({ spec, build, talents }) {
+    if (!hasOwn(season.specs, spec)) return false;
+    const { build_names: names, profiles: files } = season.specs[spec];
+    /* SimC does not have a build for every hero tree. Then the visitor's own talents are needed. */
+    return hasOwn(names, build) && (hasOwn(files, build) || Boolean(talents));
+  }
+  /* A hero tree without a build in SimC gets the profile of the other one: its rotation knows both. */
   async function getProfile({ spec, build }) {
-    const name = season.specs[spec].profiles[build];
+    const { profiles: files } = season.specs[spec];
+    const name = hasOwn(files, build) ? files[build] : Object.values(files)[0];
     return (profiles[name] ||= await getFile(name, 'text'));
   }
 
@@ -292,7 +298,11 @@ const Engine = (() => {
       simcSpec: own.spec.simc_spec,
       slots: slotsOf(own.spec).gear,
       quickMinutes: own.spec.quick_minutes,
-      builds: Object.entries(own.spec.build_names).map(([build, name]) => ({ id: build, name })),
+      builds: Object.entries(own.spec.build_names).map(([build, name]) => ({
+        id: build,
+        name,
+        isInSimc: hasOwn(own.spec.profiles, build),
+      })),
       sources: groups.filter(([, sources]) => sources.length),
       off: season.exclude_sources.filter((source) => counts[source]),
       talents: own.talents,
@@ -304,6 +314,13 @@ const Engine = (() => {
   /* ---------- what the page can use ---------- */
 
   let isStarting = false;
+
+  /* A string from an older patch looks fine, but SimC refuses talents that are not in the game any more. */
+  const inPlainWords = (problem) =>
+    /Hash '[^']*'/.test(problem)
+      ? "SimC does not accept these talents. They are probably from an older patch. Copy them again from the game.\n\nSimC's message: " +
+        problem
+      : problem;
 
   async function runSearch(settings, id) {
     try {
@@ -327,7 +344,7 @@ const Engine = (() => {
     } catch (error) {
       /* the saved answers stay, so the visitor can try to continue */
       stopSaving();
-      update({ phase: 'error', error: String(error?.message || error) });
+      update({ phase: 'error', error: inPlainWords(String(error?.message || error)) });
     }
   }
 

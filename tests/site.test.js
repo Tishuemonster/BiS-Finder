@@ -135,16 +135,18 @@ for (const [id, spec] of Object.entries(season.specs))
     );
     assert.ok(spec.talents.count > 100, 'run fill_talents.py');
     assert.ok(season.class_races[spec.class]);
-    assert.deepEqual(Object.keys(spec.profiles), Object.keys(spec.build_names));
-    assert.deepEqual([...spec.talents.hero_trees].sort(), Object.keys(spec.profiles).sort());
+    /* SimC does not have a build for every hero tree, but the first one always has to be there */
+    for (const build of Object.keys(spec.profiles)) assert.ok(spec.build_names[build], build);
+    assert.ok(Object.keys(spec.profiles).length > 0);
+    assert.deepEqual([...spec.talents.hero_trees].sort(), Object.keys(spec.build_names).sort());
     assert.deepEqual(Object.keys(spec.tier).sort(), ['chest', 'hands', 'head', 'legs', 'shoulders']);
     for (const file of Object.values(spec.profiles)) {
       const profile = read(SITE, file);
       assert.match(profile, new RegExp(`^${spec.class}=`, 'm'));
       assert.match(profile, new RegExp(`^spec=${spec.simc_spec}\\r?$`, 'm'));
       /* a season has one tier set for each spec, so SimC's own profile must wear ours */
-      for (const tier of Object.values(spec.tier).slice(1, 4))
-        assert.ok(profile.includes(`id=${tier}`), `${tier}`);
+      const worn = Object.values(spec.tier).filter((tier) => profile.includes(`id=${tier}`));
+      assert.ok(worn.length >= 4, `SimC's set only wears ${worn.length} of our tier pieces`);
     }
     const weapons = new Set([...season.items, ...season.crafted].map(({ type }) => type));
     for (const type of spec.weapons) assert.ok(weapons.has(type), type);

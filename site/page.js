@@ -147,7 +147,11 @@
   function pickTank(id) {
     if (!setup.specs[id] || choices.spec === id) return;
     if (!choices.spec) choices.off = new Set(setup.specs[id].off);
-    Object.assign(choices, { spec: id, race: null, build: setup.specs[id].builds[0].id });
+    Object.assign(choices, {
+      spec: id,
+      race: null,
+      build: setup.specs[id].builds.find(({ isInSimc }) => isInSimc).id,
+    });
     byId('own-t').value = '';
     readOwnTalents();
     drawPickers();
@@ -178,14 +182,19 @@
   let own = { error: 'Paste your talent string' }; /* what readTalents() says about the pasted talents */
   const usesOwn = () => choices.build === 'mine';
 
-  /* a row of buttons where one is chosen */
+  /* A row of buttons where one is chosen. Options with a "group" get its name above them. */
   function drawPicker(id, choice, options) {
     const draw = () => {
-      byId(id).innerHTML = options
-        .map(
-          ({ value, title, text, soon }) =>
-            `<button class="btn pick" data-value="${value}" ${soon ? 'disabled' : ''} aria-pressed="${choices[choice] === value}">${title}<small class="m">${text}</small></button>`,
-        )
+      const button = ({ value, title, text, missing }) =>
+        `<button class="btn pick${missing ? ' missing' : ''}" data-value="${value}" ${missing ? 'disabled' : ''} aria-pressed="${choices[choice] === value}">${title}<small class="m">${text}</small></button>`;
+      const groups = Map.groupBy(options, ({ group = '' }) => group);
+      byId(id).innerHTML = [...groups]
+        .map(([group, list]) => {
+          const buttons = list.map(button).join('');
+          return group
+            ? `<div class="pick-g" role="group" aria-label="${group}" data-count="${list.length}"><h3>${group}</h3><div>${buttons}</div></div>`
+            : buttons;
+        })
         .join('');
     };
     draw();
@@ -333,12 +342,14 @@
   function drawPickers() {
     const { name, builds } = chosenSpec();
     drawPicker('builds', 'build', [
-      ...builds.map((build, index) => ({
+      ...builds.map((build) => ({
+        group: 'SimC&#39;s default builds',
         value: build.id,
         title: safe(build.name),
-        text: index ? "SimC's second build" : "SimC's default build",
+        text: build.isInSimc ? 'Made by SimC' : 'SimC has no default build. Paste your own',
+        missing: !build.isInSimc,
       })),
-      { value: 'mine', title: 'Paste my own', text: `Any ${safe(name)} build` },
+      { group: 'Your build', value: 'mine', title: 'Paste my own', text: `Any ${safe(name)} build` },
     ]);
     drawPicker('prec', 'prec', [
       {

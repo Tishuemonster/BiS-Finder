@@ -41,6 +41,7 @@ async function runSimc(input) {
 for (const [spec, race] of [
   ['blood', 'orc'],
   ['protection_paladin', 'earthen'],
+  ['protection_warrior', 'haranir'],
 ])
   test(
     `SimC runs the first two batches of a real search, the baseline and 128 swaps: ${spec}`,
@@ -115,49 +116,72 @@ for (const spec of Object.keys(allSpecs.specs))
     const season = seasonFor(allSpecs, spec);
     const [file] = Object.values(season.profiles);
     const profile = fs.readFileSync(path.join(SITE, file), 'utf8');
-    for (const { id } of racesOf(season, season.spec.class)) {
-      const { json, log } = await runSimc(
-        profile.replace(/^race=.*$/m, 'race=' + id) + '\niterations=2\ntarget_error=0\nmax_time=30\n',
-      );
-      /* SimC has some races twice, once for each side */
-      assert.equal(json.sim.players[0].race.replace(/_(alliance|horde)$/, ''), id);
-      assert.deepEqual(
-        log.filter((line) => /unknown race|invalid race/i.test(line)),
-        [],
-      );
-    }
-  });
-
-test(
-  'SimC knows every weapon, shield and weapon enchant of Protection Paladin, and all of them count',
-  { timeout: 600000 },
-  async () => {
-    const season = seasonFor(allSpecs, 'protection_paladin');
-    const profile = fs.readFileSync(path.join(SITE, season.profiles.lightsmith), 'utf8');
-    const usual = /^main_hand=.*$/m.exec(profile)[0].replace(/enchant_id=\d+/, 'enchant_id=0');
-    const lines = season.spec.weapon_enchants.map(
-      (id) => `profileset."enchant ${id}"+=${usual.replace('enchant_id=0', 'enchant_id=' + id)}`,
-    );
-    for (const { id, ilevel, slot, type } of [...season.items, ...season.crafted])
-      if (type) lines.push(`profileset."item ${id}"+=${slot}=,id=${id},ilevel=${ilevel}`);
+    const races = racesOf(season, season.spec.class).map(({ id }) => id);
+    /* one character for each race in the same run, because every start of SimC takes a lot of memory */
+    const [first, ...others] = races;
     const { json, log } = await runSimc(
       [
-        profile.replace(/^main_hand=.*$/m, usual),
-        'iterations=200\ntarget_error=0\nmax_time=120',
-        ...lines,
+        profile.replace(/^race=.*$/m, 'race=' + first),
+        'iterations=2\ntarget_error=0\nmax_time=30',
+        ...others.map((id) => `copy=${id}\nrace=${id}`),
       ].join('\n') + '\n',
     );
-    const { results } = json.sim.profilesets;
-    assert.equal(results.length, lines.length);
-    const { mean } = json.sim.players[0].collected_data.dps;
-    /* the same random numbers are used, so an enchant that does nothing would give exactly the same DPS */
-    for (const { name, mean: dps } of results) {
-      assert.ok(dps > mean * 0.85, `${name}: ${dps}`);
-      if (name.startsWith('enchant')) assert.notEqual(Math.round(dps), Math.round(mean), name);
-    }
+    /* SimC has some races twice, once for each side */
+    const simmed = json.sim.players.map(({ race }) => race.replace(/_(alliance|horde)$/, ''));
+    assert.deepEqual(simmed.sort(), races.sort());
     assert.deepEqual(
-      log.filter((line) => /^error|unknown (item|option)|not implemented/i.test(line)),
+      log.filter((line) => /unknown race|invalid race/i.test(line)),
       [],
     );
+  });
+
+for (const spec of ['protection_paladin', 'protection_warrior'])
+  test(
+    `SimC knows every weapon, shield and weapon enchant, and all of them count: ${spec}`,
+    { timeout: 600000 },
+    async () => {
+      const season = seasonFor(allSpecs, spec);
+      const profile = fs.readFileSync(path.join(SITE, Object.values(season.profiles)[0]), 'utf8');
+      const usual = /^main_hand=.*$/m.exec(profile)[0].replace(/enchant_id=\d+/, 'enchant_id=0');
+      const lines = season.spec.weapon_enchants.map(
+        (id) => `profileset."enchant ${id}"+=${usual.replace('enchant_id=0', 'enchant_id=' + id)}`,
+      );
+      for (const { id, ilevel, slot, type } of [...season.items, ...season.crafted])
+        if (type) lines.push(`profileset."item ${id}"+=${slot}=,id=${id},ilevel=${ilevel}`);
+      const { json, log } = await runSimc(
+        [
+          profile.replace(/^main_hand=.*$/m, usual),
+          'iterations=200\ntarget_error=0\nmax_time=120',
+          ...lines,
+        ].join('\n') + '\n',
+      );
+      const { results } = json.sim.profilesets;
+      assert.equal(results.length, lines.length);
+      const { mean } = json.sim.players[0].collected_data.dps;
+      /* the same random numbers are used, so an enchant that does nothing would give exactly the same DPS */
+      for (const { name, mean: dps } of results) {
+        assert.ok(dps > mean * 0.85, `${name}: ${dps}`);
+        if (name.startsWith('enchant')) assert.notEqual(Math.round(dps), Math.round(mean), name);
+      }
+      assert.deepEqual(
+        log.filter((line) => /^error|unknown (item|option)|not implemented/i.test(line)),
+        [],
+      );
+    },
+  );
+
+test(
+  'SimC accepts talents for the hero tree that it has no Protection Warrior build for',
+  { timeout: 600000 },
+  async () => {
+    const { profiles } = allSpecs.specs.protection_warrior;
+    const profile = fs.readFileSync(path.join(SITE, profiles.colossus), 'utf8');
+    const talents =
+      'CkEAAAAAAAAAAAAAAAAAAAAAA02AAAzMDzMzMzMzmxsMjxYmGGDLzMzMDGzMAAAAYZAYGDwAbwyiRjZAMbYmNYGzMY2AgZGAAmBGD';
+    const { json } = await runSimc(
+      profile.replace(/^talents=.*$/m, 'talents=' + talents) +
+        '\niterations=20\ntarget_error=0\nmax_time=60\n',
+    );
+    assert.ok(json.sim.players[0].collected_data.dps.mean > 50000);
   },
 );

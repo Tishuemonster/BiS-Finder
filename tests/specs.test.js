@@ -41,14 +41,22 @@ async function run(specId, { build, task = null, changes = {}, bonus = null } = 
   return { ...helper, season, profile, result };
 }
 
-/* SimC's own Templar set has an empty socket and an old gem. It is only simmed at the end, to check the result. */
-const OLD_GEMS = ['wrists: 0 gems instead of 1', 'waist: unknown gem 240888'];
+/* Some of SimC's own sets have an empty socket, an old gem, or the diamond in another place. They are only simmed at
+   the end, to check the result. */
+const ODD_GEMS = {
+  templar: ['wrists: 0 gems instead of 1', 'waist: unknown gem 240888'],
+  colossus: [
+    'head: wrong place for gem 240906',
+    'wrists: wrong place for gem 240983',
+    'waist: 0 gems instead of 1',
+  ],
+};
 
 for (const [specId, { profiles, name }] of Object.entries(allSpecs.specs))
   for (const build of Object.keys(profiles))
     test(`a whole search follows the rules: ${name}, ${build}`, async () => {
       const { problems, result, season, used } = await run(specId, { build });
-      const expected = build === 'templar' ? OLD_GEMS : [];
+      const expected = ODD_GEMS[build] || [];
       assert.deepEqual([...problems], expected);
       assert.equal(result.spec, specId);
       const { gear, all } = slotsOf(season.spec);
@@ -165,4 +173,38 @@ test('the races of each class', async () => {
 test('an unknown spec is refused', () => {
   for (const id of ['retribution', 'constructor', undefined, ''])
     assert.throws(() => seasonFor(allSpecs, id), /not in the tool/);
+});
+
+const WARRIOR = 'protection_warrior';
+
+test('Protection Warrior: the same loot and enchants as Protection Paladin, but its own tier', () => {
+  const [warrior, paladin] = [WARRIOR, PALADIN].map((id) => seasonFor(allSpecs, id));
+  assert.deepEqual(warrior.items, paladin.items);
+  assert.deepEqual(warrior.crafted, paladin.crafted);
+  assert.deepEqual(warrior.spec.weapon_enchants, paladin.spec.weapon_enchants);
+  assert.deepEqual(warrior.spec.enchants, paladin.spec.enchants);
+  const both = [...Object.values(warrior.tier), ...Object.values(paladin.tier)];
+  assert.equal(new Set(both).size, 10);
+});
+
+test('Protection Warrior: talents for the hero tree that SimC has no build for', async () => {
+  const season = seasonFor(allSpecs, WARRIOR);
+  const own = /^talents=(\S+)/m.exec(readProfile(season.profiles.colossus))[1];
+  assert.equal(readTalents(own, season.talents).build, 'colossus');
+  /* SimC's own build with the other hero tree. Real SimC accepts it, see simc.test.js. */
+  const other =
+    'CkEAAAAAAAAAAAAAAAAAAAAAA02AAAzMDzMzMzMzmxsMjxYmGGDLzMzMDGzMAAAAYZAYGDwAbwyiRjZAMbYmNYGzMY2AgZGAAmBGD';
+  assert.deepEqual(readTalents(other, season.talents), { talents: other, build: 'mountain_thane' });
+  const { result, inputs } = await run(WARRIOR, {
+    build: 'colossus',
+    changes: { build: 'mountain_thane', talents: other },
+  });
+  assert.equal(result.hero, 'mountain_thane');
+  for (const input of inputs) assert.deepEqual(input.match(/^talents=.*/gm), ['talents=' + other]);
+});
+
+test('Protection Warrior: every race', async () => {
+  for (const race of ['dracthyr', 'haranir', 'earthen', 'orc'])
+    assert.equal((await run(WARRIOR, { changes: { race } })).result.race, race);
+  await assert.rejects(run(WARRIOR, { changes: { race: 'murloc' } }), /Pick a race/);
 });
