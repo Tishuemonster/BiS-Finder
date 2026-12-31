@@ -322,6 +322,7 @@ const Engine = (() => {
         problem
       : problem;
 
+  /* Runs one search. Gives { result, saved }, or { error }. */
   async function runSearch(settings, id) {
     try {
       const result = await findBest({
@@ -336,31 +337,125 @@ const Engine = (() => {
       });
       result.id = id;
       result.date = new Date().toISOString();
+      if (batch) result.batch = { id: batch.id, nr: run.batch.nr, count: batch.count };
       lastResult = result;
-      const saved = Saved.addResult(result);
-      if (unfinished) Saved.deleteUnfinished();
-      stopSaving();
-      update({ phase: 'done', saved });
+      return { result, saved: Saved.addResult(result) };
     } catch (error) {
-      /* the saved answers stay, so the visitor can try to continue */
-      stopSaving();
-      update({ phase: 'error', error: inPlainWords(String(error?.message || error)) });
+      return { error: inPlainWords(String(error?.message || error)) };
     }
   }
 
+  /* ---------- several runs, one after the other ----------
+     batch     { id, count, done, failed }: how many were asked for, the results of the finished ones, and how many
+               failed. It is saved with the unfinished search, so all of them can be continued. null for a single run.
+     Two failures in a row end it, because the next ones would most likely fail too. */
+
+  const MAX_FAILURES = 2;
+  let batch = null;
+  let batchResults = []; /* also here, for a browser that does not save them */
+  let stopAll = false;
+
+  const runsOfBatch = (id) => {
+    const inMemory = batchResults.filter((result) => result.batch.id === id);
+    const saved = Saved.results().filter((result) => result.batch?.id === id);
+    const others = inMemory.filter((result) => !saved.some((other) => other.id === result.id));
+    return [...saved, ...others].sort((a, b) => a.batch.nr - b.batch.nr);
+  };
+
+  /* Sims the different sets of a batch against each other. "simVersus" runs the task and gives its answer. */
+  async function compareRuns(id, simVersus) {
+    const runs = runsOfBatch(id);
+    const different = differentRuns(runs);
+    if (different.length < 2) return null;
+    const sets = different.map(({ gear }) =>
+      Object.fromEntries(Object.entries(gear).map(([slot, item]) => [slot, item.k])),
+    );
+    const answer = await simVersus({ type: 'versus', sets }, different[0]);
+    if (!answer.results) return answer;
+    for (const result of runs) {
+      if (result.early) continue;
+      const place = different.findIndex((other) => isSameGear(other.gear, result.gear));
+      const numbers = { batch: { ...result.batch, ...answer.results[place] } };
+      Saved.changeResult(result.id, numbers);
+      const inMemory = batchResults.find((other) => other.id === result.id);
+      if (inMemory) Object.assign(inMemory, numbers);
+    }
+    return answer;
+  }
+
+  async function runBatchOf(settings, earlier) {
+    let next = earlier;
+    let failures = 0;
+    let lastError = '';
+    let saved = true;
+    while (batch.done.length + batch.failed < batch.count && !stopAll && failures < MAX_FAILURES) {
+      beginRun(settings, next);
+      next = null;
+      const answer = await runSearch(settings, run.id);
+      if (answer.error) {
+        failures += 1;
+        batch.failed += 1;
+        lastError = answer.error;
+        continue;
+      }
+      failures = 0;
+      saved &&= answer.saved;
+      batch.done.push(answer.result.id);
+      batchResults.push(answer.result);
+    }
+    if (!batch.done.length) {
+      Saved.deleteUnfinished();
+      stopSaving();
+      return update({ phase: 'error', error: lastError });
+    }
+    if (!stopAll) {
+      beginRun(settings, null, { isComparing: true });
+      try {
+        await compareRuns(batch.id, async (task) =>
+          findBest({
+            season: seasonFor(season, settings.spec),
+            profile: await getProfile(settings),
+            settings,
+            task,
+            sim,
+            say: (message) => onMessage[message.type]?.(message),
+            stopped: () => stopAsked,
+          }),
+        );
+      } catch {
+        /* stopped, or SimC failed: the runs are there, and the page offers to compare them again */
+      }
+    }
+    if (unfinished) Saved.deleteUnfinished();
+    stopSaving();
+    return update({ phase: 'done', saved });
+  }
+
+  async function runOnce(settings, earlier) {
+    beginRun(settings, earlier);
+    const { error, saved } = await runSearch(settings, run.id);
+    if (error) {
+      /* the saved answers stay, so the visitor can try to continue */
+      stopSaving();
+      return update({ phase: 'error', error });
+    }
+    if (unfinished) Saved.deleteUnfinished();
+    stopSaving();
+    return update({ phase: 'done', saved });
+  }
+
   /* "earlier" is the unfinished search to continue, or null for a new one */
-  async function begin(settings, earlier) {
+  async function begin(settings, earlier, count = 1) {
     if (isRunning() || isStarting) return { error: 'A search is already running.' };
     await cancelTask();
     const blocked = whyBlocked();
     if (blocked) return { error: blocked };
     if (!isKnown(settings)) return { error: 'Pick a tank first.' };
     isStarting = true;
-    let gotLock;
     try {
       await getProfile(settings);
       await loadSimc();
-      gotLock = await takeLock();
+      hasLock = await takeLock();
     } catch (error) {
       /* browsers report a lost connection as a TypeError */
       const offline = 'Could not load SimC. Check your internet connection, then press Start again.';
@@ -369,20 +464,47 @@ const Engine = (() => {
       isStarting = false;
     }
 
-    if (earlier && !gotLock) return { error: 'This search is already running in another tab.' };
+    if (earlier && !hasLock) return { error: 'This search is already running in another tab.' };
+    const isNewBatch = !earlier && count > 1;
+    batch = isNewBatch
+      ? { id: new Date().toISOString(), count, done: [], failed: 0 }
+      : earlier?.batch || null;
+    batchResults = [];
+    stopAll = false;
+    if (batch) runBatchOf(settings, earlier);
+    else runOnce(settings, earlier);
+    return {};
+  }
+
+  /* Gets everything ready for one search. "isComparing" is for the end of a batch, when no search is left. */
+  let hasLock = false;
+  function beginRun(settings, earlier, { isComparing = false } = {}) {
     const id = earlier?.id || new Date().toISOString();
-    unfinished = gotLock
-      ? { version: PAGE_VERSION, id, settings, elapsed: 0, savedAt: 0, answers: [] }
+    unfinished = hasLock
+      ? { version: PAGE_VERSION, id, settings, elapsed: 0, savedAt: 0, answers: [], ...(batch && { batch }) }
       : null;
+    oldAnswers = [];
+    replayedUntil = null;
     if (earlier) {
       unfinished.answers = earlier.answers;
       oldAnswers = [...earlier.answers];
     }
+    /* between two runs of a batch nothing is saved yet, but the finished ones must not be forgotten */
+    if (unfinished && batch?.done.length && !earlier)
+      Saved.saveUnfinished({ ...unfinished, savedAt: Date.now() });
     stopAsked = false;
     run = {
       phase: 'running',
       id,
       settings,
+      ...(batch && {
+        batch: {
+          id: batch.id,
+          count: batch.count,
+          nr: Math.min(batch.count, batch.done.length + batch.failed + 1),
+          isComparing,
+        },
+      }),
       startedAt: performance.now(),
       pausedTime: -1000 * (earlier?.elapsed || 0) /* the time from before counts too */,
       pausedAt: null,
@@ -400,11 +522,9 @@ const Engine = (() => {
       baselineDps: null,
       gear: null,
       history: [],
-      canContinue: gotLock,
+      canContinue: hasLock,
     };
     update();
-    runSearch(settings, id);
-    return {};
   }
 
   /* ---------- small tasks on the results page ----------
@@ -506,11 +626,19 @@ const Engine = (() => {
         return null;
       }
       const sims = search.answers.reduce((total, { json }) => total + json.sim.profilesets.results.length, 0);
-      return { settings: search.settings, elapsed: search.elapsed, savedAt: search.savedAt, sims };
+      const { batch: runs } = search;
+      const batchPlace = runs && { count: runs.count, nr: runs.done.length + runs.failed + 1 };
+      return {
+        batch: batchPlace,
+        settings: search.settings,
+        elapsed: search.elapsed,
+        savedAt: search.savedAt,
+        sims,
+      };
     },
 
     /* gives { error } when it could not start */
-    start: (settings) => begin(settings, null),
+    start: (settings, count) => begin(settings, null, count),
     async continueUnfinished() {
       const search = Saved.unfinished();
       if (search?.version !== PAGE_VERSION) return { error: 'The unfinished search is no longer there.' };
@@ -530,8 +658,10 @@ const Engine = (() => {
       wakeUp?.();
     },
 
-    stop() {
+    /* "all" also ends the other runs of a batch */
+    stop({ all = false } = {}) {
       if (!['running', 'paused'].includes(run.phase)) return;
+      if (all) stopAll = true;
       if (run.pausedAt) run.pausedTime += performance.now() - run.pausedAt;
       stopAsked = true;
       update({ phase: 'stopping', pausedAt: null });
@@ -541,6 +671,10 @@ const Engine = (() => {
 
     last: () => Saved.results()[0]?.id,
     pastRuns: () => Saved.results(),
+    batch: runsOfBatch,
+    /* for a batch that ended without it. Gives null, { error }, { cancelled } or the numbers. */
+    compareBatch: (id, cpu, onProgress) =>
+      compareRuns(id, (task, result) => doTask(task, result, cpu, onProgress)),
     changeRun: Saved.changeResult,
     deleteRun: Saved.deleteResult,
     saved: () => ({

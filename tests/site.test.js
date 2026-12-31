@@ -18,6 +18,7 @@ const OUR_CODE = [
   'race-list.js',
   'my-set.js',
   'gear-text.js',
+  'batch.js',
   'search.js',
   'worker.js',
 ];

@@ -70,6 +70,8 @@ const EMBELLISHMENT_SLOTS = {
 const EMBELLISHED = '8960';
 
 /* the margin of error SimC should reach, in percent, for rough, middle, precise and final sims */
+/* the sets of several runs are compared with each other even more precisely, see runTask() */
+const VERSUS = 0.04;
 const PRECISION = { quick: [0.7, 0.35, 0.15, 0.07], full: [0.3, 0.15, 0.08, 0.04] };
 const MAX_ROUNDS = 8;
 /* A starting point this far behind the best one after its first round is dropped (0.5%). */
@@ -1548,9 +1550,16 @@ async function findBest({
   /* task: { type: 'text', mine }      only gives the text for Raidbots
            { type: 'mine', mine, best }   sims a set with the best gems, flask, potion and rune for it
            { type: 'compare', gear, best } sims gear that the visitor pasted, exactly as it is
+           { type: 'versus', sets }       sims the best sets of several runs against each other
      "mine" and "best" are short names (see keyFor), "gear" comes from readGearText(). */
   async function runTask() {
     if (task.type === 'text') return { paste: pasteText(setFromKeys(task.mine)) };
+    if (task.type === 'versus') {
+      const sets = task.sets.map(setFromKeys);
+      startPart('versus', 0, 1);
+      startStep(null);
+      return { results: (await simAll(sets, VERSUS)).map(([dps, err]) => ({ dps, err })) };
+    }
     const bestSet = setFromKeys(task.best);
     let mine;
     if (task.type === 'mine') mine = await tuneExtras(setFromKeys(task.mine));

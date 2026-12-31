@@ -81,7 +81,7 @@ const Saved = (() => {
     );
 
   /* ---------- the unfinished search ----------
-     { version, id, settings, elapsed, savedAt, answers }
+     { version, id, settings, elapsed, savedAt, answers, batch }
      "answers" has SimC's answer to every finished batch, in order. The search always asks the same questions
      when it gets the same answers, so giving it these again brings it back to where it was. */
 
@@ -131,6 +131,11 @@ const Saved = (() => {
     );
   }
 
+  /* { id, count, done, failed }, see engine.js */
+  const isCount = (value) => Number.isInteger(value) && value >= 0 && value <= MAX_RUNS;
+  const isGoodBatch = ({ id, count, done, failed }) =>
+    isText(id) && isCount(count) && isCount(failed) && done.length + failed <= count && done.every(isText);
+
   function unfinished() {
     const search = read(UNFINISHED);
     if (!search) return null;
@@ -141,7 +146,9 @@ const Saved = (() => {
         isNumber(search.savedAt) &&
         isNumber(search.elapsed) &&
         isGoodSettings(search.settings) &&
-        search.answers.length > 0 &&
+        (search.batch === undefined || isGoodBatch(search.batch)) &&
+        /* between two runs of a batch there are no answers yet */
+        (search.answers.length > 0 || search.batch?.done.length > 0) &&
         search.answers.every(isGoodAnswer);
       if (good) return search;
     } catch {

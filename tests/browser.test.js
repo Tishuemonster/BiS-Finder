@@ -8,7 +8,7 @@ const path = require('node:path');
 const { chromium } = require('playwright-core');
 const { serve } = require('./server.js');
 const { seasonFor } = require('../site/search.js');
-const { standIn } = require('./stand-in.js');
+const { standIn, readItem, readSets } = require('./stand-in.js');
 
 const SITE = path.join(__dirname, '..', 'site');
 const allSpecs = JSON.parse(fs.readFileSync(path.join(SITE, 'season.json'), 'utf8'));
@@ -49,7 +49,10 @@ function fakeWorker() {
       if (window.holdAfter && window.batches > window.holdAfter) return;
       if (window.failAfter && window.batches > window.failAfter)
         return this.onmessage({ data: { error: window.problem || 'made-up problem' } });
-      const answer = await window.askStandIn(input);
+      /* several runs: one of them can fail, or like another weapon best */
+      const nr = Number(/Run (\d+) of/.exec(document.getElementById('r-h').textContent)?.[1]);
+      if (window.failRuns?.includes(nr)) return this.onmessage({ data: { error: 'made-up problem' } });
+      const answer = await window.askStandIn(input, window.liked?.[nr] || '');
       if (this.ended || window.holdBatches) return;
       this.onmessage({ data: { progress: 1 } });
       this.onmessage({ data: { done: answer } });
@@ -82,8 +85,16 @@ async function openPage({ realWorker = false, race = 'orc', tank = 'blood' } = {
       outside.push(request.url());
   });
   if (!realWorker) {
-    await page.exposeFunction('askStandIn', (input) => {
+    await page.exposeFunction('askStandIn', async (input, liked) => {
       asked.push(input);
+      if (liked) {
+        const answer = await standIn(seasonOf(input)).sim(input, 0, () => {});
+        const { reference, others } = readSets(input);
+        const bonus = (set) => (readItem(set.main_hand).id === liked ? 5000 : 0);
+        answer.json.sim.players[0].collected_data.dps.mean += bonus(reference);
+        others.forEach(([, set], index) => (answer.json.sim.profilesets.results[index].mean += bonus(set)));
+        return answer;
+      }
       return standIn(seasonOf(input)).sim(input, 0, () => {});
     });
     await page.addInitScript(fakeWorker);
@@ -968,5 +979,233 @@ test('talents from an older patch are explained in plain words', async () => {
     await page.innerText('#errt'),
     /^SimC does not accept these talents[^]*older patch[^]*Selected node/,
   );
+  await finish(tab);
+});
+
+/* Maze-roa, Lu'selama and Xathuux's Cleave */
+const LIKED = { 1: '268213', 2: '280799', 3: '251134' };
+const waitForSummary = (page) => page.waitForSelector('#batch:not([hidden])', { timeout: 120000 });
+const placesOf = (page) => page.locator('#b-runs .b-place').allInnerTexts();
+
+test('three runs in a row: warning, progress, comparison, summary, past runs', async () => {
+  const tab = await openPage();
+  const { page } = tab;
+  assert.equal(await page.isVisible('#many-w'), false);
+  await page.fill('#many', '11');
+  assert.equal(await page.innerText('#sum'), 'Enter 1 to 10 runs');
+  await page.fill('#many', '3');
+  assert.match(await page.innerText('#many-w'), /3 runs take about 6 hours[^]*Keep your PC on and awake/);
+  assert.match(await page.innerText('#sum'), /3 runs$/);
+  await page.evaluate((liked) => (window.liked = liked), LIKED);
+  const first = asked.length;
+  await page.click('#start');
+  await page.waitForSelector('#r-h:has-text("Run 2 of 3: searching")', { timeout: 60000 });
+  await waitForSummary(page);
+  assert.equal(await page.innerText('#b-h'), '3 of 3 runs finished');
+  const places = await placesOf(page);
+  assert.equal(places.filter((place) => place === 'Best').length, 1);
+  assert.ok(
+    places.every((place) => /^Best$|^Tie$|lower \(/.test(place)),
+    places.join(),
+  );
+  assert.equal(await page.isVisible('#b-cmp'), false);
+  assert.match(await page.innerText('#b-best'), /simmed against each other at the end/);
+  assert.match(await page.innerText('#b-table'), /Weapon[^]*Maze-roa[^]*Lu'selama[^]*Xathuux/);
+  assert.match(asked.at(-1), /target_error=0.04/);
+  assert.ok(asked.length - first > 100);
+  assert.equal(await page.evaluate(() => localStorage.getItem('bis-finder-unfinished')), null);
+
+  /* one run, back to all of them, and from the past runs */
+  await page.locator('#b-runs button').nth(1).click();
+  assert.match(await page.innerText('#d-res [data-slot=main_hand]'), /Lu'selama/);
+  await page.click('#s-batch');
+  assert.equal(await page.innerText('#b-h'), '3 of 3 runs finished');
+  await page.reload();
+  await page.click('#topast');
+  assert.equal(await page.locator('#runs li').count(), 3);
+  assert.match(await page.innerText('#runs li:nth-child(1)'), /Run 3 of 3/);
+  await page.locator('#runs [data-action=batch]').first().click();
+  assert.deepEqual(await placesOf(page), places, 'the comparison was not saved');
+  await page.click('#tab-past');
+  await page.click('#tab-res');
+  assert.equal(await page.isVisible('#batch'), true);
+  await finish(tab);
+});
+
+test('one run is the same as before: no summary, and nothing about runs', async () => {
+  const tab = await openPage();
+  await tab.page.click('#start');
+  await tab.page.waitForSelector('#res:not([hidden])', { timeout: 60000 });
+  assert.equal(await tab.page.isVisible('#s-batch'), false);
+  const saved = await tab.page.evaluate(() => JSON.parse(localStorage.getItem('tank-bis-runs'))[0].batch);
+  assert.equal(saved, undefined);
+  await finish(tab);
+});
+
+test('runs that all find the same set say so, without a comparison', async () => {
+  const tab = await openPage();
+  await tab.page.fill('#many', '2');
+  await tab.page.click('#start');
+  await waitForSummary(tab.page);
+  assert.match(await tab.page.innerText('#b-best'), /Every run found the same set/);
+  assert.deepEqual((await placesOf(tab.page)).sort(), ['Best', 'Same set']);
+  assert.equal(await tab.page.isVisible('#b-diff'), false);
+  await finish(tab);
+});
+
+test('a run that fails does not stop the others, but two in a row do', async () => {
+  const tab = await openPage();
+  const { page } = tab;
+  await page.fill('#many', '3');
+  await page.evaluate(() => (window.failRuns = [2]));
+  await page.click('#start');
+  await waitForSummary(page);
+  assert.equal(await page.innerText('#b-h'), '2 of 3 runs finished');
+  await page.click('#b-again');
+  await page.evaluate(() => (window.failRuns = [1, 2]));
+  await page.click('#start');
+  await page.waitForSelector('#err:not([hidden])', { timeout: 60000 });
+  assert.match(await page.innerText('#errt'), /made-up problem/);
+  assert.equal(await page.isVisible('#cont'), false);
+  await finish(tab);
+});
+
+test('stop only this run, or all of them', async () => {
+  const tab = await openPage();
+  const { page } = tab;
+  await page.fill('#many', '4');
+  await page.evaluate((liked) => {
+    window.liked = liked;
+    window.holdBatches = true;
+  }, LIKED);
+  const nextRun = (nr) => page.waitForSelector(`#r-h:has-text("Run ${nr} of 4")`, { timeout: 60000 });
+  const letGo = async () => {
+    await page.evaluate(() => (window.holdBatches = false));
+  };
+  await page.click('#start');
+  await nextRun(1);
+  await page.click('#stop');
+  assert.equal(await page.isVisible('#stopall'), true);
+  await letGo();
+  await page.click('#stopy');
+  await nextRun(3);
+  assert.equal(await page.isVisible('#stopq'), false);
+  await page.evaluate(() => (window.holdBatches = true));
+  await page.click('#stop');
+  await letGo();
+  await page.click('#stopall');
+  await waitForSummary(page);
+  const places = await placesOf(page);
+  assert.equal(places.length, 3, 'the last run started after "Stop all runs"');
+  assert.equal(places[0], 'Stopped early');
+  assert.equal(
+    await page.innerText('#b-h'),
+    `${places.filter((place) => place !== 'Stopped early').length} of 4 runs finished`,
+  );
+  await finish(tab);
+});
+
+test('sets that were not compared can be compared later', async () => {
+  const tab = await openPage();
+  const { page } = tab;
+  await page.fill('#many', '2');
+  await page.evaluate((liked) => (window.liked = liked), LIKED);
+  await page.click('#start');
+  await waitForSummary(page);
+  await page.evaluate(() => {
+    const runs = JSON.parse(localStorage.getItem('tank-bis-runs'));
+    for (const { batch } of runs) {
+      delete batch.dps;
+      delete batch.err;
+    }
+    localStorage.setItem('tank-bis-runs', JSON.stringify(runs));
+  });
+  await page.reload();
+  await page.click('#topast');
+  await page.locator('#runs [data-action=batch]').first().click();
+  assert.match(await page.innerText('#b-note'), /not simmed against each other/);
+  await page.click('#b-go');
+  await page.waitForSelector('#b-cmp', { state: 'hidden', timeout: 60000 });
+  assert.match(await page.innerText('#b-best'), /simmed against each other/);
+  await finish(tab);
+});
+
+test('several runs go on after the page was closed: in a run, between two, and before the comparison', async () => {
+  const tab = await openPage();
+  const { page } = tab;
+  const setLiked = () => page.evaluate((liked) => (window.liked = liked), LIKED);
+  await setLiked();
+  await page.fill('#many', '3');
+  await page.click('#start');
+  await page.waitForSelector('#r-h:has-text("Run 2 of 3")', { timeout: 60000 });
+  await page.waitForFunction(
+    () => JSON.parse(localStorage.getItem('bis-finder-unfinished'))?.answers.length > 20,
+  );
+  await page.reload();
+  await page.waitForSelector('#cont:not([hidden])');
+  assert.match(await page.innerText('#cont-t'), /^Run 2 of 3\. Blood Death Knight, Orc/);
+  await setLiked();
+  /* the same as closing it right when the third run starts */
+  await page.click('#cont-y');
+  await page.waitForSelector('#r-h:has-text("Run 3 of 3")', { timeout: 60000 });
+  await page.evaluate(() => {
+    const search = JSON.parse(localStorage.getItem('bis-finder-unfinished'));
+    search.answers = [];
+    window.addEventListener('pagehide', () =>
+      localStorage.setItem('bis-finder-unfinished', JSON.stringify(search)),
+    );
+  });
+  await page.reload();
+  await page.waitForSelector('#cont:not([hidden])');
+  assert.match(await page.innerText('#cont-t'), /^Run 3 of 3\./);
+  await setLiked();
+  await page.click('#cont-y');
+  await waitForSummary(page);
+  assert.equal(await page.innerText('#b-h'), '3 of 3 runs finished');
+  assert.equal((await placesOf(page)).length, 3);
+  const { id } = await page.evaluate(() => JSON.parse(localStorage.getItem('tank-bis-runs'))[0].batch);
+  const settings = {
+    spec: 'blood',
+    build: 'sanlayn',
+    race: 'orc',
+    prec: 'quick',
+    cpu: 'quiet',
+    targets: 1,
+    length: 300,
+    off: ['Delves'],
+  };
+  const save = (batch) =>
+    page.evaluate(
+      ([search]) => localStorage.setItem('bis-finder-unfinished', JSON.stringify(search)),
+      [
+        {
+          version: fs.readFileSync(path.join(SITE, 'version.txt'), 'utf8').trim(),
+          id: 'x',
+          settings,
+          elapsed: 0,
+          savedAt: 1,
+          answers: [],
+          batch,
+        },
+      ],
+    );
+  await save({ id, count: 3, done: ['a', 'b', 'c'], failed: 0 });
+  await page.reload();
+  await page.waitForSelector('#cont:not([hidden])');
+  assert.match(await page.innerText('#cont-t'), /only comparing them is left/);
+  await page.click('#cont-y');
+  await waitForSummary(page);
+  /* numbers that make no sense are thrown away */
+  for (const batch of [
+    { id, count: 9999, done: ['a'], failed: 0 },
+    { id, count: 3, done: ['a', 'b', 'c', 'd'], failed: 0 },
+    { id, count: 3, done: 'abc', failed: 0 },
+    { id: 5, count: 3, done: ['a'], failed: 0 },
+  ]) {
+    await save(batch);
+    await page.reload();
+    await page.waitForSelector('#tanks .ready');
+    await page.waitForFunction(() => localStorage.getItem('bis-finder-unfinished') === null);
+  }
   await finish(tab);
 });

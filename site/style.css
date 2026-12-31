@@ -1639,3 +1639,107 @@ footer {
   min-height: 44px;
   padding-top: 10px;
 }
+/* ---------- several runs ---------- */
+.many {
+  display: grid;
+  grid-template-columns: 170px minmax(0, 1fr);
+  gap: 16px 24px;
+  align-items: start;
+  margin-top: 16px;
+}
+.many h2 {
+  margin-bottom: 8px;
+}
+.many .big {
+  margin: 10px 0 0;
+  font-size: 16px;
+  border-left: 4px solid #ffc46b;
+}
+.b-best {
+  background: var(--pan);
+  border-left: 4px solid var(--up);
+  border-radius: 4px;
+  padding: 14px 18px;
+  margin-bottom: 16px;
+}
+.b-cmp {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  margin-bottom: 16px;
+}
+.b-runs {
+  list-style: none;
+  margin: 0 0 28px;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+.b-runs li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 170px 150px;
+  gap: 16px;
+  align-items: center;
+  background: var(--pan);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 6px 16px 6px 4px;
+  text-align: right;
+}
+.b-runs .best {
+  border-color: var(--up);
+}
+.b-runs button {
+  border: 0;
+  background: none;
+  text-align: left;
+  min-height: 48px;
+  padding: 4px 12px;
+}
+.b-runs button b {
+  display: block;
+  color: var(--epict);
+}
+.b-runs button:hover b {
+  text-decoration: underline;
+}
+.b-runs small {
+  color: var(--mute);
+}
+.b-runs .best .b-place {
+  color: var(--up);
+  font-weight: 600;
+}
+.b-table {
+  overflow-x: auto;
+  margin: 12px 0 20px;
+}
+.b-table table {
+  border-collapse: collapse;
+  width: 100%;
+}
+.b-table th,
+.b-table td {
+  text-align: left;
+  vertical-align: top;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--line);
+  min-width: 130px;
+}
+.b-table .as-best {
+  background: #86dd9214;
+}
+@media (max-width: 700px) {
+  .many,
+  .b-runs li {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+  .b-runs li {
+    text-align: left;
+    padding: 8px 14px;
+  }
+  .b-runs button {
+    padding: 0;
+  }
+}

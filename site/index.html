@@ -21,16 +21,17 @@
 </div><aside class="soon"><h3>Custom fights <span>Coming soon</span></h3><p class="s">Save a fight with its own settings and talents, then pick it in one click.</p></aside></div><div role="status"><p class="race-n" id="race-n" hidden></p></div></div></div></section>
 
 <section data-needs-tank hidden><div class="w"><div class="hd"><h2>Loot sources</h2><p class="m"><b class="n" id="pool"></b> items in the search, plus tier.</p></div><div id="srcs"></div></div></section>
-<section data-needs-tank hidden><div class="w opt"><div><h2>Precision</h2><div class="two" id="prec"></div></div><div><h2>How hard your PC works</h2><div class="two" id="cpu"></div></div></div></section>
+<section data-needs-tank hidden><div class="w opt"><div><h2>Precision</h2><div class="two" id="prec"></div></div><div><h2>How hard your PC works</h2><div class="two" id="cpu"></div></div></div>
+<div class="w many"><div><h2 id="many-h">Number of runs</h2><input id="many" type="number" min="1" max="10" value="1" aria-labelledby="many-h" aria-describedby="many-t"></div><div><p class="m" id="many-t">One run is fine for most people. More runs of the same search find the best set more often, and the page compares them at the end. Made for overnight.</p><div role="status"><p class="keepb big" id="many-w" hidden></p></div></div></div></section>
 <div class="bar" data-needs-tank hidden><div class="w"><p id="sum" role="status"></p><button class="btn go" id="start">Start</button></div></div>
 </main>
 
 <main id="run" hidden><div class="w"><div class="top"><div><h1 id="r-h">Searching</h1><p class="m" id="r-s"></p><p class="sub">You can minimize this window and walk away. Keep your PC on and awake. <span id="r-close"></span></p></div><button class="btn" id="pause">Pause</button><button class="btn" id="stop">Stop</button></div>
-<div class="stopq" id="stopq" hidden><p><b>Stop now?</b> You keep the best set found so far, but better gear may still be out there.</p><button class="btn go" id="stopy">Stop and show results</button><button class="btn" id="stopn">Keep searching</button></div>
+<div class="stopq" id="stopq" hidden><p><b>Stop now?</b> <span id="stop-t"></span></p><button class="btn go" id="stopy">Stop and show results</button><button class="btn" id="stopall" hidden>Stop all runs</button><button class="btn" id="stopn">Keep searching</button></div>
 <div class="starts" id="starts" aria-label="Starting points"></div>
 <div class="stage"><div class="doll" id="d-run"></div><div class="side"><div><h3 id="r-r"></h3><ol class="steps" id="steps"></ol></div><div><h3>Best set so far</h3><svg id="ch" role="img" aria-label="Best DPS over time"></svg><p class="s m">A starting point ends when a full round finds nothing better, so the total time is not known in advance.</p></div></div></div></div></main>
 
-<main id="res" hidden><div class="w"><div class="top"><div><h1 id="s-h"></h1><p class="m" id="s-s"></p><p id="s-a" class="sub"></p></div><button class="btn go" id="copy">Copy for Raidbots</button><button class="btn" id="again">New search</button></div>
+<main id="res" hidden><div class="w"><div class="top"><div><h1 id="s-h"></h1><p class="m" id="s-s"></p><button class="lnk" id="s-batch" hidden></button><p id="s-a" class="sub"></p></div><button class="btn go" id="copy">Copy for Raidbots</button><button class="btn" id="again">New search</button></div>
 <div class="swr"><div class="sw" id="mode" role="group" aria-label="Which result"><button data-mode="best" aria-pressed="true">True BiS</button><button data-mode="mine" id="mode-mine" aria-pressed="false">Good enough</button></div><p class="m" id="mode-t"></p></div>
 <p class="keepb" id="unsaved" role="alert" hidden><b>This result could not be saved in this browser.</b> It is gone when you close or refresh the page. Use "Copy for Raidbots" to keep the gear.</p>
 <div class="swr" id="two" hidden><div class="sw" id="pick-set" role="group" aria-label="Which of the two tied sets"><button data-set="1">Set 1</button><button data-set="2">Set 2</button></div><p><b>Two sets tie.</b> <span id="two-t"></span></p></div>
@@ -42,6 +43,13 @@
 <details class="base"><summary>See the changes from the baseline</summary><p class="s m" id="base-t"></p><ul class="chg" id="chg"></ul><p class="s m" id="chn"></p></details></div></div><details id="wrn" hidden></details>
 <p class="m only"><b>This only sims damage. It does not measure survival.</b> The baseline has the race, talents and fight of this run. It is not your character.</p></div></main>
 
+<main id="batch" hidden><div class="w"><div class="top"><div><h1 id="b-h"></h1><p class="m" id="b-s"></p></div><button class="btn go" id="b-copy">Copy all results</button><button class="btn" id="b-again">New search</button></div>
+<div class="b-best" id="b-best"></div><p class="keepb" id="b-note" hidden></p>
+<div class="b-cmp" id="b-cmp" hidden><button class="btn go" id="b-go">Compare the sets</button><p class="m" id="b-go-t" role="status"></p></div>
+<ol class="b-runs" id="b-runs"></ol>
+<section id="b-diff"><h2>Where the runs differ</h2><p class="s m" id="b-diff-t"></p><div class="b-table" tabindex="0" role="region" aria-label="Where the runs differ"><table id="b-table"></table></div></section>
+<p class="m only"><b>This only sims damage. It does not measure survival.</b></p></div></main>
+
 <main id="past" hidden><div class="w"><div class="top"><div><h1>Past runs</h1><p class="m">Your newest 20 runs are kept in this browser. After that, the oldest one is deleted automatically, but never one that you marked with "Keep".</p></div><button class="btn" id="past-new">New search</button></div>
 <p class="m" id="past-none" hidden>There are no past runs in this browser yet.</p><p class="keepb" id="past-err" role="alert" hidden>This browser did not allow the change.</p><ul class="runs" id="runs"></ul></div></main>
 
@@ -50,7 +58,7 @@
 <div class="notes">
 <section><h2>Privacy</h2>
 <p>This site has no accounts, ads, cookies or tracking. Searches run on your own PC, and your settings and results are not sent anywhere.</p>
-<p>Your newest 20 results, the ones you mark with "Keep", and a search that did not finish are kept in this browser until you delete them. Cloudflare hosts this site and sees your IP address, as any web host does.</p>
+<p>Your newest 20 results, the ones you mark with "Keep", and a search that did not finish (with its number of runs) are kept in this browser until you delete them. Cloudflare hosts this site and sees your IP address, as any web host does.</p>
 <p id="del-ask" hidden><b id="del-q"></b> <button class="btn" id="del-yes">Delete</button> <button class="btn" id="del-no">Keep them</button></p>
 <p><button class="btn" id="del">Delete saved results</button> <span id="del-said" role="status"></span></p></section>
 <section><h2>About</h2>
@@ -58,5 +66,5 @@
 <p>World of Warcraft and Blizzard Entertainment are trademarks or registered trademarks of Blizzard Entertainment, Inc., in the U.S. and/or other countries.</p>
 <p>The sims are run by <a href="https://github.com/simulationcraft/simc" target="_blank" rel="noopener">SimulationCraft</a>. This site is free software under the GNU General Public License, version 3. It comes with no warranty. <a href="licenses.txt" target="_blank" rel="noopener">Read the licenses</a></p></section>
 </div></div></footer>
-<script src="search.js"></script><script src="talents.js"></script><script src="race-list.js"></script><script src="storage.js"></script><script src="my-set.js"></script><script src="gear-text.js"></script><script src="engine.js"></script>
+<script src="search.js"></script><script src="talents.js"></script><script src="race-list.js"></script><script src="batch.js"></script><script src="storage.js"></script><script src="my-set.js"></script><script src="gear-text.js"></script><script src="engine.js"></script>
 <script src="page.js"></script></body></html>

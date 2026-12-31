@@ -23,7 +23,7 @@ You need Python 3.8 or newer. Click **Code > Download ZIP**, unzip it, and doubl
 |---|---|
 | `site/` | the page itself |
 | `site/index.html`, `style.css`, `page.js` | what you see |
-| `site/search.js`, `engine.js`, `worker.js`, `storage.js`, `talents.js`, `race-list.js`, `my-set.js`, `gear-text.js` | the search, what is kept in the browser, reading a talent string, the list of races, your own swaps and pasted gear, and what runs SimulationCraft |
+| `site/search.js`, `engine.js`, `worker.js`, `storage.js`, `talents.js`, `race-list.js`, `my-set.js`, `gear-text.js`, `batch.js` | the search, what is kept in the browser, reading a talent string, the list of races, your own swaps and pasted gear, several runs in a row, and what runs SimulationCraft |
 | `site/_headers` | the security settings the website sends |
 | `site/season.json` | loot, item levels, runes, races and other data for the season |
 | `site/simc.js`, `site/simc.bin` | SimulationCraft, compiled for browsers |

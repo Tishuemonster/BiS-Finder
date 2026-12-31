@@ -116,7 +116,7 @@
   /* The tank that the page is about: the one of the search or result on the page, or else the chosen one. */
   function shownTank() {
     if (view === 'run') return run.settings.spec;
-    if (view === 'res') return TANKS.find(({ id }) => id === result.spec)?.id || 'blood';
+    if (view === 'res' || view === 'batch') return TANKS.find(({ id }) => id === result.spec)?.id || 'blood';
     return choices.spec;
   }
 
@@ -178,7 +178,8 @@
   const chosenSpec = () => setup.specs[choices.spec] || NO_SPEC;
   const choices = { spec: null, race: null, build: null, prec: 'quick', cpu: 'balanced', off: new Set() };
   const fight = { enemies: 1, seconds: 300 };
-  const isValid = { enemies: true, seconds: true };
+  const isValid = { enemies: true, seconds: true, runs: true };
+  let runCount = 1;
   let own = { error: 'Paste your talent string' }; /* what readTalents() says about the pasted talents */
   const usesOwn = () => choices.build === 'mine';
 
@@ -223,6 +224,7 @@
     if (usesOwn() && own.error) return own.error;
     if (!isValid.enemies) return 'Enter 1 to 20 enemies';
     if (!isValid.seconds) return 'Enter a fight length from 0:30 to 30:00';
+    if (!isValid.runs) return `Enter 1 to ${MAX_RUNS} runs`;
     if (!allSources().some(([source]) => !choices.off.has(source))) return 'Pick at least one loot source';
     if (!choices.race) return 'Pick your race to start';
     return '';
@@ -237,10 +239,36 @@
     start.style.cursor = problem ? 'not-allowed' : '';
     byId('f-t').setAttribute('aria-invalid', !isValid.enemies);
     byId('f-l').setAttribute('aria-invalid', !isValid.seconds);
+    byId('many').setAttribute('aria-invalid', !isValid.runs);
+    drawManyRuns();
     if (problem) showInBar(problem);
     else
       byId('sum').innerHTML =
-        `<b>${safe(raceName(choices.race))}</b>, <b>${safe(buildName(chosenSpec(), usesOwn() ? own.build : choices.build, usesOwn()))}</b>, <b>${fightName(fight.enemies)}</b>, <b>${minutesSeconds(fight.seconds)}</b>. ${choices.prec === 'quick' ? 'Quick' : 'Full'} search`;
+        `<b>${safe(raceName(choices.race))}</b>, <b>${safe(buildName(chosenSpec(), usesOwn() ? own.build : choices.build, usesOwn()))}</b>, <b>${fightName(fight.enemies)}</b>, <b>${minutesSeconds(fight.seconds)}</b>. ${choices.prec === 'quick' ? 'Quick' : 'Full'} search${runCount > 1 ? `, <b>${runCount} runs</b>` : ''}`;
+  }
+
+  /* A Full search takes about this many times as long as a Quick one. Quick minutes that are not known for a tank
+     are guessed from the others. */
+  const FULL_TAKES = 3.5;
+  const GUESSED_MINUTES = 110;
+  const MAX_SAVED = 20;
+  function drawManyRuns() {
+    const box = byId('many-w');
+    box.hidden = !isValid.runs || runCount < 2;
+    if (box.hidden) return;
+    const { quickMinutes } = chosenSpec();
+    const each = Number(quickMinutes || GUESSED_MINUTES) * (choices.prec === 'quick' ? 1 : FULL_TAKES);
+    const hours = Math.round((each * runCount) / 60);
+    const isGuess = !quickMinutes || choices.prec !== 'quick';
+    const { results: saved, kept } = Engine.saved();
+    const lost = Math.min(saved - kept, saved - kept + runCount - MAX_SAVED);
+    box.innerHTML =
+      `<b>${runCount} runs take about ${hours} hours on a fast desktop PC, and longer on others.</b> ` +
+      (isGuess ? 'This is a guess, because it was not measured for this choice. ' : '') +
+      'Keep your PC on and awake, and this page open. A Windows update can restart your PC in the middle.' +
+      (lost > 0
+        ? ` <b>Past runs keeps the newest ${MAX_SAVED}, so ${plural(lost, 'your oldest one', `your ${lost} oldest ones`)} will be deleted.</b> Mark the ones you want with "Keep" first.`
+        : '');
   }
   const showInBar = (problem) => {
     byId('sum').innerHTML = `<b class="your">${safe(problem)}</b>`;
@@ -278,16 +306,19 @@
   }
   const startSearch = () =>
     startWith(() =>
-      Engine.start({
-        ...(usesOwn() ? { build: own.build, talents: own.talents } : { build: choices.build }),
-        spec: choices.spec,
-        race: choices.race,
-        prec: choices.prec,
-        cpu: choices.cpu,
-        targets: fight.enemies,
-        length: fight.seconds,
-        off: [...choices.off],
-      }),
+      Engine.start(
+        {
+          ...(usesOwn() ? { build: own.build, talents: own.talents } : { build: choices.build }),
+          spec: choices.spec,
+          race: choices.race,
+          prec: choices.prec,
+          cpu: choices.cpu,
+          targets: fight.enemies,
+          length: fight.seconds,
+          off: [...choices.off],
+        },
+        runCount,
+      ),
     );
 
   /* offers to continue a search that was running when the tab was closed */
@@ -301,9 +332,15 @@
       return;
     }
     const { spec, race, build, talents, targets, length, prec } = search.settings;
+    const { batch } = search;
+    const place = !batch
+      ? ''
+      : batch.nr > batch.count
+        ? `All ${batch.count} runs are done, only comparing them is left. `
+        : `Run ${batch.nr} of ${batch.count}. `;
     const kind = prec === 'quick' ? 'Quick' : 'Full';
     byId('cont-t').textContent =
-      `${specOf({ spec }).name}, ${raceName(race)}, ${buildName(specOf({ spec }), build, talents)}, ${fightName(targets)}, ${minutesSeconds(length)}. ${kind} search. ` +
+      `${place}${specOf({ spec }).name}, ${raceName(race)}, ${buildName(specOf({ spec }), build, talents)}, ${fightName(targets)}, ${minutesSeconds(length)}. ${kind} search. ` +
       `About ${whole(search.sims)} gear sets tried in ${duration(search.elapsed)}, last saved ${dateAndTime(search.savedAt)}. ` +
       `If you start a new search, this one is deleted.`;
     byId('cont').hidden = false;
@@ -401,6 +438,12 @@
     };
     byId('f-l').onchange = (event) => {
       if (isValid.seconds) event.target.value = minutesSeconds(fight.seconds);
+    };
+    byId('many').oninput = (event) => {
+      const count = Number(event.target.value);
+      isValid.runs = Number.isInteger(count) && count >= 1 && count <= MAX_RUNS;
+      runCount = isValid.runs ? count : 1;
+      drawSummary();
     };
     byId('srcs').onchange = (event) => {
       const { source } = event.target.dataset;
@@ -525,10 +568,18 @@
 
   function drawClock() {
     if (!isBusy() || view !== 'run') return;
-    byId('r-s').textContent = `${duration(elapsedNow())} elapsed. ${whole(run.sims)} gear sets tried.`;
+    byId('r-s').textContent = run.batch?.isComparing
+      ? 'Every run is finished. Their sets are simmed against each other now, to find the best one.'
+      : `${duration(elapsedNow())} elapsed${run.batch ? ' in this run' : ''}. ${whole(run.sims)} gear sets tried.`;
   }
 
   function runTitle() {
+    const { batch } = run;
+    const title = runState();
+    if (batch?.isComparing) return run.phase === 'paused' ? 'Paused' : 'Comparing the runs';
+    return batch ? `Run ${batch.nr} of ${batch.count}: ${title.toLowerCase()}` : title;
+  }
+  function runState() {
     if (run.phase === 'paused') return 'Paused';
     if (run.phase === 'stopping') return 'Stopping';
     if (run.phase === 'final') return 'Final check';
@@ -544,7 +595,8 @@
   function drawRunBoard() {
     const board = byId('d-run');
     if (!run.gear) {
-      board.innerHTML = '<p class="m loading">Loading the baseline gear.</p>';
+      const isComparing = run.batch?.isComparing;
+      board.innerHTML = `<p class="m loading">${isComparing ? `Comparing, ${Math.round(run.overall * 100)}% done.` : 'Loading the baseline gear.'}</p>`;
       drawnBoard = '';
       return;
     }
@@ -606,7 +658,11 @@
     }).join('');
   }
 
+  let drawnRun = ''; /* its id */
   function drawRun() {
+    /* the question "Stop now?" is about one run, so it goes away when the next one starts */
+    if (drawnRun !== run.id) byId('stopq').hidden = true;
+    drawnRun = run.id;
     const paused = run.phase === 'paused';
     byId('r-h').textContent = runTitle();
     drawRunBoard();
@@ -656,6 +712,14 @@
   function prepareRun() {
     byId('pause').onclick = () => (run.phase === 'paused' ? Engine.resume() : Engine.pause());
     byId('stop').onclick = () => {
+      const isMany = Boolean(run.batch) && !run.batch.isComparing;
+      byId('stopall').hidden = !isMany;
+      byId('stopy').textContent = isMany ? 'Stop only this run' : 'Stop and show results';
+      byId('stop-t').textContent = run.batch?.isComparing
+        ? 'Your runs are saved. You can compare them later.'
+        : isMany
+          ? 'You keep the best set of this run so far, and every run that is finished. "Stop only this run" goes on with the next one.'
+          : 'You keep the best set found so far, but better gear may still be out there.';
       byId('stopq').hidden = false;
       byId('stopy').focus();
     };
@@ -665,6 +729,10 @@
     byId('stopy').onclick = () => {
       byId('stopq').hidden = true;
       Engine.stop();
+    };
+    byId('stopall').onclick = () => {
+      byId('stopq').hidden = true;
+      Engine.stop({ all: true });
     };
     /* the browser asks before a running search is closed by accident */
     addEventListener('beforeunload', (event) => {
@@ -965,6 +1033,11 @@
     byId('s-s').textContent =
       `${dateAndTime(result.date)}. ${settingsInWords(result)}. ` +
       `${kind} search, ${whole(result.sims)} sets in ${time}. SimC ${result.simc}.`;
+    const { batch } = result;
+    byId('s-batch').hidden = !batch;
+    if (batch)
+      byId('s-batch').textContent =
+        `Run ${Number(batch.nr)} of ${Number(batch.count)}. Compare it with the others`;
     byId('s-a').textContent = early
       ? 'The search did not finish, so better gear may still be out there.'
       : startsInWords(result.starts);
@@ -1247,6 +1320,130 @@
     byId('last').onclick = () => setup.last && openResult(setup.last);
   }
 
+  /* ---------- the summary of several runs ---------- */
+
+  let shownBatch = null; /* its id */
+  let resultPage = 'res'; /* or 'batch': what the Results tab goes back to */
+  let comparing = null; /* how far "Compare the sets" is, from 0 to 1 */
+
+  function openBatch(id) {
+    if (!Engine.batch(id).length) return;
+    shownBatch = id;
+    comparing = null;
+    result = Engine.batch(id)[0]; /* for the colors, and the Results tab */
+    shown = result;
+    drawBatch();
+    show('batch');
+  }
+
+  function drawBatch(problem = '') {
+    const runs = Engine.batch(shownBatch);
+    const { count } = runs[0].batch;
+    const { rows, best, isCompared, allSame, slots } = summarize(runs);
+    const finished = rows.filter(({ run: { early } }) => !early);
+    byId('b-h').textContent =
+      `${finished.length} of ${Number(count)} ${plural(Number(count), 'run', 'runs')} finished`;
+    byId('b-s').textContent =
+      `${settingsInWords(runs[0])}. ${runs[0].quick ? 'Quick' : 'Full'} search. SimC ${runs[0].simc}.`;
+
+    const nr = ({ run: { batch } }) => Number(batch.nr);
+    const list = (some) => some.map(nr).join(some.length === 2 ? ' and ' : ', ');
+    const ties = finished.filter((row) => row.isTie && !row.isSame);
+    const same = finished.filter((row) => row.isSame);
+    const box = byId('b-best');
+    if (!best) box.innerHTML = '<h2>No run finished</h2><p>They were all stopped early.</p>';
+    else if (finished.length === 1)
+      box.innerHTML = `<h2>Run ${nr(best)}: ${whole(best.dps)} DPS</h2><p>Only one run finished, so there is nothing to compare.</p>`;
+    else if (allSame)
+      box.innerHTML = `<h2>Every run found the same set</h2><p>That is a good sign that this is the best one: ${whole(best.dps)} DPS, ± ${whole(best.err)}.</p>`;
+    else
+      box.innerHTML =
+        `<h2>Best: run ${nr(best)}, ${whole(best.dps)} DPS</h2>` +
+        `<p>${same.length ? `${plural(same.length, 'Run', 'Runs')} ${list(same)} found the same set. ` : ''}` +
+        `${ties.length ? `${plural(ties.length, 'Run', 'Runs')} ${list(ties)} ${plural(ties.length, 'ties', 'tie')} with it, so ${plural(ties.length, 'that set is', 'those sets are')} just as good. ` : ''}` +
+        `${isCompared ? 'All sets were simmed against each other at the end, so these numbers can be compared.' : ''}</p>`;
+    byId('b-note').hidden = isCompared || allSame || finished.length < 2;
+    byId('b-note').innerHTML =
+      '<b>The sets were not simmed against each other yet.</b> The DPS of a run is partly luck, so the best one can still change.';
+    byId('b-cmp').hidden = byId('b-note').hidden;
+    byId('b-go').textContent = comparing === null ? 'Compare the sets' : 'Cancel';
+    byId('b-go-t').textContent =
+      comparing === null
+        ? problem || 'This takes a few minutes.'
+        : `Simming, ${Math.round(comparing * 100)}%`;
+
+    byId('b-runs').innerHTML = rows
+      .map((row) => {
+        const { run: one, dps, err, behind, isTie, isSame } = row;
+        const place = one.early
+          ? 'Stopped early'
+          : row === best
+            ? 'Best'
+            : isSame
+              ? 'Same set'
+              : isTie
+                ? 'Tie'
+                : `${whole(behind)} lower (${((behind / best.dps) * 100).toFixed(1)}%)`;
+        const agree = one.starts
+          ? `, ${Number(one.starts.agree)} of ${Number(one.starts.finished)} starting points agreed`
+          : '';
+        const own = isCompared && !one.early ? `, ${whole(one.dps)} DPS in the run itself` : '';
+        return `<li class="${row === best ? 'best' : ''}"><button data-run="${safe(one.id)}"><b>Run ${nr(row)}</b><small>${whole(one.sims)} sets in ${duration(one.minutes * 60)}${agree}${own}</small></button><span class="b-place">${place}</span><span><b class="n">${whole(dps)}</b> <span class="m s">± ${whole(err)}</span></span></li>`;
+      })
+      .join('');
+
+    byId('b-diff').hidden = !slots.length;
+    byId('b-diff-t').textContent =
+      `Everything that is not in this list is the same in all of them: ${GEAR_ONLY.filter((slot) => runs[0].gear[slot] && !slots.includes(slot)).length} of ${GEAR_ONLY.filter((slot) => runs[0].gear[slot]).length} gear slots.`;
+    const inOrder = new Map(finished.map((row) => [row, inFixedOrder(row.run.gear)]));
+    const words = (item) =>
+      safe(item.n) +
+      ([item.stats, item.emb].filter(Boolean).length
+        ? `<br><span class="s m">${[item.stats, item.emb].filter(Boolean).map(safe).join(', ')}</span>`
+        : '');
+    byId('b-table').innerHTML =
+      `<thead><tr><th scope="col">Slot</th>${finished.map((row) => `<th scope="col">Run ${nr(row)}${row === best ? ', best' : ''}</th>`).join('')}</tr></thead><tbody>` +
+      slots
+        .filter((slot) => SLOT_NAMES[slot])
+        .map(
+          (slot) =>
+            `<tr><th scope="row">${SLOT_NAMES[slot]}</th>${finished.map((row) => `<td class="${inOrder.get(row)[slot].k === inOrder.get(best)[slot].k ? 'as-best' : ''}">${words(inOrder.get(row)[slot])}</td>`).join('')}</tr>`,
+        )
+        .join('') +
+      '</tbody>';
+  }
+
+  async function compareBatch() {
+    if (comparing !== null) return Engine.cancelTask();
+    const id = shownBatch;
+    comparing = 0;
+    drawBatch();
+    const answer = await Engine.compareBatch(id, choices.cpu, (done) => {
+      comparing = done;
+      byId('b-go-t').textContent = `Simming, ${Math.round(done * 100)}%`;
+    });
+    comparing = null;
+    if (Engine.batch(id).length && view === 'batch' && shownBatch === id) drawBatch(answer?.error);
+  }
+
+  function prepareBatch() {
+    byId('b-runs').onclick = (event) => {
+      const button = event.target.closest('[data-run]');
+      if (button) openResult(button.dataset.run);
+    };
+    byId('b-go').onclick = compareBatch;
+    byId('b-again').onclick = () => byId('again').onclick();
+    byId('b-copy').onclick = async () => {
+      const runs = Engine.batch(shownBatch);
+      const copied = await copyText(
+        batchText(runs, `${settingsInWords(runs[0])}. ${runs[0].quick ? 'Quick' : 'Full'} search.`),
+      );
+      byId('b-copy').textContent = copied ? 'Copied' : 'Copy blocked here';
+      setTimeout(() => (byId('b-copy').textContent = 'Copy all results'), 1800);
+    };
+    byId('s-batch').onclick = () => openBatch(result.batch.id);
+  }
+
   /* ---------- past runs ---------- */
 
   const MAX_NAME_LENGTH = 60;
@@ -1267,6 +1464,7 @@
     const action = openRow?.id === past.id ? openRow.action : '';
     const name = past.name || settingsInWords(past);
     const facts = [
+      past.batch && `Run ${Number(past.batch.nr)} of ${Number(past.batch.count)}`,
       dateAndTime(past.date),
       past.name && settingsInWords(past),
       past.early ? 'Stopped early' : past.quick ? 'Quick search' : 'Full search',
@@ -1277,7 +1475,7 @@
       `<button class="btn ${style}" data-action="${what}" aria-label="${safe(text)}: ${safe(name)}">${text}</button>`;
 
     const main = `<button class="open" data-action="open"><b>${safe(name)}</b><small>${facts.map(safe).join(', ')}</small></button><p class="dps"><b class="n">${whole(past.dps)}</b> <span class="m s">DPS, ± ${whole(past.err)}</span></p>`;
-    let buttons = `<button class="btn pick" data-action="keep" aria-pressed="${Boolean(past.keep)}" aria-label="Keep: ${safe(name)}">Keep</button>${button('rename', 'Rename')}${button('delete', 'Delete')}`;
+    let buttons = `${past.batch ? button('batch', 'All runs') : ''}<button class="btn pick" data-action="keep" aria-pressed="${Boolean(past.keep)}" aria-label="Keep: ${safe(name)}">Keep</button>${button('rename', 'Rename')}${button('delete', 'Delete')}`;
     if (action === 'rename')
       buttons = `<label class="name">Name<input maxlength="${MAX_NAME_LENGTH}" value="${safe(past.name || '')}" placeholder="${safe(settingsInWords(past))}"></label>${button('rename-yes', 'Save name', 'go')}${button('close', 'Cancel')}`;
     if (action === 'delete')
@@ -1304,6 +1502,7 @@
     const id = row.dataset.run;
     const { action } = button.dataset;
     if (action === 'open') return openResult(id);
+    if (action === 'batch') return openBatch(Engine.result(id).batch.id);
 
     let worked = true;
     let focus = action;
@@ -1347,7 +1546,7 @@
     byId('past-new').onclick = () => show('setup');
     byId('topast').onclick = () => show('past');
     byId('tab-past').onclick = () => show('past');
-    byId('tab-res').onclick = () => show('res');
+    byId('tab-res').onclick = () => show(resultPage);
   }
 
   /* ---------- delete saved results ---------- */
@@ -1391,10 +1590,11 @@
 
   function show(name) {
     view = name;
-    for (const page of ['setup', 'run', 'res', 'past']) byId(page).hidden = page !== name;
-    byId('tabs').hidden = !['res', 'past'].includes(name);
+    if (['res', 'batch'].includes(name)) resultPage = name;
+    for (const page of ['setup', 'run', 'res', 'batch', 'past']) byId(page).hidden = page !== name;
+    byId('tabs').hidden = !['res', 'batch', 'past'].includes(name);
     byId('tab-res').disabled = !result;
-    byId('tab-res').setAttribute('aria-current', name === 'res');
+    byId('tab-res').setAttribute('aria-current', name === 'res' || name === 'batch');
     byId('tab-past').setAttribute('aria-current', name === 'past');
     drawTanks();
     if (name === 'setup') {
@@ -1434,8 +1634,9 @@
     if (handledRun === run.id) return;
     handledRun = run.id;
     if (run.phase === 'done') {
-      if (run.saved) setup.last = run.id;
-      openResult(run.id, run.saved);
+      if (run.saved) setup.last = Engine.last();
+      if (run.batch) openBatch(run.batch.id);
+      else openResult(run.id, run.saved);
     }
     if (run.phase === 'error') {
       show('setup');
@@ -1450,6 +1651,7 @@
     prepareSetup();
     prepareRun();
     prepareResults();
+    prepareBatch();
     preparePast();
     prepareDelete();
     byId('errx').onclick = () => showError('');
