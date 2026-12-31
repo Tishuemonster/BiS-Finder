@@ -110,6 +110,11 @@ test('season.json is complete', () => {
   ]);
   const racials = Object.values(season.unused_racials).flatMap((list) => Object.keys(list));
   for (const id of [...lists, ...racials]) assert.ok(races.has(id), `unknown race ${id}`);
+  const { count, everyone, choices } = season.omnium_runes;
+  assert.deepEqual(Object.keys(choices).sort(), ['defense', 'last', 'main', 'stat'], 'run fill_runes.py');
+  assert.equal(Object.keys(everyone).length + Object.keys(choices).length, count);
+  for (const rune of [everyone, ...Object.values(choices)].flatMap((runes) => Object.keys(runes)))
+    assert.match(season.names.runes[rune], /^Rune of /);
   assert.ok(season.talents.count > 100, 'run fill_talents.py');
   for (const file of Object.values(season.profiles)) assert.ok(fs.existsSync(path.join(SITE, file)), file);
 });

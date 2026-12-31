@@ -29,10 +29,12 @@
     main_hand: 'Weapon',
     flask: 'Flask',
     potion: 'Potion',
+    runes: 'Stat rune',
   };
   const LEFT_SLOTS = ['head', 'neck', 'shoulders', 'back', 'chest', 'wrists', 'flask', 'potion'];
   const RIGHT_SLOTS = ['hands', 'waist', 'legs', 'feet', 'finger1', 'finger2', 'trinket1', 'trinket2'];
-  const ALL_SLOTS = [...LEFT_SLOTS, 'main_hand', ...RIGHT_SLOTS];
+  const MIDDLE_SLOTS = ['runes', 'main_hand'];
+  const ALL_SLOTS = [...LEFT_SLOTS, ...MIDDLE_SLOTS, ...RIGHT_SLOTS];
 
   const buildName = (build, isOwn) => BUILD_NAMES[build] + (isOwn ? ' with your talents' : '');
   const raceName = (id) => setup.races.find((race) => race.id === id)?.name || '';
@@ -50,6 +52,7 @@
   const CONSUMABLE_DRAWINGS = {
     flask: lineDrawing('M9 3h6M10 3v6L5 19q-1 2 2 2h10q3 0 2-2L14 9V3M8 15h8'),
     potion: lineDrawing('M10 3h4v5a7 7 0 1 1-4 0zM6 15h12'),
+    runes: lineDrawing('M12 2 20 8v8l-8 6-8-6V8zM12 7v10M12 7l4 4M12 12l-4 4'),
   };
   const TANK_DRAWINGS = {
     drop: drawing(
@@ -361,8 +364,13 @@
   const ORB = `<div class="orb"><div class="fill"><svg viewBox="0 0 200 8" preserveAspectRatio="none"><path fill="#d3203f" d="M0 8V4Q12.500 0 25 4T50 4T75 4T100 4T125 4T150 4T175 4T200 4V8Z"/></svg></div><div><strong class="n"></strong><span class="o1"></span><span class="o2 s"></span></div></div>`;
 
   function drawBoard(board, gear, withDetails) {
-    const column = (slots) => slots.map((slot) => boardSlot(slot, gear[slot], withDetails)).join('');
-    board.innerHTML = `<div class="col">${column(LEFT_SLOTS)}</div><div class="mid">${ORB}${column(['main_hand'])}</div><div class="col rt">${column(RIGHT_SLOTS)}</div>`;
+    /* results from before version 0.10 have no runes */
+    const column = (slots) =>
+      slots
+        .filter((slot) => gear[slot])
+        .map((slot) => boardSlot(slot, gear[slot], withDetails))
+        .join('');
+    board.innerHTML = `<div class="col">${column(LEFT_SLOTS)}</div><div class="mid">${ORB}<div class="mids">${column(MIDDLE_SLOTS)}</div></div><div class="col rt">${column(RIGHT_SLOTS)}</div>`;
   }
 
   function fillOrb(board, { filled, dps, label, note }) {
@@ -382,7 +390,7 @@
   const STEPS = [
     { name: 'Every item' } /* one slot at a time, so the engine says which */,
     { name: 'Best swaps together' },
-    { name: 'Flask and potion', slots: ['flask', 'potion'] },
+    { name: 'Flask, potion and runes', slots: ['flask', 'potion', 'runes'] },
     { name: 'Tier layouts', slots: ['head', 'shoulders', 'chest', 'hands', 'legs'] },
     { name: 'Trinkets and weapons', slots: ['trinket1', 'trinket2', 'main_hand'] },
     { name: 'Ring pairs', slots: ['finger1', 'finger2'] },
@@ -617,7 +625,12 @@
     for (const button of document.querySelectorAll('#d-res .sl'))
       button.setAttribute('aria-pressed', button.dataset.slot === slot);
 
-    const facts = [SLOT_NAMES[slot], item.il && 'item level ' + item.il, item.src, item.stats];
+    const facts = [
+      SLOT_NAMES[slot],
+      item.il && 'item level ' + item.il,
+      item.src,
+      !item.everyone && item.stats,
+    ];
     const extras = [];
     if (item.emb) extras.push(['Extra', safe(item.emb)]);
     if (item.gems) extras.push([item.gems.length > 1 ? 'Gems' : 'Gem', item.gems.map(safe).join('<br>')]);
@@ -628,6 +641,10 @@
           ? 'Your choice of speed, leech or avoidance. They add no DPS, so they are not tested.'
           : safe(item.enchant),
       ]);
+    if (item.everyone) {
+      extras.push(['With', safe(item.stats)], ['Always', item.everyone.map(safe).join('<br>')]);
+      extras.push(['Defense', 'Your choice. This rune adds no damage, so it is not tested.']);
+    }
     const notes = [];
     if (item.kept)
       notes.push(
@@ -637,7 +654,7 @@
 
     byId('det').innerHTML = [
       `<div class="dh">${icon(item.n, CONSUMABLE_DRAWINGS[slot])}<div><h3>${safe(item.n)}</h3><p class="s m">${facts.filter(Boolean).map(safe).join(', ')}</p></div></div>`,
-      wowheadLink(item, 'Open on Wowhead'),
+      item.id ? wowheadLink(item, 'Open on Wowhead') : '',
       item.cat
         ? '<p class="cat s gap">Needs the Catalyst to become tier. It keeps these stats and effects.</p>'
         : '',
@@ -687,7 +704,7 @@
   }
 
   function drawChanges() {
-    const changed = ALL_SLOTS.filter((slot) => shown.gear[slot].changed);
+    const changed = ALL_SLOTS.filter((slot) => shown.gear[slot]?.changed);
     const fullName = (item) =>
       safe(item.n) + (item.stats ? ` <span class="m">(${safe(item.stats)})</span>` : '');
     byId('chg').innerHTML = changed.length

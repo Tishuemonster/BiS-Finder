@@ -4,7 +4,7 @@
 const crypto = require('node:crypto');
 
 const GEAR_LINE =
-  /^(?:profileset\."(\w+)"\+=)?(head|neck|shoulders|back|chest|wrists|hands|waist|legs|feet|finger1|finger2|trinket1|trinket2|main_hand|flask|potion)=(.*)$/;
+  /^(?:profileset\."(\w+)"\+=)?(head|neck|shoulders|back|chest|wrists|hands|waist|legs|feet|finger1|finger2|trinket1|trinket2|main_hand|flask|potion|omnium_talents)=(.*)$/;
 const ENCHANTED = ['head', 'shoulders', 'chest', 'legs', 'feet', 'finger1', 'finger2', 'main_hand'];
 
 const hash = (text) => crypto.createHash('sha256').update(text).digest('hex');
@@ -51,6 +51,13 @@ function brokenRules(set, season) {
 
   for (const [slot, value] of Object.entries(set)) {
     if (slot === 'flask' || slot === 'potion') continue;
+    if (slot === 'omnium_talents') {
+      const runes = value.split('/');
+      if (runes.length !== season.omnium_runes.count) problems.push('not a full folio of runes');
+      for (const [choice, options] of Object.entries(season.omnium_runes.choices))
+        if (runes.filter((rune) => rune in options).length !== 1) problems.push(`not one ${choice} rune`);
+      continue;
+    }
     const options = readItem(value);
     const codes = (options.bonus_id || '').split('/');
     const item = items.get(options.redirected_base_stats ?? options.id);

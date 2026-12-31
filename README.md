@@ -25,7 +25,7 @@ You need Python 3.8 or newer. Click **Code > Download ZIP**, unzip it, and doubl
 | `site/index.html`, `style.css`, `page.js` | what you see |
 | `site/search.js`, `engine.js`, `worker.js`, `storage.js`, `talents.js`, `race-list.js` | the search, what is kept in the browser, reading a talent string, the list of races, and what runs SimulationCraft |
 | `site/_headers` | the security settings the website sends |
-| `site/season.json` | loot, item levels, runes and other data for the season |
+| `site/season.json` | loot, item levels, runes, races and other data for the season |
 | `site/simc.js`, `site/simc.bin` | SimulationCraft, compiled for browsers |
 | `site/licenses.txt` | every license notice. `tools/make_licenses.py` writes it |
 | `tools/` | helpers for a new season, and the script that builds SimulationCraft for browsers |

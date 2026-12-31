@@ -714,6 +714,10 @@ button:disabled {
     700 55px/1 Grenze,
     serif;
 }
+.mids {
+  display: grid;
+  gap: 8px;
+}
 .mid .sl {
   width: 230px;
 }

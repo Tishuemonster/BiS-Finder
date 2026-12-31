@@ -1134,6 +1134,28 @@
    "rune_of_lingering": 136817,
    "rune_of_critical_mass": 141198,
    "rune_of_empowerment": 141294
+  },
+  "choices": {
+   "main": {
+    "rune_of_voidtouched_orbs": 136825,
+    "rune_of_unleashed_fire": 136822
+   },
+   "defense": {
+    "rune_of_selfmending": 136819,
+    "rune_of_voidtainted_shell": 136816,
+    "rune_of_lynxlike_reflexes": 136823
+   },
+   "stat": {
+    "rune_of_critical_power": 136815,
+    "rune_of_burning_haste": 136821,
+    "rune_of_masterful_cunning": 136818,
+    "rune_of_the_versatile_warrior": 136820
+   },
+   "last": {
+    "rune_of_overload": 141201,
+    "rune_of_residual_energy": 141200,
+    "rune_of_echoes": 141199
+   }
   }
  },
  "consumables": {
@@ -1224,6 +1246,23 @@
    "liquid_luster_2": "Liquid Luster",
    "draught_of_rampant_abandon_2": "Draught of Rampant Abandon",
    "lights_potential_2": "Light's Potential"
+  },
+  "runes": {
+   "rune_of_critical_power": "Rune of Critical Power",
+   "rune_of_burning_haste": "Rune of Burning Haste",
+   "rune_of_masterful_cunning": "Rune of Masterful Cunning",
+   "rune_of_the_versatile_warrior": "Rune of the Versatile Warrior",
+   "rune_of_lingering": "Rune of Lingering",
+   "rune_of_selfmending": "Rune of Self-Mending",
+   "rune_of_voidtainted_shell": "Rune of Void-Tainted Shell",
+   "rune_of_lynxlike_reflexes": "Rune of Lynxlike Reflexes",
+   "rune_of_voidtouched_orbs": "Rune of Void-Touched Orbs",
+   "rune_of_unleashed_fire": "Rune of Unleashed Fire",
+   "rune_of_critical_mass": "Rune of Critical Mass",
+   "rune_of_overload": "Rune of Overload",
+   "rune_of_residual_energy": "Rune of Residual Energy",
+   "rune_of_echoes": "Rune of Echoes",
+   "rune_of_empowerment": "Rune of Empowerment"
   }
  },
  "your_choice_enchants": [

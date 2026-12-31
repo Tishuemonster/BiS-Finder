@@ -64,6 +64,64 @@ test('the picked race is in every sim, also the baseline, and in the result', as
   assert.match(result.paste, /^race=vulpera$/m);
 });
 
+const runesUsed = (used) => new Set(used.map((set) => set.omnium_talents));
+
+test('every stat rune is tried with every flask, and every pair of the other runes', async () => {
+  const { used, result, problems } = await runLive();
+  assert.deepEqual([...problems], []);
+  const { main, stat, last, defense } = liveSeason.omnium_runes.choices;
+  const tried = new Set(
+    used.flatMap(({ omnium_talents: runes, flask }) => runes.split('/').map((rune) => `${flask} ${rune}`)),
+  );
+  for (const flask of liveSeason.consumables.flask)
+    for (const rune of Object.keys(stat)) assert.ok(tried.has(`${flask} ${rune}`), `${flask} ${rune}`);
+  const all = [...runesUsed(used)].map((runes) => runes.split('/'));
+  for (const one of Object.keys(main))
+    for (const other of Object.keys(last))
+      assert.ok(
+        all.some((runes) => runes.includes(one) && runes.includes(other)),
+        `${one} ${other}`,
+      );
+  /* the defensive rune adds no damage, so no time is spent on it */
+  const defensive = all.flatMap((runes) => runes.filter((rune) => rune in defense));
+  assert.equal(new Set(defensive).size, 1);
+  assert.deepEqual(result.runes, readSets(result.paste).reference.omnium_talents.split('/'));
+  assert.equal(result.paste.match(/^omnium_talents=/gm).length, 1);
+  assert.match(result.gear.runes.n, /^Rune of /);
+});
+
+test('a better stat rune is found', async () => {
+  const helper = standIn(liveSeason);
+  const best = 'rune_of_critical_power';
+  const sim = async (input, ...rest) => {
+    const answer = await helper.sim(input, ...rest);
+    const { reference, others } = readSets(input);
+    const bonus = (set) => (set.omnium_talents.includes(best) ? 2000 : 0);
+    answer.json.sim.players[0].collected_data.dps.mean += bonus(reference);
+    others.forEach(([, set], index) => (answer.json.sim.profilesets.results[index].mean += bonus(set)));
+    return answer;
+  };
+  const { result } = await runLive({}, { sim });
+  assert.ok(result.runes.includes(best));
+  assert.equal(result.gear.runes.n, 'Rune of Critical Power');
+});
+
+test('runes written as numbers, or missing in an old profile, become a full folio', async () => {
+  for (const line of ['136822:1/136819:1/136817:1/136820:1/141201:1', '136822:1', '']) {
+    const helper = standIn(liveSeason);
+    const text = liveProfile('sanlayn').replace(/^omnium_talents=.*$/m, line && 'omnium_talents=' + line);
+    const sim = async (...input) => {
+      await helper.sim(...input);
+      throw new Error('one batch is enough');
+    };
+    await assert.rejects(runLive({}, { sim, profile: text }), /one batch/);
+    assert.deepEqual([...helper.problems], [], line);
+    const [{ omnium_talents: runes }] = helper.used;
+    if (line) assert.ok(runes.startsWith('rune_of_unleashed_fire/'), runes);
+    if (line.length > 20) assert.ok(runes.includes('rune_of_the_versatile_warrior'), runes);
+  }
+});
+
 test('a missing, unknown or impossible race is refused', async () => {
   for (const race of [undefined, null, '', 'haranir', 'murloc', 'orc\noutput=/x', 'constructor'])
     await assert.rejects(runLive({ race }), /Pick a race/, String(race));

@@ -64,6 +64,35 @@ test('SimC runs the first batch of a real search', { timeout: 600000 }, async ()
   console.log(`SimC ${answer.json.version} ${answer.json.git_revision}: ${Math.round(dps)} DPS`);
 });
 
+test('SimC knows every rune, and a different one changes the DPS', { timeout: 600000 }, async () => {
+  const { choices, everyone } = season.omnium_runes;
+  const folio = Object.values(choices).map((runes) => Object.keys(runes)[0]);
+  const full = [...folio, ...Object.keys(everyone)];
+  const profile = fs.readFileSync(path.join(SITE, season.profiles.sanlayn), 'utf8');
+  const sets = full.map((rune, index) => {
+    const without = full.filter((other) => other !== rune).join('/');
+    return `profileset."without${index}"+=omnium_talents=${without}`;
+  });
+  const others = Object.values(choices).flatMap((runes) => Object.keys(runes).slice(1));
+  const { json, log } = await runSimc(
+    [
+      profile.replace(/^omnium_talents=.*$/m, 'omnium_talents=' + full.join('/')),
+      'iterations=300\ntarget_error=0\nmax_time=60',
+      ...sets,
+      ...others.map((rune) => `profileset."${rune}"+=omnium_talents=${rune}`),
+    ].join('\n') + '\n',
+  );
+  const { mean } = json.sim.players[0].collected_data.dps;
+  const lost = json.sim.profilesets.results.find(
+    ({ name }) => name === 'without' + full.indexOf('rune_of_critical_mass'),
+  );
+  assert.ok(lost.mean < mean * 0.98, `${lost.mean} is not less than ${mean}`);
+  assert.deepEqual(
+    log.filter((line) => /rune_of/.test(line) && /unknown|invalid|error/i.test(line)),
+    [],
+  );
+});
+
 test('SimC knows every race that can be picked', { timeout: 600000 }, async () => {
   const profile = fs.readFileSync(path.join(SITE, season.profiles.sanlayn), 'utf8');
   for (const { id } of racesOf(season, CLASS)) {

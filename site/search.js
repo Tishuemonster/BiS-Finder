@@ -3,7 +3,7 @@
      say(message)                   hears about progress
 
    Words used in this file:
-     slot     one place on the character. Flask and potion count as slots too.
+     slot     one place on the character. Flask, potion and the Omnium runes count as slots too.
      item     { name, options }. "options" is what SimC needs to know: id, ilevel, bonus_id, gem_id and so on.
      set      a full set of gear: { head: item, neck: item, ... }
      season   everything from season.json */
@@ -29,7 +29,9 @@ const GEAR_SLOTS = [
   'main_hand',
 ];
 const CONSUMABLES = ['flask', 'potion'];
-const SLOTS = [...GEAR_SLOTS, ...CONSUMABLES];
+const RUNES = 'runes'; /* all Omnium runes together are one item */
+const RUNES_LINE = 'omnium_talents=';
+const SLOTS = [...GEAR_SLOTS, ...CONSUMABLES, RUNES];
 const PAIRS = [
   ['finger1', 'finger2'],
   ['trinket1', 'trinket2'],
@@ -111,6 +113,7 @@ const bonusCodes = (item) => (item.options.bonus_id || '').split('/').filter(Boo
 /* the line SimC reads for one slot */
 function simcLine(slot, item) {
   if (CONSUMABLES.includes(slot)) return `${slot}=${item.options.id}`;
+  if (slot === RUNES) return RUNES_LINE + item.options.id;
   const options = Object.entries(item.options).map(([name, value]) => `${name}=${value}`);
   return `${slot}=,${options.join(',')}`;
 }
@@ -160,11 +163,12 @@ function readProfile(profile, season) {
     const name = line.slice(slot.length + 1).trim();
     gear[slot] = { name, options: { id: name } };
   }
+  gear[RUNES] = runesItem(readRunes(lines.find((text) => text.startsWith(RUNES_LINE)) || RUNES_LINE, season));
   const missing = SLOTS.filter((slot) => !gear[slot]);
   if (missing.length) throw new Error('The profile is missing: ' + missing.join(', '));
 
   const otherLines = lines
-    .filter((line) => !anySlotLine.test(line))
+    .filter((line) => !anySlotLine.test(line) && !line.startsWith(RUNES_LINE))
     .map((line) => (line.startsWith('food=') ? 'food=' + season.consumables.food : line));
   return { gear, otherLines };
 }
@@ -176,20 +180,24 @@ function racesOf(season, className) {
   return season.races.filter(({ id }) => (only ? only.includes(id) : !except.includes(id)));
 }
 
-/* SimC's profile can be older than the newest runes: add the ones that everybody gets. */
-function addRunes(otherLines, season) {
-  const START = 'omnium_talents=';
-  const line = otherLines.find((text) => text.startsWith(START));
-  const runes = line ? line.slice(START.length).trim().split('/') : [];
-  for (const [name, id] of Object.entries(season.omnium_runes.everyone)) {
-    const known = runes.includes(name) || runes.some((rune) => rune.split(':')[0] === String(id));
-    if (!known) runes.push(name);
-  }
-  const lines = otherLines.filter((text) => !text.startsWith(START));
-  const afterTalents = 1 + lines.findIndex((text) => text.startsWith('talents='));
-  lines.splice(afterTalents, 0, START + runes.join('/'));
-  return { lines, runes };
+/* The Omnium runes of the profile, always in the same order and always a full folio. A profile can be older than
+   the newest runes: it gets the ones that everybody has, and the first one of a choice it does not know. */
+function readRunes(line, season) {
+  const { choices, everyone } = season.omnium_runes;
+  const written = line
+    .slice(RUNES_LINE.length)
+    .split('/')
+    .map((rune) => rune.split(':')[0].trim()); /* "136822:1" is rune number 136822 */
+  const chosen = Object.values(choices).map((options) => {
+    const known = Object.entries(options).find(
+      ([name, id]) => written.includes(name) || written.includes(String(id)),
+    );
+    return known ? known[0] : Object.keys(options)[0];
+  });
+  return [...chosen, ...Object.keys(everyone)];
 }
+const runesOf = (item) => item.options.id.split('/');
+const runesItem = (runes) => ({ name: 'Omnium runes', options: { id: runes.join('/') } });
 
 /* ---------- the search ---------- */
 
@@ -205,8 +213,7 @@ async function findBest({
   clock = () => 0,
 }) {
   const [ROUGH, MIDDLE, PRECISE, FINAL] = PRECISION[settings.prec === 'quick' ? 'quick' : 'full'];
-  const { gear: baseline, otherLines } = readProfile(profile, season);
-  const { lines: profileLines, runes } = addRunes(otherLines, season);
+  const { gear: baseline, otherLines: profileLines } = readProfile(profile, season);
   if (settings.talents) {
     const line = profileLines.findIndex((text) => text.startsWith('talents='));
     profileLines[line] = 'talents=' + settings.talents;
@@ -316,6 +323,18 @@ async function findBest({
   for (const slot of CONSUMABLES)
     candidates[slot] = season.consumables[slot].map((name) => ({ name, options: { id: name } }));
 
+  /* Every main rune with every stat rune and every last rune. The defensive rune adds no damage, so it stays. */
+  for (const [main, stat, last] of onePerList(
+    ['main', 'stat', 'last'].map((choice) => Object.keys(season.omnium_runes.choices[choice])),
+  )) {
+    const picked = { main, stat, last };
+    const runes = Object.keys(season.omnium_runes.choices).map(
+      (choice, index) => picked[choice] ?? runesOf(baseline[RUNES])[index],
+    );
+    candidates[RUNES].push(runesItem([...runes, ...Object.keys(season.omnium_runes.everyone)]));
+  }
+  const runeIn = (item, choice) => runesOf(item)[Object.keys(season.omnium_runes.choices).indexOf(choice)];
+
   const slotsFor = (loot) =>
     ['finger', 'trinket'].includes(loot.slot) ? [loot.slot + '1', loot.slot + '2'] : [loot.slot];
 
@@ -377,9 +396,10 @@ async function findBest({
   /* ----- running sims ----- */
 
   const warnings = new Set();
-  if (runes.length !== season.omnium_runes.count)
+  const runeCount = runesOf(baseline[RUNES]).length;
+  if (runeCount !== season.omnium_runes.count)
     warnings.add(
-      `CHECK THE RUNES: this search used ${runes.length} Omnium runes, but a full folio has ${season.omnium_runes.count}. The DPS is not right.`,
+      `CHECK THE RUNES: this search used ${runeCount} Omnium runes, but a full folio has ${season.omnium_runes.count}. The DPS is not right.`,
     );
   let setsSimmed = 0;
   let simcVersion = '?';
@@ -473,6 +493,15 @@ async function findBest({
       const id = season.consumable_item_ids[options.id];
       if (id) words.id = id;
       return words;
+    }
+    if (slot === RUNES) {
+      const short = (rune) => names.runes[rune].replace(/^Rune of (the )?/, '');
+      return {
+        n: names.runes[runeIn(item, 'stat')],
+        stats: ['main', 'last'].map((choice) => short(runeIn(item, choice))).join(', '),
+        everyone: Object.keys(season.omnium_runes.everyone).map(short),
+        changed,
+      };
     }
     const loot = lootOf(item);
     const tier = isTier(slot, item);
@@ -761,7 +790,13 @@ async function findBest({
 
     startStep(2);
     const drinks = onePerList([flasks, candidates.potion]);
-    const withDrinks = drinks.map(([flask, potion]) => change(current, { flask, potion }));
+    /* The best stat rune depends on the flask. Every rune with every flask and potion would take 4 times as long. */
+    const withDrinks = [
+      ...drinks.map(([flask, potion]) => change(current, { flask, potion })),
+      ...onePerList([flasks, statRunesFor(current)]).map(([flask, runes]) =>
+        change(current, { flask, runes }),
+      ),
+    ];
     current = await pickBest(current, withDrinks, 6, { from: MIDDLE });
 
     startStep(3);
@@ -791,23 +826,34 @@ async function findBest({
 
   const sameSet = (a, b) => SLOTS.every((slot) => sameItem(a[slot], b[slot]));
 
-  /* One starting point for every flask, each with the potion that goes best with it. */
+  /* the runes that are worn now, with each of the stat runes */
+  const statRunesFor = (set) =>
+    candidates[RUNES].filter((item) =>
+      ['main', 'last'].every((choice) => runeIn(item, choice) === runeIn(set[RUNES], choice)),
+    );
+
+  /* One starting point for every flask, each with the potion and the stat rune that go best with it. */
   async function chooseStartingPoints(set) {
-    const drinks = onePerList([candidates.flask, candidates.potion]);
-    const sets = drinks.map(([flask, potion]) => change(set, { flask, potion }));
-    const results = await simAll(sets, MIDDLE);
-    const ranked = upTo(sets.length)
+    const drinks = onePerList([candidates.flask, candidates.potion]).map(([flask, potion]) => ({
+      flask,
+      potion,
+    }));
+    const statRunes = onePerList([candidates.flask, statRunesFor(set)]).map(([flask, runes]) => ({
+      flask,
+      runes,
+    }));
+    const changes = [...drinks, ...statRunes];
+    const results = await simAll(
+      changes.map((changed) => change(set, changed)),
+      MIDDLE,
+    );
+    const ranked = upTo(changes.length)
       .sort(highestFirst((index) => results[index][0]))
-      .map((index) => ({
-        set: sets[index],
-        dps: results[index][0],
-        rounds: 0,
-        hopeless: new Set(),
-        state: 'waiting',
-      }));
+      .map((index) => changes[index]);
     return candidates.flask.map((flask) => {
-      const { dps, ...point } = ranked.find(({ set: other }) => sameItem(other.flask, flask));
-      return { ...point, startFlask: flask };
+      const bestWith = (slot) => ranked.find((changed) => changed.flask === flask && changed[slot])[slot];
+      const start = { flask, potion: bestWith('potion'), runes: bestWith(RUNES) };
+      return { set: change(set, start), startFlask: flask, rounds: 0, hopeless: new Set(), state: 'waiting' };
     });
   }
 
@@ -1077,7 +1123,7 @@ async function findBest({
     race: settings.race,
     ...(settings.talents && { own: 1 }) /* the visitor's own talents */,
     talents: profileLines.find((line) => line.startsWith('talents=')).slice('talents='.length),
-    runes,
+    runes: runesOf(finalSet[RUNES]),
     targets: settings.targets,
     length: settings.length,
     quick: settings.prec === 'quick',

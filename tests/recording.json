@@ -1,7 +1,7 @@
 {
  "San'layn, quick": {
-  "batches": 194,
-  "inputs": "710dbd426cef6ca749510c53a00b7bee36c5d0910a504f702aecd7f324776747",
+  "batches": 198,
+  "inputs": "b010349b573055d059157013859b1c5363c7c2645a2b61939fbb1eeef2e44c69",
   "result": {
    "format": 1,
    "season": "Midnight Season 2 (12.1.7)",
@@ -11,11 +11,11 @@
    "race": "mechagnome",
    "talents": "CoPAAAAAAAAAAAAAAAAAAAAAAwYWmZmxMmZmhZZmZmmZxMjxMAAAAAmZmZGmZGzMjZAgZmZGAAADMwMW0YZDklBsBYGzAAAmZwgB",
    "runes": [
-    "rune_of_unleashed_fire",
+    "rune_of_voidtouched_orbs",
     "rune_of_selfmending",
-    "rune_of_lingering",
-    "rune_of_masterful_cunning",
+    "rune_of_critical_power",
     "rune_of_overload",
+    "rune_of_lingering",
     "rune_of_critical_mass",
     "rune_of_empowerment"
    ],
@@ -25,13 +25,13 @@
    "off": [
     "Delves"
    ],
-   "dps": 133324.25726710918,
+   "dps": 134195.45891508355,
    "err": 5,
-   "base_dps": 127466.62851911192,
-   "sims": 7851,
+   "base_dps": 128287.97894254979,
+   "sims": 8760,
    "minutes": 0,
    "early": false,
-   "noise": 282.82345923069823,
+   "noise": 284.671557009889,
    "gear": {
     "head": {
      "il": 331,
@@ -194,6 +194,16 @@
      "n": "Potion of Recklessness",
      "changed": true,
      "id": 241288
+    },
+    "runes": {
+     "n": "Rune of Critical Power",
+     "stats": "Void-Touched Orbs, Overload",
+     "everyone": [
+      "Lingering",
+      "Critical Mass",
+      "Empowerment"
+     ],
+     "changed": true
     }
    },
    "baseline": {
@@ -355,6 +365,16 @@
      "n": "Draught of Rampant Abandon",
      "changed": false,
      "id": 241292
+    },
+    "runes": {
+     "n": "Rune of Masterful Cunning",
+     "stats": "Unleashed Fire, Overload",
+     "everyone": [
+      "Lingering",
+      "Critical Mass",
+      "Empowerment"
+     ],
+     "changed": false
     }
    },
    "alts": {
@@ -899,6 +919,32 @@
       "d": -272,
       "close": false
      }
+    ],
+    "runes": [
+     {
+      "n": "Rune of Masterful Cunning",
+      "stats": "Unleashed Fire, Overload",
+      "everyone": [
+       "Lingering",
+       "Critical Mass",
+       "Empowerment"
+      ],
+      "changed": false,
+      "d": -50,
+      "close": false
+     },
+     {
+      "n": "Rune of the Versatile Warrior",
+      "stats": "Unleashed Fire, Overload",
+      "everyone": [
+       "Lingering",
+       "Critical Mass",
+       "Empowerment"
+      ],
+      "changed": true,
+      "d": -53,
+      "close": false
+     }
     ]
    },
    "kept": [],
@@ -907,7 +953,7 @@
     "catalyze": 4
    },
    "warnings": [],
-   "paste": "deathknight=\"MID2_Death_Knight_Blood_San'layn\"\nsource=default\nspec=blood\nlevel=90\nrace=mechagnome\nrole=tank\nposition=front\ntalents=CoPAAAAAAAAAAAAAAAAAAAAAAwYWmZmxMmZmhZZmZmmZxMjxMAAAAAmZmZGmZGzMjZAgZmZGAAADMwMW0YZDklBsBYGzAAAmZwgB\nomnium_talents=rune_of_unleashed_fire/rune_of_selfmending/rune_of_lingering/rune_of_masterful_cunning/rune_of_overload/rune_of_critical_mass/rune_of_empowerment\nfood=harandar_celebration\naugmentation=void_touched\ntemporary_enchant=main_hand:thalassian_phoenix_oil_2\nhead=,id=237832,ilevel=331,crafted_stats=40/49,gem_id=240983,enchant_id=7991,bonus_id=13750\nneck=,id=240950,ilevel=337,crafted_stats=36/40,gem_id=240894\nshoulders=,id=271472,ilevel=334,redirected_base_stats=268226,enchant_id=7973\nback=,id=239656,ilevel=331,crafted_stats=40/49\nchest=,id=271477,ilevel=334,redirected_base_stats=251151,enchant_id=7987\nwrists=,id=237834,ilevel=331,crafted_stats=36/40,gem_id=240894,bonus_id=13750\nhands=,id=271475,ilevel=334,redirected_base_stats=251214\nwaist=,id=237830,ilevel=331,crafted_stats=32/40,gem_id=240894,bonus_id=13750\nlegs=,id=271473,ilevel=334,redirected_base_stats=251182,enchant_id=8159\nfeet=,id=237828,ilevel=331,crafted_stats=32/49,enchant_id=8019,bonus_id=8960/12384\nfinger1=,id=251194,ilevel=334,gem_id=240894,enchant_id=7967,bonus_id=13668\nfinger2=,id=240949,ilevel=331,crafted_stats=36/40,gem_id=240894,enchant_id=7967\ntrinket1=,id=250229,ilevel=341\ntrinket2=,id=270163,ilevel=341\nmain_hand=,id=237847,ilevel=337,crafted_stats=36/40,enchant_id=6241\nflask=flask_of_the_blood_knights_2\npotion=potion_of_recklessness_2",
+   "paste": "deathknight=\"MID2_Death_Knight_Blood_San'layn\"\nsource=default\nspec=blood\nlevel=90\nrace=mechagnome\nrole=tank\nposition=front\ntalents=CoPAAAAAAAAAAAAAAAAAAAAAAwYWmZmxMmZmhZZmZmmZxMjxMAAAAAmZmZGmZGzMjZAgZmZGAAADMwMW0YZDklBsBYGzAAAmZwgB\nfood=harandar_celebration\naugmentation=void_touched\ntemporary_enchant=main_hand:thalassian_phoenix_oil_2\nhead=,id=237832,ilevel=331,crafted_stats=40/49,gem_id=240983,enchant_id=7991,bonus_id=13750\nneck=,id=240950,ilevel=337,crafted_stats=36/40,gem_id=240894\nshoulders=,id=271472,ilevel=334,redirected_base_stats=268226,enchant_id=7973\nback=,id=239656,ilevel=331,crafted_stats=40/49\nchest=,id=271477,ilevel=334,redirected_base_stats=251151,enchant_id=7987\nwrists=,id=237834,ilevel=331,crafted_stats=36/40,gem_id=240894,bonus_id=13750\nhands=,id=271475,ilevel=334,redirected_base_stats=251214\nwaist=,id=237830,ilevel=331,crafted_stats=32/40,gem_id=240894,bonus_id=13750\nlegs=,id=271473,ilevel=334,redirected_base_stats=251182,enchant_id=8159\nfeet=,id=237828,ilevel=331,crafted_stats=32/49,enchant_id=8019,bonus_id=8960/12384\nfinger1=,id=251194,ilevel=334,gem_id=240894,enchant_id=7967,bonus_id=13668\nfinger2=,id=240949,ilevel=331,crafted_stats=36/40,gem_id=240894,enchant_id=7967\ntrinket1=,id=250229,ilevel=341\ntrinket2=,id=270163,ilevel=341\nmain_hand=,id=237847,ilevel=337,crafted_stats=36/40,enchant_id=6241\nflask=flask_of_the_blood_knights_2\npotion=potion_of_recklessness_2\nomnium_talents=rune_of_voidtouched_orbs/rune_of_selfmending/rune_of_critical_power/rune_of_overload/rune_of_lingering/rune_of_critical_mass/rune_of_empowerment",
    "starts": {
     "count": 4,
     "finished": 3,
@@ -916,8 +962,8 @@
   }
  },
  "Deathbringer, quick, 3 enemies": {
-  "batches": 205,
-  "inputs": "95e1231cc4ca207b08e15a5d234c9ef823be592d2d2a1da073cb3197b28957b0",
+  "batches": 208,
+  "inputs": "8c28c028b3ca5ae2666036680b403719fd50784e5b4e1778e36df558d8ffb532",
   "result": {
    "format": 1,
    "season": "Midnight Season 2 (12.1.7)",
@@ -927,11 +973,11 @@
    "race": "troll",
    "talents": "CoPAAAAAAAAAAAAAAAAAAAAAAwYWGzMmZmZmhZbmZmmZxMjhxAAAAAmZmZGmZGzMjZAgZmZGAAgxsNwAWCWGmADLAmhZAAMzAMYA",
    "runes": [
-    "rune_of_unleashed_fire",
+    "rune_of_voidtouched_orbs",
     "rune_of_selfmending",
-    "rune_of_lingering",
-    "rune_of_the_versatile_warrior",
+    "rune_of_critical_power",
     "rune_of_overload",
+    "rune_of_lingering",
     "rune_of_critical_mass",
     "rune_of_empowerment"
    ],
@@ -941,13 +987,13 @@
    "off": [
     "Delves"
    ],
-   "dps": 133761.13527122914,
+   "dps": 134632.33691920352,
    "err": 5,
-   "base_dps": 127398.99290455483,
-   "sims": 8843,
+   "base_dps": 128217.34950789656,
+   "sims": 9576,
    "minutes": 0,
    "early": false,
-   "noise": 283.7502174284916,
+   "noise": 285.5983152076824,
    "gear": {
     "head": {
      "il": 334,
@@ -1110,6 +1156,16 @@
      "n": "Potion of Recklessness",
      "changed": true,
      "id": 241288
+    },
+    "runes": {
+     "n": "Rune of Critical Power",
+     "stats": "Void-Touched Orbs, Overload",
+     "everyone": [
+      "Lingering",
+      "Critical Mass",
+      "Empowerment"
+     ],
+     "changed": true
     }
    },
    "baseline": {
@@ -1271,6 +1327,16 @@
      "n": "Draught of Rampant Abandon",
      "changed": false,
      "id": 241292
+    },
+    "runes": {
+     "n": "Rune of the Versatile Warrior",
+     "stats": "Unleashed Fire, Overload",
+     "everyone": [
+      "Lingering",
+      "Critical Mass",
+      "Empowerment"
+     ],
+     "changed": false
     }
    },
    "alts": {
@@ -1813,6 +1879,32 @@
       "d": -272,
       "close": false
      }
+    ],
+    "runes": [
+     {
+      "n": "Rune of Masterful Cunning",
+      "stats": "Unleashed Fire, Overload",
+      "everyone": [
+       "Lingering",
+       "Critical Mass",
+       "Empowerment"
+      ],
+      "changed": true,
+      "d": -50,
+      "close": false
+     },
+     {
+      "n": "Rune of the Versatile Warrior",
+      "stats": "Unleashed Fire, Overload",
+      "everyone": [
+       "Lingering",
+       "Critical Mass",
+       "Empowerment"
+      ],
+      "changed": false,
+      "d": -53,
+      "close": false
+     }
     ]
    },
    "kept": [],
@@ -1821,7 +1913,7 @@
     "catalyze": 4
    },
    "warnings": [],
-   "paste": "deathknight=\"MID2_Death_Knight_Blood_Deathbringer\"\nsource=default\nspec=blood\nlevel=90\nrace=troll\nrole=tank\nposition=front\ntalents=CoPAAAAAAAAAAAAAAAAAAAAAAwYWGzMmZmZmhZbmZmmZxMjhxAAAAAmZmZGmZGzMjZAgZmZGAAgxsNwAWCWGmADLAmhZAAMzAMYA\nomnium_talents=rune_of_unleashed_fire/rune_of_selfmending/rune_of_lingering/rune_of_the_versatile_warrior/rune_of_overload/rune_of_critical_mass/rune_of_empowerment\nfood=harandar_celebration\naugmentation=void_touched\ntemporary_enchant=main_hand:thalassian_phoenix_oil_2\nhead=,id=271474,ilevel=334,redirected_base_stats=251126,gem_id=240983,enchant_id=7991,bonus_id=13750\nneck=,id=240950,ilevel=337,crafted_stats=36/40,gem_id=240894\nshoulders=,id=271472,ilevel=334,redirected_base_stats=268226,enchant_id=7973\nback=,id=239656,ilevel=331,crafted_stats=40/49\nchest=,id=237829,ilevel=331,crafted_stats=40/49,enchant=mark_of_the_worldsoul_2\nwrists=,id=237834,ilevel=331,crafted_stats=36/40,gem_id=240894,bonus_id=13750\nhands=,id=271475,ilevel=334,redirected_base_stats=251214\nwaist=,id=237830,ilevel=331,crafted_stats=36/40,gem_id=240918,bonus_id=13750\nlegs=,id=271473,ilevel=334,redirected_base_stats=268224,enchant=forest_hunters_armor_kit_2\nfeet=,id=237828,ilevel=331,crafted_stats=32/49,enchant_id=8019,bonus_id=8960/12384\nfinger1=,id=251148,ilevel=334,gem_id=240894,enchant=eyes_of_the_eagle_2,bonus_id=13668\nfinger2=,id=240949,ilevel=331,crafted_stats=32/40,gem_id=240894,enchant=eyes_of_the_eagle_2\ntrinket1=,id=250229,ilevel=341\ntrinket2=,id=270163,ilevel=341\nmain_hand=,id=237842,ilevel=337,crafted_stats=32/49,enchant=rune_of_sanguination\nflask=flask_of_the_blood_knights_2\npotion=potion_of_recklessness_2",
+   "paste": "deathknight=\"MID2_Death_Knight_Blood_Deathbringer\"\nsource=default\nspec=blood\nlevel=90\nrace=troll\nrole=tank\nposition=front\ntalents=CoPAAAAAAAAAAAAAAAAAAAAAAwYWGzMmZmZmhZbmZmmZxMjhxAAAAAmZmZGmZGzMjZAgZmZGAAgxsNwAWCWGmADLAmhZAAMzAMYA\nfood=harandar_celebration\naugmentation=void_touched\ntemporary_enchant=main_hand:thalassian_phoenix_oil_2\nhead=,id=271474,ilevel=334,redirected_base_stats=251126,gem_id=240983,enchant_id=7991,bonus_id=13750\nneck=,id=240950,ilevel=337,crafted_stats=36/40,gem_id=240894\nshoulders=,id=271472,ilevel=334,redirected_base_stats=268226,enchant_id=7973\nback=,id=239656,ilevel=331,crafted_stats=40/49\nchest=,id=237829,ilevel=331,crafted_stats=40/49,enchant=mark_of_the_worldsoul_2\nwrists=,id=237834,ilevel=331,crafted_stats=36/40,gem_id=240894,bonus_id=13750\nhands=,id=271475,ilevel=334,redirected_base_stats=251214\nwaist=,id=237830,ilevel=331,crafted_stats=36/40,gem_id=240918,bonus_id=13750\nlegs=,id=271473,ilevel=334,redirected_base_stats=268224,enchant=forest_hunters_armor_kit_2\nfeet=,id=237828,ilevel=331,crafted_stats=32/49,enchant_id=8019,bonus_id=8960/12384\nfinger1=,id=251148,ilevel=334,gem_id=240894,enchant=eyes_of_the_eagle_2,bonus_id=13668\nfinger2=,id=240949,ilevel=331,crafted_stats=32/40,gem_id=240894,enchant=eyes_of_the_eagle_2\ntrinket1=,id=250229,ilevel=341\ntrinket2=,id=270163,ilevel=341\nmain_hand=,id=237842,ilevel=337,crafted_stats=32/49,enchant=rune_of_sanguination\nflask=flask_of_the_blood_knights_2\npotion=potion_of_recklessness_2\nomnium_talents=rune_of_voidtouched_orbs/rune_of_selfmending/rune_of_critical_power/rune_of_overload/rune_of_lingering/rune_of_critical_mass/rune_of_empowerment",
    "starts": {
     "count": 4,
     "finished": 3,
@@ -1830,8 +1922,8 @@
   }
  },
  "San'layn, full, every source": {
-  "batches": 197,
-  "inputs": "c8486fe848755a70c0658734d9e37032bd1ee7c048bdf0956aaab93d3a9b8857",
+  "batches": 199,
+  "inputs": "c9729fb6182fe6939939ff4068f04c7364f41d40fabcce1a49717a8d46b63b6e",
   "result": {
    "format": 1,
    "season": "Midnight Season 2 (12.1.7)",
@@ -1841,11 +1933,11 @@
    "race": "mechagnome",
    "talents": "CoPAAAAAAAAAAAAAAAAAAAAAAwYWmZmxMmZmhZZmZmmZxMjxMAAAAAmZmZGmZGzMjZAgZmZGAAADMwMW0YZDklBsBYGzAAAmZwgB",
    "runes": [
-    "rune_of_unleashed_fire",
+    "rune_of_voidtouched_orbs",
     "rune_of_selfmending",
-    "rune_of_lingering",
-    "rune_of_masterful_cunning",
+    "rune_of_critical_power",
     "rune_of_overload",
+    "rune_of_lingering",
     "rune_of_critical_mass",
     "rune_of_empowerment"
    ],
@@ -1853,13 +1945,13 @@
    "length": 300,
    "quick": false,
    "off": [],
-   "dps": 133597.46395056075,
+   "dps": 134468.66559853512,
    "err": 5,
-   "base_dps": 127466.62851911192,
-   "sims": 8379,
+   "base_dps": 128287.97894254979,
+   "sims": 8916,
    "minutes": 0,
    "early": false,
-   "noise": 151.14827633402695,
+   "noise": 152.13392848292867,
    "gear": {
     "head": {
      "il": 334,
@@ -2021,6 +2113,16 @@
      "n": "Potion of Recklessness",
      "changed": true,
      "id": 241288
+    },
+    "runes": {
+     "n": "Rune of Critical Power",
+     "stats": "Void-Touched Orbs, Overload",
+     "everyone": [
+      "Lingering",
+      "Critical Mass",
+      "Empowerment"
+     ],
+     "changed": true
     }
    },
    "baseline": {
@@ -2182,6 +2284,16 @@
      "n": "Draught of Rampant Abandon",
      "changed": false,
      "id": 241292
+    },
+    "runes": {
+     "n": "Rune of Masterful Cunning",
+     "stats": "Unleashed Fire, Overload",
+     "everyone": [
+      "Lingering",
+      "Critical Mass",
+      "Empowerment"
+     ],
+     "changed": false
     }
    },
    "alts": {
@@ -2738,6 +2850,32 @@
       "d": -272,
       "close": false
      }
+    ],
+    "runes": [
+     {
+      "n": "Rune of Masterful Cunning",
+      "stats": "Unleashed Fire, Overload",
+      "everyone": [
+       "Lingering",
+       "Critical Mass",
+       "Empowerment"
+      ],
+      "changed": false,
+      "d": -50,
+      "close": false
+     },
+     {
+      "n": "Rune of the Versatile Warrior",
+      "stats": "Unleashed Fire, Overload",
+      "everyone": [
+       "Lingering",
+       "Critical Mass",
+       "Empowerment"
+      ],
+      "changed": true,
+      "d": -53,
+      "close": false
+     }
     ]
    },
    "kept": [],
@@ -2746,7 +2884,7 @@
     "catalyze": 4
    },
    "warnings": [],
-   "paste": "deathknight=\"MID2_Death_Knight_Blood_San'layn\"\nsource=default\nspec=blood\nlevel=90\nrace=mechagnome\nrole=tank\nposition=front\ntalents=CoPAAAAAAAAAAAAAAAAAAAAAAwYWmZmxMmZmhZZmZmmZxMjxMAAAAAmZmZGmZGzMjZAgZmZGAAADMwMW0YZDklBsBYGzAAAmZwgB\nomnium_talents=rune_of_unleashed_fire/rune_of_selfmending/rune_of_lingering/rune_of_masterful_cunning/rune_of_overload/rune_of_critical_mass/rune_of_empowerment\nfood=harandar_celebration\naugmentation=void_touched\ntemporary_enchant=main_hand:thalassian_phoenix_oil_2\nhead=,id=271474,ilevel=334,redirected_base_stats=272258,gem_id=240983,enchant_id=7991,bonus_id=13750\nneck=,id=240950,ilevel=337,crafted_stats=36/40,gem_id=240894\nshoulders=,id=271472,ilevel=334,redirected_base_stats=268226,enchant_id=7973\nback=,id=239656,ilevel=331,crafted_stats=40/49\nchest=,id=271477,ilevel=334,redirected_base_stats=251151,enchant_id=7987\nwrists=,id=237834,ilevel=331,crafted_stats=36/40,gem_id=240894,bonus_id=13750\nhands=,id=271475,ilevel=334,redirected_base_stats=272257\nwaist=,id=237830,ilevel=331,crafted_stats=32/40,gem_id=240894,bonus_id=13750\nlegs=,id=237833,ilevel=331,crafted_stats=36/40,enchant_id=8159\nfeet=,id=237828,ilevel=331,crafted_stats=32/49,enchant_id=8019,bonus_id=8960/12384\nfinger1=,id=251194,ilevel=334,gem_id=240894,enchant_id=7967,bonus_id=13668\nfinger2=,id=240949,ilevel=331,crafted_stats=36/40,gem_id=240894,enchant_id=7967\ntrinket1=,id=250229,ilevel=341\ntrinket2=,id=270163,ilevel=341\nmain_hand=,id=272274,ilevel=341,enchant_id=6241\nflask=flask_of_the_blood_knights_2\npotion=potion_of_recklessness_2",
+   "paste": "deathknight=\"MID2_Death_Knight_Blood_San'layn\"\nsource=default\nspec=blood\nlevel=90\nrace=mechagnome\nrole=tank\nposition=front\ntalents=CoPAAAAAAAAAAAAAAAAAAAAAAwYWmZmxMmZmhZZmZmmZxMjxMAAAAAmZmZGmZGzMjZAgZmZGAAADMwMW0YZDklBsBYGzAAAmZwgB\nfood=harandar_celebration\naugmentation=void_touched\ntemporary_enchant=main_hand:thalassian_phoenix_oil_2\nhead=,id=271474,ilevel=334,redirected_base_stats=272258,gem_id=240983,enchant_id=7991,bonus_id=13750\nneck=,id=240950,ilevel=337,crafted_stats=36/40,gem_id=240894\nshoulders=,id=271472,ilevel=334,redirected_base_stats=268226,enchant_id=7973\nback=,id=239656,ilevel=331,crafted_stats=40/49\nchest=,id=271477,ilevel=334,redirected_base_stats=251151,enchant_id=7987\nwrists=,id=237834,ilevel=331,crafted_stats=36/40,gem_id=240894,bonus_id=13750\nhands=,id=271475,ilevel=334,redirected_base_stats=272257\nwaist=,id=237830,ilevel=331,crafted_stats=32/40,gem_id=240894,bonus_id=13750\nlegs=,id=237833,ilevel=331,crafted_stats=36/40,enchant_id=8159\nfeet=,id=237828,ilevel=331,crafted_stats=32/49,enchant_id=8019,bonus_id=8960/12384\nfinger1=,id=251194,ilevel=334,gem_id=240894,enchant_id=7967,bonus_id=13668\nfinger2=,id=240949,ilevel=331,crafted_stats=36/40,gem_id=240894,enchant_id=7967\ntrinket1=,id=250229,ilevel=341\ntrinket2=,id=270163,ilevel=341\nmain_hand=,id=272274,ilevel=341,enchant_id=6241\nflask=flask_of_the_blood_knights_2\npotion=potion_of_recklessness_2\nomnium_talents=rune_of_voidtouched_orbs/rune_of_selfmending/rune_of_critical_power/rune_of_overload/rune_of_lingering/rune_of_critical_mass/rune_of_empowerment",
    "starts": {
     "count": 4,
     "finished": 3,
@@ -2755,8 +2893,8 @@
   }
  },
  "dungeons only": {
-  "batches": 162,
-  "inputs": "560fbaf33a37dd6c0fc9f32e812956fd83f514acdeae019cb18be21734212bbf",
+  "batches": 159,
+  "inputs": "16c06b9d468103930e81225e4430f7c03e5b46b63b5517f6484454f9a0536942",
   "result": {
    "format": 1,
    "season": "Midnight Season 2 (12.1.7)",
@@ -2766,11 +2904,11 @@
    "race": "mechagnome",
    "talents": "CoPAAAAAAAAAAAAAAAAAAAAAAwYWmZmxMmZmhZZmZmmZxMjxMAAAAAmZmZGmZGzMjZAgZmZGAAADMwMW0YZDklBsBYGzAAAmZwgB",
    "runes": [
-    "rune_of_unleashed_fire",
+    "rune_of_voidtouched_orbs",
     "rune_of_selfmending",
-    "rune_of_lingering",
-    "rune_of_masterful_cunning",
+    "rune_of_critical_power",
     "rune_of_overload",
+    "rune_of_lingering",
     "rune_of_critical_mass",
     "rune_of_empowerment"
    ],
@@ -2782,13 +2920,13 @@
     "Crafted",
     "The Venomous Abyss"
    ],
-   "dps": 131711.48088807508,
+   "dps": 132582.68253604945,
    "err": 5,
-   "base_dps": 127466.62851911192,
-   "sims": 6276,
+   "base_dps": 128287.97894254979,
+   "sims": 6065,
    "minutes": 0,
    "early": false,
-   "noise": 279.4022438882407,
+   "noise": 281.2503416674315,
    "gear": {
     "head": {
      "il": 334,
@@ -2943,6 +3081,16 @@
      "n": "Potion of Recklessness",
      "changed": true,
      "id": 241288
+    },
+    "runes": {
+     "n": "Rune of Critical Power",
+     "stats": "Void-Touched Orbs, Overload",
+     "everyone": [
+      "Lingering",
+      "Critical Mass",
+      "Empowerment"
+     ],
+     "changed": true
     }
    },
    "baseline": {
@@ -3104,6 +3252,16 @@
      "n": "Draught of Rampant Abandon",
      "changed": false,
      "id": 241292
+    },
+    "runes": {
+     "n": "Rune of Masterful Cunning",
+     "stats": "Unleashed Fire, Overload",
+     "everyone": [
+      "Lingering",
+      "Critical Mass",
+      "Empowerment"
+     ],
+     "changed": false
     }
    },
    "alts": {
@@ -3670,6 +3828,32 @@
       "d": -272,
       "close": false
      }
+    ],
+    "runes": [
+     {
+      "n": "Rune of Masterful Cunning",
+      "stats": "Unleashed Fire, Overload",
+      "everyone": [
+       "Lingering",
+       "Critical Mass",
+       "Empowerment"
+      ],
+      "changed": false,
+      "d": -50,
+      "close": false
+     },
+     {
+      "n": "Rune of the Versatile Warrior",
+      "stats": "Unleashed Fire, Overload",
+      "everyone": [
+       "Lingering",
+       "Critical Mass",
+       "Empowerment"
+      ],
+      "changed": true,
+      "d": -53,
+      "close": false
+     }
     ]
    },
    "kept": [],
@@ -3678,7 +3862,7 @@
     "catalyze": 5
    },
    "warnings": [],
-   "paste": "deathknight=\"MID2_Death_Knight_Blood_San'layn\"\nsource=default\nspec=blood\nlevel=90\nrace=mechagnome\nrole=tank\nposition=front\ntalents=CoPAAAAAAAAAAAAAAAAAAAAAAwYWmZmxMmZmhZZmZmmZxMjxMAAAAAmZmZGmZGzMjZAgZmZGAAADMwMW0YZDklBsBYGzAAAmZwgB\nomnium_talents=rune_of_unleashed_fire/rune_of_selfmending/rune_of_lingering/rune_of_masterful_cunning/rune_of_overload/rune_of_critical_mass/rune_of_empowerment\nfood=harandar_celebration\naugmentation=void_touched\ntemporary_enchant=main_hand:thalassian_phoenix_oil_2\nhead=,id=271474,ilevel=334,redirected_base_stats=251126,gem_id=240983,enchant_id=7991,bonus_id=13750\nneck=,id=251142,ilevel=341,gem_id=240894,bonus_id=13668\nshoulders=,id=271472,ilevel=334,redirected_base_stats=251138,enchant_id=7973\nback=,id=251190,ilevel=334\nchest=,id=271477,ilevel=334,redirected_base_stats=251151,enchant_id=7987\nwrists=,id=159425,ilevel=334,gem_id=240894,bonus_id=13750\nhands=,id=271475,ilevel=334,redirected_base_stats=251214\nwaist=,id=159418,ilevel=334,gem_id=240894,bonus_id=13750\nlegs=,id=271473,ilevel=334,redirected_base_stats=251182,enchant_id=8159\nfeet=,id=159412,ilevel=334,enchant_id=8019\nfinger1=,id=251194,ilevel=334,gem_id=240894,enchant_id=7967,bonus_id=13668\nfinger2=,id=251136,ilevel=334,gem_id=240894,enchant_id=7967,bonus_id=13668\ntrinket1=,id=250229,ilevel=341\ntrinket2=,id=193757,ilevel=341\nmain_hand=,id=251230,ilevel=341,enchant_id=6241\nflask=flask_of_the_blood_knights_2\npotion=potion_of_recklessness_2",
+   "paste": "deathknight=\"MID2_Death_Knight_Blood_San'layn\"\nsource=default\nspec=blood\nlevel=90\nrace=mechagnome\nrole=tank\nposition=front\ntalents=CoPAAAAAAAAAAAAAAAAAAAAAAwYWmZmxMmZmhZZmZmmZxMjxMAAAAAmZmZGmZGzMjZAgZmZGAAADMwMW0YZDklBsBYGzAAAmZwgB\nfood=harandar_celebration\naugmentation=void_touched\ntemporary_enchant=main_hand:thalassian_phoenix_oil_2\nhead=,id=271474,ilevel=334,redirected_base_stats=251126,gem_id=240983,enchant_id=7991,bonus_id=13750\nneck=,id=251142,ilevel=341,gem_id=240894,bonus_id=13668\nshoulders=,id=271472,ilevel=334,redirected_base_stats=251138,enchant_id=7973\nback=,id=251190,ilevel=334\nchest=,id=271477,ilevel=334,redirected_base_stats=251151,enchant_id=7987\nwrists=,id=159425,ilevel=334,gem_id=240894,bonus_id=13750\nhands=,id=271475,ilevel=334,redirected_base_stats=251214\nwaist=,id=159418,ilevel=334,gem_id=240894,bonus_id=13750\nlegs=,id=271473,ilevel=334,redirected_base_stats=251182,enchant_id=8159\nfeet=,id=159412,ilevel=334,enchant_id=8019\nfinger1=,id=251194,ilevel=334,gem_id=240894,enchant_id=7967,bonus_id=13668\nfinger2=,id=251136,ilevel=334,gem_id=240894,enchant_id=7967,bonus_id=13668\ntrinket1=,id=250229,ilevel=341\ntrinket2=,id=193757,ilevel=341\nmain_hand=,id=251230,ilevel=341,enchant_id=6241\nflask=flask_of_the_blood_knights_2\npotion=potion_of_recklessness_2\nomnium_talents=rune_of_voidtouched_orbs/rune_of_selfmending/rune_of_critical_power/rune_of_overload/rune_of_lingering/rune_of_critical_mass/rune_of_empowerment",
    "starts": {
     "count": 4,
     "finished": 3,
@@ -3687,8 +3871,8 @@
   }
  },
  "one dungeon": {
-  "batches": 64,
-  "inputs": "479dd5cd3ce4ab2bb501e4a1132304382bb7edf13b5a8bc085995f3d85ac1b95",
+  "batches": 67,
+  "inputs": "b31705e7c3b8cd78d8ec0bb994077d0ebbb1462236e18780f50fd67a2a11d200",
   "result": {
    "format": 1,
    "season": "Midnight Season 2 (12.1.7)",
@@ -3698,11 +3882,11 @@
    "race": "troll",
    "talents": "CoPAAAAAAAAAAAAAAAAAAAAAAwYWGzMmZmZmhZbmZmmZxMjhxAAAAAmZmZGmZGzMjZAgZmZGAAgxsNwAWCWGmADLAmhZAAMzAMYA",
    "runes": [
-    "rune_of_unleashed_fire",
+    "rune_of_voidtouched_orbs",
     "rune_of_selfmending",
-    "rune_of_lingering",
-    "rune_of_the_versatile_warrior",
+    "rune_of_critical_power",
     "rune_of_overload",
+    "rune_of_lingering",
     "rune_of_critical_mass",
     "rune_of_empowerment"
    ],
@@ -3722,13 +3906,13 @@
     "Crafted",
     "Delves"
    ],
-   "dps": 126810.83085374229,
+   "dps": 127682.03250171665,
    "err": 5,
-   "base_dps": 127398.99290455483,
-   "sims": 404,
+   "base_dps": 128217.34950789656,
+   "sims": 838,
    "minutes": 0,
    "early": false,
-   "noise": 269.0063952737443,
+   "noise": 270.854493052935,
    "gear": {
     "head": {
      "il": 334,
@@ -3893,6 +4077,16 @@
      "n": "Potion of Recklessness",
      "changed": true,
      "id": 241288
+    },
+    "runes": {
+     "n": "Rune of Critical Power",
+     "stats": "Void-Touched Orbs, Overload",
+     "everyone": [
+      "Lingering",
+      "Critical Mass",
+      "Empowerment"
+     ],
+     "changed": true
     }
    },
    "baseline": {
@@ -4059,6 +4253,16 @@
      "n": "Draught of Rampant Abandon",
      "changed": false,
      "id": 241292
+    },
+    "runes": {
+     "n": "Rune of the Versatile Warrior",
+     "stats": "Unleashed Fire, Overload",
+     "everyone": [
+      "Lingering",
+      "Critical Mass",
+      "Empowerment"
+     ],
+     "changed": false
     }
    },
    "alts": {
@@ -4135,6 +4339,32 @@
       "d": -272,
       "close": false
      }
+    ],
+    "runes": [
+     {
+      "n": "Rune of Masterful Cunning",
+      "stats": "Unleashed Fire, Overload",
+      "everyone": [
+       "Lingering",
+       "Critical Mass",
+       "Empowerment"
+      ],
+      "changed": true,
+      "d": -50,
+      "close": false
+     },
+     {
+      "n": "Rune of the Versatile Warrior",
+      "stats": "Unleashed Fire, Overload",
+      "everyone": [
+       "Lingering",
+       "Critical Mass",
+       "Empowerment"
+      ],
+      "changed": false,
+      "d": -53,
+      "close": false
+     }
     ]
    },
    "kept": [
@@ -4149,7 +4379,7 @@
     "catalyze": 0
    },
    "warnings": [],
-   "paste": "deathknight=\"MID2_Death_Knight_Blood_Deathbringer\"\nsource=default\nspec=blood\nlevel=90\nrace=troll\nrole=tank\nposition=front\ntalents=CoPAAAAAAAAAAAAAAAAAAAAAAwYWGzMmZmZmhZbmZmmZxMjhxAAAAAmZmZGmZGzMjZAgZmZGAAgxsNwAWCWGmADLAmhZAAMzAMYA\nomnium_talents=rune_of_unleashed_fire/rune_of_selfmending/rune_of_lingering/rune_of_the_versatile_warrior/rune_of_overload/rune_of_critical_mass/rune_of_empowerment\nfood=harandar_celebration\naugmentation=void_touched\ntemporary_enchant=main_hand:thalassian_phoenix_oil_2\nhead=,id=271474,ilevel=334,gem_id=240983,enchant_id=7991,bonus_id=13750\nneck=,id=268265,ilevel=344,gem_id=240894/240894,bonus_id=13668/13987\nshoulders=,id=271472,ilevel=334,enchant_id=7973\nback=,id=193763,ilevel=334\nchest=,id=271477,ilevel=334,enchant=mark_of_the_worldsoul_2\nwrists=,id=237834,ilevel=331,gem_id=240894,crafted_stats=40/49,bonus_id=13750/8960/13454\nhands=,id=271475,ilevel=334\nwaist=,id=268259,ilevel=344,gem_id=240918,bonus_id=13750\nlegs=,id=271473,ilevel=334,enchant=forest_hunters_armor_kit_2\nfeet=,id=193728,ilevel=334,enchant_id=8019\nfinger1=,id=273792,ilevel=334,gem_id=240894,enchant=eyes_of_the_eagle_2,bonus_id=13668\nfinger2=,id=240949,ilevel=331,gem_id=240894,enchant=eyes_of_the_eagle_2,crafted_stats=40/49,bonus_id=8960/13453\ntrinket1=,id=193757,ilevel=341\ntrinket2=,id=193762,ilevel=341\nmain_hand=,id=193755,ilevel=341,enchant=rune_of_sanguination\nflask=flask_of_the_blood_knights_2\npotion=potion_of_recklessness_2",
+   "paste": "deathknight=\"MID2_Death_Knight_Blood_Deathbringer\"\nsource=default\nspec=blood\nlevel=90\nrace=troll\nrole=tank\nposition=front\ntalents=CoPAAAAAAAAAAAAAAAAAAAAAAwYWGzMmZmZmhZbmZmmZxMjhxAAAAAmZmZGmZGzMjZAgZmZGAAgxsNwAWCWGmADLAmhZAAMzAMYA\nfood=harandar_celebration\naugmentation=void_touched\ntemporary_enchant=main_hand:thalassian_phoenix_oil_2\nhead=,id=271474,ilevel=334,gem_id=240983,enchant_id=7991,bonus_id=13750\nneck=,id=268265,ilevel=344,gem_id=240894/240894,bonus_id=13668/13987\nshoulders=,id=271472,ilevel=334,enchant_id=7973\nback=,id=193763,ilevel=334\nchest=,id=271477,ilevel=334,enchant=mark_of_the_worldsoul_2\nwrists=,id=237834,ilevel=331,gem_id=240894,crafted_stats=40/49,bonus_id=13750/8960/13454\nhands=,id=271475,ilevel=334\nwaist=,id=268259,ilevel=344,gem_id=240918,bonus_id=13750\nlegs=,id=271473,ilevel=334,enchant=forest_hunters_armor_kit_2\nfeet=,id=193728,ilevel=334,enchant_id=8019\nfinger1=,id=273792,ilevel=334,gem_id=240894,enchant=eyes_of_the_eagle_2,bonus_id=13668\nfinger2=,id=240949,ilevel=331,gem_id=240894,enchant=eyes_of_the_eagle_2,crafted_stats=40/49,bonus_id=8960/13453\ntrinket1=,id=193757,ilevel=341\ntrinket2=,id=193762,ilevel=341\nmain_hand=,id=193755,ilevel=341,enchant=rune_of_sanguination\nflask=flask_of_the_blood_knights_2\npotion=potion_of_recklessness_2\nomnium_talents=rune_of_voidtouched_orbs/rune_of_selfmending/rune_of_critical_power/rune_of_overload/rune_of_lingering/rune_of_critical_mass/rune_of_empowerment",
    "starts": {
     "count": 4,
     "finished": 3,

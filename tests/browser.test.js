@@ -538,10 +538,22 @@ test('Start waits for a race, and the race reaches every sim and the result', as
     runs[0].paste = runs[0].paste.replace('race=vulpera', 'race=mechagnome');
     localStorage.setItem('tank-bis-runs', JSON.stringify(runs));
   });
+  assert.equal(await page.isVisible('#d-res [data-slot=runes]'), true);
+  await page.click('#d-res [data-slot=runes]');
+  assert.match(await page.innerText('#det'), /Rune of [^]*Critical Mass[^]*Defense[^]*Your choice/);
+  assert.doesNotMatch(await page.innerText('#det'), /Wowhead/, 'runes have no item page');
+  /* results from before version 0.10 have no runes on the board */
+  await page.evaluate(() => {
+    const runs = JSON.parse(localStorage.getItem('tank-bis-runs'));
+    for (const part of ['gear', 'baseline', 'alts']) delete runs[0][part].runes;
+    localStorage.setItem('tank-bis-runs', JSON.stringify(runs));
+  });
   await page.reload();
   assert.equal(await page.innerText('#race'), 'Pick your race', 'the race is not remembered');
   await page.click('#topast');
   assert.match(await row(page, 0).innerText(), /^Mechagnome, San'layn/);
+  await row(page, 0).locator('.open').click();
+  assert.equal(await page.locator('#d-res .sl').count(), 17);
   await finish(tab);
 });
 
