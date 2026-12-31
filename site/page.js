@@ -327,7 +327,7 @@
     const { quickMinutes } = chosenSpec();
     return quickMinutes
       ? `About ${Number(quickMinutes)} minutes on a fast desktop PC. Varies a lot by processor`
-      : 'Probably about 100 minutes on a fast desktop PC. Not measured for this tank yet';
+      : 'Probably about 110 minutes on a fast desktop PC. Not measured for this tank yet';
   }
 
   function drawPickers() {
@@ -1161,7 +1161,7 @@
         const cost = loss
           ? `${option.rough ? '~' : ''}${rounded(Math.max(loss, 100))} lower <span class="m">(${percentOf(loss)})</span>`
           : 'Tie';
-        return `<button data-slot="${slot}" data-part="${loss / largest}"><span>${SLOT_NAMES[slot]}</span><span class="track"><i class="${level}"></i><span>${safe(option.n)}</span></span><span class="n">${cost}</span></button>`;
+        return `<button data-slot="${slot}" data-part="${loss / largest}"><span>${SLOT_NAMES[slot]}</span><span class="track"><i class="${level}"></i><span>${safe(option.n)}${option.stats ? ` (${safe(option.stats)})` : ''}</span></span><span class="n">${cost}</span></button>`;
       })
       .join('');
     /* the security settings do not allow styles inside the text, so the widths are set here */
