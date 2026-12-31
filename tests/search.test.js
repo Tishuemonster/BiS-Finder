@@ -3,7 +3,7 @@ const { test } = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
-const { findBest } = require('../site/search.js');
+const { findBest, racesOf, CLASS } = require('../site/search.js');
 const { standIn, readItem, madeUpDps, readSets } = require('./stand-in.js');
 const readLines = (paste) => Object.entries(readSets(paste).reference);
 const { SEARCHES, runSearch } = require('./searches.js');
@@ -27,7 +27,15 @@ for (const [name, settings] of Object.entries(SEARCHES))
 
 const runLive = async (changes = {}, extra = {}) => {
   const helper = standIn(liveSeason);
-  const settings = { build: 'sanlayn', prec: 'quick', off: ['Delves'], targets: 1, length: 300, ...changes };
+  const settings = {
+    build: 'sanlayn',
+    race: 'orc',
+    prec: 'quick',
+    off: ['Delves'],
+    targets: 1,
+    length: 300,
+    ...changes,
+  };
   const messages = [];
   const result = await findBest({
     season: liveSeason,
@@ -47,6 +55,34 @@ for (const build of Object.keys(liveSeason.profiles))
     assert.notEqual(result.gear.finger1.id, result.gear.finger2.id);
     assert.equal(result.runes.length, liveSeason.omnium_runes.count, 'not every rune is used');
   });
+
+test('the picked race is in every sim, also the baseline, and in the result', async () => {
+  const { inputs, result } = await runLive({ race: 'vulpera' });
+  assert.ok(inputs.length > 10);
+  for (const input of inputs) assert.deepEqual(input.match(/^.*race=.*$/gm), ['race=vulpera']);
+  assert.equal(result.race, 'vulpera');
+  assert.match(result.paste, /^race=vulpera$/m);
+});
+
+test('a missing, unknown or impossible race is refused', async () => {
+  for (const race of [undefined, null, '', 'haranir', 'murloc', 'orc\noutput=/x', 'constructor'])
+    await assert.rejects(runLive({ race }), /Pick a race/, String(race));
+});
+
+test('a class can list the races it can be, or the ones it cannot be', () => {
+  const races = ['a', 'b', 'c'].map((id) => ({ id }));
+  const season = { races, class_races: { some: { only: ['c', 'a'] }, most: { except: ['b'] }, all: {} } };
+  const ids = (name) => racesOf(season, name).map(({ id }) => id);
+  assert.deepEqual(
+    [ids('some'), ids('most'), ids('all')],
+    [
+      ['a', 'c'],
+      ['a', 'c'],
+      ['a', 'b', 'c'],
+    ],
+  );
+  assert.equal(racesOf(liveSeason, CLASS).length, 23);
+});
 
 test('gear from a source that is off is never used', async () => {
   const off = ['Delves', 'Crafted', 'The Venomous Abyss'];

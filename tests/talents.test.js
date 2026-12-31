@@ -37,7 +37,15 @@ test('wrong strings are refused with a reason', () => {
 test('the search sims the pasted talents, with the gear of the same hero tree', async () => {
   const { sim, inputs } = standIn(season);
   const talents = talentsOf('sanlayn').replace(/.$/, 'A');
-  const settings = { build: 'sanlayn', talents, prec: 'quick', off: ['Delves'], targets: 1, length: 300 };
+  const settings = {
+    build: 'sanlayn',
+    race: 'orc',
+    talents,
+    prec: 'quick',
+    off: ['Delves'],
+    targets: 1,
+    length: 300,
+  };
   const result = await findBest({ season, profile: profileOf('sanlayn'), settings, sim, say: () => {} });
   for (const input of inputs) assert.deepEqual(input.match(/^talents=.*/gm), ['talents=' + talents]);
   assert.equal(result.talents, talents);

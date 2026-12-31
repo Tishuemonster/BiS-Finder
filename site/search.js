@@ -10,6 +10,7 @@
 
 class Stopped extends Error {}
 
+const CLASS = 'deathknight';
 const GEAR_SLOTS = [
   'head',
   'neck',
@@ -168,6 +169,13 @@ function readProfile(profile, season) {
   return { gear, otherLines };
 }
 
+/* The races a class can be, from season.json: "except" lists the ones it cannot be, "only" the ones it can.
+   SimC does not refuse an impossible race, so this list is the only check. */
+function racesOf(season, className) {
+  const { only, except = [] } = season.class_races[className];
+  return season.races.filter(({ id }) => (only ? only.includes(id) : !except.includes(id)));
+}
+
 /* SimC's profile can be older than the newest runes: add the ones that everybody gets. */
 function addRunes(otherLines, season) {
   const START = 'omnium_talents=';
@@ -203,6 +211,12 @@ async function findBest({
     const line = profileLines.findIndex((text) => text.startsWith('talents='));
     profileLines[line] = 'talents=' + settings.talents;
   }
+  /* The race goes into the lines that every sim starts with, so the baseline has the same one. */
+  if (!racesOf(season, CLASS).some(({ id }) => id === settings.race))
+    throw new Error('Pick a race that this class can be.');
+  const raceLine = profileLines.findIndex((text) => text.startsWith('race='));
+  if (raceLine < 0) throw new Error('The profile has no race.');
+  profileLines[raceLine] = 'race=' + settings.race;
 
   /* ----- loot ----- */
 
@@ -1060,6 +1074,7 @@ async function findBest({
     simc: simcVersion,
     spec: 'blood',
     hero: settings.build,
+    race: settings.race,
     ...(settings.talents && { own: 1 }) /* the visitor's own talents */,
     talents: profileLines.find((line) => line.startsWith('talents=')).slice('talents='.length),
     runes,
@@ -1097,4 +1112,4 @@ async function findBest({
 }
 
 /* lets the automatic tests use this file outside a browser */
-if (typeof module !== 'undefined') module.exports = { findBest, Stopped };
+if (typeof module !== 'undefined') module.exports = { findBest, racesOf, CLASS, Stopped };

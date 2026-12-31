@@ -35,6 +35,9 @@
   const ALL_SLOTS = [...LEFT_SLOTS, 'main_hand', ...RIGHT_SLOTS];
 
   const buildName = (build, isOwn) => BUILD_NAMES[build] + (isOwn ? ' with your talents' : '');
+  const raceName = (id) => setup.races.find((race) => race.id === id)?.name || '';
+  /* results from before version 0.9 only have the race of SimC's profile, in the text for Raidbots */
+  const raceOfResult = ({ race, paste }) => raceName(race || /^race=(\w+)/m.exec(paste)?.[1]);
   const fightName = (enemies) => (enemies === 1 ? 'Single target' : enemies + ' enemies');
 
   /* ---------- our own drawings (no game pictures) ---------- */
@@ -112,8 +115,14 @@
 
   /* ---------- setup ---------- */
 
-  let setup = { sources: [], off: [], last: null }; /* filled in by Engine.setup() */
-  const choices = { build: 'sanlayn', prec: 'quick', cpu: 'balanced', off: new Set() };
+  let setup = {
+    sources: [],
+    off: [],
+    races: [],
+    unusedRacials: {},
+    last: null,
+  }; /* filled in by Engine.setup() */
+  const choices = { race: null, build: 'sanlayn', prec: 'quick', cpu: 'balanced', off: new Set() };
   const fight = { enemies: 1, seconds: 300 };
   const isValid = { enemies: true, seconds: true };
   let own = { error: 'Paste your talent string' }; /* what readTalents() says about the pasted talents */
@@ -155,6 +164,7 @@
     if (!isValid.enemies) return 'Enter 1 to 20 enemies';
     if (!isValid.seconds) return 'Enter a fight length from 0:30 to 30:00';
     if (!allSources().some(([source]) => !choices.off.has(source))) return 'Pick at least one loot source';
+    if (!choices.race) return 'Pick your race to start';
     return '';
   }
 
@@ -170,7 +180,7 @@
     if (problem) showInBar(problem);
     else
       byId('sum').innerHTML =
-        `<b>${usesOwn() ? buildName(own.build, true) : buildName(choices.build)}</b>, <b>${fightName(fight.enemies)}</b>, <b>${minutesSeconds(fight.seconds)}</b>. ${choices.prec === 'quick' ? 'Quick' : 'Full'} search`;
+        `<b>${safe(raceName(choices.race))}</b>, <b>${usesOwn() ? buildName(own.build, true) : buildName(choices.build)}</b>, <b>${fightName(fight.enemies)}</b>, <b>${minutesSeconds(fight.seconds)}</b>. ${choices.prec === 'quick' ? 'Quick' : 'Full'} search`;
   }
   const showInBar = (problem) => {
     byId('sum').innerHTML = `<b class="your">${safe(problem)}</b>`;
@@ -210,6 +220,7 @@
     startWith(() =>
       Engine.start({
         ...(usesOwn() ? { build: own.build, talents: own.talents } : { build: choices.build }),
+        race: choices.race,
         prec: choices.prec,
         cpu: choices.cpu,
         targets: fight.enemies,
@@ -228,13 +239,35 @@
       byId('cont-old').hidden = false;
       return;
     }
-    const { build, talents, targets, length, prec } = search.settings;
+    const { race, build, talents, targets, length, prec } = search.settings;
     const kind = prec === 'quick' ? 'Quick' : 'Full';
     byId('cont-t').textContent =
-      `${buildName(build, talents)}, ${fightName(targets)}, ${minutesSeconds(length)}. ${kind} search. ` +
+      `${raceName(race)}, ${buildName(build, talents)}, ${fightName(targets)}, ${minutesSeconds(length)}. ${kind} search. ` +
       `About ${whole(search.sims)} gear sets tried in ${duration(search.elapsed)}, last saved ${dateAndTime(search.savedAt)}. ` +
       `If you start a new search, this one is deleted.`;
     byId('cont').hidden = false;
+  }
+
+  /* SimC never uses some races' damage ability, so their DPS is too low */
+  function drawRaceNote() {
+    const racial = setup.unusedRacials[choices.race];
+    byId('race-n').hidden = !racial;
+    byId('race-n').innerHTML = racial
+      ? `<b>${safe(raceName(choices.race))} may come out a little too low.</b> SimC never uses the damage racial, ${safe(racial)}, in its Blood rotation.`
+      : '';
+  }
+
+  function prepareRaces() {
+    makeRaceList({
+      box: byId('race'),
+      list: byId('race-list'),
+      races: setup.races,
+      onPick: (id) => {
+        choices.race = id;
+        drawRaceNote();
+        drawSummary();
+      },
+    });
   }
 
   function prepareSetup() {
@@ -247,7 +280,7 @@
       {
         value: 'quick',
         title: 'Quick',
-        text: 'About 1 hour on a fast desktop PC. Varies a lot by processor',
+        text: 'About 70 minutes on a fast desktop PC. Varies a lot by processor',
       },
       { value: 'full', title: 'Full', text: 'About 3 to 4 times as long, with a smaller margin of error' },
     ]);
@@ -619,10 +652,7 @@
     if (!starts)
       return 'This search used one starting point, so another run can end on a slightly different set.';
     const { count, finished, agree } = starts;
-    return (
-      `${finished} of ${count} starting points were strong enough to finish, and ${agree} of those ended on a set this good. ` +
-      'Small differences and luck can still change a few pieces between runs.'
-    );
+    return `${finished} of ${count} starting points were strong enough to finish, and ${agree} of those ended on a set this good.`;
   }
 
   function drawResultHeader() {
@@ -631,7 +661,7 @@
     const kind = result.quick ? 'Quick' : 'Full';
     byId('s-h').textContent = early ? 'Stopped early: best so far' : 'Best gear found';
     byId('s-s').textContent =
-      `${dateAndTime(result.date)}. ${fightName(result.targets)}, ${minutesSeconds(result.length)}, ${buildName(result.hero, result.own)}. ` +
+      `${dateAndTime(result.date)}. ${settingsInWords(result)}. ` +
       `${kind} search, ${whole(result.sims)} sets in ${time}. SimC ${result.simc}.`;
     byId('s-a').textContent = early
       ? 'The search did not finish, so better gear may still be out there.'
@@ -760,7 +790,9 @@
   let openRow = null; /* the run that is being renamed or deleted: { id, action } */
 
   const settingsInWords = (past) =>
-    `${buildName(past.hero, past.own)}, ${fightName(past.targets)}, ${minutesSeconds(past.length)}`;
+    [raceOfResult(past), buildName(past.hero, past.own), fightName(past.targets), minutesSeconds(past.length)]
+      .filter(Boolean)
+      .join(', ');
 
   function pastRow(past) {
     const action = openRow?.id === past.id ? openRow.action : '';
@@ -959,6 +991,7 @@
     }
     choices.off = new Set(setup.off);
     drawSources();
+    prepareRaces();
     Engine.onchange(onEngineChange);
     show('setup');
     /* holding a lock asks the browser not to put this tab to sleep while it is in the background */

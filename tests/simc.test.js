@@ -7,7 +7,7 @@ const path = require('node:path');
 const zlib = require('node:zlib');
 
 const SITE = path.join(__dirname, '..', 'site');
-const { findBest } = require('../site/search.js');
+const { findBest, racesOf, CLASS } = require('../site/search.js');
 const createSimc = require('../site/simc.js');
 const season = JSON.parse(fs.readFileSync(path.join(SITE, 'season.json'), 'utf8'));
 const code = zlib.gunzipSync(fs.readFileSync(path.join(SITE, 'simc.bin')));
@@ -43,7 +43,7 @@ test('SimC runs the first batch of a real search', { timeout: 600000 }, async ()
   const search = findBest({
     season,
     profile,
-    settings: { build: 'sanlayn', prec: 'quick', off: [], targets: 1, length: 60 },
+    settings: { build: 'sanlayn', race: 'orc', prec: 'quick', off: [], targets: 1, length: 60 },
     say: () => {},
     sim: async (input) => {
       /* less precise than a real search, to keep the test short */
@@ -62,4 +62,18 @@ test('SimC runs the first batch of a real search', { timeout: 600000 }, async ()
   );
   assert.deepEqual(problems, []);
   console.log(`SimC ${answer.json.version} ${answer.json.git_revision}: ${Math.round(dps)} DPS`);
+});
+
+test('SimC knows every race that can be picked', { timeout: 600000 }, async () => {
+  const profile = fs.readFileSync(path.join(SITE, season.profiles.sanlayn), 'utf8');
+  for (const { id } of racesOf(season, CLASS)) {
+    const { json, log } = await runSimc(
+      profile.replace(/^race=.*$/m, 'race=' + id) + '\niterations=2\ntarget_error=0\nmax_time=30\n',
+    );
+    assert.equal(json.sim.players[0].race, id);
+    assert.deepEqual(
+      log.filter((line) => /unknown race|invalid race/i.test(line)),
+      [],
+    );
+  }
 });

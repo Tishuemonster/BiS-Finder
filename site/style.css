@@ -345,14 +345,14 @@ button:disabled {
 }
 .fg {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 270px;
-  gap: 44px;
+  grid-template-columns: minmax(0, 1fr) 220px;
+  gap: 28px;
   margin-top: 4px;
 }
 .fr {
   display: grid;
-  grid-template-columns: 270px minmax(0, 1fr);
-  gap: 34px;
+  grid-template-columns: 230px 190px minmax(0, 1fr);
+  gap: 28px;
 }
 .fr h2,
 .opt h2 {
@@ -406,6 +406,14 @@ button:disabled {
   background: var(--pan2);
   border-radius: 3px;
   padding: 5px 8px;
+}
+@media (max-width: 1120px) {
+  .fr {
+    grid-template-columns: 1fr 1fr;
+  }
+  .fr > :last-child {
+    grid-column: 1/-1;
+  }
 }
 @media (max-width: 820px) {
   .fg,
@@ -1193,6 +1201,102 @@ footer {
 }
 #own-s {
   margin-top: 4px;
+}
+
+/* ---------- the race list ---------- */
+.race {
+  position: relative;
+}
+.race-l {
+  display: block;
+  font-size: 14px;
+  line-height: 1.3;
+  color: var(--mute);
+}
+.race-b {
+  width: 100%;
+  min-height: 44px;
+  margin-top: 3px;
+  padding: 6px 34px 6px 10px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: #170f12;
+  text-align: left;
+  position: relative;
+}
+.race-b.need {
+  border-color: #ffc46b;
+}
+.race-b::after {
+  content: '';
+  position: absolute;
+  right: 14px;
+  top: 15px;
+  width: 8px;
+  height: 8px;
+  border: solid var(--mute);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+.race-list {
+  position: absolute;
+  z-index: 9;
+  top: calc(100% + 4px);
+  left: 0;
+  width: 460px;
+  max-width: calc(100vw - 40px);
+  padding: 10px 12px 12px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px 14px;
+  background: #170f12;
+  border: 1px solid var(--mute);
+  border-radius: 4px;
+  box-shadow: 0 10px 30px #000a;
+}
+.race-g:nth-child(3) {
+  grid-column: 1/-1;
+  border-top: 1px solid var(--line);
+  padding-top: 8px;
+}
+.race-g h3 {
+  padding: 0 8px 4px;
+  font:
+    600 14px/1.3 Barlow,
+    sans-serif;
+  color: var(--mute);
+}
+.race-o {
+  padding: 3px 8px;
+  border-radius: 3px;
+  line-height: 1.4;
+  cursor: pointer;
+}
+.race-o:hover {
+  background: var(--pan2);
+}
+.race-o.on {
+  background: var(--blood);
+}
+.race-o[aria-selected='true'] {
+  font-weight: 600;
+}
+.race-n {
+  background: #3d2a10;
+  border-radius: 4px;
+  padding: 8px 14px;
+  font-size: 14px;
+  margin-top: 12px;
+}
+@media (max-width: 820px) {
+  .race-list {
+    width: 100%;
+  }
+  .race-o {
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+  }
 }
 
 #two p {

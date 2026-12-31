@@ -10,7 +10,15 @@ const SITE = path.join(ROOT, 'site');
 const read = (...name) => fs.readFileSync(path.join(...name), 'utf8');
 const html = read(SITE, 'index.html');
 const season = JSON.parse(read(SITE, 'season.json'));
-const OUR_CODE = ['page.js', 'engine.js', 'storage.js', 'talents.js', 'search.js', 'worker.js'];
+const OUR_CODE = [
+  'page.js',
+  'engine.js',
+  'storage.js',
+  'talents.js',
+  'race-list.js',
+  'search.js',
+  'worker.js',
+];
 
 test('the version is the same in all three places', () => {
   const version = read(SITE, 'version.txt').trim();
@@ -90,6 +98,18 @@ test('season.json is complete', () => {
     assert.ok(season.names.consumables[drink], `${drink} has no name`);
     assert.ok(season.consumable_item_ids[drink], `${drink} has no item number`);
   }
+  const races = new Set(season.races.map(({ id }) => id));
+  assert.equal(races.size, season.races.length, 'a race is listed twice');
+  for (const { id, name, side } of season.races) {
+    assert.match(id, /^[a-z_]+$/);
+    assert.ok(name && ['Alliance', 'Horde', 'Both'].includes(side), id);
+  }
+  const lists = Object.values(season.class_races).flatMap(({ only = [], except = [] }) => [
+    ...only,
+    ...except,
+  ]);
+  const racials = Object.values(season.unused_racials).flatMap((list) => Object.keys(list));
+  for (const id of [...lists, ...racials]) assert.ok(races.has(id), `unknown race ${id}`);
   assert.ok(season.talents.count > 100, 'run fill_talents.py');
   for (const file of Object.values(season.profiles)) assert.ok(fs.existsSync(path.join(SITE, file)), file);
 });

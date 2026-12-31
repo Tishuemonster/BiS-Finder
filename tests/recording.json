@@ -8,6 +8,7 @@
    "simc": "stand-in git none",
    "spec": "blood",
    "hero": "sanlayn",
+   "race": "mechagnome",
    "talents": "CoPAAAAAAAAAAAAAAAAAAAAAAwYWmZmxMmZmhZZmZmmZxMjxMAAAAAmZmZGmZGzMjZAgZmZGAAADMwMW0YZDklBsBYGzAAAmZwgB",
    "runes": [
     "rune_of_unleashed_fire",
@@ -923,6 +924,7 @@
    "simc": "stand-in git none",
    "spec": "blood",
    "hero": "deathbringer",
+   "race": "troll",
    "talents": "CoPAAAAAAAAAAAAAAAAAAAAAAwYWGzMmZmZmhZbmZmmZxMjhxAAAAAmZmZGmZGzMjZAgZmZGAAgxsNwAWCWGmADLAmhZAAMzAMYA",
    "runes": [
     "rune_of_unleashed_fire",
@@ -1836,6 +1838,7 @@
    "simc": "stand-in git none",
    "spec": "blood",
    "hero": "sanlayn",
+   "race": "mechagnome",
    "talents": "CoPAAAAAAAAAAAAAAAAAAAAAAwYWmZmxMmZmhZZmZmmZxMjxMAAAAAmZmZGmZGzMjZAgZmZGAAADMwMW0YZDklBsBYGzAAAmZwgB",
    "runes": [
     "rune_of_unleashed_fire",
@@ -2760,6 +2763,7 @@
    "simc": "stand-in git none",
    "spec": "blood",
    "hero": "sanlayn",
+   "race": "mechagnome",
    "talents": "CoPAAAAAAAAAAAAAAAAAAAAAAwYWmZmxMmZmhZZmZmmZxMjxMAAAAAmZmZGmZGzMjZAgZmZGAAADMwMW0YZDklBsBYGzAAAmZwgB",
    "runes": [
     "rune_of_unleashed_fire",
@@ -3691,6 +3695,7 @@
    "simc": "stand-in git none",
    "spec": "blood",
    "hero": "deathbringer",
+   "race": "troll",
    "talents": "CoPAAAAAAAAAAAAAAAAAAAAAAwYWGzMmZmZmhZbmZmmZxMjhxAAAAAmZmZGmZGzMjZAgZmZGAAgxsNwAWCWGmADLAmhZAAMzAMYA",
    "runes": [
     "rune_of_unleashed_fire",

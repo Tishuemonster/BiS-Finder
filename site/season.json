@@ -1239,5 +1239,153 @@
    "deathbringer",
    "sanlayn"
   ]
+ },
+ "races": [
+  {
+   "id": "dark_iron_dwarf",
+   "name": "Dark Iron Dwarf",
+   "side": "Alliance"
+  },
+  {
+   "id": "draenei",
+   "name": "Draenei",
+   "side": "Alliance"
+  },
+  {
+   "id": "dwarf",
+   "name": "Dwarf",
+   "side": "Alliance"
+  },
+  {
+   "id": "gnome",
+   "name": "Gnome",
+   "side": "Alliance"
+  },
+  {
+   "id": "human",
+   "name": "Human",
+   "side": "Alliance"
+  },
+  {
+   "id": "kul_tiran",
+   "name": "Kul Tiran",
+   "side": "Alliance"
+  },
+  {
+   "id": "lightforged_draenei",
+   "name": "Lightforged Draenei",
+   "side": "Alliance"
+  },
+  {
+   "id": "mechagnome",
+   "name": "Mechagnome",
+   "side": "Alliance"
+  },
+  {
+   "id": "night_elf",
+   "name": "Night Elf",
+   "side": "Alliance"
+  },
+  {
+   "id": "void_elf",
+   "name": "Void Elf",
+   "side": "Alliance"
+  },
+  {
+   "id": "worgen",
+   "name": "Worgen",
+   "side": "Alliance"
+  },
+  {
+   "id": "blood_elf",
+   "name": "Blood Elf",
+   "side": "Horde"
+  },
+  {
+   "id": "goblin",
+   "name": "Goblin",
+   "side": "Horde"
+  },
+  {
+   "id": "highmountain_tauren",
+   "name": "Highmountain Tauren",
+   "side": "Horde"
+  },
+  {
+   "id": "maghar_orc",
+   "name": "Mag'har Orc",
+   "side": "Horde"
+  },
+  {
+   "id": "nightborne",
+   "name": "Nightborne",
+   "side": "Horde"
+  },
+  {
+   "id": "orc",
+   "name": "Orc",
+   "side": "Horde"
+  },
+  {
+   "id": "tauren",
+   "name": "Tauren",
+   "side": "Horde"
+  },
+  {
+   "id": "troll",
+   "name": "Troll",
+   "side": "Horde"
+  },
+  {
+   "id": "undead",
+   "name": "Undead",
+   "side": "Horde"
+  },
+  {
+   "id": "vulpera",
+   "name": "Vulpera",
+   "side": "Horde"
+  },
+  {
+   "id": "zandalari_troll",
+   "name": "Zandalari Troll",
+   "side": "Horde"
+  },
+  {
+   "id": "dracthyr",
+   "name": "Dracthyr",
+   "side": "Both"
+  },
+  {
+   "id": "earthen",
+   "name": "Earthen",
+   "side": "Both"
+  },
+  {
+   "id": "haranir",
+   "name": "Haranir",
+   "side": "Both"
+  },
+  {
+   "id": "pandaren",
+   "name": "Pandaren",
+   "side": "Both"
+  }
+ ],
+ "class_races": {
+  "deathknight": {
+   "except": [
+    "dracthyr",
+    "earthen",
+    "haranir"
+   ]
+  }
+ },
+ "unused_racials": {
+  "blood": {
+   "vulpera": "Bag of Tricks",
+   "lightforged_draenei": "Light's Judgment",
+   "nightborne": "Arcane Pulse"
+  }
  }
 }

@@ -108,8 +108,10 @@ const Saved = (() => {
     );
   }
 
-  function isGoodSettings({ build, prec, cpu, targets, length, off, talents }) {
+  function isGoodSettings({ build, race, prec, cpu, targets, length, off, talents }) {
     return (
+      /* searches from before version 0.9 have no race. The visitor is told that they cannot be continued. */
+      (race === undefined || (isText(race) && /^[a-z_]+$/.test(race))) &&
       (talents === undefined || isTalentText(talents)) &&
       ['sanlayn', 'deathbringer'].includes(build) &&
       ['quick', 'full'].includes(prec) &&

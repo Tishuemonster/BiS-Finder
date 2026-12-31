@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="version" content="0.8">
+<meta name="version" content="0.9">
 <title>BiS Finder</title>
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
@@ -16,8 +16,9 @@
 <section><div class="w"><div class="hd"><h1>Set up your search</h1><p class="m">This only sims damage. It does not measure survival.</p><button class="lnk" id="last" hidden>See the last result</button><button class="lnk" id="topast" hidden>See past runs</button></div>
 <div class="fg"><div>
 <div class="fr"><div><h2>Fight</h2><div class="flds"><label>Enemies<input id="f-t" type="number" min="1" max="20"></label><label>Length (min:sec)<input id="f-l"></label></div></div>
+<div class="race"><h2>Race</h2><span class="race-l" id="race-l">Your race</span><button class="race-b need" id="race" type="button" role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-controls="race-list" aria-labelledby="race-l" aria-required="true">Pick your race</button><div class="race-list" id="race-list" role="listbox" aria-labelledby="race-l" hidden></div></div>
 <div><h2>Talents</h2><div class="two" id="builds"></div><div id="own" hidden><label for="own-t">Your talent string</label><input id="own-t" maxlength="400" autocomplete="off" spellcheck="false" placeholder="Paste it here" aria-describedby="own-s"><p class="s" id="own-s" role="status"></p></div></div></div>
-</div><aside class="soon"><h3>Custom fights <span>Coming soon</span></h3><p class="s">Save a fight with its own settings and talents, then pick it in one click.</p></aside></div></div></section>
+</div><aside class="soon"><h3>Custom fights <span>Coming soon</span></h3><p class="s">Save a fight with its own settings and talents, then pick it in one click.</p></aside></div><div role="status"><p class="race-n" id="race-n" hidden></p></div></div></section>
 
 <section><div class="w"><div class="hd"><h2>Loot sources</h2><p class="m"><b class="n" id="pool"></b> items in the search, plus tier.</p></div><div id="srcs"></div></div></section>
 <section><div class="w opt"><div><h2>Precision</h2><div class="two" id="prec"></div></div><div><h2>How hard your PC works</h2><div class="two" id="cpu"></div></div></div></section>
@@ -30,19 +31,19 @@
 <div class="stage"><div class="doll" id="d-run"></div><div class="side"><div><h3 id="r-r"></h3><ol class="steps" id="steps"></ol></div><div class="soon"><h3>Later checks <span>Coming soon</span></h3><p class="s">Gems and enchants, and trinket order.</p></div><div><h3>Best set so far</h3><svg id="ch" role="img" aria-label="Best DPS over time"></svg><p class="s m">A starting point ends when a full round finds nothing better, so the total time is not known in advance.</p></div></div></div></div></main>
 
 <main id="res" hidden><div class="w"><div class="top"><div><h1 id="s-h"></h1><p class="m" id="s-s"></p><p id="s-a" class="sub"></p></div><button class="btn go" id="copy">Copy for Raidbots</button><button class="btn" id="again">New search</button></div>
-<div class="swr"><div class="sw" id="mode" role="group" aria-label="Which result"><button aria-pressed="true">True BiS</button><button disabled>Good enough<span class="tag">Coming soon</span></button></div><p class="m">The one exact set this search found. "Good enough" will let you pick your own alternatives.</p></div>
+<div class="swr"><div class="sw" id="mode" role="group" aria-label="Which result"><button aria-pressed="true">True BiS</button><button disabled>Good enough<span class="tag">Coming soon</span></button></div><p class="m">The best set this search found. Several sets can be almost equally good, so small stat changes and crit luck can swap a few pieces between runs. "Good enough" will let you pick your own alternatives.</p></div>
 <p class="keepb" id="unsaved" role="alert" hidden><b>This result could not be saved in this browser.</b> It is gone when you close or refresh the page. Use "Copy for Raidbots" to keep the gear.</p>
 <div class="swr" id="two" hidden><div class="sw" id="pick-set" role="group" aria-label="Which of the two tied sets"><button data-set="1">Set 1</button><button data-set="2">Set 2</button></div><p><b>Two sets tie.</b> <span id="two-t"></span></p></div>
 <p class="keepb" id="keepb" hidden></p><div class="stage"><div><div class="doll" id="d-res"></div><div id="ord"></div></div><div class="side"><div id="det" aria-live="polite"></div></div></div>
 <div class="low"><section class="soon"><h2 class="hsoon">How much each slot matters <span class="tag">Coming soon</span></h2><p class="s">A bar for each slot, showing what you lose by using the next best item. It needs more precise sims than this search runs. For now, click a slot to see its closest rivals.</p></section>
 <div><section><h2>Changes from the baseline</h2><ul class="chg" id="chg"></ul><p class="s m" id="chn"></p></section></div></div><details id="wrn" hidden></details>
-<p class="m only"><b>This only sims damage. It does not measure survival.</b> The baseline is SimC's own Blood profile, not your character.</p></div></main>
+<p class="m only"><b>This only sims damage. It does not measure survival.</b> The baseline is SimC's own Blood profile with the race of this run, not your character.</p></div></main>
 
 <main id="past" hidden><div class="w"><div class="top"><div><h1>Past runs</h1><p class="m">Your newest 20 runs are kept in this browser. After that, the oldest one is deleted automatically, but never one that you marked with "Keep".</p></div><button class="btn" id="past-new">New search</button></div>
 <p class="m" id="past-none" hidden>There are no past runs in this browser yet.</p><p class="keepb" id="past-err" role="alert" hidden>This browser did not allow the change.</p><ul class="runs" id="runs"></ul></div></main>
 
 <footer><div class="w">
-<p><b>Designed by Tishuemonster. Coded by Claude, an AI.</b> <a href="https://github.com/Tishuemonster/BiS-Finder" target="_blank" rel="noopener">See the code</a> <span class="m">Version 0.8</span></p>
+<p><b>Designed by Tishuemonster. Coded by Claude, an AI.</b> <a href="https://github.com/Tishuemonster/BiS-Finder" target="_blank" rel="noopener">See the code</a> <span class="m">Version 0.9</span></p>
 <div class="notes">
 <section><h2>Privacy</h2>
 <p>This site has no accounts, ads, cookies or tracking. Searches run on your own PC, and your settings and results are not sent anywhere.</p>
@@ -54,5 +55,5 @@
 <p>World of Warcraft and Blizzard Entertainment are trademarks or registered trademarks of Blizzard Entertainment, Inc., in the U.S. and/or other countries.</p>
 <p>The sims are run by <a href="https://github.com/simulationcraft/simc" target="_blank" rel="noopener">SimulationCraft</a>. This site is free software under the GNU General Public License, version 3. It comes with no warranty. <a href="licenses.txt" target="_blank" rel="noopener">Read the licenses</a></p></section>
 </div></div></footer>
-<script src="search.js"></script><script src="talents.js"></script><script src="storage.js"></script><script src="engine.js"></script>
+<script src="search.js"></script><script src="talents.js"></script><script src="race-list.js"></script><script src="storage.js"></script><script src="engine.js"></script>
 <script src="page.js"></script></body></html>

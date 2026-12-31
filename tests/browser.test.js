@@ -53,7 +53,13 @@ function fakeWorker() {
   };
 }
 
-async function openPage({ realWorker = false } = {}) {
+/* the same way a visitor does it */
+async function pickRace(page, id = 'orc') {
+  await page.click('#race');
+  await page.click(`#race-list [data-race=${id}]`);
+}
+
+async function openPage({ realWorker = false, race = 'orc' } = {}) {
   const context = await browser.newContext({ viewport: { width: 1366, height: 850 } });
   const page = await context.newPage();
   const problems = [];
@@ -74,6 +80,7 @@ async function openPage({ realWorker = false } = {}) {
   }
   await page.goto(site.address);
   await page.waitForSelector('#setup:not([hidden])');
+  if (race) await pickRace(page, race);
   return { context, page, problems, outside };
 }
 const finish = ({ problems, outside, context }) => {
@@ -147,7 +154,7 @@ test('Start is off, with the reason, when the setup is not possible', async () =
   for (const box of await page.locator('[data-source]').all()) await box.uncheck();
   assert.deepEqual(await reason(), [false, 'Pick at least one loot source']);
   await page.locator('[data-source]').first().check();
-  assert.deepEqual(await reason(), [true, "San'layn, 3 enemies, 4:30. Quick search"]);
+  assert.deepEqual(await reason(), [true, "Orc, San'layn, 3 enemies, 4:30. Quick search"]);
   await finish(tab);
 });
 
@@ -248,7 +255,7 @@ test('a closed search continues, asks nothing twice, and ends the same', async (
     asked.length = 0;
     const page = await secondTab(tab);
     await page.waitForSelector('#cont:not([hidden])');
-    assert.match(await page.innerText('#cont-t'), /San'layn, Single target, 5:00\. Quick search/);
+    assert.match(await page.innerText('#cont-t'), /^Orc, San'layn, Single target, 5:00\. Quick search/);
     await page.click('#cont-y');
     await page.waitForSelector('#res:not([hidden])', { timeout: 60000 });
     assert.deepEqual(await savedResult(page), expected, `closed after ${count} batches`);
@@ -269,6 +276,7 @@ test('a search in one tab is not offered in another tab', async () => {
   await other.waitForTimeout(1500);
   assert.equal(await other.isVisible('#cont'), false);
   await other.evaluate(() => (window.holdAfter = 0));
+  await pickRace(other);
   await other.click('#start');
   await other.waitForSelector('#run:not([hidden])', { timeout: 60000 });
   assert.match(await other.textContent('#r-close'), /cannot be continued/);
@@ -281,6 +289,13 @@ test('an unfinished search from an older version is not used', async () => {
   await tab.context.addInitScript(() => {
     const search = JSON.parse(localStorage.getItem('bis-finder-unfinished'));
     if (search) localStorage.setItem('bis-finder-unfinished', JSON.stringify({ ...search, version: '0.1' }));
+  });
+  /* the oldest searches have no race: they must be explained too, not silently disappear */
+  await tab.context.addInitScript(() => {
+    const search = JSON.parse(localStorage.getItem('bis-finder-unfinished'));
+    if (!search) return;
+    delete search.settings.race;
+    localStorage.setItem('bis-finder-unfinished', JSON.stringify(search));
   });
   const page = await secondTab(tab);
   await page.waitForSelector('#cont-old:not([hidden])');
@@ -300,6 +315,7 @@ test('a damaged or changed unfinished search is thrown away', async () => {
     const changes = {
       'text instead of DPS': (search) => (search.answers[1].json.sim.profilesets.results[0].mean = '<b>'),
       'extra SimC options': (search) => (search.settings.length = '300\noutput=/x'),
+      'extra SimC options as a race': (search) => (search.settings.race = 'orc\noutput=/x'),
       'unknown build': (search) => (search.settings.build = 'toString'),
       'no answers': (search) => delete search.answers,
     };
@@ -418,7 +434,7 @@ test('pasted talents: wrong ones are explained, right ones are used', async () =
   assert.match(await page.innerText('#own-s'), /^Deathbringer talents/);
   assert.equal(
     await page.innerText('#sum'),
-    'Deathbringer with your talents, Single target, 5:00. Quick search',
+    'Orc, Deathbringer with your talents, Single target, 5:00. Quick search',
   );
   asked.length = 0;
   await page.click('#start');
@@ -500,11 +516,97 @@ test('only the oldest run without "Keep" makes way for a new one', async () => {
   await finish(tab);
 });
 
+test('Start waits for a race, and the race reaches every sim and the result', async () => {
+  const tab = await openPage({ race: null });
+  const { page } = tab;
+  assert.equal(await page.isEnabled('#start'), false);
+  assert.equal(await page.innerText('#sum'), 'Pick your race to start');
+  assert.equal(await page.isVisible('#race-n'), false);
+  await pickRace(page, 'vulpera');
+  assert.equal(await page.isEnabled('#start'), true);
+  assert.match(await page.innerText('#race-n'), /Vulpera may come out a little too low.*Bag of Tricks/);
+  asked.length = 0;
+  await page.click('#start');
+  await page.waitForSelector('#res:not([hidden])', { timeout: 60000 });
+  assert.ok(asked.length > 10 && asked.every((input) => /^race=vulpera$/m.test(input)));
+  assert.match(await page.innerText('#s-s'), /Vulpera, San'layn, Single target, 5:00\./);
+
+  /* results from before races were a choice: the race comes from the text for Raidbots */
+  await page.evaluate(() => {
+    const runs = JSON.parse(localStorage.getItem('tank-bis-runs'));
+    delete runs[0].race;
+    runs[0].paste = runs[0].paste.replace('race=vulpera', 'race=mechagnome');
+    localStorage.setItem('tank-bis-runs', JSON.stringify(runs));
+  });
+  await page.reload();
+  assert.equal(await page.innerText('#race'), 'Pick your race', 'the race is not remembered');
+  await page.click('#topast');
+  assert.match(await row(page, 0).innerText(), /^Mechagnome, San'layn/);
+  await finish(tab);
+});
+
+test('the race list works with only a keyboard', async () => {
+  const tab = await openPage({ race: null });
+  const { page } = tab;
+  const press = async (...keys) => {
+    for (const key of keys) await page.keyboard.press(key);
+  };
+  const marked = () =>
+    page.evaluate(() => {
+      const id = document.querySelector('#race').getAttribute('aria-activedescendant');
+      return id && document.getElementById(id).textContent;
+    });
+  const isOpen = () => page.isVisible('#race-list');
+  await page.focus('#f-l');
+  await press('Tab');
+  assert.equal(await page.evaluate(() => document.activeElement.id), 'race');
+  await press('Enter');
+  assert.equal(await isOpen(), true);
+  assert.equal(await marked(), 'Dark Iron Dwarf');
+  await press('ArrowDown', 'ArrowRight');
+  assert.equal(await marked(), 'Goblin');
+  await press('ArrowLeft');
+  assert.equal(await marked(), 'Draenei');
+  await press('End');
+  assert.equal(await marked(), 'Pandaren');
+  await press('ArrowDown', 'ArrowRight');
+  assert.equal(await marked(), 'Pandaren');
+  await press('Escape');
+  assert.equal(await isOpen(), false);
+  assert.equal(await page.isEnabled('#start'), false, 'Escape picked a race');
+
+  await page.keyboard.type('vu');
+  assert.equal(await marked(), 'Vulpera');
+  await press('Tab');
+  assert.equal(await isOpen(), false);
+  assert.equal(await page.isEnabled('#start'), false, 'Tab picked a race');
+  await page.focus('#race');
+  await page.keyboard.type('dw');
+  assert.equal(await marked(), 'Dwarf');
+  await press('Escape');
+  await page.keyboard.type('blood e');
+  assert.equal(await marked(), 'Blood Elf');
+  await press('Enter');
+  assert.equal(await page.innerText('#race'), 'Blood Elf');
+  await press('Space');
+  assert.equal(await page.getAttribute('#race-list [aria-selected=true]', 'data-race'), 'blood_elf');
+  await page.click('h1');
+  assert.equal(await isOpen(), false, 'a click somewhere else does not close it');
+  assert.equal(await page.locator('#race-list [role=option]').count(), 23);
+  await finish(tab);
+});
+
 test('the page fits on a phone', async () => {
   const tab = await openPage();
-  await tab.page.setViewportSize({ width: 390, height: 800 });
-  const tooWide = await tab.page.evaluate(() => document.documentElement.scrollWidth > innerWidth);
-  assert.equal(tooWide, false);
+  await tab.page.click('#race');
+  for (const width of [340, 390, 700, 850, 1000, 1366]) {
+    await tab.page.setViewportSize({ width, height: 800 });
+    const tooWide = await tab.page.evaluate(() => {
+      const list = document.querySelector('#race-list').getBoundingClientRect();
+      return document.documentElement.scrollWidth > innerWidth || list.right > innerWidth || list.left < 0;
+    });
+    assert.equal(tooWide, false, `at ${width} pixels`);
+  }
   await finish(tab);
 });
 

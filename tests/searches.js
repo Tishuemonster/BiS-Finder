@@ -11,17 +11,33 @@ const allSources = [...new Set([...season.items.map((item) => item.source), 'Cra
 const allExcept = (...keep) => allSources.filter((source) => !keep.includes(source));
 
 const SEARCHES = {
-  "San'layn, quick": { build: 'sanlayn', prec: 'quick', off: ['Delves'], targets: 1, length: 300 },
+  "San'layn, quick": {
+    build: 'sanlayn',
+    race: 'mechagnome',
+    prec: 'quick',
+    off: ['Delves'],
+    targets: 1,
+    length: 300,
+  },
   'Deathbringer, quick, 3 enemies': {
     build: 'deathbringer',
+    race: 'troll',
     prec: 'quick',
     off: ['Delves'],
     targets: 3,
     length: 420,
   },
-  "San'layn, full, every source": { build: 'sanlayn', prec: 'full', off: [], targets: 1, length: 300 },
+  "San'layn, full, every source": {
+    build: 'sanlayn',
+    race: 'mechagnome',
+    prec: 'full',
+    off: [],
+    targets: 1,
+    length: 300,
+  },
   'dungeons only': {
     build: 'sanlayn',
+    race: 'mechagnome',
     prec: 'quick',
     off: ['Delves', 'Crafted', 'The Venomous Abyss'],
     targets: 1,
@@ -29,6 +45,7 @@ const SEARCHES = {
   },
   'one dungeon': {
     build: 'deathbringer',
+    race: 'troll',
     prec: 'quick',
     off: allExcept('Ruby Life Pools'),
     targets: 1,

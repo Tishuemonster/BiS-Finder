@@ -280,6 +280,8 @@ const Engine = (() => {
       sources: groups.filter(([, sources]) => sources.length),
       off: season.exclude_sources.filter((source) => counts[source]),
       talents: season.talents,
+      races: racesOf(season, CLASS),
+      unusedRacials: season.unused_racials.blood,
     };
   }
 
