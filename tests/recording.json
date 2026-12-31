@@ -1,7 +1,7 @@
 {
  "San'layn, quick": {
-  "batches": 222,
-  "inputs": "aa91a6fcc6a7513170f21aa878043afb2e1a9b4e1a1fff782f87dd377d3b6ef8",
+  "batches": 229,
+  "inputs": "8ba5816c6cffbd2811f6f24a66db2cad8999f0ff99b3e143ec315494a182e111",
   "result": {
    "format": 1,
    "season": "Midnight Season 2 (12.1.7)",
@@ -29,7 +29,7 @@
    "err": 5,
    "base_dps": 128921.59761959262,
    "plain": 1,
-   "sims": 8777,
+   "sims": 9295,
    "minutes": 0,
    "early": false,
    "noise": 284.49350010982255,
@@ -434,6 +434,54 @@
       "choice": true,
       "d": -299,
       "close": false
+     },
+     {
+      "il": 331,
+      "changed": true,
+      "n": "Spellbreaker's Cover",
+      "id": 237832,
+      "src": "Crafted",
+      "stats": "Crit/Haste",
+      "enchant": "Empowered Blessing of Speed",
+      "choice": true,
+      "d": -321,
+      "close": false
+     },
+     {
+      "il": 334,
+      "changed": true,
+      "n": "Skullguard of the Risen Sacrifice",
+      "id": 268229,
+      "src": "The Venomous Abyss",
+      "cat": 1,
+      "enchant": "Empowered Blessing of Speed",
+      "choice": true,
+      "d": -587,
+      "close": false
+     },
+     {
+      "il": 334,
+      "changed": true,
+      "n": "Tier drop",
+      "id": 271474,
+      "src": "Raid",
+      "tok": 1,
+      "enchant": "Empowered Blessing of Speed",
+      "choice": true,
+      "d": -710,
+      "close": false
+     },
+     {
+      "il": 334,
+      "changed": true,
+      "n": "Visor of the Predator",
+      "id": 251229,
+      "src": "Voidscar Arena",
+      "cat": 1,
+      "enchant": "Empowered Blessing of Speed",
+      "choice": true,
+      "d": -749,
+      "close": false
      }
     ],
     "neck": [
@@ -444,6 +492,16 @@
       "id": 268265,
       "src": "The Venomous Abyss",
       "d": -21,
+      "close": false
+     },
+     {
+      "il": 337,
+      "changed": true,
+      "n": "Masterwork Sin'dorei Amulet",
+      "id": 240950,
+      "src": "Crafted",
+      "stats": "Haste/Mastery",
+      "d": -30,
       "close": false
      },
      {
@@ -462,6 +520,42 @@
       "id": 268251,
       "src": "The Venomous Abyss",
       "d": -112,
+      "close": false
+     },
+     {
+      "il": 341,
+      "changed": true,
+      "n": "Strand of Warding Fangs",
+      "id": 273781,
+      "src": "Altar of Fangs",
+      "d": -174,
+      "close": false
+     },
+     {
+      "il": 341,
+      "changed": true,
+      "n": "Pendant of Malefic Fury",
+      "id": 251142,
+      "src": "Murder Row",
+      "d": -275,
+      "close": false
+     },
+     {
+      "il": 341,
+      "changed": true,
+      "n": "Sentinel's Vitriolic Chain",
+      "id": 268250,
+      "src": "The Venomous Abyss",
+      "d": -586,
+      "close": false
+     },
+     {
+      "il": 341,
+      "changed": true,
+      "n": "Yoke of the Charging Bear",
+      "id": 251173,
+      "src": "Den of Nalorakk",
+      "d": -713,
       "close": false
      }
     ],
@@ -488,7 +582,8 @@
       "enchant": "Akil'zon's Swiftness",
       "choice": true,
       "d": -224,
-      "close": false
+      "close": false,
+      "also": "head"
      },
      {
       "il": 334,
@@ -500,6 +595,30 @@
       "enchant": "Akil'zon's Swiftness",
       "choice": true,
       "d": -305,
+      "close": false
+     },
+     {
+      "il": 334,
+      "changed": true,
+      "n": "Tier drop",
+      "id": 271472,
+      "src": "Raid",
+      "tok": 1,
+      "enchant": "Akil'zon's Swiftness",
+      "choice": true,
+      "d": -308,
+      "close": false
+     },
+     {
+      "il": 334,
+      "changed": true,
+      "n": "C'thraxxi Binders Pauldrons",
+      "id": 239037,
+      "src": "Temple of Sethraliss",
+      "cat": 1,
+      "enchant": "Akil'zon's Swiftness",
+      "choice": true,
+      "d": -430,
       "close": false
      }
     ],
@@ -523,12 +642,50 @@
       "close": false
      },
      {
+      "il": 331,
+      "changed": true,
+      "n": "Adherent's Silken Shroud",
+      "id": 239656,
+      "src": "Crafted",
+      "stats": "Crit/Mastery",
+      "d": -303,
+      "close": false
+     },
+     {
       "il": 334,
       "changed": true,
       "n": "Speakeasy Shroud",
       "id": 251132,
       "src": "Murder Row",
       "d": -317,
+      "close": false
+     },
+     {
+      "il": 334,
+      "changed": true,
+      "n": "Amani Summoning Shawl",
+      "id": 268248,
+      "src": "The Venomous Abyss",
+      "d": -500,
+      "close": false
+     },
+     {
+      "il": 334,
+      "changed": true,
+      "n": "Fireproof Drape",
+      "id": 193763,
+      "src": "Ruby Life Pools",
+      "d": -525,
+      "close": false
+     },
+     {
+      "il": 334,
+      "changed": true,
+      "n": "Cloak of the Restless Tribes",
+      "id": 159288,
+      "src": "Kings' Rest",
+      "miss": 1,
+      "d": -586,
       "close": false
      }
     ],
@@ -555,7 +712,8 @@
       "enchant": "Mark of the Worldsoul",
       "choice": false,
       "d": -97,
-      "close": false
+      "close": false,
+      "also": "head"
      },
      {
       "il": 334,
@@ -568,9 +726,68 @@
       "choice": false,
       "d": -173,
       "close": false
+     },
+     {
+      "il": 334,
+      "changed": true,
+      "n": "Breastplate of Soaring Terror",
+      "id": 193753,
+      "src": "Ruby Life Pools",
+      "cat": 1,
+      "enchant": "Mark of the Worldsoul",
+      "choice": false,
+      "d": -212,
+      "close": false
+     },
+     {
+      "il": 334,
+      "changed": true,
+      "n": "Aged Interwoven Scaleplate",
+      "id": 273787,
+      "src": "Altar of Fangs",
+      "cat": 1,
+      "enchant": "Mark of the Worldsoul",
+      "choice": false,
+      "d": -406,
+      "close": false
+     },
+     {
+      "il": 334,
+      "changed": true,
+      "n": "Taproot Ribs",
+      "id": 251193,
+      "src": "The Blinding Vale",
+      "cat": 1,
+      "enchant": "Mark of the Worldsoul",
+      "choice": false,
+      "d": -813,
+      "close": false
+     },
+     {
+      "il": 344,
+      "changed": false,
+      "n": "Reckless Spirit Breastplate",
+      "id": 268222,
+      "src": "The Venomous Abyss",
+      "cat": 1,
+      "enchant": "Mark of the Worldsoul",
+      "choice": false,
+      "d": -813,
+      "close": false
      }
     ],
     "wrists": [
+     {
+      "il": 331,
+      "changed": true,
+      "n": "Spellbreaker's Bracers",
+      "id": 237834,
+      "src": "Crafted",
+      "stats": "Vers/Mastery",
+      "emb": "Arcanoweave Lining",
+      "d": -29,
+      "close": false
+     },
      {
       "il": 334,
       "changed": false,
@@ -578,6 +795,33 @@
       "id": 268239,
       "src": "The Venomous Abyss",
       "d": -61,
+      "close": false
+     },
+     {
+      "il": 334,
+      "changed": true,
+      "n": "Shard-Tipped Vambraces",
+      "id": 159425,
+      "src": "Temple of Sethraliss",
+      "d": -377,
+      "close": false
+     },
+     {
+      "il": 334,
+      "changed": true,
+      "n": "Overseer's Vambraces",
+      "id": 251133,
+      "src": "Murder Row",
+      "d": -641,
+      "close": false
+     },
+     {
+      "il": 334,
+      "changed": true,
+      "n": "Embalmer's Steadying Bracers",
+      "id": 159409,
+      "src": "Kings' Rest",
+      "d": -697,
       "close": false
      }
     ],
@@ -610,10 +854,51 @@
       "src": "Crafted",
       "stats": "Crit/Haste",
       "d": -357,
+      "close": false,
+      "also": "head"
+     },
+     {
+      "il": 334,
+      "changed": true,
+      "n": "Thornspike Gauntlets",
+      "id": 251197,
+      "src": "The Blinding Vale",
+      "cat": 1,
+      "d": -383,
+      "close": false
+     },
+     {
+      "il": 334,
+      "changed": true,
+      "n": "Tier drop",
+      "id": 271475,
+      "src": "Raid",
+      "tok": 1,
+      "d": -617,
+      "close": false
+     },
+     {
+      "il": 334,
+      "changed": true,
+      "n": "Gauntlets of the Avian Sentinel",
+      "id": 159413,
+      "src": "Kings' Rest",
+      "cat": 1,
+      "d": -656,
       "close": false
      }
     ],
     "waist": [
+     {
+      "il": 331,
+      "changed": true,
+      "n": "Spellbreaker's Girdle",
+      "id": 237830,
+      "src": "Crafted",
+      "stats": "Haste/Mastery",
+      "d": -88,
+      "close": false
+     },
      {
       "il": 334,
       "changed": true,
@@ -640,6 +925,24 @@
       "src": "The Venomous Abyss",
       "d": -379,
       "close": false
+     },
+     {
+      "il": 334,
+      "changed": true,
+      "n": "Sand-Scoured Greatbelt",
+      "id": 159442,
+      "src": "Temple of Sethraliss",
+      "d": -464,
+      "close": false
+     },
+     {
+      "il": 334,
+      "changed": true,
+      "n": "Forgotten Grotto Girdle",
+      "id": 268244,
+      "src": "The Venomous Abyss",
+      "d": -809,
+      "close": false
      }
     ],
     "legs": [
@@ -654,7 +957,8 @@
       "choice": false,
       "enchant_note": "Blood Knight's Armor Kit does the same damage. The only difference is defensive: armor instead of stamina. The best choice can differ for other classes.",
       "d": -11,
-      "close": false
+      "close": false,
+      "also": "head"
      },
      {
       "il": 334,
@@ -681,6 +985,45 @@
       "enchant_note": "Blood Knight's Armor Kit does the same damage. The only difference is defensive: armor instead of stamina. The best choice can differ for other classes.",
       "d": -217,
       "close": false
+     },
+     {
+      "il": 334,
+      "changed": true,
+      "n": "Legplates of Charged Duality",
+      "id": 159435,
+      "src": "Temple of Sethraliss",
+      "cat": 1,
+      "enchant": "Forest Hunter's Armor Kit",
+      "choice": false,
+      "enchant_note": "Blood Knight's Armor Kit does the same damage. The only difference is defensive: armor instead of stamina. The best choice can differ for other classes.",
+      "d": -263,
+      "close": false
+     },
+     {
+      "il": 334,
+      "changed": true,
+      "n": "Ancient General's Obsidian Pillars",
+      "id": 273776,
+      "src": "Altar of Fangs",
+      "cat": 1,
+      "enchant": "Forest Hunter's Armor Kit",
+      "choice": false,
+      "enchant_note": "Blood Knight's Armor Kit does the same damage. The only difference is defensive: armor instead of stamina. The best choice can differ for other classes.",
+      "d": -405,
+      "close": false
+     },
+     {
+      "il": 334,
+      "changed": true,
+      "n": "Tier drop",
+      "id": 271473,
+      "src": "Raid",
+      "tok": 1,
+      "enchant": "Forest Hunter's Armor Kit",
+      "choice": false,
+      "enchant_note": "Blood Knight's Armor Kit does the same damage. The only difference is defensive: armor instead of stamina. The best choice can differ for other classes.",
+      "d": -481,
+      "close": false
      }
     ],
     "feet": [
@@ -704,6 +1047,52 @@
       "enchant": "Farstrider's Hunt",
       "choice": true,
       "d": -78,
+      "close": false
+     },
+     {
+      "il": 331,
+      "changed": true,
+      "n": "Spellbreaker's March",
+      "id": 237828,
+      "src": "Crafted",
+      "stats": "Vers/Mastery",
+      "emb": "Arcanoweave Lining",
+      "enchant": "Farstrider's Hunt",
+      "choice": true,
+      "d": -216,
+      "close": false
+     },
+     {
+      "il": 334,
+      "changed": true,
+      "n": "Scaleguard's Stalwart Greatboots",
+      "id": 193728,
+      "src": "Ruby Life Pools",
+      "enchant": "Farstrider's Hunt",
+      "choice": true,
+      "d": -573,
+      "close": false
+     },
+     {
+      "il": 334,
+      "changed": true,
+      "n": "Poison-Proof Stompers",
+      "id": 273777,
+      "src": "Altar of Fangs",
+      "enchant": "Farstrider's Hunt",
+      "choice": true,
+      "d": -660,
+      "close": false
+     },
+     {
+      "il": 334,
+      "changed": false,
+      "n": "Entombed Cultist's Sabatons",
+      "id": 268245,
+      "src": "The Venomous Abyss",
+      "enchant": "Farstrider's Hunt",
+      "choice": true,
+      "d": -762,
       "close": false
      }
     ],
@@ -734,9 +1123,91 @@
       "src": "The Unbinding of Kith'ix",
       "d": -278,
       "close": false
+     },
+     {
+      "il": 334,
+      "changed": true,
+      "n": "Ritual Binder's Ring",
+      "id": 159459,
+      "src": "Kings' Rest",
+      "d": -288,
+      "close": false
+     },
+     {
+      "il": 334,
+      "changed": true,
+      "n": "Jade Ophidian Band",
+      "id": 162544,
+      "src": "Temple of Sethraliss",
+      "d": -440,
+      "close": false
+     },
+     {
+      "il": 334,
+      "changed": false,
+      "n": "Alluring Bubbleband",
+      "id": 268266,
+      "src": "The Venomous Abyss",
+      "d": -591,
+      "close": false
+     },
+     {
+      "il": 334,
+      "changed": true,
+      "n": "Apex Brute's Claw Ring",
+      "id": 268252,
+      "src": "The Venomous Abyss",
+      "d": -598,
+      "close": false
+     },
+     {
+      "il": 334,
+      "changed": true,
+      "n": "Sickening Signet of Atroxus",
+      "id": 252258,
+      "src": "Voidscar Arena",
+      "d": -623,
+      "close": false
+     },
+     {
+      "il": 334,
+      "changed": true,
+      "n": "Pilfered Precious Band",
+      "id": 251148,
+      "src": "Den of Nalorakk",
+      "d": -667,
+      "close": false
+     },
+     {
+      "il": 334,
+      "changed": true,
+      "n": "Band of the Amani Warlord",
+      "id": 273792,
+      "src": "Altar of Fangs",
+      "d": -696,
+      "close": false
+     },
+     {
+      "il": 334,
+      "changed": true,
+      "n": "Charged Sandstone Band",
+      "id": 158366,
+      "src": "Temple of Sethraliss",
+      "d": -766,
+      "close": false
      }
     ],
     "finger2": [
+     {
+      "il": 331,
+      "changed": true,
+      "n": "Masterwork Sin'dorei Band",
+      "id": 240949,
+      "src": "Crafted",
+      "stats": "Crit/Vers",
+      "d": -90,
+      "close": false
+     },
      {
       "il": 334,
       "changed": true,
@@ -762,6 +1233,78 @@
       "id": 281029,
       "src": "The Unbinding of Kith'ix",
       "d": -321,
+      "close": false
+     },
+     {
+      "il": 334,
+      "changed": true,
+      "n": "Ritual Binder's Ring",
+      "id": 159459,
+      "src": "Kings' Rest",
+      "d": -331,
+      "close": false
+     },
+     {
+      "il": 334,
+      "changed": true,
+      "n": "Jade Ophidian Band",
+      "id": 162544,
+      "src": "Temple of Sethraliss",
+      "d": -482,
+      "close": false
+     },
+     {
+      "il": 334,
+      "changed": true,
+      "n": "Alluring Bubbleband",
+      "id": 268266,
+      "src": "The Venomous Abyss",
+      "d": -634,
+      "close": false
+     },
+     {
+      "il": 334,
+      "changed": false,
+      "n": "Apex Brute's Claw Ring",
+      "id": 268252,
+      "src": "The Venomous Abyss",
+      "d": -641,
+      "close": false
+     },
+     {
+      "il": 334,
+      "changed": true,
+      "n": "Sickening Signet of Atroxus",
+      "id": 252258,
+      "src": "Voidscar Arena",
+      "d": -665,
+      "close": false
+     },
+     {
+      "il": 334,
+      "changed": true,
+      "n": "Pilfered Precious Band",
+      "id": 251148,
+      "src": "Den of Nalorakk",
+      "d": -709,
+      "close": false
+     },
+     {
+      "il": 334,
+      "changed": true,
+      "n": "Band of the Amani Warlord",
+      "id": 273792,
+      "src": "Altar of Fangs",
+      "d": -738,
+      "close": false
+     },
+     {
+      "il": 334,
+      "changed": true,
+      "n": "Charged Sandstone Band",
+      "id": 158366,
+      "src": "Temple of Sethraliss",
+      "d": -808,
       "close": false
      }
     ],
@@ -792,6 +1335,235 @@
       "src": "Crafted",
       "d": -322,
       "close": false
+     },
+     {
+      "il": 341,
+      "changed": true,
+      "n": "First Mate's Shellward",
+      "id": 270160,
+      "src": "The Venomous Abyss",
+      "miss": 1,
+      "d": -329,
+      "close": false
+     },
+     {
+      "il": 341,
+      "changed": true,
+      "n": "Blazebinder's Hoof",
+      "id": 193762,
+      "src": "Ruby Life Pools",
+      "d": -341,
+      "close": false
+     },
+     {
+      "il": 337,
+      "changed": true,
+      "n": "Darkmoon Dominion: Rot",
+      "id": 246306,
+      "src": "Crafted",
+      "d": -403,
+      "close": false
+     },
+     {
+      "il": 341,
+      "changed": true,
+      "n": "Twisted Horror's Tendril",
+      "id": 281215,
+      "src": "The Unbinding of Kith'ix",
+      "d": -417,
+      "close": false
+     },
+     {
+      "il": 344,
+      "changed": true,
+      "n": "Zul'jin's Guillotine Technique",
+      "id": 270173,
+      "src": "The Venomous Abyss",
+      "d": -425,
+      "close": false
+     },
+     {
+      "il": 341,
+      "changed": true,
+      "n": "Keeper's Seething Core",
+      "id": 270165,
+      "src": "The Venomous Abyss",
+      "d": -434,
+      "close": false
+     },
+     {
+      "il": 341,
+      "changed": true,
+      "n": "Sapling of the Dawnroot",
+      "id": 250259,
+      "src": "The Blinding Vale",
+      "d": -467,
+      "close": false
+     },
+     {
+      "il": 344,
+      "changed": true,
+      "n": "Hex Lord's Dooming Idol",
+      "id": 270169,
+      "src": "The Venomous Abyss",
+      "d": -470,
+      "close": false
+     },
+     {
+      "il": 341,
+      "changed": true,
+      "n": "Tumor of the Swarm",
+      "id": 250245,
+      "src": "Voidscar Arena",
+      "d": -535,
+      "close": false
+     },
+     {
+      "il": 341,
+      "changed": true,
+      "n": "Seed of the Devouring Wild",
+      "id": 250238,
+      "src": "The Blinding Vale",
+      "d": -542,
+      "close": false
+     },
+     {
+      "il": 341,
+      "changed": true,
+      "n": "Gebbo's Bottomless Bag",
+      "id": 270164,
+      "src": "The Venomous Abyss",
+      "d": -554,
+      "close": false
+     },
+     {
+      "il": 341,
+      "changed": true,
+      "n": "Lightbearer's Shield Fragment",
+      "id": 280617,
+      "src": "The Unbinding of Kith'ix",
+      "miss": 1,
+      "d": -558,
+      "close": false
+     },
+     {
+      "il": 341,
+      "changed": true,
+      "n": "Mchimba's Ritual Bandages",
+      "id": 159618,
+      "src": "Kings' Rest",
+      "miss": 1,
+      "d": -558,
+      "close": false
+     },
+     {
+      "il": 341,
+      "changed": true,
+      "n": "Merektha's Fang",
+      "id": 158367,
+      "src": "Temple of Sethraliss",
+      "d": -616,
+      "close": false
+     },
+     {
+      "il": 341,
+      "changed": true,
+      "n": "Wavecaller's Seastone",
+      "id": 270167,
+      "src": "The Venomous Abyss",
+      "d": -616,
+      "close": false
+     },
+     {
+      "il": 344,
+      "changed": false,
+      "n": "Font of Venomous Rage",
+      "id": 270168,
+      "src": "The Venomous Abyss",
+      "d": -653,
+      "close": false
+     },
+     {
+      "il": 341,
+      "changed": true,
+      "n": "Preternatural Antivenom",
+      "id": 270171,
+      "src": "The Venomous Abyss",
+      "miss": 1,
+      "d": -660,
+      "close": false
+     },
+     {
+      "il": 337,
+      "changed": true,
+      "n": "Darkmoon Dominion: Blood",
+      "id": 246305,
+      "src": "Crafted",
+      "d": -666,
+      "close": false
+     },
+     {
+      "il": 341,
+      "changed": true,
+      "n": "Tattered Amani War Banner",
+      "id": 273797,
+      "src": "Altar of Fangs",
+      "d": -671,
+      "close": false
+     },
+     {
+      "il": 337,
+      "changed": true,
+      "n": "Darkmoon Dominion: Hunt",
+      "id": 246304,
+      "src": "Crafted",
+      "d": -683,
+      "close": false
+     },
+     {
+      "il": 341,
+      "changed": true,
+      "n": "Coiled Fangstone",
+      "id": 273795,
+      "src": "Altar of Fangs",
+      "d": -686,
+      "close": false
+     },
+     {
+      "il": 341,
+      "changed": true,
+      "n": "Idol of the Howling Nexus",
+      "id": 270174,
+      "src": "The Venomous Abyss",
+      "d": -687,
+      "close": false
+     },
+     {
+      "il": 344,
+      "changed": true,
+      "n": "Voracious Heart of Ula'tek",
+      "id": 270175,
+      "src": "The Venomous Abyss",
+      "d": -752,
+      "close": false
+     },
+     {
+      "il": 341,
+      "changed": true,
+      "n": "Resonant Bellowstone",
+      "id": 250228,
+      "src": "Murder Row",
+      "d": -810,
+      "close": false
+     },
+     {
+      "il": 341,
+      "changed": true,
+      "n": "Vile Vial of Volatile Venom",
+      "id": 273796,
+      "src": "Altar of Fangs",
+      "d": -819,
+      "close": false
      }
     ],
     "trinket2": [
@@ -820,6 +1592,235 @@
       "id": 246307,
       "src": "Crafted",
       "d": -81,
+      "close": false
+     },
+     {
+      "il": 341,
+      "changed": true,
+      "n": "First Mate's Shellward",
+      "id": 270160,
+      "src": "The Venomous Abyss",
+      "miss": 1,
+      "d": -88,
+      "close": false
+     },
+     {
+      "il": 341,
+      "changed": true,
+      "n": "Blazebinder's Hoof",
+      "id": 193762,
+      "src": "Ruby Life Pools",
+      "d": -100,
+      "close": false
+     },
+     {
+      "il": 337,
+      "changed": true,
+      "n": "Darkmoon Dominion: Rot",
+      "id": 246306,
+      "src": "Crafted",
+      "d": -162,
+      "close": false
+     },
+     {
+      "il": 341,
+      "changed": true,
+      "n": "Twisted Horror's Tendril",
+      "id": 281215,
+      "src": "The Unbinding of Kith'ix",
+      "d": -176,
+      "close": false
+     },
+     {
+      "il": 344,
+      "changed": true,
+      "n": "Zul'jin's Guillotine Technique",
+      "id": 270173,
+      "src": "The Venomous Abyss",
+      "d": -184,
+      "close": false
+     },
+     {
+      "il": 341,
+      "changed": true,
+      "n": "Keeper's Seething Core",
+      "id": 270165,
+      "src": "The Venomous Abyss",
+      "d": -193,
+      "close": false
+     },
+     {
+      "il": 341,
+      "changed": true,
+      "n": "Sapling of the Dawnroot",
+      "id": 250259,
+      "src": "The Blinding Vale",
+      "d": -226,
+      "close": false
+     },
+     {
+      "il": 344,
+      "changed": false,
+      "n": "Hex Lord's Dooming Idol",
+      "id": 270169,
+      "src": "The Venomous Abyss",
+      "d": -229,
+      "close": false
+     },
+     {
+      "il": 341,
+      "changed": true,
+      "n": "Tumor of the Swarm",
+      "id": 250245,
+      "src": "Voidscar Arena",
+      "d": -294,
+      "close": false
+     },
+     {
+      "il": 341,
+      "changed": true,
+      "n": "Seed of the Devouring Wild",
+      "id": 250238,
+      "src": "The Blinding Vale",
+      "d": -301,
+      "close": false
+     },
+     {
+      "il": 341,
+      "changed": true,
+      "n": "Gebbo's Bottomless Bag",
+      "id": 270164,
+      "src": "The Venomous Abyss",
+      "d": -314,
+      "close": false
+     },
+     {
+      "il": 341,
+      "changed": true,
+      "n": "Lightbearer's Shield Fragment",
+      "id": 280617,
+      "src": "The Unbinding of Kith'ix",
+      "miss": 1,
+      "d": -317,
+      "close": false
+     },
+     {
+      "il": 341,
+      "changed": true,
+      "n": "Mchimba's Ritual Bandages",
+      "id": 159618,
+      "src": "Kings' Rest",
+      "miss": 1,
+      "d": -318,
+      "close": false
+     },
+     {
+      "il": 341,
+      "changed": true,
+      "n": "Merektha's Fang",
+      "id": 158367,
+      "src": "Temple of Sethraliss",
+      "d": -375,
+      "close": false
+     },
+     {
+      "il": 341,
+      "changed": true,
+      "n": "Wavecaller's Seastone",
+      "id": 270167,
+      "src": "The Venomous Abyss",
+      "d": -375,
+      "close": false
+     },
+     {
+      "il": 344,
+      "changed": true,
+      "n": "Font of Venomous Rage",
+      "id": 270168,
+      "src": "The Venomous Abyss",
+      "d": -412,
+      "close": false
+     },
+     {
+      "il": 341,
+      "changed": true,
+      "n": "Preternatural Antivenom",
+      "id": 270171,
+      "src": "The Venomous Abyss",
+      "miss": 1,
+      "d": -420,
+      "close": false
+     },
+     {
+      "il": 337,
+      "changed": true,
+      "n": "Darkmoon Dominion: Blood",
+      "id": 246305,
+      "src": "Crafted",
+      "d": -425,
+      "close": false
+     },
+     {
+      "il": 341,
+      "changed": true,
+      "n": "Tattered Amani War Banner",
+      "id": 273797,
+      "src": "Altar of Fangs",
+      "d": -431,
+      "close": false
+     },
+     {
+      "il": 337,
+      "changed": true,
+      "n": "Darkmoon Dominion: Hunt",
+      "id": 246304,
+      "src": "Crafted",
+      "d": -442,
+      "close": false
+     },
+     {
+      "il": 341,
+      "changed": true,
+      "n": "Coiled Fangstone",
+      "id": 273795,
+      "src": "Altar of Fangs",
+      "d": -445,
+      "close": false
+     },
+     {
+      "il": 341,
+      "changed": true,
+      "n": "Idol of the Howling Nexus",
+      "id": 270174,
+      "src": "The Venomous Abyss",
+      "d": -446,
+      "close": false
+     },
+     {
+      "il": 344,
+      "changed": true,
+      "n": "Voracious Heart of Ula'tek",
+      "id": 270175,
+      "src": "The Venomous Abyss",
+      "d": -511,
+      "close": false
+     },
+     {
+      "il": 341,
+      "changed": true,
+      "n": "Resonant Bellowstone",
+      "id": 250228,
+      "src": "Murder Row",
+      "d": -569,
+      "close": false
+     },
+     {
+      "il": 341,
+      "changed": true,
+      "n": "Vile Vial of Volatile Venom",
+      "id": 273796,
+      "src": "Altar of Fangs",
+      "d": -579,
       "close": false
      }
     ],
@@ -857,6 +1858,118 @@
       "enchant": "Rune of Sanguination",
       "choice": false,
       "d": -122,
+      "close": false
+     },
+     {
+      "il": 341,
+      "changed": true,
+      "n": "Charonic Crescent",
+      "id": 251230,
+      "src": "Voidscar Arena",
+      "enchant": "Rune of Sanguination",
+      "choice": false,
+      "d": -153,
+      "close": false
+     },
+     {
+      "il": 337,
+      "changed": true,
+      "n": "Blood Knight's Impetus",
+      "id": 237847,
+      "src": "Crafted",
+      "stats": "Crit/Mastery",
+      "enchant": "Rune of Sanguination",
+      "choice": false,
+      "d": -203,
+      "close": false
+     },
+     {
+      "il": 341,
+      "changed": true,
+      "n": "Caustic Keeper-Crusher",
+      "id": 268198,
+      "src": "The Venomous Abyss",
+      "enchant": "Rune of Sanguination",
+      "choice": false,
+      "d": -239,
+      "close": false
+     },
+     {
+      "il": 337,
+      "changed": true,
+      "n": "Blood Knight's Mercy",
+      "id": 237848,
+      "src": "Crafted",
+      "stats": "Haste/Vers",
+      "enchant": "Rune of Sanguination",
+      "choice": false,
+      "d": -274,
+      "close": false
+     },
+     {
+      "il": 341,
+      "changed": true,
+      "n": "Pruning Lance",
+      "id": 251181,
+      "src": "The Blinding Vale",
+      "enchant": "Rune of Sanguination",
+      "choice": false,
+      "d": -379,
+      "close": false
+     },
+     {
+      "il": 341,
+      "changed": true,
+      "n": "Geti'ikku, Cut of Death",
+      "id": 159644,
+      "src": "Kings' Rest",
+      "enchant": "Rune of Sanguination",
+      "choice": false,
+      "d": -440,
+      "close": false
+     },
+     {
+      "il": 341,
+      "changed": true,
+      "n": "Malignant Toothed Edge",
+      "id": 268214,
+      "src": "The Venomous Abyss",
+      "enchant": "Rune of Sanguination",
+      "choice": false,
+      "d": -519,
+      "close": false
+     },
+     {
+      "il": 341,
+      "changed": true,
+      "n": "Backdraft Cleaver",
+      "id": 193755,
+      "src": "Ruby Life Pools",
+      "enchant": "Rune of Sanguination",
+      "choice": false,
+      "d": -521,
+      "close": false
+     },
+     {
+      "il": 341,
+      "changed": true,
+      "n": "Lu'selama, Light's Justice",
+      "id": 280799,
+      "src": "The Unbinding of Kith'ix",
+      "enchant": "Rune of Sanguination",
+      "choice": false,
+      "d": -576,
+      "close": false
+     },
+     {
+      "il": 341,
+      "changed": true,
+      "n": "Xathuux's Cleave",
+      "id": 251134,
+      "src": "Murder Row",
+      "enchant": "Rune of Sanguination",
+      "choice": false,
+      "d": -721,
       "close": false
      }
     ],
@@ -908,27 +2021,39 @@
     ],
     "runes": [
      {
-      "n": "Rune of Masterful Cunning",
-      "stats": "Unleashed Fire, Overload",
-      "everyone": [
-       "Lingering",
-       "Critical Mass",
-       "Empowerment"
-      ],
-      "changed": false,
-      "d": -50,
-      "close": false
-     },
-     {
       "n": "Rune of the Versatile Warrior",
-      "stats": "Unleashed Fire, Overload",
+      "stats": "Void-Touched Orbs, Overload",
       "everyone": [
        "Lingering",
        "Critical Mass",
        "Empowerment"
       ],
       "changed": true,
-      "d": -53,
+      "d": -218,
+      "close": false
+     },
+     {
+      "n": "Rune of Masterful Cunning",
+      "stats": "Void-Touched Orbs, Overload",
+      "everyone": [
+       "Lingering",
+       "Critical Mass",
+       "Empowerment"
+      ],
+      "changed": true,
+      "d": -654,
+      "close": false
+     },
+     {
+      "n": "Rune of Burning Haste",
+      "stats": "Void-Touched Orbs, Overload",
+      "everyone": [
+       "Lingering",
+       "Critical Mass",
+       "Empowerment"
+      ],
+      "changed": true,
+      "d": -721,
       "close": false
      }
     ],
@@ -956,10 +2081,41 @@
       "changed": true,
       "d": -586,
       "close": false
+     },
+     {
+      "n": "2x Versatile Amethyst, Masterful Lapis, Versatile Garnet, Versatile Peridot",
+      "stats": "Powerful Diamond",
+      "different": 4,
+      "changed": true,
+      "d": -657,
+      "close": false
+     },
+     {
+      "n": "All Versatile Amethyst",
+      "stats": "Indecipherable Diamond",
+      "different": 1,
+      "changed": true,
+      "d": -843,
+      "close": false
      }
     ],
     "ring_enchants": []
    },
+   "seconds": {
+    "trinket2": {
+     "il": 341,
+     "changed": true,
+     "n": "Ruby Whelp Shell",
+     "id": 193757,
+     "src": "Ruby Life Pools"
+    }
+   },
+   "mixes": {
+    "count": 2,
+    "worst": 0,
+    "tie": true
+   },
+   "rough": 663.8181669229191,
    "kept": [],
    "tier": {
     "drops": 0,
@@ -975,8 +2131,8 @@
   }
  },
  "Deathbringer, quick, 3 enemies": {
-  "batches": 222,
-  "inputs": "488dc1018dd551cf294e01d773ed2359a40298f2e1aced13613aa3eb88b9aa45",
+  "batches": 229,
+  "inputs": "d35d4a10e63b25c3bfd3681931015f2732d4a09ed13b072273e1a3096421e61f",
   "result": {
    "format": 1,
    "season": "Midnight Season 2 (12.1.7)",
@@ -1004,7 +2160,7 @@
    "err": 5,
    "base_dps": 128918.60379949649,
    "plain": 1,
-   "sims": 8777,
+   "sims": 9295,
    "minutes": 0,
    "early": false,
    "noise": 284.49350010982255,
@@ -1409,6 +2565,54 @@
       "choice": true,
       "d": -299,
       "close": false
+     },
+     {
+      "il": 331,
+      "changed": true,
+      "n": "Spellbreaker's Cover",
+      "id": 237832,
+      "src": "Crafted",
+      "stats": "Crit/Haste",
+      "enchant": "Empowered Blessing of Speed",
+      "choice": true,
+      "d": -321,
+      "close": false
+     },
+     {
+      "il": 334,
+      "changed": true,
+      "n": "Skullguard of the Risen Sacrifice",
+      "id": 268229,
+      "src": "The Venomous Abyss",
+      "cat": 1,
+      "enchant": "Empowered Blessing of Speed",
+      "choice": true,
+      "d": -587,
+      "close": false
+     },
+     {
+      "il": 334,
+      "changed": true,
+      "n": "Tier drop",
+      "id": 271474,
+      "src": "Raid",
+      "tok": 1,
+      "enchant": "Empowered Blessing of Speed",
+      "choice": true,
+      "d": -710,
+      "close": false
+     },
+     {
+      "il": 334,
+      "changed": true,
+      "n": "Visor of the Predator",
+      "id": 251229,
+      "src": "Voidscar Arena",
+      "cat": 1,
+      "enchant": "Empowered Blessing of Speed",
+      "choice": true,
+      "d": -749,
+      "close": false
      }
     ],
     "neck": [
@@ -1419,6 +2623,16 @@
       "id": 268265,
       "src": "The Venomous Abyss",
       "d": -21,
+      "close": false
+     },
+     {
+      "il": 337,
+      "changed": true,
+      "n": "Masterwork Sin'dorei Amulet",
+      "id": 240950,
+      "src": "Crafted",
+      "stats": "Haste/Mastery",
+      "d": -30,
       "close": false
      },
      {
@@ -1437,6 +2651,42 @@
       "id": 268251,
       "src": "The Venomous Abyss",
       "d": -112,
+      "close": false
+     },
+     {
+      "il": 341,
+      "changed": true,
+      "n": "Strand of Warding Fangs",
+      "id": 273781,
+      "src": "Altar of Fangs",
+      "d": -174,
+      "close": false
+     },
+     {
+      "il": 341,
+      "changed": true,
+      "n": "Pendant of Malefic Fury",
+      "id": 251142,
+      "src": "Murder Row",
+      "d": -275,
+      "close": false
+     },
+     {
+      "il": 341,
+      "changed": true,
+      "n": "Sentinel's Vitriolic Chain",
+      "id": 268250,
+      "src": "The Venomous Abyss",
+      "d": -586,
+      "close": false
+     },
+     {
+      "il": 341,
+      "changed": true,
+      "n": "Yoke of the Charging Bear",
+      "id": 251173,
+      "src": "Den of Nalorakk",
+      "d": -713,
       "close": false
      }
     ],
@@ -1463,7 +2713,8 @@
       "enchant": "Akil'zon's Swiftness",
       "choice": true,
       "d": -224,
-      "close": false
+      "close": false,
+      "also": "head"
      },
      {
       "il": 334,
@@ -1475,6 +2726,30 @@
       "enchant": "Akil'zon's Swiftness",
       "choice": true,
       "d": -305,
+      "close": false
+     },
+     {
+      "il": 334,
+      "changed": true,
+      "n": "Tier drop",
+      "id": 271472,
+      "src": "Raid",
+      "tok": 1,
+      "enchant": "Akil'zon's Swiftness",
+      "choice": true,
+      "d": -308,
+      "close": false
+     },
+     {
+      "il": 334,
+      "changed": true,
+      "n": "C'thraxxi Binders Pauldrons",
+      "id": 239037,
+      "src": "Temple of Sethraliss",
+      "cat": 1,
+      "enchant": "Akil'zon's Swiftness",
+      "choice": true,
+      "d": -430,
       "close": false
      }
     ],
@@ -1498,12 +2773,50 @@
       "close": false
      },
      {
+      "il": 331,
+      "changed": true,
+      "n": "Adherent's Silken Shroud",
+      "id": 239656,
+      "src": "Crafted",
+      "stats": "Crit/Mastery",
+      "d": -303,
+      "close": false
+     },
+     {
       "il": 334,
       "changed": true,
       "n": "Speakeasy Shroud",
       "id": 251132,
       "src": "Murder Row",
       "d": -317,
+      "close": false
+     },
+     {
+      "il": 334,
+      "changed": true,
+      "n": "Amani Summoning Shawl",
+      "id": 268248,
+      "src": "The Venomous Abyss",
+      "d": -500,
+      "close": false
+     },
+     {
+      "il": 334,
+      "changed": true,
+      "n": "Fireproof Drape",
+      "id": 193763,
+      "src": "Ruby Life Pools",
+      "d": -525,
+      "close": false
+     },
+     {
+      "il": 334,
+      "changed": true,
+      "n": "Cloak of the Restless Tribes",
+      "id": 159288,
+      "src": "Kings' Rest",
+      "miss": 1,
+      "d": -586,
       "close": false
      }
     ],
@@ -1530,7 +2843,8 @@
       "enchant": "Mark of the Worldsoul",
       "choice": false,
       "d": -97,
-      "close": false
+      "close": false,
+      "also": "head"
      },
      {
       "il": 334,
@@ -1543,9 +2857,68 @@
       "choice": false,
       "d": -173,
       "close": false
+     },
+     {
+      "il": 334,
+      "changed": true,
+      "n": "Breastplate of Soaring Terror",
+      "id": 193753,
+      "src": "Ruby Life Pools",
+      "cat": 1,
+      "enchant": "Mark of the Worldsoul",
+      "choice": false,
+      "d": -212,
+      "close": false
+     },
+     {
+      "il": 334,
+      "changed": true,
+      "n": "Aged Interwoven Scaleplate",
+      "id": 273787,
+      "src": "Altar of Fangs",
+      "cat": 1,
+      "enchant": "Mark of the Worldsoul",
+      "choice": false,
+      "d": -406,
+      "close": false
+     },
+     {
+      "il": 334,
+      "changed": true,
+      "n": "Taproot Ribs",
+      "id": 251193,
+      "src": "The Blinding Vale",
+      "cat": 1,
+      "enchant": "Mark of the Worldsoul",
+      "choice": false,
+      "d": -813,
+      "close": false
+     },
+     {
+      "il": 344,
+      "changed": false,
+      "n": "Reckless Spirit Breastplate",
+      "id": 268222,
+      "src": "The Venomous Abyss",
+      "cat": 1,
+      "enchant": "Mark of the Worldsoul",
+      "choice": false,
+      "d": -813,
+      "close": false
      }
     ],
     "wrists": [
+     {
+      "il": 331,
+      "changed": true,
+      "n": "Spellbreaker's Bracers",
+      "id": 237834,
+      "src": "Crafted",
+      "stats": "Vers/Mastery",
+      "emb": "Arcanoweave Lining",
+      "d": -29,
+      "close": false
+     },
      {
       "il": 334,
       "changed": false,
@@ -1553,6 +2926,33 @@
       "id": 268239,
       "src": "The Venomous Abyss",
       "d": -61,
+      "close": false
+     },
+     {
+      "il": 334,
+      "changed": true,
+      "n": "Shard-Tipped Vambraces",
+      "id": 159425,
+      "src": "Temple of Sethraliss",
+      "d": -377,
+      "close": false
+     },
+     {
+      "il": 334,
+      "changed": true,
+      "n": "Overseer's Vambraces",
+      "id": 251133,
+      "src": "Murder Row",
+      "d": -641,
+      "close": false
+     },
+     {
+      "il": 334,
+      "changed": true,
+      "n": "Embalmer's Steadying Bracers",
+      "id": 159409,
+      "src": "Kings' Rest",
+      "d": -697,
       "close": false
      }
     ],
@@ -1585,10 +2985,51 @@
       "src": "Crafted",
       "stats": "Crit/Haste",
       "d": -357,
+      "close": false,
+      "also": "head"
+     },
+     {
+      "il": 334,
+      "changed": true,
+      "n": "Thornspike Gauntlets",
+      "id": 251197,
+      "src": "The Blinding Vale",
+      "cat": 1,
+      "d": -383,
+      "close": false
+     },
+     {
+      "il": 334,
+      "changed": true,
+      "n": "Tier drop",
+      "id": 271475,
+      "src": "Raid",
+      "tok": 1,
+      "d": -617,
+      "close": false
+     },
+     {
+      "il": 334,
+      "changed": true,
+      "n": "Gauntlets of the Avian Sentinel",
+      "id": 159413,
+      "src": "Kings' Rest",
+      "cat": 1,
+      "d": -656,
       "close": false
      }
     ],
     "waist": [
+     {
+      "il": 331,
+      "changed": true,
+      "n": "Spellbreaker's Girdle",
+      "id": 237830,
+      "src": "Crafted",
+      "stats": "Haste/Mastery",
+      "d": -88,
+      "close": false
+     },
      {
       "il": 334,
       "changed": true,
@@ -1615,6 +3056,24 @@
       "src": "The Venomous Abyss",
       "d": -379,
       "close": false
+     },
+     {
+      "il": 334,
+      "changed": true,
+      "n": "Sand-Scoured Greatbelt",
+      "id": 159442,
+      "src": "Temple of Sethraliss",
+      "d": -464,
+      "close": false
+     },
+     {
+      "il": 334,
+      "changed": true,
+      "n": "Forgotten Grotto Girdle",
+      "id": 268244,
+      "src": "The Venomous Abyss",
+      "d": -809,
+      "close": false
      }
     ],
     "legs": [
@@ -1629,7 +3088,8 @@
       "choice": false,
       "enchant_note": "Blood Knight's Armor Kit does the same damage. The only difference is defensive: armor instead of stamina. The best choice can differ for other classes.",
       "d": -11,
-      "close": false
+      "close": false,
+      "also": "head"
      },
      {
       "il": 334,
@@ -1656,6 +3116,45 @@
       "enchant_note": "Blood Knight's Armor Kit does the same damage. The only difference is defensive: armor instead of stamina. The best choice can differ for other classes.",
       "d": -217,
       "close": false
+     },
+     {
+      "il": 334,
+      "changed": true,
+      "n": "Legplates of Charged Duality",
+      "id": 159435,
+      "src": "Temple of Sethraliss",
+      "cat": 1,
+      "enchant": "Forest Hunter's Armor Kit",
+      "choice": false,
+      "enchant_note": "Blood Knight's Armor Kit does the same damage. The only difference is defensive: armor instead of stamina. The best choice can differ for other classes.",
+      "d": -263,
+      "close": false
+     },
+     {
+      "il": 334,
+      "changed": true,
+      "n": "Ancient General's Obsidian Pillars",
+      "id": 273776,
+      "src": "Altar of Fangs",
+      "cat": 1,
+      "enchant": "Forest Hunter's Armor Kit",
+      "choice": false,
+      "enchant_note": "Blood Knight's Armor Kit does the same damage. The only difference is defensive: armor instead of stamina. The best choice can differ for other classes.",
+      "d": -405,
+      "close": false
+     },
+     {
+      "il": 334,
+      "changed": true,
+      "n": "Tier drop",
+      "id": 271473,
+      "src": "Raid",
+      "tok": 1,
+      "enchant": "Forest Hunter's Armor Kit",
+      "choice": false,
+      "enchant_note": "Blood Knight's Armor Kit does the same damage. The only difference is defensive: armor instead of stamina. The best choice can differ for other classes.",
+      "d": -481,
+      "close": false
      }
     ],
     "feet": [
@@ -1679,6 +3178,52 @@
       "enchant": "Farstrider's Hunt",
       "choice": true,
       "d": -78,
+      "close": false
+     },
+     {
+      "il": 331,
+      "changed": true,
+      "n": "Spellbreaker's March",
+      "id": 237828,
+      "src": "Crafted",
+      "stats": "Vers/Mastery",
+      "emb": "Arcanoweave Lining",
+      "enchant": "Farstrider's Hunt",
+      "choice": true,
+      "d": -216,
+      "close": false
+     },
+     {
+      "il": 334,
+      "changed": true,
+      "n": "Scaleguard's Stalwart Greatboots",
+      "id": 193728,
+      "src": "Ruby Life Pools",
+      "enchant": "Farstrider's Hunt",
+      "choice": true,
+      "d": -573,
+      "close": false
+     },
+     {
+      "il": 334,
+      "changed": true,
+      "n": "Poison-Proof Stompers",
+      "id": 273777,
+      "src": "Altar of Fangs",
+      "enchant": "Farstrider's Hunt",
+      "choice": true,
+      "d": -660,
+      "close": false
+     },
+     {
+      "il": 334,
+      "changed": false,
+      "n": "Entombed Cultist's Sabatons",
+      "id": 268245,
+      "src": "The Venomous Abyss",
+      "enchant": "Farstrider's Hunt",
+      "choice": true,
+      "d": -762,
       "close": false
      }
     ],
@@ -1709,9 +3254,91 @@
       "src": "The Unbinding of Kith'ix",
       "d": -278,
       "close": false
+     },
+     {
+      "il": 334,
+      "changed": true,
+      "n": "Ritual Binder's Ring",
+      "id": 159459,
+      "src": "Kings' Rest",
+      "d": -288,
+      "close": false
+     },
+     {
+      "il": 334,
+      "changed": true,
+      "n": "Jade Ophidian Band",
+      "id": 162544,
+      "src": "Temple of Sethraliss",
+      "d": -440,
+      "close": false
+     },
+     {
+      "il": 334,
+      "changed": false,
+      "n": "Alluring Bubbleband",
+      "id": 268266,
+      "src": "The Venomous Abyss",
+      "d": -591,
+      "close": false
+     },
+     {
+      "il": 334,
+      "changed": true,
+      "n": "Apex Brute's Claw Ring",
+      "id": 268252,
+      "src": "The Venomous Abyss",
+      "d": -598,
+      "close": false
+     },
+     {
+      "il": 334,
+      "changed": true,
+      "n": "Sickening Signet of Atroxus",
+      "id": 252258,
+      "src": "Voidscar Arena",
+      "d": -623,
+      "close": false
+     },
+     {
+      "il": 334,
+      "changed": true,
+      "n": "Pilfered Precious Band",
+      "id": 251148,
+      "src": "Den of Nalorakk",
+      "d": -667,
+      "close": false
+     },
+     {
+      "il": 334,
+      "changed": true,
+      "n": "Band of the Amani Warlord",
+      "id": 273792,
+      "src": "Altar of Fangs",
+      "d": -696,
+      "close": false
+     },
+     {
+      "il": 334,
+      "changed": true,
+      "n": "Charged Sandstone Band",
+      "id": 158366,
+      "src": "Temple of Sethraliss",
+      "d": -766,
+      "close": false
      }
     ],
     "finger2": [
+     {
+      "il": 331,
+      "changed": true,
+      "n": "Masterwork Sin'dorei Band",
+      "id": 240949,
+      "src": "Crafted",
+      "stats": "Crit/Vers",
+      "d": -90,
+      "close": false
+     },
      {
       "il": 334,
       "changed": true,
@@ -1737,6 +3364,78 @@
       "id": 281029,
       "src": "The Unbinding of Kith'ix",
       "d": -321,
+      "close": false
+     },
+     {
+      "il": 334,
+      "changed": true,
+      "n": "Ritual Binder's Ring",
+      "id": 159459,
+      "src": "Kings' Rest",
+      "d": -331,
+      "close": false
+     },
+     {
+      "il": 334,
+      "changed": true,
+      "n": "Jade Ophidian Band",
+      "id": 162544,
+      "src": "Temple of Sethraliss",
+      "d": -482,
+      "close": false
+     },
+     {
+      "il": 334,
+      "changed": true,
+      "n": "Alluring Bubbleband",
+      "id": 268266,
+      "src": "The Venomous Abyss",
+      "d": -634,
+      "close": false
+     },
+     {
+      "il": 334,
+      "changed": false,
+      "n": "Apex Brute's Claw Ring",
+      "id": 268252,
+      "src": "The Venomous Abyss",
+      "d": -641,
+      "close": false
+     },
+     {
+      "il": 334,
+      "changed": true,
+      "n": "Sickening Signet of Atroxus",
+      "id": 252258,
+      "src": "Voidscar Arena",
+      "d": -665,
+      "close": false
+     },
+     {
+      "il": 334,
+      "changed": true,
+      "n": "Pilfered Precious Band",
+      "id": 251148,
+      "src": "Den of Nalorakk",
+      "d": -709,
+      "close": false
+     },
+     {
+      "il": 334,
+      "changed": true,
+      "n": "Band of the Amani Warlord",
+      "id": 273792,
+      "src": "Altar of Fangs",
+      "d": -738,
+      "close": false
+     },
+     {
+      "il": 334,
+      "changed": true,
+      "n": "Charged Sandstone Band",
+      "id": 158366,
+      "src": "Temple of Sethraliss",
+      "d": -808,
       "close": false
      }
     ],
@@ -1767,6 +3466,235 @@
       "src": "Crafted",
       "d": -322,
       "close": false
+     },
+     {
+      "il": 341,
+      "changed": true,
+      "n": "First Mate's Shellward",
+      "id": 270160,
+      "src": "The Venomous Abyss",
+      "miss": 1,
+      "d": -329,
+      "close": false
+     },
+     {
+      "il": 341,
+      "changed": true,
+      "n": "Blazebinder's Hoof",
+      "id": 193762,
+      "src": "Ruby Life Pools",
+      "d": -341,
+      "close": false
+     },
+     {
+      "il": 337,
+      "changed": true,
+      "n": "Darkmoon Dominion: Rot",
+      "id": 246306,
+      "src": "Crafted",
+      "d": -403,
+      "close": false
+     },
+     {
+      "il": 341,
+      "changed": true,
+      "n": "Twisted Horror's Tendril",
+      "id": 281215,
+      "src": "The Unbinding of Kith'ix",
+      "d": -417,
+      "close": false
+     },
+     {
+      "il": 344,
+      "changed": true,
+      "n": "Zul'jin's Guillotine Technique",
+      "id": 270173,
+      "src": "The Venomous Abyss",
+      "d": -425,
+      "close": false
+     },
+     {
+      "il": 341,
+      "changed": true,
+      "n": "Keeper's Seething Core",
+      "id": 270165,
+      "src": "The Venomous Abyss",
+      "d": -434,
+      "close": false
+     },
+     {
+      "il": 341,
+      "changed": true,
+      "n": "Sapling of the Dawnroot",
+      "id": 250259,
+      "src": "The Blinding Vale",
+      "d": -467,
+      "close": false
+     },
+     {
+      "il": 344,
+      "changed": true,
+      "n": "Hex Lord's Dooming Idol",
+      "id": 270169,
+      "src": "The Venomous Abyss",
+      "d": -470,
+      "close": false
+     },
+     {
+      "il": 341,
+      "changed": true,
+      "n": "Tumor of the Swarm",
+      "id": 250245,
+      "src": "Voidscar Arena",
+      "d": -535,
+      "close": false
+     },
+     {
+      "il": 341,
+      "changed": true,
+      "n": "Seed of the Devouring Wild",
+      "id": 250238,
+      "src": "The Blinding Vale",
+      "d": -542,
+      "close": false
+     },
+     {
+      "il": 341,
+      "changed": true,
+      "n": "Gebbo's Bottomless Bag",
+      "id": 270164,
+      "src": "The Venomous Abyss",
+      "d": -554,
+      "close": false
+     },
+     {
+      "il": 341,
+      "changed": true,
+      "n": "Lightbearer's Shield Fragment",
+      "id": 280617,
+      "src": "The Unbinding of Kith'ix",
+      "miss": 1,
+      "d": -558,
+      "close": false
+     },
+     {
+      "il": 341,
+      "changed": true,
+      "n": "Mchimba's Ritual Bandages",
+      "id": 159618,
+      "src": "Kings' Rest",
+      "miss": 1,
+      "d": -558,
+      "close": false
+     },
+     {
+      "il": 341,
+      "changed": true,
+      "n": "Merektha's Fang",
+      "id": 158367,
+      "src": "Temple of Sethraliss",
+      "d": -616,
+      "close": false
+     },
+     {
+      "il": 341,
+      "changed": true,
+      "n": "Wavecaller's Seastone",
+      "id": 270167,
+      "src": "The Venomous Abyss",
+      "d": -616,
+      "close": false
+     },
+     {
+      "il": 344,
+      "changed": false,
+      "n": "Font of Venomous Rage",
+      "id": 270168,
+      "src": "The Venomous Abyss",
+      "d": -653,
+      "close": false
+     },
+     {
+      "il": 341,
+      "changed": true,
+      "n": "Preternatural Antivenom",
+      "id": 270171,
+      "src": "The Venomous Abyss",
+      "miss": 1,
+      "d": -660,
+      "close": false
+     },
+     {
+      "il": 337,
+      "changed": true,
+      "n": "Darkmoon Dominion: Blood",
+      "id": 246305,
+      "src": "Crafted",
+      "d": -666,
+      "close": false
+     },
+     {
+      "il": 341,
+      "changed": true,
+      "n": "Tattered Amani War Banner",
+      "id": 273797,
+      "src": "Altar of Fangs",
+      "d": -671,
+      "close": false
+     },
+     {
+      "il": 337,
+      "changed": true,
+      "n": "Darkmoon Dominion: Hunt",
+      "id": 246304,
+      "src": "Crafted",
+      "d": -683,
+      "close": false
+     },
+     {
+      "il": 341,
+      "changed": true,
+      "n": "Coiled Fangstone",
+      "id": 273795,
+      "src": "Altar of Fangs",
+      "d": -686,
+      "close": false
+     },
+     {
+      "il": 341,
+      "changed": true,
+      "n": "Idol of the Howling Nexus",
+      "id": 270174,
+      "src": "The Venomous Abyss",
+      "d": -687,
+      "close": false
+     },
+     {
+      "il": 344,
+      "changed": true,
+      "n": "Voracious Heart of Ula'tek",
+      "id": 270175,
+      "src": "The Venomous Abyss",
+      "d": -752,
+      "close": false
+     },
+     {
+      "il": 341,
+      "changed": true,
+      "n": "Resonant Bellowstone",
+      "id": 250228,
+      "src": "Murder Row",
+      "d": -810,
+      "close": false
+     },
+     {
+      "il": 341,
+      "changed": true,
+      "n": "Vile Vial of Volatile Venom",
+      "id": 273796,
+      "src": "Altar of Fangs",
+      "d": -819,
+      "close": false
      }
     ],
     "trinket2": [
@@ -1795,6 +3723,235 @@
       "id": 246307,
       "src": "Crafted",
       "d": -81,
+      "close": false
+     },
+     {
+      "il": 341,
+      "changed": true,
+      "n": "First Mate's Shellward",
+      "id": 270160,
+      "src": "The Venomous Abyss",
+      "miss": 1,
+      "d": -88,
+      "close": false
+     },
+     {
+      "il": 341,
+      "changed": true,
+      "n": "Blazebinder's Hoof",
+      "id": 193762,
+      "src": "Ruby Life Pools",
+      "d": -100,
+      "close": false
+     },
+     {
+      "il": 337,
+      "changed": true,
+      "n": "Darkmoon Dominion: Rot",
+      "id": 246306,
+      "src": "Crafted",
+      "d": -162,
+      "close": false
+     },
+     {
+      "il": 341,
+      "changed": true,
+      "n": "Twisted Horror's Tendril",
+      "id": 281215,
+      "src": "The Unbinding of Kith'ix",
+      "d": -176,
+      "close": false
+     },
+     {
+      "il": 344,
+      "changed": true,
+      "n": "Zul'jin's Guillotine Technique",
+      "id": 270173,
+      "src": "The Venomous Abyss",
+      "d": -184,
+      "close": false
+     },
+     {
+      "il": 341,
+      "changed": true,
+      "n": "Keeper's Seething Core",
+      "id": 270165,
+      "src": "The Venomous Abyss",
+      "d": -193,
+      "close": false
+     },
+     {
+      "il": 341,
+      "changed": true,
+      "n": "Sapling of the Dawnroot",
+      "id": 250259,
+      "src": "The Blinding Vale",
+      "d": -226,
+      "close": false
+     },
+     {
+      "il": 344,
+      "changed": false,
+      "n": "Hex Lord's Dooming Idol",
+      "id": 270169,
+      "src": "The Venomous Abyss",
+      "d": -229,
+      "close": false
+     },
+     {
+      "il": 341,
+      "changed": true,
+      "n": "Tumor of the Swarm",
+      "id": 250245,
+      "src": "Voidscar Arena",
+      "d": -294,
+      "close": false
+     },
+     {
+      "il": 341,
+      "changed": true,
+      "n": "Seed of the Devouring Wild",
+      "id": 250238,
+      "src": "The Blinding Vale",
+      "d": -301,
+      "close": false
+     },
+     {
+      "il": 341,
+      "changed": true,
+      "n": "Gebbo's Bottomless Bag",
+      "id": 270164,
+      "src": "The Venomous Abyss",
+      "d": -314,
+      "close": false
+     },
+     {
+      "il": 341,
+      "changed": true,
+      "n": "Lightbearer's Shield Fragment",
+      "id": 280617,
+      "src": "The Unbinding of Kith'ix",
+      "miss": 1,
+      "d": -317,
+      "close": false
+     },
+     {
+      "il": 341,
+      "changed": true,
+      "n": "Mchimba's Ritual Bandages",
+      "id": 159618,
+      "src": "Kings' Rest",
+      "miss": 1,
+      "d": -318,
+      "close": false
+     },
+     {
+      "il": 341,
+      "changed": true,
+      "n": "Merektha's Fang",
+      "id": 158367,
+      "src": "Temple of Sethraliss",
+      "d": -375,
+      "close": false
+     },
+     {
+      "il": 341,
+      "changed": true,
+      "n": "Wavecaller's Seastone",
+      "id": 270167,
+      "src": "The Venomous Abyss",
+      "d": -375,
+      "close": false
+     },
+     {
+      "il": 344,
+      "changed": true,
+      "n": "Font of Venomous Rage",
+      "id": 270168,
+      "src": "The Venomous Abyss",
+      "d": -412,
+      "close": false
+     },
+     {
+      "il": 341,
+      "changed": true,
+      "n": "Preternatural Antivenom",
+      "id": 270171,
+      "src": "The Venomous Abyss",
+      "miss": 1,
+      "d": -420,
+      "close": false
+     },
+     {
+      "il": 337,
+      "changed": true,
+      "n": "Darkmoon Dominion: Blood",
+      "id": 246305,
+      "src": "Crafted",
+      "d": -425,
+      "close": false
+     },
+     {
+      "il": 341,
+      "changed": true,
+      "n": "Tattered Amani War Banner",
+      "id": 273797,
+      "src": "Altar of Fangs",
+      "d": -431,
+      "close": false
+     },
+     {
+      "il": 337,
+      "changed": true,
+      "n": "Darkmoon Dominion: Hunt",
+      "id": 246304,
+      "src": "Crafted",
+      "d": -442,
+      "close": false
+     },
+     {
+      "il": 341,
+      "changed": true,
+      "n": "Coiled Fangstone",
+      "id": 273795,
+      "src": "Altar of Fangs",
+      "d": -445,
+      "close": false
+     },
+     {
+      "il": 341,
+      "changed": true,
+      "n": "Idol of the Howling Nexus",
+      "id": 270174,
+      "src": "The Venomous Abyss",
+      "d": -446,
+      "close": false
+     },
+     {
+      "il": 344,
+      "changed": true,
+      "n": "Voracious Heart of Ula'tek",
+      "id": 270175,
+      "src": "The Venomous Abyss",
+      "d": -511,
+      "close": false
+     },
+     {
+      "il": 341,
+      "changed": true,
+      "n": "Resonant Bellowstone",
+      "id": 250228,
+      "src": "Murder Row",
+      "d": -569,
+      "close": false
+     },
+     {
+      "il": 341,
+      "changed": true,
+      "n": "Vile Vial of Volatile Venom",
+      "id": 273796,
+      "src": "Altar of Fangs",
+      "d": -579,
       "close": false
      }
     ],
@@ -1832,6 +3989,118 @@
       "enchant": "Rune of Sanguination",
       "choice": false,
       "d": -122,
+      "close": false
+     },
+     {
+      "il": 341,
+      "changed": true,
+      "n": "Charonic Crescent",
+      "id": 251230,
+      "src": "Voidscar Arena",
+      "enchant": "Rune of Sanguination",
+      "choice": false,
+      "d": -153,
+      "close": false
+     },
+     {
+      "il": 337,
+      "changed": true,
+      "n": "Blood Knight's Impetus",
+      "id": 237847,
+      "src": "Crafted",
+      "stats": "Crit/Mastery",
+      "enchant": "Rune of Sanguination",
+      "choice": false,
+      "d": -203,
+      "close": false
+     },
+     {
+      "il": 341,
+      "changed": true,
+      "n": "Caustic Keeper-Crusher",
+      "id": 268198,
+      "src": "The Venomous Abyss",
+      "enchant": "Rune of Sanguination",
+      "choice": false,
+      "d": -239,
+      "close": false
+     },
+     {
+      "il": 337,
+      "changed": true,
+      "n": "Blood Knight's Mercy",
+      "id": 237848,
+      "src": "Crafted",
+      "stats": "Haste/Vers",
+      "enchant": "Rune of Sanguination",
+      "choice": false,
+      "d": -274,
+      "close": false
+     },
+     {
+      "il": 341,
+      "changed": true,
+      "n": "Pruning Lance",
+      "id": 251181,
+      "src": "The Blinding Vale",
+      "enchant": "Rune of Sanguination",
+      "choice": false,
+      "d": -379,
+      "close": false
+     },
+     {
+      "il": 341,
+      "changed": true,
+      "n": "Geti'ikku, Cut of Death",
+      "id": 159644,
+      "src": "Kings' Rest",
+      "enchant": "Rune of Sanguination",
+      "choice": false,
+      "d": -440,
+      "close": false
+     },
+     {
+      "il": 341,
+      "changed": true,
+      "n": "Malignant Toothed Edge",
+      "id": 268214,
+      "src": "The Venomous Abyss",
+      "enchant": "Rune of Sanguination",
+      "choice": false,
+      "d": -519,
+      "close": false
+     },
+     {
+      "il": 341,
+      "changed": true,
+      "n": "Backdraft Cleaver",
+      "id": 193755,
+      "src": "Ruby Life Pools",
+      "enchant": "Rune of Sanguination",
+      "choice": false,
+      "d": -521,
+      "close": false
+     },
+     {
+      "il": 341,
+      "changed": true,
+      "n": "Lu'selama, Light's Justice",
+      "id": 280799,
+      "src": "The Unbinding of Kith'ix",
+      "enchant": "Rune of Sanguination",
+      "choice": false,
+      "d": -576,
+      "close": false
+     },
+     {
+      "il": 341,
+      "changed": true,
+      "n": "Xathuux's Cleave",
+      "id": 251134,
+      "src": "Murder Row",
+      "enchant": "Rune of Sanguination",
+      "choice": false,
+      "d": -721,
       "close": false
      }
     ],
@@ -1883,27 +4152,39 @@
     ],
     "runes": [
      {
-      "n": "Rune of Masterful Cunning",
-      "stats": "Unleashed Fire, Overload",
+      "n": "Rune of the Versatile Warrior",
+      "stats": "Void-Touched Orbs, Overload",
       "everyone": [
        "Lingering",
        "Critical Mass",
        "Empowerment"
       ],
       "changed": true,
-      "d": -50,
+      "d": -218,
       "close": false
      },
      {
-      "n": "Rune of the Versatile Warrior",
-      "stats": "Unleashed Fire, Overload",
+      "n": "Rune of Masterful Cunning",
+      "stats": "Void-Touched Orbs, Overload",
       "everyone": [
        "Lingering",
        "Critical Mass",
        "Empowerment"
       ],
-      "changed": false,
-      "d": -53,
+      "changed": true,
+      "d": -654,
+      "close": false
+     },
+     {
+      "n": "Rune of Burning Haste",
+      "stats": "Void-Touched Orbs, Overload",
+      "everyone": [
+       "Lingering",
+       "Critical Mass",
+       "Empowerment"
+      ],
+      "changed": true,
+      "d": -721,
       "close": false
      }
     ],
@@ -1931,10 +4212,41 @@
       "changed": true,
       "d": -586,
       "close": false
+     },
+     {
+      "n": "2x Versatile Amethyst, Masterful Lapis, Versatile Garnet, Versatile Peridot",
+      "stats": "Powerful Diamond",
+      "different": 4,
+      "changed": true,
+      "d": -657,
+      "close": false
+     },
+     {
+      "n": "All Versatile Amethyst",
+      "stats": "Indecipherable Diamond",
+      "different": 1,
+      "changed": true,
+      "d": -843,
+      "close": false
      }
     ],
     "ring_enchants": []
    },
+   "seconds": {
+    "trinket2": {
+     "il": 341,
+     "changed": true,
+     "n": "Ruby Whelp Shell",
+     "id": 193757,
+     "src": "Ruby Life Pools"
+    }
+   },
+   "mixes": {
+    "count": 2,
+    "worst": 0,
+    "tie": true
+   },
+   "rough": 663.8181669229191,
    "kept": [],
    "tier": {
     "drops": 0,
@@ -1950,8 +4262,8 @@
   }
  },
  "San'layn, full, every source": {
-  "batches": 226,
-  "inputs": "113dd4f2286e23df1efe67d0c33b92d17179e48a0b96ded9cd9a599e797ffe3b",
+  "batches": 235,
+  "inputs": "1ea76d2e5338bea8168a60115b8d1e2f784775efa7851f530f02b02f6fc07857",
   "result": {
    "format": 1,
    "season": "Midnight Season 2 (12.1.7)",
@@ -1977,7 +4289,7 @@
    "err": 5,
    "base_dps": 128921.59761959262,
    "plain": 1,
-   "sims": 9425,
+   "sims": 9975,
    "minutes": 0,
    "early": false,
    "noise": 152.10091182388496,
@@ -2355,7 +4667,8 @@
       "enchant": "Empowered Blessing of Speed",
       "choice": true,
       "d": -120,
-      "close": false
+      "close": false,
+      "also": "legs"
      },
      {
       "il": 334,
@@ -2379,6 +4692,54 @@
       "enchant": "Empowered Blessing of Speed",
       "choice": true,
       "d": -146,
+      "close": false
+     },
+     {
+      "il": 334,
+      "changed": true,
+      "n": "Helm of the Raptor King",
+      "id": 239050,
+      "src": "Kings' Rest",
+      "cat": 1,
+      "enchant": "Empowered Blessing of Speed",
+      "choice": true,
+      "d": -313,
+      "close": false
+     },
+     {
+      "il": 334,
+      "changed": true,
+      "n": "Skullguard of the Risen Sacrifice",
+      "id": 268229,
+      "src": "The Venomous Abyss",
+      "cat": 1,
+      "enchant": "Empowered Blessing of Speed",
+      "choice": true,
+      "d": -601,
+      "close": false
+     },
+     {
+      "il": 334,
+      "changed": true,
+      "n": "Tier drop",
+      "id": 271474,
+      "src": "Raid",
+      "tok": 1,
+      "enchant": "Empowered Blessing of Speed",
+      "choice": true,
+      "d": -725,
+      "close": false
+     },
+     {
+      "il": 334,
+      "changed": true,
+      "n": "Visor of the Predator",
+      "id": 251229,
+      "src": "Voidscar Arena",
+      "cat": 1,
+      "enchant": "Empowered Blessing of Speed",
+      "choice": true,
+      "d": -764,
       "close": false
      }
     ],
@@ -2409,6 +4770,60 @@
       "id": 251234,
       "src": "Voidscar Arena",
       "d": -151,
+      "close": false
+     },
+     {
+      "il": 341,
+      "changed": true,
+      "n": "Amulet of the Twin Fangs",
+      "id": 268251,
+      "src": "The Venomous Abyss",
+      "d": -167,
+      "close": false
+     },
+     {
+      "il": 341,
+      "changed": true,
+      "n": "Strand of Warding Fangs",
+      "id": 273781,
+      "src": "Altar of Fangs",
+      "d": -229,
+      "close": false
+     },
+     {
+      "il": 341,
+      "changed": true,
+      "n": "Pendant of Malefic Fury",
+      "id": 251142,
+      "src": "Murder Row",
+      "d": -330,
+      "close": false
+     },
+     {
+      "il": 341,
+      "changed": true,
+      "n": "Sentinel's Vitriolic Chain",
+      "id": 268250,
+      "src": "The Venomous Abyss",
+      "d": -641,
+      "close": false
+     },
+     {
+      "il": 341,
+      "changed": true,
+      "n": "Whispering Periapt",
+      "id": 272228,
+      "src": "Delves",
+      "d": -737,
+      "close": false
+     },
+     {
+      "il": 341,
+      "changed": true,
+      "n": "Yoke of the Charging Bear",
+      "id": 251173,
+      "src": "Den of Nalorakk",
+      "d": -768,
       "close": false
      }
     ],
@@ -2447,6 +4862,43 @@
       "enchant": "Akil'zon's Swiftness",
       "choice": true,
       "d": -213,
+      "close": false,
+      "also": "legs"
+     },
+     {
+      "il": 334,
+      "changed": true,
+      "n": "Pauldrons of the Great Unifier",
+      "id": 239051,
+      "src": "Kings' Rest",
+      "cat": 1,
+      "enchant": "Akil'zon's Swiftness",
+      "choice": true,
+      "d": -305,
+      "close": false
+     },
+     {
+      "il": 334,
+      "changed": true,
+      "n": "Tier drop",
+      "id": 271472,
+      "src": "Raid",
+      "tok": 1,
+      "enchant": "Akil'zon's Swiftness",
+      "choice": true,
+      "d": -308,
+      "close": false
+     },
+     {
+      "il": 334,
+      "changed": true,
+      "n": "C'thraxxi Binders Pauldrons",
+      "id": 239037,
+      "src": "Temple of Sethraliss",
+      "cat": 1,
+      "enchant": "Akil'zon's Swiftness",
+      "choice": true,
+      "d": -430,
       "close": false
      }
     ],
@@ -2476,6 +4928,80 @@
       "id": 268253,
       "src": "The Venomous Abyss",
       "d": -277,
+      "close": false
+     },
+     {
+      "il": 331,
+      "changed": true,
+      "n": "Adherent's Silken Shroud",
+      "id": 239656,
+      "src": "Crafted",
+      "stats": "Crit/Mastery",
+      "d": -303,
+      "close": false
+     },
+     {
+      "il": 334,
+      "changed": true,
+      "n": "Speakeasy Shroud",
+      "id": 251132,
+      "src": "Murder Row",
+      "d": -317,
+      "close": false
+     },
+     {
+      "il": 334,
+      "changed": true,
+      "n": "Amani Summoning Shawl",
+      "id": 268248,
+      "src": "The Venomous Abyss",
+      "d": -500,
+      "close": false
+     },
+     {
+      "il": 334,
+      "changed": true,
+      "n": "Fireproof Drape",
+      "id": 193763,
+      "src": "Ruby Life Pools",
+      "d": -525,
+      "close": false
+     },
+     {
+      "il": 334,
+      "changed": true,
+      "n": "Pyrewalker's Mantle",
+      "id": 272225,
+      "src": "Delves",
+      "d": -536,
+      "close": false
+     },
+     {
+      "il": 334,
+      "changed": true,
+      "n": "Cloak of the Restless Tribes",
+      "id": 159288,
+      "src": "Kings' Rest",
+      "miss": 1,
+      "d": -586,
+      "close": false
+     },
+     {
+      "il": 334,
+      "changed": true,
+      "n": "Galerider's Veil",
+      "id": 272227,
+      "src": "Delves",
+      "d": -656,
+      "close": false
+     },
+     {
+      "il": 334,
+      "changed": true,
+      "n": "Miststalker's Shroud",
+      "id": 272226,
+      "src": "Delves",
+      "d": -783,
       "close": false
      }
     ],
@@ -2514,10 +5040,82 @@
       "enchant": "Mark of the Worldsoul",
       "choice": false,
       "d": -85,
+      "close": false,
+      "also": "legs"
+     },
+     {
+      "il": 334,
+      "changed": true,
+      "n": "Tier drop",
+      "id": 271477,
+      "src": "Raid",
+      "tok": 1,
+      "enchant": "Mark of the Worldsoul",
+      "choice": false,
+      "d": -173,
+      "close": false
+     },
+     {
+      "il": 334,
+      "changed": true,
+      "n": "Breastplate of Soaring Terror",
+      "id": 193753,
+      "src": "Ruby Life Pools",
+      "cat": 1,
+      "enchant": "Mark of the Worldsoul",
+      "choice": false,
+      "d": -212,
+      "close": false
+     },
+     {
+      "il": 334,
+      "changed": true,
+      "n": "Aged Interwoven Scaleplate",
+      "id": 273787,
+      "src": "Altar of Fangs",
+      "cat": 1,
+      "enchant": "Mark of the Worldsoul",
+      "choice": false,
+      "d": -406,
+      "close": false
+     },
+     {
+      "il": 334,
+      "changed": true,
+      "n": "Taproot Ribs",
+      "id": 251193,
+      "src": "The Blinding Vale",
+      "cat": 1,
+      "enchant": "Mark of the Worldsoul",
+      "choice": false,
+      "d": -813,
+      "close": false
+     },
+     {
+      "il": 344,
+      "changed": false,
+      "n": "Reckless Spirit Breastplate",
+      "id": 268222,
+      "src": "The Venomous Abyss",
+      "cat": 1,
+      "enchant": "Mark of the Worldsoul",
+      "choice": false,
+      "d": -813,
       "close": false
      }
     ],
     "wrists": [
+     {
+      "il": 331,
+      "changed": true,
+      "n": "Spellbreaker's Bracers",
+      "id": 237834,
+      "src": "Crafted",
+      "stats": "Vers/Mastery",
+      "emb": "Arcanoweave Lining",
+      "d": -29,
+      "close": false
+     },
      {
       "il": 334,
       "changed": false,
@@ -2525,6 +5123,42 @@
       "id": 268239,
       "src": "The Venomous Abyss",
       "d": -61,
+      "close": false
+     },
+     {
+      "il": 334,
+      "changed": true,
+      "n": "Pledgebearer's Splints",
+      "id": 272262,
+      "src": "Delves",
+      "d": -371,
+      "close": false
+     },
+     {
+      "il": 334,
+      "changed": true,
+      "n": "Shard-Tipped Vambraces",
+      "id": 159425,
+      "src": "Temple of Sethraliss",
+      "d": -377,
+      "close": false
+     },
+     {
+      "il": 334,
+      "changed": true,
+      "n": "Overseer's Vambraces",
+      "id": 251133,
+      "src": "Murder Row",
+      "d": -641,
+      "close": false
+     },
+     {
+      "il": 334,
+      "changed": true,
+      "n": "Embalmer's Steadying Bracers",
+      "id": 159409,
+      "src": "Kings' Rest",
+      "d": -697,
       "close": false
      }
     ],
@@ -2558,6 +5192,47 @@
       "cat": 1,
       "d": -179,
       "close": false
+     },
+     {
+      "il": 331,
+      "changed": true,
+      "n": "Spellbreaker's Resolve",
+      "id": 237836,
+      "src": "Crafted",
+      "stats": "Crit/Haste",
+      "d": -433,
+      "close": false,
+      "also": "legs"
+     },
+     {
+      "il": 334,
+      "changed": true,
+      "n": "Thornspike Gauntlets",
+      "id": 251197,
+      "src": "The Blinding Vale",
+      "cat": 1,
+      "d": -470,
+      "close": false
+     },
+     {
+      "il": 334,
+      "changed": true,
+      "n": "Tier drop",
+      "id": 271475,
+      "src": "Raid",
+      "tok": 1,
+      "d": -704,
+      "close": false
+     },
+     {
+      "il": 334,
+      "changed": true,
+      "n": "Gauntlets of the Avian Sentinel",
+      "id": 159413,
+      "src": "Kings' Rest",
+      "cat": 1,
+      "d": -742,
+      "close": false
      }
     ],
     "waist": [
@@ -2568,6 +5243,16 @@
       "id": 272261,
       "src": "Delves",
       "d": -63,
+      "close": false
+     },
+     {
+      "il": 331,
+      "changed": true,
+      "n": "Spellbreaker's Girdle",
+      "id": 237830,
+      "src": "Crafted",
+      "stats": "Haste/Mastery",
+      "d": -88,
       "close": false
      },
      {
@@ -2587,9 +5272,49 @@
       "src": "Den of Nalorakk",
       "d": -359,
       "close": false
+     },
+     {
+      "il": 344,
+      "changed": false,
+      "n": "Girdle of Toxic Regret",
+      "id": 268259,
+      "src": "The Venomous Abyss",
+      "d": -379,
+      "close": false
+     },
+     {
+      "il": 334,
+      "changed": true,
+      "n": "Sand-Scoured Greatbelt",
+      "id": 159442,
+      "src": "Temple of Sethraliss",
+      "d": -464,
+      "close": false
+     },
+     {
+      "il": 334,
+      "changed": true,
+      "n": "Forgotten Grotto Girdle",
+      "id": 268244,
+      "src": "The Venomous Abyss",
+      "d": -809,
+      "close": false
      }
     ],
     "legs": [
+     {
+      "il": 331,
+      "changed": true,
+      "n": "Spellbreaker's Legguards",
+      "id": 237833,
+      "src": "Crafted",
+      "stats": "Crit/Vers",
+      "enchant": "Forest Hunter's Armor Kit",
+      "choice": false,
+      "enchant_note": "Blood Knight's Armor Kit does the same damage. The only difference is defensive: armor instead of stamina. The best choice can differ for other classes.",
+      "d": -42,
+      "close": false
+     },
      {
       "il": 334,
       "changed": true,
@@ -2628,6 +5353,58 @@
       "enchant_note": "Blood Knight's Armor Kit does the same damage. The only difference is defensive: armor instead of stamina. The best choice can differ for other classes.",
       "d": -250,
       "close": false
+     },
+     {
+      "il": 344,
+      "changed": false,
+      "n": "Chausses of Unbound Rancor",
+      "id": 271878,
+      "src": "The Venomous Abyss",
+      "cat": 1,
+      "enchant": "Forest Hunter's Armor Kit",
+      "choice": false,
+      "enchant_note": "Blood Knight's Armor Kit does the same damage. The only difference is defensive: armor instead of stamina. The best choice can differ for other classes.",
+      "d": -322,
+      "close": false
+     },
+     {
+      "il": 334,
+      "changed": true,
+      "n": "Legplates of Charged Duality",
+      "id": 159435,
+      "src": "Temple of Sethraliss",
+      "cat": 1,
+      "enchant": "Forest Hunter's Armor Kit",
+      "choice": false,
+      "enchant_note": "Blood Knight's Armor Kit does the same damage. The only difference is defensive: armor instead of stamina. The best choice can differ for other classes.",
+      "d": -368,
+      "close": false
+     },
+     {
+      "il": 334,
+      "changed": true,
+      "n": "Ancient General's Obsidian Pillars",
+      "id": 273776,
+      "src": "Altar of Fangs",
+      "cat": 1,
+      "enchant": "Forest Hunter's Armor Kit",
+      "choice": false,
+      "enchant_note": "Blood Knight's Armor Kit does the same damage. The only difference is defensive: armor instead of stamina. The best choice can differ for other classes.",
+      "d": -510,
+      "close": false
+     },
+     {
+      "il": 334,
+      "changed": true,
+      "n": "Tier drop",
+      "id": 271473,
+      "src": "Raid",
+      "tok": 1,
+      "enchant": "Forest Hunter's Armor Kit",
+      "choice": false,
+      "enchant_note": "Blood Knight's Armor Kit does the same damage. The only difference is defensive: armor instead of stamina. The best choice can differ for other classes.",
+      "d": -586,
+      "close": false
      }
     ],
     "feet": [
@@ -2651,6 +5428,63 @@
       "enchant": "Farstrider's Hunt",
       "choice": true,
       "d": -78,
+      "close": false
+     },
+     {
+      "il": 331,
+      "changed": true,
+      "n": "Spellbreaker's March",
+      "id": 237828,
+      "src": "Crafted",
+      "stats": "Vers/Mastery",
+      "emb": "Arcanoweave Lining",
+      "enchant": "Farstrider's Hunt",
+      "choice": true,
+      "d": -216,
+      "close": false
+     },
+     {
+      "il": 334,
+      "changed": true,
+      "n": "Scaleguard's Stalwart Greatboots",
+      "id": 193728,
+      "src": "Ruby Life Pools",
+      "enchant": "Farstrider's Hunt",
+      "choice": true,
+      "d": -573,
+      "close": false
+     },
+     {
+      "il": 334,
+      "changed": true,
+      "n": "Poison-Proof Stompers",
+      "id": 273777,
+      "src": "Altar of Fangs",
+      "enchant": "Farstrider's Hunt",
+      "choice": true,
+      "d": -660,
+      "close": false
+     },
+     {
+      "il": 334,
+      "changed": false,
+      "n": "Entombed Cultist's Sabatons",
+      "id": 268245,
+      "src": "The Venomous Abyss",
+      "enchant": "Farstrider's Hunt",
+      "choice": true,
+      "d": -762,
+      "close": false
+     },
+     {
+      "il": 334,
+      "changed": true,
+      "n": "Pledgebearer's Sabatons",
+      "id": 272256,
+      "src": "Delves",
+      "enchant": "Farstrider's Hunt",
+      "choice": true,
+      "d": -794,
       "close": false
      }
     ],
@@ -2681,9 +5515,91 @@
       "src": "The Unbinding of Kith'ix",
       "d": -278,
       "close": false
+     },
+     {
+      "il": 334,
+      "changed": true,
+      "n": "Ritual Binder's Ring",
+      "id": 159459,
+      "src": "Kings' Rest",
+      "d": -288,
+      "close": false
+     },
+     {
+      "il": 334,
+      "changed": true,
+      "n": "Jade Ophidian Band",
+      "id": 162544,
+      "src": "Temple of Sethraliss",
+      "d": -440,
+      "close": false
+     },
+     {
+      "il": 334,
+      "changed": false,
+      "n": "Alluring Bubbleband",
+      "id": 268266,
+      "src": "The Venomous Abyss",
+      "d": -591,
+      "close": false
+     },
+     {
+      "il": 334,
+      "changed": true,
+      "n": "Apex Brute's Claw Ring",
+      "id": 268252,
+      "src": "The Venomous Abyss",
+      "d": -598,
+      "close": false
+     },
+     {
+      "il": 334,
+      "changed": true,
+      "n": "Sickening Signet of Atroxus",
+      "id": 252258,
+      "src": "Voidscar Arena",
+      "d": -623,
+      "close": false
+     },
+     {
+      "il": 334,
+      "changed": true,
+      "n": "Pilfered Precious Band",
+      "id": 251148,
+      "src": "Den of Nalorakk",
+      "d": -667,
+      "close": false
+     },
+     {
+      "il": 334,
+      "changed": true,
+      "n": "Band of the Amani Warlord",
+      "id": 273792,
+      "src": "Altar of Fangs",
+      "d": -696,
+      "close": false
+     },
+     {
+      "il": 334,
+      "changed": true,
+      "n": "Charged Sandstone Band",
+      "id": 158366,
+      "src": "Temple of Sethraliss",
+      "d": -766,
+      "close": false
      }
     ],
     "finger2": [
+     {
+      "il": 331,
+      "changed": true,
+      "n": "Masterwork Sin'dorei Band",
+      "id": 240949,
+      "src": "Crafted",
+      "stats": "Crit/Vers",
+      "d": -90,
+      "close": false
+     },
      {
       "il": 334,
       "changed": true,
@@ -2709,6 +5625,78 @@
       "id": 281029,
       "src": "The Unbinding of Kith'ix",
       "d": -321,
+      "close": false
+     },
+     {
+      "il": 334,
+      "changed": true,
+      "n": "Ritual Binder's Ring",
+      "id": 159459,
+      "src": "Kings' Rest",
+      "d": -331,
+      "close": false
+     },
+     {
+      "il": 334,
+      "changed": true,
+      "n": "Jade Ophidian Band",
+      "id": 162544,
+      "src": "Temple of Sethraliss",
+      "d": -482,
+      "close": false
+     },
+     {
+      "il": 334,
+      "changed": true,
+      "n": "Alluring Bubbleband",
+      "id": 268266,
+      "src": "The Venomous Abyss",
+      "d": -634,
+      "close": false
+     },
+     {
+      "il": 334,
+      "changed": false,
+      "n": "Apex Brute's Claw Ring",
+      "id": 268252,
+      "src": "The Venomous Abyss",
+      "d": -641,
+      "close": false
+     },
+     {
+      "il": 334,
+      "changed": true,
+      "n": "Sickening Signet of Atroxus",
+      "id": 252258,
+      "src": "Voidscar Arena",
+      "d": -665,
+      "close": false
+     },
+     {
+      "il": 334,
+      "changed": true,
+      "n": "Pilfered Precious Band",
+      "id": 251148,
+      "src": "Den of Nalorakk",
+      "d": -709,
+      "close": false
+     },
+     {
+      "il": 334,
+      "changed": true,
+      "n": "Band of the Amani Warlord",
+      "id": 273792,
+      "src": "Altar of Fangs",
+      "d": -738,
+      "close": false
+     },
+     {
+      "il": 334,
+      "changed": true,
+      "n": "Charged Sandstone Band",
+      "id": 158366,
+      "src": "Temple of Sethraliss",
+      "d": -808,
       "close": false
      }
     ],
@@ -2739,6 +5727,235 @@
       "src": "Crafted",
       "d": -322,
       "close": false
+     },
+     {
+      "il": 341,
+      "changed": true,
+      "n": "First Mate's Shellward",
+      "id": 270160,
+      "src": "The Venomous Abyss",
+      "miss": 1,
+      "d": -329,
+      "close": false
+     },
+     {
+      "il": 341,
+      "changed": true,
+      "n": "Blazebinder's Hoof",
+      "id": 193762,
+      "src": "Ruby Life Pools",
+      "d": -341,
+      "close": false
+     },
+     {
+      "il": 337,
+      "changed": true,
+      "n": "Darkmoon Dominion: Rot",
+      "id": 246306,
+      "src": "Crafted",
+      "d": -403,
+      "close": false
+     },
+     {
+      "il": 341,
+      "changed": true,
+      "n": "Twisted Horror's Tendril",
+      "id": 281215,
+      "src": "The Unbinding of Kith'ix",
+      "d": -417,
+      "close": false
+     },
+     {
+      "il": 344,
+      "changed": true,
+      "n": "Zul'jin's Guillotine Technique",
+      "id": 270173,
+      "src": "The Venomous Abyss",
+      "d": -425,
+      "close": false
+     },
+     {
+      "il": 341,
+      "changed": true,
+      "n": "Keeper's Seething Core",
+      "id": 270165,
+      "src": "The Venomous Abyss",
+      "d": -434,
+      "close": false
+     },
+     {
+      "il": 341,
+      "changed": true,
+      "n": "Sapling of the Dawnroot",
+      "id": 250259,
+      "src": "The Blinding Vale",
+      "d": -467,
+      "close": false
+     },
+     {
+      "il": 344,
+      "changed": true,
+      "n": "Hex Lord's Dooming Idol",
+      "id": 270169,
+      "src": "The Venomous Abyss",
+      "d": -470,
+      "close": false
+     },
+     {
+      "il": 341,
+      "changed": true,
+      "n": "Tumor of the Swarm",
+      "id": 250245,
+      "src": "Voidscar Arena",
+      "d": -535,
+      "close": false
+     },
+     {
+      "il": 341,
+      "changed": true,
+      "n": "Seed of the Devouring Wild",
+      "id": 250238,
+      "src": "The Blinding Vale",
+      "d": -542,
+      "close": false
+     },
+     {
+      "il": 341,
+      "changed": true,
+      "n": "Gebbo's Bottomless Bag",
+      "id": 270164,
+      "src": "The Venomous Abyss",
+      "d": -554,
+      "close": false
+     },
+     {
+      "il": 341,
+      "changed": true,
+      "n": "Lightbearer's Shield Fragment",
+      "id": 280617,
+      "src": "The Unbinding of Kith'ix",
+      "miss": 1,
+      "d": -558,
+      "close": false
+     },
+     {
+      "il": 341,
+      "changed": true,
+      "n": "Mchimba's Ritual Bandages",
+      "id": 159618,
+      "src": "Kings' Rest",
+      "miss": 1,
+      "d": -558,
+      "close": false
+     },
+     {
+      "il": 341,
+      "changed": true,
+      "n": "Merektha's Fang",
+      "id": 158367,
+      "src": "Temple of Sethraliss",
+      "d": -616,
+      "close": false
+     },
+     {
+      "il": 341,
+      "changed": true,
+      "n": "Wavecaller's Seastone",
+      "id": 270167,
+      "src": "The Venomous Abyss",
+      "d": -616,
+      "close": false
+     },
+     {
+      "il": 344,
+      "changed": false,
+      "n": "Font of Venomous Rage",
+      "id": 270168,
+      "src": "The Venomous Abyss",
+      "d": -653,
+      "close": false
+     },
+     {
+      "il": 341,
+      "changed": true,
+      "n": "Preternatural Antivenom",
+      "id": 270171,
+      "src": "The Venomous Abyss",
+      "miss": 1,
+      "d": -660,
+      "close": false
+     },
+     {
+      "il": 337,
+      "changed": true,
+      "n": "Darkmoon Dominion: Blood",
+      "id": 246305,
+      "src": "Crafted",
+      "d": -666,
+      "close": false
+     },
+     {
+      "il": 341,
+      "changed": true,
+      "n": "Tattered Amani War Banner",
+      "id": 273797,
+      "src": "Altar of Fangs",
+      "d": -671,
+      "close": false
+     },
+     {
+      "il": 337,
+      "changed": true,
+      "n": "Darkmoon Dominion: Hunt",
+      "id": 246304,
+      "src": "Crafted",
+      "d": -683,
+      "close": false
+     },
+     {
+      "il": 341,
+      "changed": true,
+      "n": "Coiled Fangstone",
+      "id": 273795,
+      "src": "Altar of Fangs",
+      "d": -686,
+      "close": false
+     },
+     {
+      "il": 341,
+      "changed": true,
+      "n": "Idol of the Howling Nexus",
+      "id": 270174,
+      "src": "The Venomous Abyss",
+      "d": -687,
+      "close": false
+     },
+     {
+      "il": 344,
+      "changed": true,
+      "n": "Voracious Heart of Ula'tek",
+      "id": 270175,
+      "src": "The Venomous Abyss",
+      "d": -752,
+      "close": false
+     },
+     {
+      "il": 341,
+      "changed": true,
+      "n": "Resonant Bellowstone",
+      "id": 250228,
+      "src": "Murder Row",
+      "d": -810,
+      "close": false
+     },
+     {
+      "il": 341,
+      "changed": true,
+      "n": "Vile Vial of Volatile Venom",
+      "id": 273796,
+      "src": "Altar of Fangs",
+      "d": -819,
+      "close": false
      }
     ],
     "trinket2": [
@@ -2767,6 +5984,235 @@
       "id": 246307,
       "src": "Crafted",
       "d": -81,
+      "close": false
+     },
+     {
+      "il": 341,
+      "changed": true,
+      "n": "First Mate's Shellward",
+      "id": 270160,
+      "src": "The Venomous Abyss",
+      "miss": 1,
+      "d": -88,
+      "close": false
+     },
+     {
+      "il": 341,
+      "changed": true,
+      "n": "Blazebinder's Hoof",
+      "id": 193762,
+      "src": "Ruby Life Pools",
+      "d": -100,
+      "close": false
+     },
+     {
+      "il": 337,
+      "changed": true,
+      "n": "Darkmoon Dominion: Rot",
+      "id": 246306,
+      "src": "Crafted",
+      "d": -162,
+      "close": false
+     },
+     {
+      "il": 341,
+      "changed": true,
+      "n": "Twisted Horror's Tendril",
+      "id": 281215,
+      "src": "The Unbinding of Kith'ix",
+      "d": -176,
+      "close": false
+     },
+     {
+      "il": 344,
+      "changed": true,
+      "n": "Zul'jin's Guillotine Technique",
+      "id": 270173,
+      "src": "The Venomous Abyss",
+      "d": -184,
+      "close": false
+     },
+     {
+      "il": 341,
+      "changed": true,
+      "n": "Keeper's Seething Core",
+      "id": 270165,
+      "src": "The Venomous Abyss",
+      "d": -193,
+      "close": false
+     },
+     {
+      "il": 341,
+      "changed": true,
+      "n": "Sapling of the Dawnroot",
+      "id": 250259,
+      "src": "The Blinding Vale",
+      "d": -226,
+      "close": false
+     },
+     {
+      "il": 344,
+      "changed": false,
+      "n": "Hex Lord's Dooming Idol",
+      "id": 270169,
+      "src": "The Venomous Abyss",
+      "d": -229,
+      "close": false
+     },
+     {
+      "il": 341,
+      "changed": true,
+      "n": "Tumor of the Swarm",
+      "id": 250245,
+      "src": "Voidscar Arena",
+      "d": -294,
+      "close": false
+     },
+     {
+      "il": 341,
+      "changed": true,
+      "n": "Seed of the Devouring Wild",
+      "id": 250238,
+      "src": "The Blinding Vale",
+      "d": -301,
+      "close": false
+     },
+     {
+      "il": 341,
+      "changed": true,
+      "n": "Gebbo's Bottomless Bag",
+      "id": 270164,
+      "src": "The Venomous Abyss",
+      "d": -314,
+      "close": false
+     },
+     {
+      "il": 341,
+      "changed": true,
+      "n": "Lightbearer's Shield Fragment",
+      "id": 280617,
+      "src": "The Unbinding of Kith'ix",
+      "miss": 1,
+      "d": -317,
+      "close": false
+     },
+     {
+      "il": 341,
+      "changed": true,
+      "n": "Mchimba's Ritual Bandages",
+      "id": 159618,
+      "src": "Kings' Rest",
+      "miss": 1,
+      "d": -318,
+      "close": false
+     },
+     {
+      "il": 341,
+      "changed": true,
+      "n": "Merektha's Fang",
+      "id": 158367,
+      "src": "Temple of Sethraliss",
+      "d": -375,
+      "close": false
+     },
+     {
+      "il": 341,
+      "changed": true,
+      "n": "Wavecaller's Seastone",
+      "id": 270167,
+      "src": "The Venomous Abyss",
+      "d": -375,
+      "close": false
+     },
+     {
+      "il": 344,
+      "changed": true,
+      "n": "Font of Venomous Rage",
+      "id": 270168,
+      "src": "The Venomous Abyss",
+      "d": -412,
+      "close": false
+     },
+     {
+      "il": 341,
+      "changed": true,
+      "n": "Preternatural Antivenom",
+      "id": 270171,
+      "src": "The Venomous Abyss",
+      "miss": 1,
+      "d": -420,
+      "close": false
+     },
+     {
+      "il": 337,
+      "changed": true,
+      "n": "Darkmoon Dominion: Blood",
+      "id": 246305,
+      "src": "Crafted",
+      "d": -425,
+      "close": false
+     },
+     {
+      "il": 341,
+      "changed": true,
+      "n": "Tattered Amani War Banner",
+      "id": 273797,
+      "src": "Altar of Fangs",
+      "d": -431,
+      "close": false
+     },
+     {
+      "il": 337,
+      "changed": true,
+      "n": "Darkmoon Dominion: Hunt",
+      "id": 246304,
+      "src": "Crafted",
+      "d": -442,
+      "close": false
+     },
+     {
+      "il": 341,
+      "changed": true,
+      "n": "Coiled Fangstone",
+      "id": 273795,
+      "src": "Altar of Fangs",
+      "d": -445,
+      "close": false
+     },
+     {
+      "il": 341,
+      "changed": true,
+      "n": "Idol of the Howling Nexus",
+      "id": 270174,
+      "src": "The Venomous Abyss",
+      "d": -446,
+      "close": false
+     },
+     {
+      "il": 344,
+      "changed": true,
+      "n": "Voracious Heart of Ula'tek",
+      "id": 270175,
+      "src": "The Venomous Abyss",
+      "d": -511,
+      "close": false
+     },
+     {
+      "il": 341,
+      "changed": true,
+      "n": "Resonant Bellowstone",
+      "id": 250228,
+      "src": "Murder Row",
+      "d": -569,
+      "close": false
+     },
+     {
+      "il": 341,
+      "changed": true,
+      "n": "Vile Vial of Volatile Venom",
+      "id": 273796,
+      "src": "Altar of Fangs",
+      "d": -579,
       "close": false
      }
     ],
@@ -2804,6 +6250,129 @@
       "enchant": "Rune of Sanguination",
       "choice": false,
       "d": -124,
+      "close": false
+     },
+     {
+      "il": 337,
+      "changed": true,
+      "n": "Blood Knight's Warblade",
+      "id": 237846,
+      "src": "Crafted",
+      "stats": "Haste/Vers",
+      "enchant": "Rune of Sanguination",
+      "choice": false,
+      "d": -189,
+      "close": false
+     },
+     {
+      "il": 341,
+      "changed": true,
+      "n": "Charonic Crescent",
+      "id": 251230,
+      "src": "Voidscar Arena",
+      "enchant": "Rune of Sanguination",
+      "choice": false,
+      "d": -220,
+      "close": false
+     },
+     {
+      "il": 341,
+      "changed": true,
+      "n": "Caustic Keeper-Crusher",
+      "id": 268198,
+      "src": "The Venomous Abyss",
+      "enchant": "Rune of Sanguination",
+      "choice": false,
+      "d": -305,
+      "close": false
+     },
+     {
+      "il": 337,
+      "changed": true,
+      "n": "Blood Knight's Mercy",
+      "id": 237848,
+      "src": "Crafted",
+      "stats": "Haste/Vers",
+      "enchant": "Rune of Sanguination",
+      "choice": false,
+      "d": -341,
+      "close": false
+     },
+     {
+      "il": 341,
+      "changed": true,
+      "n": "Pruning Lance",
+      "id": 251181,
+      "src": "The Blinding Vale",
+      "enchant": "Rune of Sanguination",
+      "choice": false,
+      "d": -445,
+      "close": false
+     },
+     {
+      "il": 341,
+      "changed": true,
+      "n": "Geti'ikku, Cut of Death",
+      "id": 159644,
+      "src": "Kings' Rest",
+      "enchant": "Rune of Sanguination",
+      "choice": false,
+      "d": -507,
+      "close": false
+     },
+     {
+      "il": 341,
+      "changed": true,
+      "n": "Malignant Toothed Edge",
+      "id": 268214,
+      "src": "The Venomous Abyss",
+      "enchant": "Rune of Sanguination",
+      "choice": false,
+      "d": -585,
+      "close": false
+     },
+     {
+      "il": 341,
+      "changed": true,
+      "n": "Backdraft Cleaver",
+      "id": 193755,
+      "src": "Ruby Life Pools",
+      "enchant": "Rune of Sanguination",
+      "choice": false,
+      "d": -587,
+      "close": false
+     },
+     {
+      "il": 341,
+      "changed": true,
+      "n": "Exhumed Soul-Cleaver",
+      "id": 272280,
+      "src": "Delves",
+      "enchant": "Rune of Sanguination",
+      "choice": false,
+      "d": -611,
+      "close": false
+     },
+     {
+      "il": 341,
+      "changed": true,
+      "n": "Lu'selama, Light's Justice",
+      "id": 280799,
+      "src": "The Unbinding of Kith'ix",
+      "enchant": "Rune of Sanguination",
+      "choice": false,
+      "d": -643,
+      "close": false
+     },
+     {
+      "il": 341,
+      "changed": true,
+      "n": "Xathuux's Cleave",
+      "id": 251134,
+      "src": "Murder Row",
+      "enchant": "Rune of Sanguination",
+      "choice": false,
+      "d": -788,
       "close": false
      }
     ],
@@ -2855,27 +6424,39 @@
     ],
     "runes": [
      {
-      "n": "Rune of Masterful Cunning",
-      "stats": "Unleashed Fire, Overload",
-      "everyone": [
-       "Lingering",
-       "Critical Mass",
-       "Empowerment"
-      ],
-      "changed": false,
-      "d": -50,
-      "close": false
-     },
-     {
       "n": "Rune of the Versatile Warrior",
-      "stats": "Unleashed Fire, Overload",
+      "stats": "Void-Touched Orbs, Overload",
       "everyone": [
        "Lingering",
        "Critical Mass",
        "Empowerment"
       ],
       "changed": true,
-      "d": -53,
+      "d": -218,
+      "close": false
+     },
+     {
+      "n": "Rune of Masterful Cunning",
+      "stats": "Void-Touched Orbs, Overload",
+      "everyone": [
+       "Lingering",
+       "Critical Mass",
+       "Empowerment"
+      ],
+      "changed": true,
+      "d": -654,
+      "close": false
+     },
+     {
+      "n": "Rune of Burning Haste",
+      "stats": "Void-Touched Orbs, Overload",
+      "everyone": [
+       "Lingering",
+       "Critical Mass",
+       "Empowerment"
+      ],
+      "changed": true,
+      "d": -721,
       "close": false
      }
     ],
@@ -2903,10 +6484,41 @@
       "changed": true,
       "d": -338,
       "close": false
+     },
+     {
+      "n": "3x Versatile Garnet, Masterful Lapis, Versatile Peridot",
+      "stats": "Powerful Diamond",
+      "different": 3,
+      "changed": true,
+      "d": -340,
+      "close": false
+     },
+     {
+      "n": "All Versatile Garnet",
+      "stats": "Indecipherable Diamond",
+      "different": 1,
+      "changed": true,
+      "d": -747,
+      "close": false
      }
     ],
     "ring_enchants": []
    },
+   "seconds": {
+    "trinket2": {
+     "il": 341,
+     "changed": true,
+     "n": "Ruby Whelp Shell",
+     "id": 193757,
+     "src": "Ruby Life Pools"
+    }
+   },
+   "mixes": {
+    "count": 2,
+    "worst": 0,
+    "tie": true
+   },
+   "rough": 285.1892096697843,
    "kept": [],
    "tier": {
     "drops": 0,
@@ -2922,8 +6534,8 @@
   }
  },
  "dungeons only": {
-  "batches": 180,
-  "inputs": "195be468867c5d72158d09decd40afb1d8ce769ad53602f74a7629bb6fa1258a",
+  "batches": 183,
+  "inputs": "0f0b10d3560fe91c90ec6e37d7ebd7312f63f6ad5cf5e15288f61a8609f7d3ea",
   "result": {
    "format": 1,
    "season": "Midnight Season 2 (12.1.7)",
@@ -2953,7 +6565,7 @@
    "err": 5,
    "base_dps": 128459.14854657814,
    "plain": 1,
-   "sims": 6210,
+   "sims": 6383,
    "minutes": 0,
    "early": false,
    "noise": 281.34828461540656,
@@ -3349,6 +6961,18 @@
       "choice": true,
       "d": -594,
       "close": false
+     },
+     {
+      "il": 334,
+      "changed": true,
+      "n": "Visor of the Predator",
+      "id": 251229,
+      "src": "Voidscar Arena",
+      "cat": 1,
+      "enchant": "Empowered Blessing of Speed",
+      "choice": true,
+      "d": -633,
+      "close": false
      }
     ],
     "neck": [
@@ -3484,6 +7108,30 @@
       "choice": false,
       "d": -212,
       "close": false
+     },
+     {
+      "il": 334,
+      "changed": true,
+      "n": "Aged Interwoven Scaleplate",
+      "id": 273787,
+      "src": "Altar of Fangs",
+      "cat": 1,
+      "enchant": "Mark of the Worldsoul",
+      "choice": false,
+      "d": -406,
+      "close": false
+     },
+     {
+      "il": 334,
+      "changed": true,
+      "n": "Taproot Ribs",
+      "id": 251193,
+      "src": "The Blinding Vale",
+      "cat": 1,
+      "enchant": "Mark of the Worldsoul",
+      "choice": false,
+      "d": -813,
+      "close": false
      }
     ],
     "wrists": [
@@ -3535,6 +7183,16 @@
       "src": "Raid",
       "tok": 1,
       "d": -617,
+      "close": false
+     },
+     {
+      "il": 334,
+      "changed": true,
+      "n": "Gauntlets of the Avian Sentinel",
+      "id": 159413,
+      "src": "Kings' Rest",
+      "cat": 1,
+      "d": -656,
       "close": false
      }
     ],
@@ -3626,11 +7284,29 @@
     "finger1": [
      {
       "il": 334,
-      "changed": false,
-      "n": "Band of the Swarmcaller",
-      "id": 281029,
-      "src": "The Unbinding of Kith'ix",
-      "d": -57,
+      "changed": true,
+      "n": "Sickening Signet of Atroxus",
+      "id": 252258,
+      "src": "Voidscar Arena",
+      "d": -212,
+      "close": false
+     },
+     {
+      "il": 334,
+      "changed": true,
+      "n": "Ritual Binder's Ring",
+      "id": 159459,
+      "src": "Kings' Rest",
+      "d": -262,
+      "close": false
+     },
+     {
+      "il": 334,
+      "changed": true,
+      "n": "Charged Sandstone Band",
+      "id": 158366,
+      "src": "Temple of Sethraliss",
+      "d": -272,
       "close": false
      },
      {
@@ -3639,16 +7315,34 @@
       "n": "Lightwarden's Bind",
       "id": 251194,
       "src": "The Blinding Vale",
-      "d": -88,
+      "d": -384,
+      "close": false
+     },
+     {
+      "il": 334,
+      "changed": false,
+      "n": "Band of the Swarmcaller",
+      "id": 281029,
+      "src": "The Unbinding of Kith'ix",
+      "d": -390,
       "close": false
      },
      {
       "il": 334,
       "changed": true,
-      "n": "Sickening Signet of Atroxus",
-      "id": 252258,
-      "src": "Voidscar Arena",
-      "d": -190,
+      "n": "Jade Ophidian Band",
+      "id": 162544,
+      "src": "Temple of Sethraliss",
+      "d": -790,
+      "close": false
+     },
+     {
+      "il": 334,
+      "changed": true,
+      "n": "Pilfered Precious Band",
+      "id": 251148,
+      "src": "Den of Nalorakk",
+      "d": -805,
       "close": false
      }
     ],
@@ -3679,6 +7373,42 @@
       "src": "Voidscar Arena",
       "d": -184,
       "close": false
+     },
+     {
+      "il": 334,
+      "changed": true,
+      "n": "Pilfered Precious Band",
+      "id": 251148,
+      "src": "Den of Nalorakk",
+      "d": -224,
+      "close": false
+     },
+     {
+      "il": 334,
+      "changed": true,
+      "n": "Ritual Binder's Ring",
+      "id": 159459,
+      "src": "Kings' Rest",
+      "d": -351,
+      "close": false
+     },
+     {
+      "il": 334,
+      "changed": true,
+      "n": "Jade Ophidian Band",
+      "id": 162544,
+      "src": "Temple of Sethraliss",
+      "d": -398,
+      "close": false
+     },
+     {
+      "il": 334,
+      "changed": true,
+      "n": "Charged Sandstone Band",
+      "id": 158366,
+      "src": "Temple of Sethraliss",
+      "d": -740,
+      "close": false
      }
     ],
     "trinket1": [
@@ -3708,6 +7438,98 @@
       "src": "The Unbinding of Kith'ix",
       "d": -417,
       "close": false
+     },
+     {
+      "il": 341,
+      "changed": true,
+      "n": "Sapling of the Dawnroot",
+      "id": 250259,
+      "src": "The Blinding Vale",
+      "d": -467,
+      "close": false
+     },
+     {
+      "il": 341,
+      "changed": true,
+      "n": "Tumor of the Swarm",
+      "id": 250245,
+      "src": "Voidscar Arena",
+      "d": -535,
+      "close": false
+     },
+     {
+      "il": 341,
+      "changed": true,
+      "n": "Seed of the Devouring Wild",
+      "id": 250238,
+      "src": "The Blinding Vale",
+      "d": -542,
+      "close": false
+     },
+     {
+      "il": 341,
+      "changed": false,
+      "n": "Lightbearer's Shield Fragment",
+      "id": 280617,
+      "src": "The Unbinding of Kith'ix",
+      "miss": 1,
+      "d": -558,
+      "close": false
+     },
+     {
+      "il": 341,
+      "changed": true,
+      "n": "Mchimba's Ritual Bandages",
+      "id": 159618,
+      "src": "Kings' Rest",
+      "miss": 1,
+      "d": -558,
+      "close": false
+     },
+     {
+      "il": 341,
+      "changed": true,
+      "n": "Merektha's Fang",
+      "id": 158367,
+      "src": "Temple of Sethraliss",
+      "d": -616,
+      "close": false
+     },
+     {
+      "il": 341,
+      "changed": true,
+      "n": "Tattered Amani War Banner",
+      "id": 273797,
+      "src": "Altar of Fangs",
+      "d": -671,
+      "close": false
+     },
+     {
+      "il": 341,
+      "changed": true,
+      "n": "Coiled Fangstone",
+      "id": 273795,
+      "src": "Altar of Fangs",
+      "d": -686,
+      "close": false
+     },
+     {
+      "il": 341,
+      "changed": true,
+      "n": "Resonant Bellowstone",
+      "id": 250228,
+      "src": "Murder Row",
+      "d": -810,
+      "close": false
+     },
+     {
+      "il": 341,
+      "changed": true,
+      "n": "Vile Vial of Volatile Venom",
+      "id": 273796,
+      "src": "Altar of Fangs",
+      "d": -819,
+      "close": false
      }
     ],
     "trinket2": [
@@ -3736,6 +7558,98 @@
       "id": 281215,
       "src": "The Unbinding of Kith'ix",
       "d": -176,
+      "close": false
+     },
+     {
+      "il": 341,
+      "changed": true,
+      "n": "Sapling of the Dawnroot",
+      "id": 250259,
+      "src": "The Blinding Vale",
+      "d": -225,
+      "close": false
+     },
+     {
+      "il": 341,
+      "changed": true,
+      "n": "Tumor of the Swarm",
+      "id": 250245,
+      "src": "Voidscar Arena",
+      "d": -294,
+      "close": false
+     },
+     {
+      "il": 341,
+      "changed": true,
+      "n": "Seed of the Devouring Wild",
+      "id": 250238,
+      "src": "The Blinding Vale",
+      "d": -301,
+      "close": false
+     },
+     {
+      "il": 341,
+      "changed": true,
+      "n": "Lightbearer's Shield Fragment",
+      "id": 280617,
+      "src": "The Unbinding of Kith'ix",
+      "miss": 1,
+      "d": -317,
+      "close": false
+     },
+     {
+      "il": 341,
+      "changed": true,
+      "n": "Mchimba's Ritual Bandages",
+      "id": 159618,
+      "src": "Kings' Rest",
+      "miss": 1,
+      "d": -317,
+      "close": false
+     },
+     {
+      "il": 341,
+      "changed": true,
+      "n": "Merektha's Fang",
+      "id": 158367,
+      "src": "Temple of Sethraliss",
+      "d": -375,
+      "close": false
+     },
+     {
+      "il": 341,
+      "changed": true,
+      "n": "Tattered Amani War Banner",
+      "id": 273797,
+      "src": "Altar of Fangs",
+      "d": -430,
+      "close": false
+     },
+     {
+      "il": 341,
+      "changed": true,
+      "n": "Coiled Fangstone",
+      "id": 273795,
+      "src": "Altar of Fangs",
+      "d": -445,
+      "close": false
+     },
+     {
+      "il": 341,
+      "changed": true,
+      "n": "Resonant Bellowstone",
+      "id": 250228,
+      "src": "Murder Row",
+      "d": -569,
+      "close": false
+     },
+     {
+      "il": 341,
+      "changed": true,
+      "n": "Vile Vial of Volatile Venom",
+      "id": 273796,
+      "src": "Altar of Fangs",
+      "d": -578,
       "close": false
      }
     ],
@@ -3771,6 +7685,28 @@
       "enchant": "Rune of Sanguination",
       "choice": false,
       "d": -367,
+      "close": false
+     },
+     {
+      "il": 341,
+      "changed": false,
+      "n": "Lu'selama, Light's Justice",
+      "id": 280799,
+      "src": "The Unbinding of Kith'ix",
+      "enchant": "Rune of Sanguination",
+      "choice": false,
+      "d": -423,
+      "close": false
+     },
+     {
+      "il": 341,
+      "changed": true,
+      "n": "Xathuux's Cleave",
+      "id": 251134,
+      "src": "Murder Row",
+      "enchant": "Rune of Sanguination",
+      "choice": false,
+      "d": -568,
       "close": false
      }
     ],
@@ -3822,27 +7758,39 @@
     ],
     "runes": [
      {
-      "n": "Rune of Masterful Cunning",
-      "stats": "Unleashed Fire, Overload",
-      "everyone": [
-       "Lingering",
-       "Critical Mass",
-       "Empowerment"
-      ],
-      "changed": false,
-      "d": -50,
-      "close": false
-     },
-     {
       "n": "Rune of the Versatile Warrior",
-      "stats": "Unleashed Fire, Overload",
+      "stats": "Void-Touched Orbs, Overload",
       "everyone": [
        "Lingering",
        "Critical Mass",
        "Empowerment"
       ],
       "changed": true,
-      "d": -53,
+      "d": -218,
+      "close": false
+     },
+     {
+      "n": "Rune of Masterful Cunning",
+      "stats": "Void-Touched Orbs, Overload",
+      "everyone": [
+       "Lingering",
+       "Critical Mass",
+       "Empowerment"
+      ],
+      "changed": true,
+      "d": -654,
+      "close": false
+     },
+     {
+      "n": "Rune of Burning Haste",
+      "stats": "Void-Touched Orbs, Overload",
+      "everyone": [
+       "Lingering",
+       "Critical Mass",
+       "Empowerment"
+      ],
+      "changed": true,
+      "d": -721,
       "close": false
      }
     ],
@@ -3870,17 +7818,33 @@
       "changed": true,
       "d": -172,
       "close": false
+     },
+     {
+      "n": "4x Quick Amethyst, Masterful Peridot",
+      "stats": "Indecipherable Diamond",
+      "different": 2,
+      "changed": true,
+      "d": -208,
+      "close": false
+     },
+     {
+      "n": "2x Quick Garnet, 3x Versatile Amethyst",
+      "stats": "Indecipherable Diamond",
+      "different": 2,
+      "changed": true,
+      "d": -242,
+      "close": false
      }
     ],
-    "ring_enchants": [
-     {
-      "n": "Eyes of the Eagle, Eyes of the Eagle",
-      "changed": false,
-      "d": 0,
-      "close": true
-     }
-    ]
+    "ring_enchants": []
    },
+   "seconds": {},
+   "mixes": {
+    "count": 1,
+    "worst": 0,
+    "tie": true
+   },
+   "rough": 656.4793307692818,
    "kept": [],
    "tier": {
     "drops": 0,
@@ -3896,8 +7860,8 @@
   }
  },
  "one dungeon": {
-  "batches": 112,
-  "inputs": "b161befa233ddecaa2dd35edf0ac5dac9b07ff02a10530bbd2232a90105fc67b",
+  "batches": 115,
+  "inputs": "566a7aee08bac49f25c4e6e9b178e4b2590f81078eb71f6728e3970e1eb268cc",
   "result": {
    "format": 1,
    "season": "Midnight Season 2 (12.1.7)",
@@ -3935,7 +7899,7 @@
    "err": 5,
    "base_dps": 127855.6466010529,
    "plain": 1,
-   "sims": 1392,
+   "sims": 1415,
    "minutes": 0,
    "early": false,
    "noise": 274.5709938566283,
@@ -4382,27 +8346,39 @@
     ],
     "runes": [
      {
-      "n": "Rune of Masterful Cunning",
-      "stats": "Unleashed Fire, Overload",
+      "n": "Rune of the Versatile Warrior",
+      "stats": "Void-Touched Orbs, Overload",
       "everyone": [
        "Lingering",
        "Critical Mass",
        "Empowerment"
       ],
       "changed": true,
-      "d": -50,
+      "d": -218,
       "close": false
      },
      {
-      "n": "Rune of the Versatile Warrior",
-      "stats": "Unleashed Fire, Overload",
+      "n": "Rune of Masterful Cunning",
+      "stats": "Void-Touched Orbs, Overload",
       "everyone": [
        "Lingering",
        "Critical Mass",
        "Empowerment"
       ],
-      "changed": false,
-      "d": -53,
+      "changed": true,
+      "d": -654,
+      "close": false
+     },
+     {
+      "n": "Rune of Burning Haste",
+      "stats": "Void-Touched Orbs, Overload",
+      "everyone": [
+       "Lingering",
+       "Critical Mass",
+       "Empowerment"
+      ],
+      "changed": true,
+      "d": -721,
       "close": false
      }
     ],
@@ -4430,17 +8406,33 @@
       "changed": true,
       "d": -428,
       "close": false
+     },
+     {
+      "n": "3x Quick Garnet, 3x Quick Amethyst",
+      "stats": "Indecipherable Diamond",
+      "different": 2,
+      "changed": true,
+      "d": -436,
+      "close": false
+     },
+     {
+      "n": "All Quick Amethyst",
+      "stats": "Indecipherable Diamond",
+      "different": 1,
+      "changed": true,
+      "d": -523,
+      "close": false
      }
     ],
-    "ring_enchants": [
-     {
-      "n": "Eyes of the Eagle, Eyes of the Eagle",
-      "changed": false,
-      "d": 0,
-      "close": true
-     }
-    ]
+    "ring_enchants": []
    },
+   "seconds": {},
+   "mixes": {
+    "count": 1,
+    "worst": 0,
+    "tie": true
+   },
+   "rough": 640.6656523321326,
    "kept": [
     "neck",
     "wrists",

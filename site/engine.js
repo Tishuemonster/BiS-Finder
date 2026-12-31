@@ -100,8 +100,8 @@ const Engine = (() => {
   /* Gives SimC's answer, or null when the batch was ended by Pause or Stop. */
   function runBatch(input, count, onProgress) {
     return new Promise((resolve, reject) => {
-      const finish = (report) => {
-        worker?.terminate();
+      const finish = (report, { endsItself = false } = {}) => {
+        if (!endsItself) worker?.terminate();
         worker = null;
         endBatch = null;
         report();
@@ -113,7 +113,7 @@ const Engine = (() => {
       worker.onmessage = ({ data }) => {
         if (data.progress) onProgress(Math.min(data.progress, count));
         else if (data.error) finish(() => reject(new Error(data.error)));
-        else if (data.done) finish(() => resolve(data.done));
+        else if (data.done) finish(() => resolve(data.done), { endsItself: true });
       };
       worker.postMessage({
         wasm: simc.wasm,

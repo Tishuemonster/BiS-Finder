@@ -77,6 +77,13 @@ const HOPELESS = 0.02;
 const SECOND_LOOK = 6;
 const DOUBLE_CHECK = 5;
 const MAX_STRONG = 3;
+
+/* On the final set every option is simmed. The ones closer than this (0.7%) get precise sims. */
+const NEAR = 0.007;
+/* A slot can show a second item that ties. All mixes of those are simmed, so there is a limit to how many slots. */
+const MAX_SECOND_ITEMS = 6;
+/* No mix of the shown items may cost more than this (0.5%) */
+const MIX_LIMIT = 0.005;
 /* after the first round, only this many of the 12 gems are tried in all sockets again */
 const GEMS_TRIED_AGAIN = 5;
 
@@ -1129,10 +1136,10 @@ async function findBest({
       (point, index) => finished.findIndex((other) => sameSet(other.set, point.set)) === index,
     );
     for (const [index, point] of different.entries()) {
-      startPart('check', ...piece(0.75, 0.9, index, different.length), { open: true, about: nameOf(point) });
+      startPart('check', ...piece(0.75, 0.84, index, different.length), { open: true, about: nameOf(point) });
       await doubleCheck(point);
     }
-    startPart('compare', 0.9, 0.95);
+    startPart('compare', 0.84, 0.88);
     startStep(null);
     const results = await simAll(
       different.map((point) => point.set),
@@ -1157,6 +1164,20 @@ async function findBest({
       startStep(null);
       point.set = await pickBest(point.set, otherRingEnchants(point.set), 4, { from: MIDDLE });
     }
+    const shownPoints = [main, ...(second && usesOtherDrinks(second.set) ? [second] : [])];
+    /* Stop during this last part does not make the result worse: only the options are missing. */
+    let optionsStopped = false;
+    try {
+      for (const [index, point] of shownPoints.entries()) {
+        startPart('options', ...piece(0.88, 1, index, shownPoints.length), { about: nameOf(point) });
+        await tryEveryOption(point);
+        await chooseSecondItems(point);
+      }
+    } catch (error) {
+      if (!(error instanceof Stopped)) throw error;
+      optionsStopped = true;
+      clearStop();
+    }
     const isReallyOther = second && usesOtherDrinks(second.set);
 
     const agree = finished.filter((point) =>
@@ -1165,6 +1186,7 @@ async function findBest({
     return {
       main,
       second: isReallyOther ? second : null,
+      optionsStopped,
       starts: { count: points.length, finished: finished.length, agree },
     };
   }
@@ -1224,6 +1246,160 @@ async function findBest({
     return set;
   }
 
+  /* ----- every option on the final set ----- */
+
+  /* Sims every item in every slot on this set. Fills point.options: { slot: [{ item, gain, margin, isRough, also }] },
+     best first. "also" is a second slot that has to change, to keep the 4-piece bonus. If something turns out
+     to be better after all, the set gets it, and everything is simmed once more. */
+  async function tryEveryOption(point) {
+    for (let attempt = 0; attempt < 2; attempt++) {
+      const { set } = point;
+      startStep(null);
+      const optionsFor = (slot) =>
+        slot === RUNES ? statRunesFor(set) : [...candidates[slot], ...embellishedCandidates[slot]];
+      const entries = [...GEAR_SLOTS, ...CONSUMABLES, RUNES].flatMap((slot) =>
+        optionsFor(slot)
+          .filter((item) => !sameItem(item, set[slot]))
+          .map((item) => {
+            const changed = wear(set, slot, item, point.ranking);
+            const also = GEAR_SLOTS.find((other) => other !== slot && !sameItem(changed[other], set[other]));
+            return { slot, item, set: changed, also };
+          })
+          .filter((entry) => isAllowed(entry.set)),
+      );
+
+      const simEntries = async (list, precision, span, isRough) => {
+        progressSpan = span;
+        slotOfSet = [list[0]?.slot, ...list.map(({ slot }) => slot)];
+        const [now, ...results] = await simAll([set, ...list.map((entry) => entry.set)], precision);
+        list.forEach((entry, index) => {
+          entry.gain = results[index][0] - now[0];
+          entry.margin = marginOf(results[index], now);
+          entry.isRough = isRough;
+        });
+        return now[0];
+      };
+      const dps = await simEntries(entries, MIDDLE, [0, 0.35], true);
+      const near = entries.filter(({ gain }) => gain > -NEAR * dps);
+      await simEntries(near, PRECISE, [0.35, 0.65], false);
+
+      point.options = {};
+      for (const entry of entries) (point.options[entry.slot] ||= []).push(entry);
+      for (const list of Object.values(point.options)) list.sort(highestFirst(({ gain }) => gain));
+
+      const [best] = near.filter(({ gain, margin }) => gain > margin).sort(highestFirst(({ gain }) => gain));
+      if (!best || attempt === 1) return;
+      const [now, better] = await simAll([set, best.set], FINAL);
+      if (better[0] - now[0] <= marginOf(better, now)) return;
+      point.set = best.set;
+      rememberBest(best.set, better[0]);
+    }
+  }
+
+  /* The place where an item comes from, for "one from the raid and one from a dungeon". */
+  const groupOf = (item) => (lootOf(item) ? groupOfSource[lootOf(item).source] : 'Raid');
+
+  /* Items that tie with the worn one, in the order in which they may be shown next to it: first the ones from the
+     other one of raid and dungeons, and then by preference(). Never by the measured DPS. */
+  function tiedItems(point, slot) {
+    const { set } = point;
+    const other = OTHER_OF_PAIR[slot];
+    const best = new Map(); /* for a crafted item, only its best stats */
+    for (const entry of point.options[slot] || []) {
+      const { item, gain, margin, isRough, also } = entry;
+      const isWorn = [slot, other].some(
+        (place) => place && idOf(set[place]) === idOf(item) && lootOf(set[place]) === lootOf(item),
+      );
+      if (isRough || also || isWorn || gain < -margin) continue;
+      const loot = lootOf(item);
+      if (!best.has(loot)) best.set(loot, entry);
+    }
+    const place = ({ item }) => {
+      const group = groupOf(item);
+      const isOtherKind = ['Raid', 'Dungeons'].includes(group) && group !== groupOf(set[slot]);
+      return (isOtherKind ? '0' : '1') + preference(slot, item);
+    };
+    return [...best.values()].sort((a, b) => (place(a) < place(b) ? -1 : 1));
+  }
+
+  /* Picks at most one more item for each slot, so that every mix of the shown items is fine.
+     Fills point.seconds: { slot: item }, and point.mixes: { count, worst, margin }. */
+  async function chooseSecondItems(point) {
+    startStep(null);
+    const { set } = point;
+    let chosen = []; /* { slot, item, gain } */
+    const waiting = Object.fromEntries(
+      GEAR_SLOTS.filter((slot) => !keptSlots.includes(slot)).map((slot) => [slot, tiedItems(point, slot)]),
+    );
+    /* the precise sims can still be lucky: two tries for each slot, with the best sims */
+    for (const span of [
+      [0.65, 0.75],
+      [0.75, 0.8],
+    ]) {
+      const tries = [];
+      for (const slot of Object.keys(waiting)) {
+        if (chosen.some((entry) => entry.slot === slot)) continue;
+        /* the same ring or trinket cannot be in both slots */
+        const inOtherSlot = [...chosen, ...tries].filter((entry) => entry.slot === OTHER_OF_PAIR[slot]);
+        const index = waiting[slot].findIndex(
+          ({ item }) => !inOtherSlot.some((entry) => idOf(entry.item) === idOf(item)),
+        );
+        if (index >= 0) tries.push(...waiting[slot].splice(index, 1));
+      }
+      if (!tries.length) break;
+      progressSpan = span;
+      const [now, ...results] = await simAll([set, ...tries.map((entry) => entry.set)], FINAL);
+      tries.forEach((entry, index) => {
+        entry.gain = results[index][0] - now[0];
+        entry.margin = marginOf(results[index], now);
+      });
+      chosen.push(...tries.filter(({ gain, margin }) => gain >= -margin));
+    }
+    chosen = chosen.sort(highestFirst(({ gain }) => gain)).slice(0, MAX_SECOND_ITEMS);
+
+    const mixOf = (entries) => change(set, Object.fromEntries(entries.map(({ slot, item }) => [slot, item])));
+    const allMixes = (entries) => upTo(entries.length + 1).flatMap((count) => combinations(entries, count));
+    /* two pieces that are fine alone can break a rule together, such as two crafted pieces in tier slots */
+    let forbidden;
+    while ((forbidden = allMixes(chosen).find((entries) => !isAllowed(mixOf(entries))))) {
+      const last = forbidden.at(-1);
+      chosen = chosen.filter((entry) => entry !== last);
+    }
+
+    progressSpan = [0.8, 0.95];
+    let mixes = allMixes(chosen).map((entries) => ({ entries }));
+    const results = await simAll(
+      mixes.map(({ entries }) => mixOf(entries)),
+      PRECISE,
+    );
+    mixes.forEach((mix, index) => (mix.result = results[index]));
+    const mean = (list) => sum(list.map(({ result }) => result[0])) / list.length;
+    const lossOf = (entry) =>
+      mean(mixes.filter(({ entries }) => !entries.includes(entry))) -
+      mean(mixes.filter(({ entries }) => entries.includes(entry)));
+    let worst = [0, 0];
+    while (chosen.length) {
+      /* the worst of many is partly bad luck, so the 3 worst ones are simmed again */
+      const lowest = [...mixes]
+        .filter(({ entries }) => entries.length)
+        .sort((a, b) => a.result[0] - b.result[0]);
+      progressSpan = [0.95, 1];
+      const [now, ...again] = await simAll(
+        [set, ...lowest.slice(0, 3).map(({ entries }) => mixOf(entries))],
+        FINAL,
+      );
+      const [lowestAgain] = again.sort((a, b) => a[0] - b[0]);
+      worst = [now[0] - lowestAgain[0], marginOf(now, lowestAgain)];
+      if (worst[0] <= MIX_LIMIT * now[0]) break;
+      const [costly] = [...chosen].sort(highestFirst(lossOf));
+      chosen = chosen.filter((entry) => entry !== costly);
+      mixes = mixes.filter(({ entries }) => !entries.includes(costly));
+      worst = [0, 0];
+    }
+    point.seconds = Object.fromEntries(chosen.map(({ slot, item }) => [slot, item]));
+    point.mixes = { count: 2 ** chosen.length, worst: Math.max(0, worst[0]), margin: worst[1] };
+  }
+
   /* ----- run it ----- */
 
   baseline = plainSet();
@@ -1233,12 +1409,13 @@ async function findBest({
   let main = null; /* the starting points that ended on the best set, and on a set that ties with it */
   let second = null;
   let starts = null;
+  let optionsStopped = false;
   let stoppedEarly = false;
   say({ type: 'begin', gear: describeSet(baseline) });
   try {
     const [[dps]] = await simAll([baseline], PRECISE);
     say({ type: 'baseline', baselineDps: dps, dps, gear: describeSet(baseline) });
-    ({ main, second, starts } = await search(baseline));
+    ({ main, second, starts, optionsStopped } = await search(baseline));
     finalSet = main.set;
   } catch (error) {
     if (!(error instanceof Stopped)) throw error;
@@ -1256,7 +1433,8 @@ async function findBest({
       if (alreadySame || !crossed) continue;
       ordered = change(ordered, { [a]: set[b], [b]: set[a] });
       if (point) {
-        for (const slots of [point.closeOnes, point.checkedSet]) [slots[a], slots[b]] = [slots[b], slots[a]];
+        for (const slots of [point.closeOnes, point.checkedSet, point.options, point.seconds])
+          if (slots) [slots[a], slots[b]] = [slots[b], slots[a]];
       }
     }
     return ordered;
@@ -1282,26 +1460,46 @@ async function findBest({
       );
   }
 
-  /* Up to 3 rivals for each slot, from the precise sims of the double-check. "seen" keeps the same item with
-     other stats from being listed twice. */
+  /* Every other option for each slot, best first. Of a crafted item only its best stats are listed. When the
+     search was stopped before every option was simmed, there are only the ones from the double-check. */
   function rivalsOf(set, point) {
     const rivals = {};
     for (const slot of SLOTS) {
-      const list = [...(point?.closeOnes?.[slot] || [])];
-      /* a tie was settled here: the item that was worn before is a rival too */
-      if (point && !sameItem(point.checkedSet[slot], set[slot])) list.push([0, point.checkedSet[slot], 1]);
-      list.sort(highestFirst(([gain]) => gain));
+      const fromCheck = (point?.closeOnes?.[slot] || []).map(([gain, item, margin]) => ({
+        gain,
+        item,
+        margin,
+      }));
+      const list = point?.options?.[slot] || fromCheck;
       const nameOf = ({ n, stats }) => (slot === GEMS ? n + stats : n);
-      const seen = new Set([nameOf(describe(slot, set[slot], set))]);
+      const seen = new Set();
       rivals[slot] = [];
-      for (const [gain, item, margin] of list) {
+      for (const { gain, item, margin, isRough, also } of [...list].sort(
+        highestFirst((entry) => entry.gain),
+      )) {
         const words = describe(slot, item, slot === GEMS ? set : undefined);
-        if (seen.has(nameOf(words)) || rivals[slot].length >= 3) continue;
+        if (seen.has(nameOf(words)) || sameItem(item, set[slot])) continue;
         seen.add(nameOf(words));
-        rivals[slot].push({ ...words, d: Math.round(gain), close: gain >= -margin });
+        rivals[slot].push({
+          ...words,
+          d: Math.round(gain),
+          close: !isRough && gain >= -margin,
+          ...(isRough && { rough: 1 }),
+          ...(also && { also }),
+        });
       }
     }
     return rivals;
+  }
+  /* the second item of each slot, and how much the worst mix of all shown items costs */
+  function optionsOf(point) {
+    if (!point?.mixes) return {};
+    const { count, worst, margin } = point.mixes;
+    const seconds = Object.entries(point.seconds).filter(([, item]) => item);
+    return {
+      seconds: Object.fromEntries(seconds.map(([slot, item]) => [slot, describe(slot, item)])),
+      mixes: { count, worst: Math.round(worst), tie: worst <= margin },
+    };
   }
   const noise = (PRECISE / 100) * finalDps * Math.SQRT2;
   const keptIn = (set) => keptSlots.filter((slot) => sameItem(set[slot], baseline[slot]));
@@ -1344,6 +1542,9 @@ async function findBest({
     gear: describeSet(finalSet),
     baseline: describeSet(baseline),
     alts: rivalsOf(finalSet, main),
+    ...optionsOf(main),
+    ...(optionsStopped && { optionsStopped: 1 }),
+    rough: (MIDDLE / 100) * finalDps * Math.SQRT2,
     kept: keptIn(finalSet),
     tier: tierCounts(finalSet),
     warnings: [...warnings].sort().slice(0, 20),
@@ -1355,6 +1556,7 @@ async function findBest({
         err: secondResult[1],
         gear: describeSet(secondSet),
         alts: rivalsOf(secondSet, second),
+        ...optionsOf(second),
         kept: keptIn(secondSet),
         tier: tierCounts(secondSet),
         paste: pasteText(secondSet),

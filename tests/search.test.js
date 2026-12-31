@@ -259,6 +259,95 @@ test('when gems make no difference, the mix with the fewest different gems is sh
   assert.equal(result.gear.gems.different, 1);
 });
 
+test('the page gets the cost of every item that fits in a slot', async () => {
+  const { result } = await runLive();
+  for (const slot of ['neck', 'back', 'waist', 'feet', 'trinket1', 'main_hand']) {
+    const type = slot.replace(/\d$/, '');
+    const all = [...liveSeason.items.filter(({ source }) => source !== 'Delves'), ...liveSeason.crafted];
+    const expected = all.filter((item) => item.slot === type).map(({ name }) => name);
+    /* the item in the slot itself, and the same ring or trinket in the other slot */
+    const worn = [result.gear[slot].n, result.gear[slot === 'trinket1' ? 'trinket2' : slot].n];
+    const listed = result.alts[slot].map(({ n }) => n);
+    for (const name of expected) assert.ok(listed.includes(name) || worn.includes(name), `${slot}: ${name}`);
+    assert.equal(new Set(listed).size, listed.length, `${slot}: something is listed twice`);
+    const losses = result.alts[slot].map(({ d }) => d);
+    assert.deepEqual(
+      losses,
+      [...losses].sort((x, y) => y - x),
+    );
+  }
+});
+
+/* items that tie: boots and belts, from the raid and from a dungeon */
+const idOfItem = (name) => String(liveSeason.items.find((item) => item.name === name).id);
+/* the third pair of boots is from the raid too, so it must not take the place of the dungeon one */
+const BOOTS = ["Entombed Cultist's Sabatons", 'Poison-Proof Stompers', "Scaled Fiend's Warboots"].map(
+  idOfItem,
+);
+const BELTS = ['Girdle of Toxic Regret', 'Sand-Scoured Greatbelt'].map(idOfItem);
+const wears = (set, slot, ids) => ids.includes(readItem(set[slot]).id);
+
+/* the stand-in gives every item its own DPS. Here these are worth the same, and more than all others. */
+const tiedSim = (extra = () => 0) => {
+  const helper = standIn(liveSeason);
+  const same = (input) =>
+    input.replace(/^((?:profileset\."\w+"\+=)?(?:feet|waist))=,id=(\d+).*$/gm, (line, start, id) =>
+      [...BOOTS, ...BELTS].includes(id) ? `${start}=,id=1` : line,
+    );
+  return async (input, ...rest) => {
+    const answer = await helper.sim(same(input), ...rest);
+    const { reference, others } = readSets(input);
+    const bonus = (set) =>
+      (wears(set, 'feet', BOOTS) ? 4000 : 0) + (wears(set, 'waist', BELTS) ? 4000 : 0) + extra(set);
+    answer.json.sim.players[0].collected_data.dps.mean += bonus(reference);
+    others.forEach(([, set], index) => (answer.json.sim.profilesets.results[index].mean += bonus(set)));
+    return answer;
+  };
+};
+
+test('an item that ties is shown next to the worn one: the raid first, then the dungeon', async () => {
+  const { result } = await runLive({}, { sim: tiedSim() });
+  assert.equal(result.gear.feet.n, "Entombed Cultist's Sabatons");
+  assert.equal(result.seconds.feet.n, 'Poison-Proof Stompers');
+  assert.equal(result.gear.waist.n, 'Girdle of Toxic Regret');
+  assert.equal(result.seconds.waist.n, 'Sand-Scoured Greatbelt');
+  assert.equal(result.mixes.count, 2 ** Object.keys(result.seconds).length);
+  assert.equal(result.mixes.tie, true);
+});
+
+test('two items that are fine alone but bad together are never both shown', async () => {
+  const bothSecond = (set) => wears(set, 'feet', [BOOTS[1]]) && wears(set, 'waist', [BELTS[1]]);
+  const { result } = await runLive({}, { sim: tiedSim((set) => (bothSecond(set) ? -5000 : 0)) });
+  assert.ok(!(result.seconds.feet && result.seconds.waist), 'both are shown');
+  assert.ok(result.seconds.feet || result.seconds.waist, 'one of them is fine');
+  assert.ok(result.mixes.worst <= result.dps * 0.005);
+});
+
+test('Stop while the options are checked keeps the finished result', async () => {
+  const messages = [];
+  let stop = false;
+  const helper = standIn(liveSeason);
+  const { result } = await runLive(
+    {},
+    {
+      sim: helper.sim,
+      say: (message) => {
+        messages.push(message);
+        if (message.type === 'progress' && messages.some(({ part }) => part === 'options'))
+          stop ||= !messages.stopped;
+        if (stop) messages.stopped = true;
+      },
+      stopped: () => stop,
+      clearStop: () => (stop = false),
+    },
+  );
+  assert.equal(result.early, false);
+  assert.equal(result.optionsStopped, 1);
+  assert.equal(result.mixes, undefined);
+  const whole = await runLive();
+  assert.deepEqual(result.gear.head, whole.result.gear.head);
+});
+
 test('the visitor is told when SimC has a better set', async () => {
   const profile = liveProfile('sanlayn');
   const simcFeet = /^feet=.*?id=(\d+)/m.exec(profile)[1];

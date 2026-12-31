@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="version" content="0.11">
+<meta name="version" content="0.12">
 <title>BiS Finder</title>
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
@@ -34,8 +34,8 @@
 <div class="swr"><div class="sw" id="mode" role="group" aria-label="Which result"><button aria-pressed="true">True BiS</button><button disabled>Good enough<span class="tag">Coming soon</span></button></div><p class="m">The best set this search found. Several sets can be almost equally good, so small stat changes and crit luck can swap a few pieces between runs. "Good enough" will let you pick your own alternatives.</p></div>
 <p class="keepb" id="unsaved" role="alert" hidden><b>This result could not be saved in this browser.</b> It is gone when you close or refresh the page. Use "Copy for Raidbots" to keep the gear.</p>
 <div class="swr" id="two" hidden><div class="sw" id="pick-set" role="group" aria-label="Which of the two tied sets"><button data-set="1">Set 1</button><button data-set="2">Set 2</button></div><p><b>Two sets tie.</b> <span id="two-t"></span></p></div>
-<p class="keepb" id="keepb" hidden></p><div class="stage"><div><div class="doll" id="d-res"></div><div id="ord"></div></div><div class="side"><div id="det" aria-live="polite"></div></div></div>
-<div class="low"><section class="soon"><h2 class="hsoon">How much each slot matters <span class="tag">Coming soon</span></h2><p class="s">A bar for each slot, showing what you lose by using the next best item. It needs more precise sims than this search runs. For now, click a slot to see its closest rivals.</p></section>
+<p class="keepb" id="keepb" hidden></p><div class="stage"><div><div class="doll" id="d-res"></div><p class="mix" id="mix" hidden></p><div id="ord"></div></div><div class="side"><div id="det" aria-live="polite"></div></div></div>
+<div class="low"><section class="soon"><h2 class="hsoon">How much each slot matters <span class="tag">Coming soon</span></h2><p class="s">A bar for each slot, showing what you lose by using the next best item. For now, click a slot to see what every option costs.</p></section>
 <div><section><h2>Changes from the baseline</h2><p class="s m" id="base-t"></p><ul class="chg" id="chg"></ul><p class="s m" id="chn"></p></section></div></div><details id="wrn" hidden></details>
 <p class="m only"><b>This only sims damage. It does not measure survival.</b> The baseline has the race, talents and fight of this run. It is not your character.</p></div></main>
 
@@ -43,7 +43,7 @@
 <p class="m" id="past-none" hidden>There are no past runs in this browser yet.</p><p class="keepb" id="past-err" role="alert" hidden>This browser did not allow the change.</p><ul class="runs" id="runs"></ul></div></main>
 
 <footer><div class="w">
-<p><b>Designed by Tishuemonster. Coded by Claude, an AI.</b> <a href="https://github.com/Tishuemonster/BiS-Finder" target="_blank" rel="noopener">See the code</a> <span class="m">Version 0.11</span></p>
+<p><b>Designed by Tishuemonster. Coded by Claude, an AI.</b> <a href="https://github.com/Tishuemonster/BiS-Finder" target="_blank" rel="noopener">See the code</a> <span class="m">Version 0.12</span></p>
 <div class="notes">
 <section><h2>Privacy</h2>
 <p>This site has no accounts, ads, cookies or tracking. Searches run on your own PC, and your settings and results are not sent anywhere.</p>

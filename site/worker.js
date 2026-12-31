@@ -1,4 +1,4 @@
-/* Runs one batch of sims with SimC. Ending this worker ends SimC.
+/* Runs one batch of sims with SimC. Ending this worker ends SimC. After a finished batch it ends itself.
    engine.js puts SimC's own code (simc.js) in front of this file, so nothing is loaded from the website
    during a search. */
 
@@ -72,9 +72,27 @@ function onlyWhatIsNeeded({ version, git_revision, sim }) {
   };
 }
 
+/* SimC starts one worker for every CPU thread. When this worker was ended from outside, Chrome now and then left one
+   of them behind, with about 80 MB each time. So after a batch they are closed here first, and a moment later this
+   worker ends itself. The order matters: ending this one at the same time made it much worse. */
+const TIME_TO_CLOSE = 500; /* milliseconds */
+const threadWorkers = [];
+self.Worker = class extends self.Worker {
+  constructor(...options) {
+    super(...options);
+    threadWorkers.push(this);
+  }
+};
+function closeThreads() {
+  for (const worker of threadWorkers.splice(0)) worker.terminate();
+}
+
 onmessage = async ({ data: { wasm, simcUrl, input, threads } }) => {
   const { onLetter, log } = readOutput((done) => postMessage({ progress: done }));
-  const fail = (error) => postMessage({ error: `${error?.message || error}\n${log.slice(-15).join('\n')}` });
+  const fail = (error) => {
+    closeThreads();
+    postMessage({ error: `${error?.message || error}\n${log.slice(-15).join('\n')}` });
+  };
   try {
     const simc = await createSimc({
       mainScriptUrlOrBlob: simcUrl,
@@ -89,7 +107,10 @@ onmessage = async ({ data: { wasm, simcUrl, input, threads } }) => {
     });
     simc.FS.writeFile('/input.simc', input);
     const exitCode = runSimc(simc, ['/input.simc', 'threads=' + threads, 'json2=/result.json']);
-    postMessage({ done: { json: onlyWhatIsNeeded(readResult(simc, exitCode)), log } });
+    const answer = { json: onlyWhatIsNeeded(readResult(simc, exitCode)), log };
+    closeThreads();
+    postMessage({ done: answer });
+    setTimeout(() => self.close(), TIME_TO_CLOSE);
   } catch (error) {
     fail(error);
   }

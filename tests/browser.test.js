@@ -45,6 +45,7 @@ function fakeWorker() {
       if (this.ended || window.holdBatches) return;
       this.onmessage({ data: { progress: 1 } });
       this.onmessage({ data: { done: answer } });
+      this.terminate(); /* the real one ends itself after a finished batch */
     }
     terminate() {
       if (!this.ended) window.workersOpen -= 1;
@@ -201,7 +202,7 @@ test('dangerous text in a saved result does not run', async () => {
         return Object.fromEntries(Object.entries(value).map(([name, inner]) => [name, poison(inner)]));
       return value;
     };
-    for (const part of ['gear', 'baseline', 'alts', 'simc', 'warnings'])
+    for (const part of ['gear', 'baseline', 'alts', 'seconds', 'simc', 'warnings'])
       runs[0][part] = poison(runs[0][part]);
     localStorage.setItem('tank-bis-runs', JSON.stringify(runs));
   });
@@ -392,6 +393,62 @@ test('two sets that tie: the page shows one at a time', async () => {
   assert.equal(await page.innerText('#d-res .orb strong'), '123,456');
   await page.click('#pick-set [data-set="1"]');
   assert.equal(await flask(), first);
+  await finish(tab);
+});
+
+test('the second item of a slot, the note about mixing, and every option', async () => {
+  const tab = await openPage();
+  const { page } = tab;
+  await page.click('#start');
+  await page.waitForSelector('#res:not([hidden])', { timeout: 60000 });
+  assert.equal(await page.isVisible('#mix'), true);
+  await page.click('#d-res [data-slot=back]');
+  assert.match(await page.innerText('#det'), /Every other option/);
+  assert.ok((await page.locator('#det .alt').count()) > 5);
+  await page.evaluate(() => {
+    const runs = JSON.parse(localStorage.getItem('tank-bis-runs'));
+    const [option] = runs[0].alts.back;
+    Object.assign(option, { close: true, d: 0 });
+    delete option.also;
+    runs[0].seconds = { back: { ...option, n: option.n } };
+    runs[0].mixes = { count: 2, worst: 298, tie: false };
+    localStorage.setItem('tank-bis-runs', JSON.stringify(runs));
+  });
+  await page.reload();
+  await page.click('#last');
+  assert.match(await page.innerText('#mix'), /^1 slot has a second item.*about 298 DPS \(0\.2%\)/);
+  const back = page.locator('#d-res [data-slot=back]');
+  assert.equal(await back.locator('.ic').count(), 2, 'the second item has its own icon');
+  assert.match(await back.innerText(), /\nor\n/);
+  /* flask, potion, runes and gems are not gear, so they are below it */
+  const extras = await page
+    .locator('#d-res .extras .sl')
+    .evaluateAll((slots) => slots.map((slot) => slot.dataset.slot));
+  assert.deepEqual(extras, ['flask', 'potion', 'runes', 'gems']);
+  /* like the character sheet: hands at the top right, the weapon at the bottom left */
+  const side = (number) =>
+    page
+      .locator(`#d-res .col >> nth=${number}`)
+      .locator('.sl')
+      .evaluateAll((slots) => slots.map((slot) => slot.dataset.slot));
+  assert.equal((await side(0)).at(-1), 'main_hand');
+  assert.equal((await side(1))[0], 'hands');
+  assert.equal(await page.locator('#d-res [data-slot=off_hand]').count(), 0, 'Blood has no off hand');
+  await page.setViewportSize({ width: 390, height: 800 });
+  assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false);
+  await page.setViewportSize({ width: 1366, height: 850 });
+  await page.click('#d-res [data-slot=back]');
+  assert.equal(await page.locator('#det .tie').first().innerText(), 'Also BiS');
+  /* results from before version 0.12 */
+  await page.evaluate(() => {
+    const runs = JSON.parse(localStorage.getItem('tank-bis-runs'));
+    for (const part of ['seconds', 'mixes', 'rough']) delete runs[0][part];
+    localStorage.setItem('tank-bis-runs', JSON.stringify(runs));
+  });
+  await page.reload();
+  await page.click('#last');
+  assert.equal(await page.isVisible('#mix'), false);
+  assert.match(await page.innerText('#det'), /Closest rivals/);
   await finish(tab);
 });
 
@@ -651,6 +708,8 @@ test('the real SimC starts in the browser and a pause ends it', { timeout: 30000
   };
   const giveUp = Date.now() + 10000;
   while ((await openThreads()).length && Date.now() < giveUp) await page.waitForTimeout(100);
-  assert.deepEqual(await openThreads(), [], 'SimC still runs during a pause');
+  /* A running SimC has at least 4. Now and then Chrome keeps one that does nothing: measured 2026-12-31, the CPU use
+     goes from 110% to 1 or 2% then too. */
+  assert.ok((await openThreads()).length <= 1, 'SimC still runs during a pause');
   await finish(tab);
 });

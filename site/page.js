@@ -27,15 +27,19 @@
     trinket1: 'Trinket 1',
     trinket2: 'Trinket 2',
     main_hand: 'Weapon',
+    off_hand: 'Off hand',
     flask: 'Flask',
     potion: 'Potion',
     runes: 'Stat rune',
     gems: 'Gems',
   };
-  const LEFT_SLOTS = ['head', 'neck', 'shoulders', 'back', 'chest', 'wrists', 'flask', 'potion'];
+  /* The sides are like the character sheet in the game, with the weapons at the bottom left. A spec without an
+     off hand has no "off_hand" in its gear, and then the page does not show that slot. */
+  const LEFT_SLOTS = ['head', 'neck', 'shoulders', 'back', 'chest', 'wrists', 'main_hand', 'off_hand'];
   const RIGHT_SLOTS = ['hands', 'waist', 'legs', 'feet', 'finger1', 'finger2', 'trinket1', 'trinket2'];
-  const MIDDLE_SLOTS = ['runes', 'gems', 'main_hand'];
-  const ALL_SLOTS = [...LEFT_SLOTS, ...MIDDLE_SLOTS, ...RIGHT_SLOTS];
+  /* these are not gear, so they are below it */
+  const EXTRA_SLOTS = ['flask', 'potion', 'runes', 'gems'];
+  const ALL_SLOTS = [...LEFT_SLOTS, ...RIGHT_SLOTS, ...EXTRA_SLOTS];
 
   const buildName = (build, isOwn) => BUILD_NAMES[build] + (isOwn ? ' with your talents' : '');
   const raceName = (id) => setup.races.find((race) => race.id === id)?.name || '';
@@ -285,7 +289,7 @@
       {
         value: 'quick',
         title: 'Quick',
-        text: 'About 85 minutes on a fast desktop PC. Varies a lot by processor',
+        text: 'About 100 minutes on a fast desktop PC. Varies a lot by processor',
       },
       { value: 'full', title: 'Full', text: 'About 3 to 4 times as long, with a smaller margin of error' },
     ]);
@@ -339,7 +343,7 @@
   /* ---------- the gear board (used while searching and for the result) ----------
      The short names of an item (n, il, src and so on) are explained in search.js, describe(). */
 
-  function boardSlot(slot, item, withDetails, showChanged) {
+  function boardSlot(slot, item, withDetails, { showChanged, second }) {
     const picture = CONSUMABLE_DRAWINGS[slot];
     const state = item.kept ? ' kept' : item.changed && showChanged ? ' new' : '';
     const facts = [
@@ -361,19 +365,33 @@
     }
     if (withDetails && item.enchant && !item.choice) extras.push(extra(item.enchant));
 
-    return `<button class="sl${picture ? ' con' : ''}${state}" data-slot="${slot}">${icon(item.n, picture)}<span><b>${safe(item.n)}</b><small>${facts.join(', ')}</small>${extras.join('')}</span></button>`;
+    /* an item that is just as good looks just as important */
+    const isTwo = Boolean(second);
+    const secondFacts = isTwo
+      ? [second.src, second.stats, second.emb].filter(Boolean).map(safe).join(', ') +
+        (second.cat ? ', <i class="cat">catalyze</i>' : '')
+      : '';
+    const secondItem = isTwo
+      ? `<span class="or">or</span>${icon(second.n)}<span class="also"><span class="nm">${safe(second.n)}</span><small>${secondFacts}</small></span>`
+      : '';
+
+    return `<button class="sl${picture ? ' con' : ''}${state}${isTwo ? ' twin' : ''}" data-slot="${slot}">${icon(item.n, picture)}<span><b>${safe(item.n)}</b><small>${facts.join(', ')}</small>${extras.join('')}</span>${secondItem}</button>`;
   }
 
   const ORB = `<div class="orb"><div class="fill"><svg viewBox="0 0 200 8" preserveAspectRatio="none"><path fill="#d3203f" d="M0 8V4Q12.500 0 25 4T50 4T75 4T100 4T125 4T150 4T175 4T200 4V8Z"/></svg></div><div><strong class="n"></strong><span class="o1"></span><span class="o2 s"></span></div></div>`;
 
-  function drawBoard(board, gear, withDetails, showChanged = true) {
+  function drawBoard(board, gear, withDetails, { showChanged = true, seconds = {} } = {}) {
     /* results from before version 0.10 have no runes */
     const column = (slots) =>
       slots
         .filter((slot) => gear[slot])
-        .map((slot) => boardSlot(slot, gear[slot], withDetails, showChanged))
+        .map((slot) => boardSlot(slot, gear[slot], withDetails, { showChanged, second: seconds[slot] }))
         .join('');
-    board.innerHTML = `<div class="col">${column(LEFT_SLOTS)}</div><div class="mid">${ORB}<div class="mids">${column(MIDDLE_SLOTS)}</div></div><div class="col rt">${column(RIGHT_SLOTS)}</div>`;
+    board.innerHTML =
+      `<div class="col">${column(LEFT_SLOTS)}</div>` +
+      `<div class="mid">${ORB}</div>` +
+      `<div class="col rt">${column(RIGHT_SLOTS)}</div>` +
+      `<div class="extras" role="group" aria-label="Flask, potion, runes and gems">${column(EXTRA_SLOTS)}</div>`;
   }
 
   function fillOrb(board, { filled, dps, label, note }) {
@@ -482,6 +500,7 @@
     if (name === 'round') return `${about}: round ${run.round}`;
     if (name === 'check') return `${about}: double-checking the best items`;
     if (name === 'compare') return 'Comparing the best sets';
+    if (name === 'options') return `${about}: checking every option`;
     if (name === 'choose') return 'Choosing starting points';
     return 'Getting ready';
   }
@@ -599,24 +618,34 @@
       ? `<a href="https://www.wowhead.com/item=${Number(item.id)}" target="_blank" rel="noopener">${text}</a>`
       : text;
 
-  function rivalRow(rival) {
+  function rivalRow(rival, slot) {
     const facts = [rival.src, rival.stats, rival.emb].filter(Boolean).map(safe).join(', ');
     const warning = rival.miss
       ? '<br><span class="s your">SimC cannot sim its effect. It may be better than shown.</span>'
       : '';
+    const also = rival.also
+      ? `<br><span class="s your">Only with a tier piece in the ${safe(SLOT_NAMES[rival.also] || '').toLowerCase()} slot, to keep the 4-piece bonus.</span>`
+      : '';
+    const isSecond = shown.seconds?.[slot] && shown.seconds[slot].n === rival.n && !rival.also;
     const loss = rival.close
-      ? '<span class="tie">Too close to call</span>'
-      : `<span class="n">about ${whole(Math.round(-rival.d / 100) * 100)} lower</span>`;
-    return `<div class="alt"><span>${wowheadLink(rival, safe(rival.n))}<br><span class="s m">${facts}</span>${warning}</span>${loss}</div>`;
+      ? `<span class="tie">${isSecond ? 'Also BiS' : 'Tie'}</span>`
+      : `<span class="n">${rival.rough ? '~' : ''}${whole(Math.max(100, Math.round(-rival.d / 100) * 100))} lower</span>`;
+    return `<div class="alt"><span>${wowheadLink(rival, safe(rival.n))}<br><span class="s m">${facts}</span>${warning}${also}</span>${loss}</div>`;
   }
 
   function rivalList(slot) {
     const rivals = shown.alts[slot] || [];
-    if (rivals.length)
+    if (rivals.length) {
+      const hasRough = rivals.some(({ rough }) => rough);
+      const roughNote = hasRough ? ` Numbers with ~ can be off by about ${whole(result.rough)}.` : '';
+      const stopped = result.optionsStopped
+        ? ' You stopped the search before every option was checked, so some can be missing.'
+        : '';
       return (
-        `<p class="s m riv-s">These numbers can be off by about ${whole(result.noise)} DPS.</p>` +
-        rivals.map(rivalRow).join('')
+        `<p class="s m riv-s">DPS compared with the item you see here, with the rest of the set unchanged. It can be off by about ${whole(result.noise)}.${roughNote}${stopped}</p>` +
+        rivals.map((rival) => rivalRow(rival, slot)).join('')
       );
+    }
     const reason = result.early
       ? 'Not available, because the search was stopped early.'
       : 'Your loot sources have no other item for this slot.';
@@ -671,7 +700,7 @@
         : '',
       `<dl class="gd">${extras.map(([name, text]) => `<dt>${name}</dt><dd>${text}</dd>`).join('')}</dl>`,
       ...notes.map((note) => `<p class="keepn">${note}</p>`),
-      '<p class="riv">Closest rivals</p>',
+      `<p class="riv">${shown.mixes ? 'Every other option' : 'Closest rivals'}</p>`,
       rivalList(slot),
     ].join('');
   }
@@ -699,6 +728,22 @@
     byId('keepb').hidden = !kept.length;
     byId('keepb').innerHTML =
       `<b>Baseline item kept: ${kept.join(', ')}.</b> The loot sources you ticked have nothing for ${plural(kept.length, 'this slot', 'these slots')}.`;
+  }
+
+  /* how free the visitor is to swap in the second items */
+  function drawMixNote() {
+    const { mixes, seconds } = shown;
+    const box = byId('mix');
+    const count = Object.keys(seconds || {}).length;
+    box.hidden = !mixes;
+    if (!mixes) return;
+    const percent = ((mixes.worst / shown.dps) * 100).toFixed(1);
+    const cost = mixes.tie
+      ? 'Even the worst combination is too close to call.'
+      : `The worst combination costs about ${whole(mixes.worst)} DPS (${percent}%).`;
+    box.innerHTML = count
+      ? `<b>${count} ${plural(count, 'slot has', 'slots have')} a second item that is just as good.</b> They are in the green boxes. Mix these freely. ${cost}`
+      : '<b>No slot has a second item that is just as good.</b> Click a slot to see what every other option costs.';
   }
 
   function drawTierNote() {
@@ -771,7 +816,7 @@
     drawResultHeader();
     drawSetPicker();
     /* almost everything differs from a plain set, so marking that would say nothing */
-    drawBoard(byId('d-res'), shown.gear, true, !result.plain);
+    drawBoard(byId('d-res'), shown.gear, true, { showChanged: !result.plain, seconds: shown.seconds });
     fillOrb(byId('d-res'), {
       filled: 1,
       dps: shown.dps,
@@ -780,6 +825,7 @@
         ? 'tie with the baseline'
         : comparedWith(shown.dps, result.base_dps, Boolean(result.plain)),
     });
+    drawMixNote();
     drawTierNote();
     drawChanges();
     drawWarnings();
