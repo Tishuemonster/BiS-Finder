@@ -345,6 +345,30 @@ test('a SimC problem does not lose the search', async () => {
   await finish(tab);
 });
 
+test('pasted talents: wrong ones are explained, right ones are used', async () => {
+  const tab = await openPage();
+  const { page } = tab;
+  const profile = fs.readFileSync(path.join(SITE, season.profiles.deathbringer), 'utf8');
+  const talents = /^talents=(\S+)/m.exec(profile)[1];
+  assert.equal(await page.isVisible('#own-t'), false);
+  await page.click('#builds [data-value=mine]');
+  assert.equal(await page.isEnabled('#start'), false);
+  await page.fill('#own-t', 'something else');
+  assert.match(await page.innerText('#own-s'), /not a talent string/);
+  await page.fill('#own-t', talents);
+  assert.match(await page.innerText('#own-s'), /^Deathbringer talents/);
+  assert.equal(
+    await page.innerText('#sum'),
+    'Deathbringer with your talents, Single target, 5:00. Quick search',
+  );
+  asked.length = 0;
+  await page.click('#start');
+  await page.waitForSelector('#res:not([hidden])', { timeout: 60000 });
+  assert.ok(asked.every((input) => input.includes('talents=' + talents)));
+  assert.match(await page.innerText('#s-s'), /Deathbringer with your talents/);
+  await finish(tab);
+});
+
 /* Fills the storage with made-up runs, newest first. */
 async function withPastRuns(count) {
   const tab = await openPage();

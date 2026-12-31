@@ -10,7 +10,7 @@ const SITE = path.join(ROOT, 'site');
 const read = (...name) => fs.readFileSync(path.join(...name), 'utf8');
 const html = read(SITE, 'index.html');
 const season = JSON.parse(read(SITE, 'season.json'));
-const OUR_CODE = ['page.js', 'engine.js', 'storage.js', 'search.js', 'worker.js'];
+const OUR_CODE = ['page.js', 'engine.js', 'storage.js', 'talents.js', 'search.js', 'worker.js'];
 
 test('the version is the same in all three places', () => {
   const version = read(SITE, 'version.txt').trim();
@@ -90,5 +90,6 @@ test('season.json is complete', () => {
     assert.ok(season.names.consumables[drink], `${drink} has no name`);
     assert.ok(season.consumable_item_ids[drink], `${drink} has no item number`);
   }
+  assert.ok(season.talents.count > 100, 'run fill_talents.py');
   for (const file of Object.values(season.profiles)) assert.ok(fs.existsSync(path.join(SITE, file)), file);
 });

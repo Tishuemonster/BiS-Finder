@@ -34,6 +34,7 @@
   const RIGHT_SLOTS = ['hands', 'waist', 'legs', 'feet', 'finger1', 'finger2', 'trinket1', 'trinket2'];
   const ALL_SLOTS = [...LEFT_SLOTS, 'main_hand', ...RIGHT_SLOTS];
 
+  const buildName = (build, isOwn) => BUILD_NAMES[build] + (isOwn ? ' with your talents' : '');
   const fightName = (enemies) => (enemies === 1 ? 'Single target' : enemies + ' enemies');
 
   /* ---------- our own drawings (no game pictures) ---------- */
@@ -115,6 +116,8 @@
   const choices = { build: 'sanlayn', prec: 'quick', cpu: 'balanced', off: new Set() };
   const fight = { enemies: 1, seconds: 300 };
   const isValid = { enemies: true, seconds: true };
+  let own = { error: 'Paste your talent string' }; /* what readTalents() says about the pasted talents */
+  const usesOwn = () => choices.build === 'mine';
 
   /* a row of buttons where one is chosen */
   function drawPicker(id, choice, options) {
@@ -148,6 +151,7 @@
   const allSources = () => setup.sources.flatMap(([, sources]) => sources);
 
   function whyNotReady() {
+    if (usesOwn() && own.error) return own.error;
     if (!isValid.enemies) return 'Enter 1 to 20 enemies';
     if (!isValid.seconds) return 'Enter a fight length from 0:30 to 30:00';
     if (!allSources().some(([source]) => !choices.off.has(source))) return 'Pick at least one loot source';
@@ -155,6 +159,7 @@
   }
 
   function drawSummary() {
+    byId('own').hidden = !usesOwn();
     const problem = whyNotReady();
     const start = byId('start');
     start.disabled = Boolean(problem);
@@ -165,7 +170,7 @@
     if (problem) showInBar(problem);
     else
       byId('sum').innerHTML =
-        `<b>${BUILD_NAMES[choices.build]}</b>, <b>${fightName(fight.enemies)}</b>, <b>${minutesSeconds(fight.seconds)}</b>. ${choices.prec === 'quick' ? 'Quick' : 'Full'} search`;
+        `<b>${usesOwn() ? buildName(own.build, true) : buildName(choices.build)}</b>, <b>${fightName(fight.enemies)}</b>, <b>${minutesSeconds(fight.seconds)}</b>. ${choices.prec === 'quick' ? 'Quick' : 'Full'} search`;
   }
   const showInBar = (problem) => {
     byId('sum').innerHTML = `<b class="your">${safe(problem)}</b>`;
@@ -204,7 +209,7 @@
   const startSearch = () =>
     startWith(() =>
       Engine.start({
-        build: choices.build,
+        ...(usesOwn() ? { build: own.build, talents: own.talents } : { build: choices.build }),
         prec: choices.prec,
         cpu: choices.cpu,
         targets: fight.enemies,
@@ -223,10 +228,10 @@
       byId('cont-old').hidden = false;
       return;
     }
-    const { build, targets, length, prec } = search.settings;
+    const { build, talents, targets, length, prec } = search.settings;
     const kind = prec === 'quick' ? 'Quick' : 'Full';
     byId('cont-t').textContent =
-      `${BUILD_NAMES[build]}, ${fightName(targets)}, ${minutesSeconds(length)}. ${kind} search. ` +
+      `${buildName(build, talents)}, ${fightName(targets)}, ${minutesSeconds(length)}. ${kind} search. ` +
       `About ${whole(search.sims)} gear sets tried in ${duration(search.elapsed)}, last saved ${dateAndTime(search.savedAt)}. ` +
       `If you start a new search, this one is deleted.`;
     byId('cont').hidden = false;
@@ -236,7 +241,7 @@
     drawPicker('builds', 'build', [
       { value: 'sanlayn', title: "San'layn", text: "SimC's default build" },
       { value: 'deathbringer', title: 'Deathbringer', text: "SimC's second build" },
-      { value: 'mine', title: 'Paste my own', text: 'Coming soon', soon: true },
+      { value: 'mine', title: 'Paste my own', text: 'Any Blood build' },
     ]);
     drawPicker('prec', 'prec', [
       { value: 'quick', title: 'Quick', text: 'Roughly 10 to 30 minutes. Varies with your CPU' },
@@ -248,6 +253,19 @@
       { value: 'full', title: 'Full', text: 'All of it. PC may feel slow' },
     ]);
 
+    byId('own-t').oninput = (event) => {
+      const text = event.target.value;
+      own = readTalents(text, setup.talents);
+      const isWrong = Boolean(own.error && text.trim());
+      event.target.setAttribute('aria-invalid', isWrong);
+      byId('own-s').className = isWrong ? 's your' : 's m';
+      byId('own-s').textContent = own.error
+        ? isWrong
+          ? own.error + '.'
+          : ''
+        : `${BUILD_NAMES[own.build]} talents. The gear to beat is still SimC's own ${BUILD_NAMES[own.build]} set.`;
+      drawSummary();
+    };
     byId('f-t').value = fight.enemies;
     byId('f-l').value = minutesSeconds(fight.seconds);
     byId('f-t').oninput = (event) => {
@@ -580,7 +598,7 @@
     const kind = result.quick ? 'Quick' : 'Full';
     byId('s-h').textContent = early ? 'Stopped early: best so far' : 'Best gear found';
     byId('s-s').textContent =
-      `${dateAndTime(result.date)}. ${fightName(result.targets)}, ${minutesSeconds(result.length)}, ${BUILD_NAMES[result.hero]}. ` +
+      `${dateAndTime(result.date)}. ${fightName(result.targets)}, ${minutesSeconds(result.length)}, ${buildName(result.hero, result.own)}. ` +
       `${kind} search, ${whole(result.sims)} sets in ${time}. SimC ${result.simc}.`;
     byId('s-a').textContent = early
       ? 'The search did not finish, so better gear may still be out there.'
@@ -689,7 +707,7 @@
   let openRow = null; /* the run that is being renamed or deleted: { id, action } */
 
   const settingsInWords = (past) =>
-    `${BUILD_NAMES[past.hero]}, ${fightName(past.targets)}, ${minutesSeconds(past.length)}`;
+    `${buildName(past.hero, past.own)}, ${fightName(past.targets)}, ${minutesSeconds(past.length)}`;
 
   function pastRow(past) {
     const action = openRow?.id === past.id ? openRow.action : '';

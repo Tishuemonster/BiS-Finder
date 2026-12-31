@@ -1182,3 +1182,15 @@ footer {
     white-space: normal;
   }
 }
+
+/* ---------- the visitor's own talents ---------- */
+#own {
+  margin-top: 10px;
+}
+#own label {
+  font-size: 14px;
+  color: var(--mute);
+}
+#own-s {
+  margin-top: 4px;
+}

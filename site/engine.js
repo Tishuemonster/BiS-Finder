@@ -250,6 +250,7 @@ const Engine = (() => {
     return {
       sources: groups.filter(([, sources]) => sources.length),
       off: season.exclude_sources.filter((source) => counts[source]),
+      talents: season.talents,
     };
   }
 

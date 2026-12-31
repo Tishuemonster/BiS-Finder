@@ -1230,5 +1230,14 @@
   "7991",
   "7973",
   "8019"
- ]
+ ],
+ "talents": {
+  "spec_id": 250,
+  "count": 206,
+  "hero_tree_position": 163,
+  "hero_trees": [
+   "deathbringer",
+   "sanlayn"
+  ]
+ }
 }

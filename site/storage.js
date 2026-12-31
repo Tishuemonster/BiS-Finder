@@ -108,8 +108,9 @@ const Saved = (() => {
     );
   }
 
-  function isGoodSettings({ build, prec, cpu, targets, length, off }) {
+  function isGoodSettings({ build, prec, cpu, targets, length, off, talents }) {
     return (
+      (talents === undefined || isTalentText(talents)) &&
       ['sanlayn', 'deathbringer'].includes(build) &&
       ['quick', 'full'].includes(prec) &&
       ['quiet', 'balanced', 'full'].includes(cpu) &&

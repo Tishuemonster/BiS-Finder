@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="version" content="0.6">
+<meta name="version" content="0.7">
 <title>BiS Finder</title>
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
@@ -16,7 +16,7 @@
 <section><div class="w"><div class="hd"><h1>Set up your search</h1><p class="m">This only sims damage. It does not measure survival.</p><button class="lnk" id="last" hidden>See the last result</button><button class="lnk" id="topast" hidden>See past runs</button></div>
 <div class="fg"><div>
 <div class="fr"><div><h2>Fight</h2><div class="flds"><label>Enemies<input id="f-t" type="number" min="1" max="20"></label><label>Length (min:sec)<input id="f-l"></label></div></div>
-<div><h2>Talents</h2><div class="two" id="builds"></div></div></div>
+<div><h2>Talents</h2><div class="two" id="builds"></div><div id="own" hidden><label for="own-t">Your talent string</label><input id="own-t" maxlength="400" autocomplete="off" spellcheck="false" placeholder="Paste it here" aria-describedby="own-s"><p class="s" id="own-s" role="status"></p></div></div></div>
 </div><aside class="soon"><h3>Custom fights <span>Coming soon</span></h3><p class="s">Save a fight with its own settings and talents, then pick it in one click.</p></aside></div></div></section>
 
 <section><div class="w"><div class="hd"><h2>Loot sources</h2><p class="m"><b class="n" id="pool"></b> items in the search, plus tier.</p></div><div id="srcs"></div></div></section>
@@ -40,7 +40,7 @@
 <p class="m" id="past-none" hidden>There are no past runs in this browser yet.</p><p class="keepb" id="past-err" role="alert" hidden>This browser did not allow the change.</p><ul class="runs" id="runs"></ul></div></main>
 
 <footer><div class="w">
-<p><b>Designed by Tishuemonster. Coded by Claude, an AI.</b> <a href="https://github.com/Tishuemonster/BiS-Finder" target="_blank" rel="noopener">See the code</a> <span class="m">Version 0.6</span></p>
+<p><b>Designed by Tishuemonster. Coded by Claude, an AI.</b> <a href="https://github.com/Tishuemonster/BiS-Finder" target="_blank" rel="noopener">See the code</a> <span class="m">Version 0.7</span></p>
 <div class="notes">
 <section><h2>Privacy</h2>
 <p>This site has no accounts, ads, cookies or tracking. Searches run on your own PC, and your settings and results are not sent anywhere.</p>
@@ -52,5 +52,5 @@
 <p>World of Warcraft and Blizzard Entertainment are trademarks or registered trademarks of Blizzard Entertainment, Inc., in the U.S. and/or other countries.</p>
 <p>The sims are run by <a href="https://github.com/simulationcraft/simc" target="_blank" rel="noopener">SimulationCraft</a>. This site is free software under the GNU General Public License, version 3. It comes with no warranty. <a href="licenses.txt" target="_blank" rel="noopener">Read the licenses</a></p></section>
 </div></div></footer>
-<script src="search.js"></script><script src="storage.js"></script><script src="engine.js"></script>
+<script src="search.js"></script><script src="talents.js"></script><script src="storage.js"></script><script src="engine.js"></script>
 <script src="page.js"></script></body></html>

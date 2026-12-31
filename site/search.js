@@ -186,6 +186,10 @@ async function findBest({
   const [ROUGH, MIDDLE, PRECISE] = PRECISION[settings.prec === 'quick' ? 'quick' : 'full'];
   const { gear: baseline, otherLines } = readProfile(profile, season);
   const { lines: profileLines, runes } = addRunes(otherLines, season);
+  if (settings.talents) {
+    const line = profileLines.findIndex((text) => text.startsWith('talents='));
+    profileLines[line] = 'talents=' + settings.talents;
+  }
 
   /* ----- loot ----- */
 
@@ -754,6 +758,7 @@ async function findBest({
     simc: simcVersion,
     spec: 'blood',
     hero: settings.build,
+    ...(settings.talents && { own: 1 }) /* the visitor's own talents */,
     talents: profileLines.find((line) => line.startsWith('talents=')).slice('talents='.length),
     runes,
     targets: settings.targets,
