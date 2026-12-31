@@ -1087,3 +1087,12 @@ footer {
     grid-template-columns: 1fr;
   }
 }
+
+/* ---------- continue an unfinished search ---------- */
+.cont {
+  padding-top: 16px;
+}
+.cont .stopq,
+.cont .keepb {
+  margin: 0;
+}

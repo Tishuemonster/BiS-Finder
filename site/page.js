@@ -190,20 +190,46 @@
     byId('pool').textContent = counts.reduce((total, count) => total + count, 0);
   }
 
-  async function startSearch() {
+  /* "begin" starts a new search or continues an old one */
+  async function startWith(begin) {
     byId('start').disabled = true;
+    byId('cont-y').disabled = true;
     byId('sum').textContent = 'Loading SimC. This takes a moment the first time.';
-    const { error } = await Engine.start({
-      build: choices.build,
-      prec: choices.prec,
-      cpu: choices.cpu,
-      targets: fight.enemies,
-      length: fight.seconds,
-      off: [...choices.off],
-    });
+    const { error } = await begin();
+    byId('cont-y').disabled = false;
     if (!error) return;
     drawSummary();
     showInBar(error);
+  }
+  const startSearch = () =>
+    startWith(() =>
+      Engine.start({
+        build: choices.build,
+        prec: choices.prec,
+        cpu: choices.cpu,
+        targets: fight.enemies,
+        length: fight.seconds,
+        off: [...choices.off],
+      }),
+    );
+
+  /* offers to continue a search that was running when the tab was closed */
+  async function drawUnfinished() {
+    byId('cont').hidden = true;
+    byId('cont-old').hidden = true;
+    const search = await Engine.unfinished();
+    if (!search) return;
+    if (search.outdated) {
+      byId('cont-old').hidden = false;
+      return;
+    }
+    const { build, targets, length, prec } = search.settings;
+    const kind = prec === 'quick' ? 'Quick' : 'Full';
+    byId('cont-t').textContent =
+      `${BUILD_NAMES[build]}, ${fightName(targets)}, ${minutesSeconds(length)}. ${kind} search. ` +
+      `About ${whole(search.sims)} gear sets tried in ${duration(search.elapsed)}, last saved ${dateAndTime(search.savedAt)}. ` +
+      `If you start a new search, this one is deleted.`;
+    byId('cont').hidden = false;
   }
 
   function prepareSetup() {
@@ -247,6 +273,7 @@
       drawSummary();
     };
     byId('start').onclick = startSearch;
+    byId('cont-y').onclick = () => startWith(Engine.continueUnfinished);
   }
 
   /* ---------- the gear board (used while searching and for the result) ----------
@@ -393,6 +420,9 @@
     drawRunBoard();
     byId('d-run').classList.toggle('pz', paused);
     byId('pause').textContent = paused ? 'Resume' : 'Pause';
+    byId('r-close').textContent = run.canContinue
+      ? 'If you close this page, the search stops, but you can continue it later.'
+      : 'Closing this page stops the search, and this one cannot be continued later.';
     byId('pause').hidden = isFinishing();
     byId('stop').hidden = isFinishing();
     if (isFinishing()) {
@@ -664,11 +694,14 @@
       byId(open ? 'del-no' : 'del').focus();
     };
     byId('del').onclick = () => {
-      const count = Engine.count();
-      said.textContent = count ? '' : 'There are no saved results in this browser.';
-      if (!count) return;
-      const what = plural(count, 'the 1 saved result', `all ${count} saved results`);
-      byId('del-q').textContent = `Delete ${what}? This cannot be undone.`;
+      const { results: count, unfinished } = Engine.saved();
+      const what = [
+        count && plural(count, 'the 1 saved result', `all ${count} saved results`),
+        unfinished && 'the unfinished search',
+      ].filter(Boolean);
+      said.textContent = what.length ? '' : 'There are no saved results in this browser.';
+      if (!what.length) return;
+      byId('del-q').textContent = `Delete ${what.join(' and ')}? This cannot be undone.`;
       ask(true);
     };
     byId('del-no').onclick = () => ask(false);
@@ -677,6 +710,7 @@
       if (deleted) {
         setup.last = null;
         byId('last').hidden = true;
+        byId('cont').hidden = true;
       }
       ask(false);
       said.textContent = deleted ? 'Deleted.' : 'This browser did not allow deleting them.';
@@ -692,6 +726,7 @@
     if (name === 'setup') {
       byId('last').hidden = !setup.last;
       drawSummary();
+      drawUnfinished();
     }
     if (name === 'run') drawRun();
     scrollTo(0, 0);
@@ -707,6 +742,7 @@
     run = newRun;
     runReceived = Date.now();
     if (isBusy()) {
+      handledRun = null; /* a continued search has the same id as before */
       showError('');
       if (view === 'run') return drawRun();
       drawnBoard = '';

@@ -1,0 +1,125 @@
+/* Everything that is kept in the visitor's own browser: finished results, and one unfinished search.
+   Nothing here is sent anywhere. What comes back from storage is checked, because it could have been changed. */
+
+const Saved = (() => {
+  /* visitors already have results under this name, so it must not change */
+  const RESULTS = 'tank-bis-runs';
+  const UNFINISHED = 'bis-finder-unfinished';
+  const MAX_RESULTS = 20;
+
+  function read(name) {
+    try {
+      return JSON.parse(localStorage.getItem(name));
+    } catch {
+      return null;
+    }
+  }
+
+  function write(name, value) {
+    try {
+      localStorage.setItem(name, JSON.stringify(value));
+      return true;
+    } catch {
+      return false; /* no room, or the browser does not allow it */
+    }
+  }
+
+  function remove(name) {
+    try {
+      localStorage.removeItem(name);
+      return true;
+    } catch {
+      return false;
+    }
+  }
+
+  /* ---------- finished results ---------- */
+
+  function results() {
+    const list = read(RESULTS);
+    return Array.isArray(list) ? list : [];
+  }
+
+  /* Keeps the newest results. If the browser has too little room, older ones make way.
+     Returns false when even the new one could not be saved. */
+  function addResult(result) {
+    const list = [result, ...results()].slice(0, MAX_RESULTS);
+    while (list.length) {
+      if (write(RESULTS, list)) return true;
+      list.pop();
+    }
+    return false;
+  }
+
+  /* ---------- the unfinished search ----------
+     { version, id, settings, elapsed, savedAt, answers }
+     "answers" has SimC's answer to every finished batch, in order. The search always asks the same questions
+     when it gets the same answers, so giving it these again brings it back to where it was. */
+
+  const isNumber = (value) => typeof value === 'number' && Number.isFinite(value);
+  const isText = (value) => typeof value === 'string';
+  const isNumberOrNothing = (value) => value == null || isNumber(value);
+
+  function isGoodAnswer(answer) {
+    const { json, log, question, elapsed } = answer;
+    const { dps } = json.sim.players[0].collected_data;
+    return (
+      isText(question) &&
+      isNumber(elapsed) &&
+      isNumber(dps.mean) &&
+      isNumberOrNothing(dps.mean_std_dev) &&
+      log.every(isText) &&
+      json.sim.profilesets.results.every(
+        (set) =>
+          isText(set.name) &&
+          isNumber(set.mean) &&
+          isNumberOrNothing(set.mean_error) &&
+          isNumberOrNothing(set.mean_stddev),
+      )
+    );
+  }
+
+  function isGoodSettings({ build, prec, cpu, targets, length, off }) {
+    return (
+      ['sanlayn', 'deathbringer'].includes(build) &&
+      ['quick', 'full'].includes(prec) &&
+      ['quiet', 'balanced', 'full'].includes(cpu) &&
+      Number.isInteger(targets) &&
+      targets >= 1 &&
+      targets <= 20 &&
+      Number.isInteger(length) &&
+      length >= 30 &&
+      length <= 1800 &&
+      off.every(isText)
+    );
+  }
+
+  function unfinished() {
+    const search = read(UNFINISHED);
+    if (!search) return null;
+    try {
+      const good =
+        isText(search.version) &&
+        isText(search.id) &&
+        isNumber(search.savedAt) &&
+        isNumber(search.elapsed) &&
+        isGoodSettings(search.settings) &&
+        search.answers.length > 0 &&
+        search.answers.every(isGoodAnswer);
+      if (good) return search;
+    } catch {
+      /* something is missing: handled below */
+    }
+    remove(UNFINISHED);
+    return null;
+  }
+
+  return {
+    results,
+    addResult,
+    unfinished,
+    saveUnfinished: (search) => write(UNFINISHED, search),
+    deleteUnfinished: () => remove(UNFINISHED),
+    deleteResults: () => remove(RESULTS),
+  };
+})();

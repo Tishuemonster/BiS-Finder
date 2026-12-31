@@ -55,15 +55,22 @@ function readResult(simc, exitCode) {
   }
 }
 
-/* SimC's full answer is very large. The search only needs this. */
-const onlyWhatIsNeeded = (result) => ({
-  version: result.version,
-  git_revision: result.git_revision,
-  sim: {
-    players: [{ collected_data: { dps: result.sim.players[0].collected_data.dps } }],
-    profilesets: { results: result.sim.profilesets?.results || [] },
-  },
-});
+/* SimC's full answer is very large, and the page saves it after every batch. The search only needs this. */
+function onlyWhatIsNeeded({ version, git_revision, sim }) {
+  const { mean, mean_std_dev } = sim.players[0].collected_data.dps;
+  const others = sim.profilesets?.results || [];
+  const results = others.map((set) => ({
+    name: set.name,
+    mean: set.mean,
+    mean_error: set.mean_error,
+    mean_stddev: set.mean_stddev,
+  }));
+  return {
+    version,
+    git_revision,
+    sim: { players: [{ collected_data: { dps: { mean, mean_std_dev } } }], profilesets: { results } },
+  };
+}
 
 onmessage = async ({ data: { wasm, simcUrl, input, threads } }) => {
   const { onLetter, log } = readOutput((done) => postMessage({ progress: done }));

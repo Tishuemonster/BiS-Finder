@@ -115,6 +115,9 @@ function keyOf(item) {
 }
 const sameItem = (a, b) => keyOf(a) === keyOf(b);
 
+/* the lines of SimC's output that the visitor should know about */
+const isWarning = (line) => /unknown|unsupported|not implemented|ignoring|invalid/i.test(line);
+
 /* ---------- reading SimC's profile ---------- */
 
 /* Turns the profile into the gear it wears ("gear") and every other line ("otherLines"). */
@@ -379,8 +382,7 @@ async function findBest({
   }
 
   function keepWarnings(log) {
-    for (const line of log) {
-      if (!/unknown|unsupported|not implemented|ignoring|invalid/i.test(line)) continue;
+    for (const line of log.filter(isWarning)) {
       const withoutTime = line.trim().replace(/\d{2}:\d{2}:\d{2}\S*/g, '');
       warnings.add(withoutTime.slice(0, 200));
     }

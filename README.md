@@ -23,7 +23,7 @@ You need Python 3.8 or newer. Click **Code > Download ZIP**, unzip it, and doubl
 |---|---|
 | `site/` | the page itself |
 | `site/index.html`, `style.css`, `page.js` | what you see |
-| `site/search.js`, `engine.js`, `worker.js` | the search, and what runs SimulationCraft |
+| `site/search.js`, `engine.js`, `worker.js`, `storage.js` | the search, what is kept in the browser, and what runs SimulationCraft |
 | `site/_headers` | the security settings the website sends |
 | `site/season.json` | loot, item levels, runes and other data for the season |
 | `site/simc.js`, `site/simc.bin` | SimulationCraft, compiled for browsers |

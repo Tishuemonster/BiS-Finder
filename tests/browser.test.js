@@ -24,15 +24,23 @@ after(async () => {
   site?.close();
 });
 
-/* Replaces the worker that runs SimC. "holdBatches" makes it stop answering, so a test can press buttons. */
+const asked = []; /* everything the stand-in was asked */
+
+/* Replaces the worker that runs SimC. A test can make it stop answering ("holdBatches", or "holdAfter" a
+   number of batches) or fail ("failAfter"). */
 function fakeWorker() {
   window.holdBatches = false;
   window.workersOpen = 0;
+  window.batches = 0;
   window.Worker = class {
     constructor() {
       window.workersOpen += 1;
     }
     async postMessage({ input }) {
+      window.batches += 1;
+      if (window.holdAfter && window.batches > window.holdAfter) return;
+      if (window.failAfter && window.batches > window.failAfter)
+        return this.onmessage({ data: { error: 'made-up problem' } });
       const answer = await window.askStandIn(input);
       if (this.ended || window.holdBatches) return;
       this.onmessage({ data: { progress: 1 } });
@@ -58,7 +66,10 @@ async function openPage({ realWorker = false } = {}) {
       outside.push(request.url());
   });
   if (!realWorker) {
-    await page.exposeFunction('askStandIn', (input) => standIn(season).sim(input, 0, () => {}));
+    await page.exposeFunction('askStandIn', (input) => {
+      asked.push(input);
+      return standIn(season).sim(input, 0, () => {});
+    });
     await page.addInitScript(fakeWorker);
   }
   await page.goto(site.address);
@@ -192,6 +203,145 @@ test('dangerous text in a saved result does not run', async () => {
   await page.click('#last');
   for (const slot of await page.locator('#d-res .sl').all()) await slot.click();
   assert.equal(await page.locator('.bad').count(), 0);
+  await finish(tab);
+});
+
+/* Runs a search until "count" batches are saved, and then closes the tab. */
+async function closeInTheMiddle(page, count) {
+  await page.evaluate((batches) => (window.holdAfter = batches), count);
+  await page.click('#start');
+  await page.waitForSelector('#run:not([hidden])', { timeout: 60000 });
+  const saved = () => JSON.parse(localStorage.getItem('bis-finder-unfinished'))?.answers.length || 0;
+  while ((await page.evaluate(saved)) < count) await page.waitForTimeout(20);
+  await page.close({ runBeforeUnload: false });
+}
+async function secondTab({ context }) {
+  const page = await context.newPage();
+  await page.exposeFunction('askStandIn', (input) => {
+    asked.push(input);
+    return standIn(season).sim(input, 0, () => {});
+  });
+  await page.addInitScript(fakeWorker);
+  await page.goto(site.address);
+  await page.waitForSelector('#setup:not([hidden])');
+  return page;
+}
+const savedResult = (page) =>
+  page.evaluate(() => {
+    const { id, date, minutes, ...rest } = JSON.parse(localStorage.getItem('tank-bis-runs'))[0];
+    return rest;
+  });
+
+test('a closed search continues, asks nothing twice, and ends the same', async () => {
+  /* the same search without closing the tab, to compare with */
+  const whole = await openPage();
+  asked.length = 0;
+  await whole.page.click('#start');
+  await whole.page.waitForSelector('#res:not([hidden])', { timeout: 60000 });
+  const expected = await savedResult(whole.page);
+  const questions = [...asked];
+  await finish(whole);
+
+  for (const count of [1, 17, 60]) {
+    const tab = await openPage();
+    await closeInTheMiddle(tab.page, count);
+    asked.length = 0;
+    const page = await secondTab(tab);
+    await page.waitForSelector('#cont:not([hidden])');
+    assert.match(await page.innerText('#cont-t'), /San'layn, Single target, 5:00\. Quick search/);
+    await page.click('#cont-y');
+    await page.waitForSelector('#res:not([hidden])', { timeout: 60000 });
+    assert.deepEqual(await savedResult(page), expected, `closed after ${count} batches`);
+    assert.deepEqual([...asked], questions.slice(count), `closed after ${count} batches`);
+    await page.click('#again');
+    await page.waitForTimeout(300);
+    assert.equal(await page.isVisible('#cont'), false, 'a finished search is still offered');
+    await finish(tab);
+  }
+});
+
+test('a search in one tab is not offered in another tab', async () => {
+  const tab = await openPage();
+  await tab.page.evaluate(() => (window.holdAfter = 3));
+  await tab.page.click('#start');
+  await tab.page.waitForSelector('#d-run .orb', { timeout: 60000 });
+  const other = await secondTab(tab);
+  await other.waitForTimeout(1500);
+  assert.equal(await other.isVisible('#cont'), false);
+  await other.evaluate(() => (window.holdAfter = 0));
+  await other.click('#start');
+  await other.waitForSelector('#run:not([hidden])', { timeout: 60000 });
+  assert.match(await other.textContent('#r-close'), /cannot be continued/);
+  await finish(tab);
+});
+
+test('an unfinished search from an older version is not used', async () => {
+  const tab = await openPage();
+  await closeInTheMiddle(tab.page, 5);
+  await tab.context.addInitScript(() => {
+    const search = JSON.parse(localStorage.getItem('bis-finder-unfinished'));
+    if (search) localStorage.setItem('bis-finder-unfinished', JSON.stringify({ ...search, version: '0.1' }));
+  });
+  const page = await secondTab(tab);
+  await page.waitForSelector('#cont-old:not([hidden])');
+  assert.equal(await page.isVisible('#cont'), false);
+  assert.equal(await page.evaluate(() => localStorage.getItem('bis-finder-unfinished')), null);
+  await finish(tab);
+});
+
+test('a damaged or changed unfinished search is thrown away', async () => {
+  const tab = await openPage();
+  await closeInTheMiddle(tab.page, 5);
+  const page = await secondTab(tab);
+  await page.waitForSelector('#cont:not([hidden])');
+  const damaged = await page.evaluate(async () => {
+    const name = 'bis-finder-unfinished';
+    const good = localStorage.getItem(name);
+    const changes = {
+      'text instead of DPS': (search) => (search.answers[1].json.sim.profilesets.results[0].mean = '<b>'),
+      'extra SimC options': (search) => (search.settings.length = '300\noutput=/x'),
+      'unknown build': (search) => (search.settings.build = 'toString'),
+      'no answers': (search) => delete search.answers,
+    };
+    const accepted = [];
+    for (const [what, change] of Object.entries(changes)) {
+      const search = JSON.parse(good);
+      change(search);
+      localStorage.setItem(name, JSON.stringify(search));
+      if (await Engine.unfinished()) accepted.push(what);
+    }
+    localStorage.setItem(name, '{broken');
+    if (await Engine.unfinished()) accepted.push('not even JSON');
+    return accepted;
+  });
+  assert.deepEqual(damaged, []);
+  await finish(tab);
+});
+
+test('deleting also deletes the unfinished search', async () => {
+  const tab = await openPage();
+  await closeInTheMiddle(tab.page, 2);
+  const page = await secondTab(tab);
+  await page.waitForSelector('#cont:not([hidden])');
+  await page.click('#del');
+  assert.match(await page.innerText('#del-q'), /^Delete the unfinished search\?/);
+  await page.click('#del-yes');
+  assert.equal(await page.isVisible('#cont'), false);
+  assert.equal(await page.evaluate(() => localStorage.length), 0);
+  await finish(tab);
+});
+
+test('a SimC problem does not lose the search', async () => {
+  const tab = await openPage();
+  const { page } = tab;
+  await page.evaluate(() => (window.failAfter = 4));
+  await page.click('#start');
+  await page.waitForSelector('#err:not([hidden])', { timeout: 60000 });
+  await page.waitForSelector('#cont:not([hidden])');
+  await page.evaluate(() => (window.failAfter = 0));
+  await page.click('#cont-y');
+  await page.waitForSelector('#res:not([hidden])', { timeout: 60000 });
+  assert.equal(await page.isVisible('#err'), false);
   await finish(tab);
 });
 

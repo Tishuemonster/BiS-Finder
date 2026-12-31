@@ -4,12 +4,14 @@
      phase         idle, running, paused, stopping, final (last check), done or error
      round, step   where the search is. "stepDone" is 0 to 1, "stepResults" has the DPS gained by each step
      sims, slot    how many sets were tried, and which slot is being tried
-     dps, baselineDps, gear, history   the best set so far. "history" is a list of [seconds, dps] */
+     dps, baselineDps, gear, history   the best set so far. "history" is a list of [seconds, dps]
+     canContinue   false when this search cannot be continued after the tab is closed */
 
 const Engine = (() => {
   const SAVED_RUNS =
     'tank-bis-runs'; /* visitors already have results under this name, so it must not change */
   const MAX_SAVED_RUNS = 20;
+  const PAGE_VERSION = document.querySelector('meta[name=version]').content;
   const STEP_COUNT = 7;
   const CPU_SHARE = { quiet: 1 / 4, balanced: 1 / 2, full: 1 };
   const MAX_THREADS = 64;
@@ -66,8 +68,7 @@ const Engine = (() => {
       getFile('worker.js', 'text'),
     ]);
     const newestVersion = (await getFile('version.txt', 'text')).trim();
-    const pageVersion = document.querySelector('meta[name=version]').content;
-    if (newestVersion !== pageVersion)
+    if (newestVersion !== PAGE_VERSION)
       throw new Error('This website was just updated. Refresh the page, then press Start again.');
     simc = { wasm, simcUrl: addressOf(simcCode), workerUrl: addressOf(simcCode, '\n', workerCode) };
   }
@@ -82,6 +83,7 @@ const Engine = (() => {
   const isRunning = () => ['running', 'paused', 'stopping', 'final'].includes(run.phase);
 
   function secondsElapsed() {
+    if (replayedUntil !== null) return replayedUntil;
     if (!run.startedAt) return 0;
     const until = run.pausedAt || performance.now();
     return (until - run.startedAt - run.pausedTime) / 1000;
@@ -89,6 +91,7 @@ const Engine = (() => {
 
   function update(changes = {}) {
     Object.assign(run, changes);
+    if (replayedUntil !== null) return; /* the page only sees where it ends */
     tellPage({ ...run, elapsed: secondsElapsed() });
   }
 
@@ -151,30 +154,84 @@ const Engine = (() => {
     'final-check': () => update({ phase: 'final', stepDone: 0, slot: null }),
   };
 
-  /* ---------- saved results ---------- */
+  /* ---------- the unfinished search ----------
+     After every batch SimC's answer is saved, so a closed tab does not lose the search (see storage.js).
+     Only one tab at a time may do that. It holds a lock, which the browser takes away when the tab closes. */
 
-  function savedRuns() {
-    try {
-      const runs = JSON.parse(localStorage.getItem(SAVED_RUNS));
-      return Array.isArray(runs) ? runs : [];
-    } catch {
-      return [];
+  const LOCK = 'bis-finder-search';
+  let releaseLock = null;
+  let unfinished = null; /* what is saved for the search that runs now, or null when it is not being saved */
+  let oldAnswers = []; /* answers from before the tab was closed, still to be given again */
+  let replayedUntil = null; /* the time of the last of those, while they are given again */
+
+  /* Gives true when this tab got the lock. */
+  function takeLock() {
+    if (!navigator.locks) return Promise.resolve(true);
+    return new Promise((resolve) => {
+      navigator.locks.request(LOCK, { ifAvailable: true }, (lock) => {
+        resolve(Boolean(lock));
+        if (lock) return new Promise((release) => (releaseLock = release));
+      });
+    });
+  }
+  /* After a refresh or an error it takes a moment until the lock is free, so look a few times. */
+  async function isLockTaken() {
+    if (!navigator.locks) return false;
+    for (let attempt = 0; attempt < 5; attempt++) {
+      const { held } = await navigator.locks.query();
+      if (!held.some(({ name }) => name === LOCK)) return false;
+      await new Promise((resolve) => setTimeout(resolve, 200));
     }
+    return true;
+  }
+  function stopSaving() {
+    unfinished = null;
+    oldAnswers = [];
+    replayedUntil = null;
+    releaseLock?.();
+    releaseLock = null;
   }
 
-  /* Keeps the newest results. If the browser has too little room, older ones make way.
-     Returns false when even the new one could not be saved. */
-  function save(result) {
-    const runs = [result, ...savedRuns()].slice(0, MAX_SAVED_RUNS);
-    while (runs.length) {
-      try {
-        localStorage.setItem(SAVED_RUNS, JSON.stringify(runs));
-        return true;
-      } catch {
-        runs.pop();
-      }
+  async function fingerprint(text) {
+    const bytes = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
+    return [...new Uint8Array(bytes)].map((byte) => byte.toString(16).padStart(2, '0')).join('');
+  }
+
+  function saveAnswer(question, answer) {
+    if (!unfinished) return;
+    const elapsed = secondsElapsed();
+    const log = answer.log.filter(isWarning); /* the rest is not used, and takes a lot of room */
+    unfinished.answers.push({ question, elapsed, json: answer.json, log });
+    unfinished.elapsed = elapsed;
+    unfinished.savedAt = Date.now();
+    if (Saved.saveUnfinished(unfinished)) return;
+    /* no room: say so on the page, and do not leave an old part behind */
+    Saved.deleteUnfinished();
+    unfinished = null;
+    update({ canContinue: false });
+  }
+
+  /* Like sim(), but first gives the saved answers again. */
+  async function simOrReplay(input, count, onProgress) {
+    const question = await fingerprint(input);
+    const [old] = oldAnswers;
+    if (old?.question === question) {
+      oldAnswers.shift();
+      replayedUntil = old.elapsed;
+      onProgress(count);
+      return old;
     }
-    return false;
+    if (replayedUntil !== null) {
+      /* This is where the tab was closed. From here on everything is new. */
+      unfinished?.answers.splice(unfinished.answers.length - oldAnswers.length);
+      oldAnswers = [];
+      replayedUntil = null;
+      run.startedAt = performance.now();
+      update();
+    }
+    const answer = await sim(input, count, onProgress);
+    if (answer) saveAnswer(question, answer);
+    return answer;
   }
 
   /* ---------- loot sources, for the setup page ---------- */
@@ -206,7 +263,7 @@ const Engine = (() => {
         season,
         profile: profiles[settings.build],
         settings,
-        sim,
+        sim: simOrReplay,
         say: (message) => onMessage[message.type](message),
         stopped: () => stopAsked,
         clearStop: () => (stopAsked = false),
@@ -215,10 +272,68 @@ const Engine = (() => {
       result.id = id;
       result.date = new Date().toISOString();
       lastResult = result;
-      update({ phase: 'done', saved: save(result) });
+      const saved = Saved.addResult(result);
+      if (unfinished) Saved.deleteUnfinished();
+      stopSaving();
+      update({ phase: 'done', saved });
     } catch (error) {
+      /* the saved answers stay, so the visitor can try to continue */
+      stopSaving();
       update({ phase: 'error', error: String(error?.message || error) });
     }
+  }
+
+  /* "earlier" is the unfinished search to continue, or null for a new one */
+  async function begin(settings, earlier) {
+    if (isRunning() || isStarting) return { error: 'A search is already running.' };
+    const blocked = whyBlocked();
+    if (blocked) return { error: blocked };
+    isStarting = true;
+    let gotLock;
+    try {
+      profiles[settings.build] ||= await getFile(season.profiles[settings.build], 'text');
+      await loadSimc();
+      gotLock = await takeLock();
+    } catch (error) {
+      /* browsers report a lost connection as a TypeError */
+      const offline = 'Could not load SimC. Check your internet connection, then press Start again.';
+      return { error: error instanceof TypeError ? offline : error.message };
+    } finally {
+      isStarting = false;
+    }
+
+    if (earlier && !gotLock) return { error: 'This search is already running in another tab.' };
+    const id = earlier?.id || new Date().toISOString();
+    unfinished = gotLock
+      ? { version: PAGE_VERSION, id, settings, elapsed: 0, savedAt: 0, answers: [] }
+      : null;
+    if (earlier) {
+      unfinished.answers = earlier.answers;
+      oldAnswers = [...earlier.answers];
+    }
+    stopAsked = false;
+    run = {
+      phase: 'running',
+      id,
+      settings,
+      startedAt: performance.now(),
+      pausedTime: -1000 * (earlier?.elapsed || 0) /* the time from before counts too */,
+      pausedAt: null,
+      round: 0,
+      step: 0,
+      stepDone: 0,
+      stepResults: Array(STEP_COUNT).fill(null),
+      sims: 0,
+      slot: null,
+      dps: null,
+      baselineDps: null,
+      gear: null,
+      history: [],
+      canContinue: gotLock,
+    };
+    update();
+    runSearch(settings, id);
+    return {};
   }
 
   return {
@@ -233,46 +348,27 @@ const Engine = (() => {
       return { ...sourcesForPage(), last: this.last() };
     },
 
-    /* gives { error } when it could not start */
-    async start(settings) {
-      if (isRunning() || isStarting) return { error: 'A search is already running.' };
-      const blocked = whyBlocked();
-      if (blocked) return { error: blocked };
-      isStarting = true;
-      try {
-        profiles[settings.build] ||= await getFile(season.profiles[settings.build], 'text');
-        await loadSimc();
-      } catch (error) {
-        /* browsers report a lost connection as a TypeError */
-        const offline = 'Could not load SimC. Check your internet connection, then press Start again.';
-        return { error: error instanceof TypeError ? offline : error.message };
-      } finally {
-        isStarting = false;
+    /* Gives the search that was running when the tab was closed, { outdated } when the website was updated
+       since then, or null. SimC and the loot list can be different after an update, and old and new numbers
+       must never be mixed. */
+    async unfinished() {
+      if (await isLockTaken()) return null; /* it is running in another tab */
+      const search = Saved.unfinished();
+      if (!search) return null;
+      if (search.version !== PAGE_VERSION) {
+        Saved.deleteUnfinished();
+        return { outdated: true };
       }
+      const sims = search.answers.reduce((total, { json }) => total + json.sim.profilesets.results.length, 0);
+      return { settings: search.settings, elapsed: search.elapsed, savedAt: search.savedAt, sims };
+    },
 
-      const id = new Date().toISOString();
-      stopAsked = false;
-      run = {
-        phase: 'running',
-        id,
-        settings,
-        startedAt: performance.now(),
-        pausedTime: 0,
-        pausedAt: null,
-        round: 0,
-        step: 0,
-        stepDone: 0,
-        stepResults: Array(STEP_COUNT).fill(null),
-        sims: 0,
-        slot: null,
-        dps: null,
-        baselineDps: null,
-        gear: null,
-        history: [],
-      };
-      update();
-      runSearch(settings, id);
-      return {};
+    /* gives { error } when it could not start */
+    start: (settings) => begin(settings, null),
+    async continueUnfinished() {
+      const search = Saved.unfinished();
+      if (search?.version !== PAGE_VERSION) return { error: 'The unfinished search is no longer there.' };
+      return begin(search.settings, search);
     },
 
     pause() {
@@ -297,17 +393,17 @@ const Engine = (() => {
       wakeUp?.();
     },
 
-    last: () => savedRuns()[0]?.id,
-    count: () => savedRuns().length,
-    result: (id) => (lastResult?.id === id ? lastResult : savedRuns().find((saved) => saved.id === id)),
+    last: () => Saved.results()[0]?.id,
+    saved: () => ({
+      results: Saved.results().length,
+      unfinished: !isRunning() && Boolean(Saved.unfinished()),
+    }),
+    result: (id) => (lastResult?.id === id ? lastResult : Saved.results().find((saved) => saved.id === id)),
 
+    /* the search that runs now is not deleted */
     deleteSaved() {
-      try {
-        localStorage.removeItem(SAVED_RUNS);
-        return true;
-      } catch {
-        return false;
-      }
+      if (!isRunning()) Saved.deleteUnfinished();
+      return Saved.deleteResults();
     },
   };
 })();
