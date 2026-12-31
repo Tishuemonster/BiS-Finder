@@ -13,7 +13,7 @@ const Engine = (() => {
     'tank-bis-runs'; /* visitors already have results under this name, so it must not change */
   const MAX_SAVED_RUNS = 20;
   const PAGE_VERSION = document.querySelector('meta[name=version]').content;
-  const STEP_COUNT = 7;
+  const STEP_COUNT = 8;
   const CPU_SHARE = { quiet: 1 / 4, balanced: 1 / 2, full: 1 };
   const MAX_THREADS = 64;
 

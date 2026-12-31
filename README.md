@@ -10,7 +10,7 @@ Finds the highest-DPS gear set for a World of Warcraft spec. SimulationCraft run
 **It only sims damage. It does not measure survival.**
 
 ## Good to know
-- A Quick search takes about 70 minutes on a fast desktop PC, and longer on others. You can minimize the page while it runs, and continue later if you close it.
+- A Quick search takes about 85 minutes on a fast desktop PC, and longer on others. You can minimize the page while it runs, and continue later if you close it.
 - Results have a margin of error, and two runs can end on slightly different sets.
 - Results are saved in your own browser and are not sent anywhere. You can delete them at the bottom of the page.
 - Works in current versions of Chrome, Edge and Firefox. Safari has not been tested.
@@ -39,7 +39,7 @@ They run by themselves before every publish. If one fails, the website keeps its
 |---|---|
 | `npm ci` | installs the two test tools (once) |
 | `npm test` | the search with a stand-in for SimulationCraft, and the files of the website |
-| `npm run test:simc` | one small batch and every race with the real SimulationCraft |
+| `npm run test:simc` | two small batches, the runes and every race with the real SimulationCraft |
 | `npm run test:browser` | clicks through the page in Chrome |
 | `npm run record` | records the search again, only after changing it on purpose |
 

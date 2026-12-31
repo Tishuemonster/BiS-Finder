@@ -150,14 +150,135 @@ test('gear from a source that is off is never used', async () => {
       .filter((item) => off.includes(item.source))
       .map((item) => String(item.id)),
   );
-  /* the first batch and the last one also sim the baseline, which wears gear from every source */
-  const baseline = new Set(used.slice(0, 1).concat(used.at(-2)).map(JSON.stringify));
-  for (const set of used.filter((entry) => !baseline.has(JSON.stringify(entry))))
+  for (const set of used)
     for (const [slot, value] of Object.entries(set)) {
-      if (slot === 'flask' || slot === 'potion' || result.kept.includes(slot)) continue;
+      if (['flask', 'potion', 'omnium_talents'].includes(slot) || result.kept.includes(slot)) continue;
       const { id, redirected_base_stats: original } = readItem(value);
       assert.ok(!forbidden.has(original ?? id), `${slot}: ${value}`);
     }
+});
+
+const GEAR =
+  /^(head|neck|shoulders|back|chest|wrists|hands|waist|legs|feet|finger\d|trinket\d|main_hand|flask|potion)=/;
+
+test('the baseline needs no gear from SimC, and is always the same plain set', async () => {
+  const withoutGear = liveProfile('sanlayn')
+    .split('\n')
+    .filter((line) => !GEAR.test(line))
+    .join('\n');
+  const first = await runLive({}, { profile: withoutGear });
+  const { result } = await runLive({ build: 'deathbringer' });
+  assert.deepEqual([...first.problems], []);
+  /* the runes come from the profile, so those may differ */
+  const gear = ({ baseline: { runes, ...rest } }) => plain(rest);
+  assert.deepEqual(gear(first.result), gear(result));
+  const levels = {};
+  for (const item of liveSeason.items.filter(({ source }) => source !== 'Delves'))
+    levels[item.slot] = Math.max(levels[item.slot] || 0, item.ilevel);
+  for (const [slot, item] of Object.entries(result.baseline)) {
+    if (item.il && !/[12]$/.test(slot)) assert.equal(item.il, levels[slot], slot);
+    if (['head', 'shoulders', 'chest', 'hands', 'legs'].includes(slot)) assert.ok(item.cat || item.tok, slot);
+  }
+});
+
+/* a stand-in where "bonus" says how much extra DPS a set gets */
+const withBonus =
+  (helper, bonus) =>
+  async (input, ...rest) => {
+    const answer = await helper.sim(input, ...rest);
+    const { reference, others } = readSets(input);
+    answer.json.sim.players[0].collected_data.dps.mean += bonus(reference);
+    others.forEach(([, set], index) => (answer.json.sim.profilesets.results[index].mean += bonus(set)));
+    return answer;
+  };
+const gemsOf = (set) => Object.values(set).flatMap((value) => readItem(value).gem_id?.split('/') || []);
+
+test('every gem is tried in all sockets, and both diamonds with 4 colors', async () => {
+  const { used, problems } = await runLive();
+  assert.deepEqual([...problems], []);
+  const { colors, diamonds } = liveSeason.gems;
+  const colorOf = (gem) => Object.keys(colors).find((color) => colors[color].includes(gem));
+  const tried = new Set(
+    used.map((set) => {
+      const gems = gemsOf(set);
+      const others = new Set(gems.filter((gem) => !diamonds.includes(gem)));
+      const diamond = gems.find((gem) => diamonds.includes(gem));
+      return others.size === 1 ? [...others][0] : `${diamond} ${new Set([...others].map(colorOf)).size}`;
+    }),
+  );
+  for (const gem of Object.values(colors).flat()) assert.ok(tried.has(gem), gem);
+  for (const diamond of diamonds) assert.ok(tried.has(`${diamond} 4`), diamond);
+});
+
+test('the gems are counted the way they are worn', async () => {
+  const { result } = await runLive();
+  for (const { gems, neck, waist, wrists, finger1, finger2 } of [result.gear, result.baseline]) {
+    const worn = [neck, waist, wrists, finger1, finger2].flatMap((item) => item.gems);
+    const counts = [...gems.n.matchAll(/(\d+)x /g)].map((match) => Number(match[1]));
+    const singles = gems.n.split(', ').length - counts.length;
+    if (!gems.n.startsWith('All '))
+      assert.equal(counts.reduce((a, b) => a + b, 0) + singles, worn.length, gems.n);
+    assert.equal(new Set(worn).size, gems.different);
+  }
+});
+
+test('better gems and better ring enchants are found', async () => {
+  const [, powerful] = liveSeason.gems.diamonds;
+  const colors = Object.values(liveSeason.gems.colors);
+  const bonus = (set) => {
+    const gems = gemsOf(set);
+    const count = colors.filter((color) => gems.some((gem) => color.includes(gem))).length;
+    const enchants = ['finger1', 'finger2'].filter(
+      (slot) => readItem(set[slot]).enchant_id === '8025',
+    ).length;
+    return count * 3000 + (gems.includes(powerful) ? 3000 : 0) + enchants * 3000;
+  };
+  const { result } = await runLive({}, { sim: withBonus(standIn(liveSeason), bonus) });
+  assert.equal(result.gear.gems.different, 4);
+  assert.equal(result.gear.gems.stats, 'Powerful Diamond');
+  assert.deepEqual(result.gear.head.gems, ['Powerful Eversong Diamond']);
+  assert.equal(result.gear.finger1.enchant, "Silvermoon's Alacrity");
+  assert.equal(result.gear.finger2.enchant, "Silvermoon's Alacrity");
+});
+
+test('when gems make no difference, the mix with the fewest different gems is shown', async () => {
+  const sim = (input, ...rest) => {
+    /* the stand-in does not see the gems, so all mixes tie. A mix gets a few DPS more, like luck would give. */
+    const without = input.replace(/gem_id=[\d/]+/g, 'gem_id=0');
+    const lucky = (set) => (new Set(gemsOf(set)).size > 2 ? 3 : 0);
+    return standIn(liveSeason)
+      .sim(without, ...rest)
+      .then((answer) => {
+        const { reference, others } = readSets(input);
+        answer.json.sim.players[0].collected_data.dps.mean += lucky(reference);
+        others.forEach(([, set], index) => (answer.json.sim.profilesets.results[index].mean += lucky(set)));
+        return answer;
+      });
+  };
+  const { result } = await runLive({}, { sim });
+  assert.equal(result.gear.gems.different, 1);
+});
+
+test('the visitor is told when SimC has a better set', async () => {
+  const profile = liveProfile('sanlayn');
+  const simcFeet = /^feet=.*?id=(\d+)/m.exec(profile)[1];
+  const isSimcs = (set) =>
+    set.wrists.includes('8960/13454') && readItem(set.feet).id === simcFeet && set.head.includes('268229');
+  const run = (changes) =>
+    runLive(changes, {
+      sim: withBonus(standIn(liveSeason), (set) =>
+        isSimcs(set) && set.finger2.includes('32/36') && set.neck.includes('268265') ? 90000 : 0,
+      ),
+    });
+  const { result } = await run({});
+  const warned = result.warnings.filter((warning) => warning.startsWith('CHECK THE SEARCH'));
+  assert.equal(warned.length, 1, 'not told');
+  /* SimC's set wears gear from a source that is off: comparing would not be fair */
+  const other = await run({ off: ['Delves', 'The Venomous Abyss'] });
+  assert.deepEqual(
+    other.result.warnings.filter((warning) => warning.startsWith('CHECK THE SEARCH')),
+    [],
+  );
 });
 
 test('turning every source off is refused', async () => {

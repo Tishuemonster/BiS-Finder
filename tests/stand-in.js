@@ -69,6 +69,12 @@ function brokenRules(set, season) {
     const builtIn = item?.built_in_sockets ?? 0;
     const craftedSocket = item?.source === 'Crafted' && builtIn > 0;
     const expected = !addSocketCode ? 0 : craftedSocket ? builtIn : builtIn + 1;
+    for (const gem of (options.gem_id || '').split('/').filter(Boolean)) {
+      const isDiamond = season.gems.diamonds.includes(gem);
+      if (isDiamond !== (slot === 'head')) problems.push(`${slot}: wrong place for gem ${gem}`);
+      if (!isDiamond && !Object.values(season.gems.colors).flat().includes(gem))
+        problems.push(`${slot}: unknown gem ${gem}`);
+    }
     if (gems !== expected) problems.push(`${slot}: ${gems} gems instead of ${expected}`);
     if (addSocketCode && codes.includes(String(addSocketCode)) === craftedSocket)
       problems.push(`${slot}: wrong socket code`);

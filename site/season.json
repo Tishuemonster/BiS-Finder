@@ -1224,12 +1224,31 @@
    "mark_of_the_worldsoul_2": "Mark of the Worldsoul",
    "forest_hunters_armor_kit_2": "Forest Hunter's Armor Kit",
    "eyes_of_the_eagle_2": "Eyes of the Eagle",
-   "rune_of_sanguination": "Rune of Sanguination"
+   "rune_of_sanguination": "Rune of Sanguination",
+   "7965": "Amani Mastery",
+   "7969": "Zul'jin's Mastery",
+   "7995": "Nature's Wrath",
+   "7997": "Nature's Fury",
+   "8021": "Thalassian Haste",
+   "8023": "Thalassian Versatility",
+   "8025": "Silvermoon's Alacrity",
+   "8027": "Silvermoon's Tenacity"
   },
   "gems": {
    "240983": "Indecipherable Eversong Diamond",
    "240894": "Flawless Versatile Peridot",
-   "240918": "Flawless Masterful Lapis"
+   "240918": "Flawless Masterful Lapis",
+   "240890": "Flawless Deadly Peridot",
+   "240892": "Flawless Masterful Peridot",
+   "240898": "Flawless Deadly Amethyst",
+   "240900": "Flawless Quick Amethyst",
+   "240902": "Flawless Versatile Amethyst",
+   "240906": "Flawless Quick Garnet",
+   "240908": "Flawless Masterful Garnet",
+   "240910": "Flawless Versatile Garnet",
+   "240914": "Flawless Deadly Lapis",
+   "240916": "Flawless Quick Lapis",
+   "240967": "Powerful Eversong Diamond"
   },
   "embellishments": {
    "gemstone_bandolier": "Stabilizing Gemstone Bandolier",
@@ -1426,5 +1445,59 @@
    "lightforged_draenei": "Light's Judgment",
    "nightborne": "Arcane Pulse"
   }
+ },
+ "gems": {
+  "default": "240894",
+  "diamonds": [
+   "240983",
+   "240967"
+  ],
+  "colors": {
+   "Peridot": [
+    "240890",
+    "240892",
+    "240894"
+   ],
+   "Amethyst": [
+    "240898",
+    "240900",
+    "240902"
+   ],
+   "Garnet": [
+    "240906",
+    "240908",
+    "240910"
+   ],
+   "Lapis": [
+    "240914",
+    "240916",
+    "240918"
+   ]
+  }
+ },
+ "enchants": {
+  "blood": {
+   "head": "7991",
+   "shoulders": "7973",
+   "chest": "7987",
+   "legs": "8159",
+   "feet": "8019",
+   "finger": "7967",
+   "main_hand": "6241"
+  }
+ },
+ "ring_enchants": [
+  "7967",
+  "7965",
+  "7969",
+  "7995",
+  "7997",
+  "8021",
+  "8023",
+  "8025",
+  "8027"
+ ],
+ "enchant_notes": {
+  "8159": "Blood Knight's Armor Kit does the same damage. The only difference is defensive: armor instead of stamina. The best choice can differ for other classes."
  }
 }

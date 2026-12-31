@@ -1,7 +1,7 @@
 {
  "San'layn, quick": {
-  "batches": 198,
-  "inputs": "b010349b573055d059157013859b1c5363c7c2645a2b61939fbb1eeef2e44c69",
+  "batches": 222,
+  "inputs": "aa91a6fcc6a7513170f21aa878043afb2e1a9b4e1a1fff782f87dd377d3b6ef8",
   "result": {
    "format": 1,
    "season": "Midnight Season 2 (12.1.7)",
@@ -25,13 +25,14 @@
    "off": [
     "Delves"
    ],
-   "dps": 134195.45891508355,
+   "dps": 134111.5220874342,
    "err": 5,
-   "base_dps": 128287.97894254979,
-   "sims": 8760,
+   "base_dps": 128921.59761959262,
+   "plain": 1,
+   "sims": 8777,
    "minutes": 0,
    "early": false,
-   "noise": 284.671557009889,
+   "noise": 284.49350010982255,
    "gear": {
     "head": {
      "il": 331,
@@ -52,14 +53,14 @@
      "n": "Masterwork Sin'dorei Amulet",
      "id": 240950,
      "src": "Crafted",
-     "stats": "Haste/Vers",
+     "stats": "Crit/Vers",
      "gems": [
-      "Flawless Versatile Peridot"
+      "Flawless Versatile Amethyst"
      ]
     },
     "shoulders": {
      "il": 334,
-     "changed": true,
+     "changed": false,
      "n": "Swelling Sea Spaulders",
      "id": 268226,
      "src": "The Venomous Abyss",
@@ -91,14 +92,15 @@
      "n": "Spellbreaker's Bracers",
      "id": 237834,
      "src": "Crafted",
-     "stats": "Haste/Vers",
+     "stats": "Crit/Haste",
+     "emb": "Arcanoweave Lining",
      "gems": [
-      "Flawless Versatile Peridot"
+      "Flawless Versatile Amethyst"
      ]
     },
     "hands": {
      "il": 334,
-     "changed": false,
+     "changed": true,
      "n": "Bonds of the Hash'ura",
      "id": 251214,
      "src": "Den of Nalorakk",
@@ -123,7 +125,8 @@
      "src": "The Blinding Vale",
      "cat": 1,
      "enchant": "Forest Hunter's Armor Kit",
-     "choice": false
+     "choice": false,
+     "enchant_note": "Blood Knight's Armor Kit does the same damage. The only difference is defensive: armor instead of stamina. The best choice can differ for other classes."
     },
     "feet": {
      "il": 331,
@@ -187,12 +190,12 @@
     },
     "flask": {
      "n": "Flask of the Blood Knights",
-     "changed": true,
+     "changed": false,
      "id": 241324
     },
     "potion": {
      "n": "Potion of Recklessness",
-     "changed": true,
+     "changed": false,
      "id": 241288
     },
     "runes": {
@@ -204,15 +207,25 @@
       "Empowerment"
      ],
      "changed": true
+    },
+    "gems": {
+     "n": "2x Versatile Amethyst, 3x Versatile Peridot",
+     "stats": "Indecipherable Diamond",
+     "different": 2,
+     "changed": true
+    },
+    "ring_enchants": {
+     "n": "Eyes of the Eagle, Eyes of the Eagle",
+     "changed": false
     }
    },
    "baseline": {
     "head": {
      "il": 334,
      "changed": false,
-     "n": "Skullguard of the Risen Sacrifice",
-     "id": 268229,
-     "src": "The Venomous Abyss",
+     "n": "Corroded Hulk's Skullcap",
+     "id": 281239,
+     "src": "The Unbinding of Kith'ix",
      "cat": 1,
      "gems": [
       "Indecipherable Eversong Diamond"
@@ -234,10 +247,10 @@
     "shoulders": {
      "il": 334,
      "changed": false,
-     "n": "Tier drop",
-     "id": 271472,
-     "src": "Raid",
-     "tok": 1,
+     "n": "Swelling Sea Spaulders",
+     "id": 268226,
+     "src": "The Venomous Abyss",
+     "cat": 1,
      "enchant": "Akil'zon's Swiftness",
      "choice": true
     },
@@ -259,13 +272,11 @@
      "choice": false
     },
     "wrists": {
-     "il": 331,
+     "il": 334,
      "changed": false,
-     "n": "Spellbreaker's Bracers",
-     "id": 237834,
-     "src": "Crafted",
-     "stats": "Crit/Haste",
-     "emb": "Stabilizing Gemstone Bandolier",
+     "n": "Shellbound Bracers",
+     "id": 268239,
+     "src": "The Venomous Abyss",
      "gems": [
       "Flawless Versatile Peridot"
      ]
@@ -273,9 +284,9 @@
     "hands": {
      "il": 334,
      "changed": false,
-     "n": "Bonds of the Hash'ura",
-     "id": 251214,
-     "src": "Den of Nalorakk",
+     "n": "Scaleplate Strangulators",
+     "id": 268220,
+     "src": "The Venomous Abyss",
      "cat": 1
     },
     "waist": {
@@ -296,13 +307,14 @@
      "src": "The Venomous Abyss",
      "cat": 1,
      "enchant": "Forest Hunter's Armor Kit",
-     "choice": false
+     "choice": false,
+     "enchant_note": "Blood Knight's Armor Kit does the same damage. The only difference is defensive: armor instead of stamina. The best choice can differ for other classes."
     },
     "feet": {
      "il": 334,
      "changed": false,
-     "n": "Scaled Fiend's Warboots",
-     "id": 268260,
+     "n": "Entombed Cultist's Sabatons",
+     "id": 268245,
      "src": "The Venomous Abyss",
      "enchant": "Farstrider's Hunt",
      "choice": true
@@ -310,9 +322,9 @@
     "finger1": {
      "il": 334,
      "changed": false,
-     "n": "Band of the Amani Warlord",
-     "id": 273792,
-     "src": "Altar of Fangs",
+     "n": "Alluring Bubbleband",
+     "id": 268266,
+     "src": "The Venomous Abyss",
      "gems": [
       "Flawless Versatile Peridot"
      ],
@@ -320,13 +332,11 @@
      "choice": false
     },
     "finger2": {
-     "il": 331,
+     "il": 334,
      "changed": false,
-     "n": "Masterwork Sin'dorei Band",
-     "id": 240949,
-     "src": "Crafted",
-     "stats": "Crit/Haste",
-     "emb": "Prismatic Focusing Iris",
+     "n": "Apex Brute's Claw Ring",
+     "id": 268252,
+     "src": "The Venomous Abyss",
      "gems": [
       "Flawless Versatile Peridot"
      ],
@@ -336,15 +346,15 @@
     "trinket1": {
      "il": 344,
      "changed": false,
-     "n": "Voracious Heart of Ula'tek",
-     "id": 270175,
+     "n": "Font of Venomous Rage",
+     "id": 270168,
      "src": "The Venomous Abyss"
     },
     "trinket2": {
      "il": 344,
      "changed": false,
-     "n": "Zul'jin's Guillotine Technique",
-     "id": 270173,
+     "n": "Hex Lord's Dooming Idol",
+     "id": 270169,
      "src": "The Venomous Abyss"
     },
     "main_hand": {
@@ -357,14 +367,14 @@
      "choice": false
     },
     "flask": {
-     "n": "Flask of Thalassian Resistance",
+     "n": "Flask of the Blood Knights",
      "changed": false,
-     "id": 241320
+     "id": 241324
     },
     "potion": {
-     "n": "Draught of Rampant Abandon",
+     "n": "Potion of Recklessness",
      "changed": false,
-     "id": 241292
+     "id": 241288
     },
     "runes": {
      "n": "Rune of Masterful Cunning",
@@ -374,6 +384,16 @@
       "Critical Mass",
       "Empowerment"
      ],
+     "changed": false
+    },
+    "gems": {
+     "n": "All Versatile Peridot",
+     "stats": "Indecipherable Diamond",
+     "different": 1,
+     "changed": false
+    },
+    "ring_enchants": {
+     "n": "Eyes of the Eagle, Eyes of the Eagle",
      "changed": false
     }
    },
@@ -386,9 +406,6 @@
       "id": 251126,
       "src": "Murder Row",
       "cat": 1,
-      "gems": [
-       "Indecipherable Eversong Diamond"
-      ],
       "enchant": "Empowered Blessing of Speed",
       "choice": true,
       "d": -116,
@@ -396,14 +413,11 @@
      },
      {
       "il": 334,
-      "changed": true,
+      "changed": false,
       "n": "Corroded Hulk's Skullcap",
       "id": 281239,
       "src": "The Unbinding of Kith'ix",
       "cat": 1,
-      "gems": [
-       "Indecipherable Eversong Diamond"
-      ],
       "enchant": "Empowered Blessing of Speed",
       "choice": true,
       "d": -131,
@@ -416,9 +430,6 @@
       "id": 239050,
       "src": "Kings' Rest",
       "cat": 1,
-      "gems": [
-       "Indecipherable Eversong Diamond"
-      ],
       "enchant": "Empowered Blessing of Speed",
       "choice": true,
       "d": -299,
@@ -427,40 +438,30 @@
     ],
     "neck": [
      {
-      "il": 341,
-      "changed": true,
-      "n": "Pendant of Malefic Fury",
-      "id": 251142,
-      "src": "Murder Row",
-      "gems": [
-       "Flawless Versatile Peridot"
-      ],
-      "d": -62,
-      "close": false
-     },
-     {
       "il": 344,
       "changed": false,
       "n": "Aqirbane Reliquary",
       "id": 268265,
       "src": "The Venomous Abyss",
-      "gems": [
-       "Flawless Versatile Peridot",
-       "Flawless Versatile Peridot"
-      ],
-      "d": -382,
+      "d": -21,
       "close": false
      },
      {
       "il": 341,
       "changed": true,
-      "n": "Strand of Warding Fangs",
-      "id": 273781,
-      "src": "Altar of Fangs",
-      "gems": [
-       "Flawless Versatile Peridot"
-      ],
-      "d": -395,
+      "n": "Graft of the Domanaar",
+      "id": 251234,
+      "src": "Voidscar Arena",
+      "d": -97,
+      "close": false
+     },
+     {
+      "il": 341,
+      "changed": true,
+      "n": "Amulet of the Twin Fangs",
+      "id": 268251,
+      "src": "The Venomous Abyss",
+      "d": -112,
       "close": false
      }
     ],
@@ -572,14 +573,11 @@
     "wrists": [
      {
       "il": 334,
-      "changed": true,
+      "changed": false,
       "n": "Shellbound Bracers",
       "id": 268239,
       "src": "The Venomous Abyss",
-      "gems": [
-       "Flawless Versatile Peridot"
-      ],
-      "d": -45,
+      "d": -61,
       "close": false
      }
     ],
@@ -596,7 +594,7 @@
      },
      {
       "il": 334,
-      "changed": true,
+      "changed": false,
       "n": "Scaleplate Strangulators",
       "id": 268220,
       "src": "The Venomous Abyss",
@@ -622,10 +620,25 @@
       "n": "Girdle of Pestilent Purification",
       "id": 159418,
       "src": "Kings' Rest",
-      "gems": [
-       "Flawless Versatile Peridot"
-      ],
       "d": -250,
+      "close": false
+     },
+     {
+      "il": 334,
+      "changed": true,
+      "n": "Autumn's Boon Belt",
+      "id": 251144,
+      "src": "Den of Nalorakk",
+      "d": -359,
+      "close": false
+     },
+     {
+      "il": 344,
+      "changed": false,
+      "n": "Girdle of Toxic Regret",
+      "id": 268259,
+      "src": "The Venomous Abyss",
+      "d": -379,
       "close": false
      }
     ],
@@ -639,6 +652,7 @@
       "stats": "Haste/Vers",
       "enchant": "Forest Hunter's Armor Kit",
       "choice": false,
+      "enchant_note": "Blood Knight's Armor Kit does the same damage. The only difference is defensive: armor instead of stamina. The best choice can differ for other classes.",
       "d": -11,
       "close": false
      },
@@ -651,6 +665,7 @@
       "cat": 1,
       "enchant": "Forest Hunter's Armor Kit",
       "choice": false,
+      "enchant_note": "Blood Knight's Armor Kit does the same damage. The only difference is defensive: armor instead of stamina. The best choice can differ for other classes.",
       "d": -141,
       "close": false
      },
@@ -663,6 +678,7 @@
       "cat": 1,
       "enchant": "Forest Hunter's Armor Kit",
       "choice": false,
+      "enchant_note": "Blood Knight's Armor Kit does the same damage. The only difference is defensive: armor instead of stamina. The best choice can differ for other classes.",
       "d": -217,
       "close": false
      }
@@ -681,7 +697,7 @@
      },
      {
       "il": 334,
-      "changed": false,
+      "changed": true,
       "n": "Scaled Fiend's Warboots",
       "id": 268260,
       "src": "The Venomous Abyss",
@@ -698,11 +714,6 @@
       "n": "Vile Alchemist's Band",
       "id": 268249,
       "src": "The Venomous Abyss",
-      "gems": [
-       "Flawless Versatile Peridot"
-      ],
-      "enchant": "Eyes of the Eagle",
-      "choice": false,
       "d": -101,
       "close": false
      },
@@ -712,11 +723,6 @@
       "n": "Signet of Snarling Servitude",
       "id": 251136,
       "src": "Murder Row",
-      "gems": [
-       "Flawless Versatile Peridot"
-      ],
-      "enchant": "Eyes of the Eagle",
-      "choice": false,
       "d": -169,
       "close": false
      },
@@ -726,11 +732,6 @@
       "n": "Band of the Swarmcaller",
       "id": 281029,
       "src": "The Unbinding of Kith'ix",
-      "gems": [
-       "Flawless Versatile Peridot"
-      ],
-      "enchant": "Eyes of the Eagle",
-      "choice": false,
       "d": -278,
       "close": false
      }
@@ -742,11 +743,6 @@
       "n": "Vile Alchemist's Band",
       "id": 268249,
       "src": "The Venomous Abyss",
-      "gems": [
-       "Flawless Versatile Peridot"
-      ],
-      "enchant": "Eyes of the Eagle",
-      "choice": false,
       "d": -144,
       "close": false
      },
@@ -756,11 +752,6 @@
       "n": "Signet of Snarling Servitude",
       "id": 251136,
       "src": "Murder Row",
-      "gems": [
-       "Flawless Versatile Peridot"
-      ],
-      "enchant": "Eyes of the Eagle",
-      "choice": false,
       "d": -211,
       "close": false
      },
@@ -770,11 +761,6 @@
       "n": "Band of the Swarmcaller",
       "id": 281029,
       "src": "The Unbinding of Kith'ix",
-      "gems": [
-       "Flawless Versatile Peridot"
-      ],
-      "enchant": "Eyes of the Eagle",
-      "choice": false,
       "d": -321,
       "close": false
      }
@@ -884,7 +870,7 @@
      },
      {
       "n": "Flask of Thalassian Resistance",
-      "changed": false,
+      "changed": true,
       "id": 241320,
       "d": -345,
       "close": false
@@ -900,7 +886,7 @@
     "potion": [
      {
       "n": "Draught of Rampant Abandon",
-      "changed": false,
+      "changed": true,
       "id": 241292,
       "d": -133,
       "close": false
@@ -945,7 +931,34 @@
       "d": -53,
       "close": false
      }
-    ]
+    ],
+    "gems": [
+     {
+      "n": "2x Deadly Amethyst, 3x Versatile Peridot",
+      "stats": "Indecipherable Diamond",
+      "different": 2,
+      "changed": true,
+      "d": -197,
+      "close": false
+     },
+     {
+      "n": "2x Versatile Amethyst, Masterful Lapis, Versatile Garnet, Versatile Peridot",
+      "stats": "Indecipherable Diamond",
+      "different": 4,
+      "changed": true,
+      "d": -532,
+      "close": false
+     },
+     {
+      "n": "3x Versatile Amethyst, Masterful Lapis, Versatile Peridot",
+      "stats": "Indecipherable Diamond",
+      "different": 3,
+      "changed": true,
+      "d": -586,
+      "close": false
+     }
+    ],
+    "ring_enchants": []
    },
    "kept": [],
    "tier": {
@@ -953,7 +966,7 @@
     "catalyze": 4
    },
    "warnings": [],
-   "paste": "deathknight=\"MID2_Death_Knight_Blood_San'layn\"\nsource=default\nspec=blood\nlevel=90\nrace=mechagnome\nrole=tank\nposition=front\ntalents=CoPAAAAAAAAAAAAAAAAAAAAAAwYWmZmxMmZmhZZmZmmZxMjxMAAAAAmZmZGmZGzMjZAgZmZGAAADMwMW0YZDklBsBYGzAAAmZwgB\nfood=harandar_celebration\naugmentation=void_touched\ntemporary_enchant=main_hand:thalassian_phoenix_oil_2\nhead=,id=237832,ilevel=331,crafted_stats=40/49,gem_id=240983,enchant_id=7991,bonus_id=13750\nneck=,id=240950,ilevel=337,crafted_stats=36/40,gem_id=240894\nshoulders=,id=271472,ilevel=334,redirected_base_stats=268226,enchant_id=7973\nback=,id=239656,ilevel=331,crafted_stats=40/49\nchest=,id=271477,ilevel=334,redirected_base_stats=251151,enchant_id=7987\nwrists=,id=237834,ilevel=331,crafted_stats=36/40,gem_id=240894,bonus_id=13750\nhands=,id=271475,ilevel=334,redirected_base_stats=251214\nwaist=,id=237830,ilevel=331,crafted_stats=32/40,gem_id=240894,bonus_id=13750\nlegs=,id=271473,ilevel=334,redirected_base_stats=251182,enchant_id=8159\nfeet=,id=237828,ilevel=331,crafted_stats=32/49,enchant_id=8019,bonus_id=8960/12384\nfinger1=,id=251194,ilevel=334,gem_id=240894,enchant_id=7967,bonus_id=13668\nfinger2=,id=240949,ilevel=331,crafted_stats=36/40,gem_id=240894,enchant_id=7967\ntrinket1=,id=250229,ilevel=341\ntrinket2=,id=270163,ilevel=341\nmain_hand=,id=237847,ilevel=337,crafted_stats=36/40,enchant_id=6241\nflask=flask_of_the_blood_knights_2\npotion=potion_of_recklessness_2\nomnium_talents=rune_of_voidtouched_orbs/rune_of_selfmending/rune_of_critical_power/rune_of_overload/rune_of_lingering/rune_of_critical_mass/rune_of_empowerment",
+   "paste": "deathknight=\"MID2_Death_Knight_Blood_San'layn\"\nsource=default\nspec=blood\nlevel=90\nrace=mechagnome\nrole=tank\nposition=front\ntalents=CoPAAAAAAAAAAAAAAAAAAAAAAwYWmZmxMmZmhZZmZmmZxMjxMAAAAAmZmZGmZGzMjZAgZmZGAAADMwMW0YZDklBsBYGzAAAmZwgB\nfood=harandar_celebration\naugmentation=void_touched\ntemporary_enchant=main_hand:thalassian_phoenix_oil_2\nhead=,id=237832,ilevel=331,crafted_stats=40/49,enchant_id=7991,bonus_id=13750,gem_id=240983\nneck=,id=240950,ilevel=337,crafted_stats=32/40,gem_id=240902\nshoulders=,id=271472,ilevel=334,redirected_base_stats=268226,enchant_id=7973\nback=,id=239656,ilevel=331,crafted_stats=40/49\nchest=,id=271477,ilevel=334,redirected_base_stats=251151,enchant_id=7987\nwrists=,id=237834,ilevel=331,crafted_stats=32/36,bonus_id=13750/8960/12384,gem_id=240902\nhands=,id=271475,ilevel=334,redirected_base_stats=251214\nwaist=,id=237830,ilevel=331,crafted_stats=32/40,bonus_id=13750,gem_id=240894\nlegs=,id=271473,ilevel=334,redirected_base_stats=251182,enchant_id=8159\nfeet=,id=237828,ilevel=331,crafted_stats=32/49,enchant_id=8019,bonus_id=8960/12384\nfinger1=,id=251194,ilevel=334,bonus_id=13668,gem_id=240894,enchant_id=7967\nfinger2=,id=240949,ilevel=331,crafted_stats=36/40,gem_id=240894,enchant_id=7967\ntrinket1=,id=250229,ilevel=341\ntrinket2=,id=270163,ilevel=341\nmain_hand=,id=237847,ilevel=337,crafted_stats=36/40,enchant_id=6241\nflask=flask_of_the_blood_knights_2\npotion=potion_of_recklessness_2\nomnium_talents=rune_of_voidtouched_orbs/rune_of_selfmending/rune_of_critical_power/rune_of_overload/rune_of_lingering/rune_of_critical_mass/rune_of_empowerment",
    "starts": {
     "count": 4,
     "finished": 3,
@@ -962,8 +975,8 @@
   }
  },
  "Deathbringer, quick, 3 enemies": {
-  "batches": 208,
-  "inputs": "8c28c028b3ca5ae2666036680b403719fd50784e5b4e1778e36df558d8ffb532",
+  "batches": 222,
+  "inputs": "488dc1018dd551cf294e01d773ed2359a40298f2e1aced13613aa3eb88b9aa45",
   "result": {
    "format": 1,
    "season": "Midnight Season 2 (12.1.7)",
@@ -987,21 +1000,22 @@
    "off": [
     "Delves"
    ],
-   "dps": 134632.33691920352,
+   "dps": 134111.5220874342,
    "err": 5,
-   "base_dps": 128217.34950789656,
-   "sims": 9576,
+   "base_dps": 128918.60379949649,
+   "plain": 1,
+   "sims": 8777,
    "minutes": 0,
    "early": false,
-   "noise": 285.5983152076824,
+   "noise": 284.49350010982255,
    "gear": {
     "head": {
-     "il": 334,
-     "changed": false,
-     "n": "Greathelm of Temptation",
-     "id": 251126,
-     "src": "Murder Row",
-     "cat": 1,
+     "il": 331,
+     "changed": true,
+     "n": "Spellbreaker's Cover",
+     "id": 237832,
+     "src": "Crafted",
+     "stats": "Vers/Mastery",
      "gems": [
       "Indecipherable Eversong Diamond"
      ],
@@ -1014,14 +1028,14 @@
      "n": "Masterwork Sin'dorei Amulet",
      "id": 240950,
      "src": "Crafted",
-     "stats": "Haste/Vers",
+     "stats": "Crit/Vers",
      "gems": [
-      "Flawless Versatile Peridot"
+      "Flawless Versatile Amethyst"
      ]
     },
     "shoulders": {
      "il": 334,
-     "changed": true,
+     "changed": false,
      "n": "Swelling Sea Spaulders",
      "id": 268226,
      "src": "The Venomous Abyss",
@@ -1038,12 +1052,12 @@
      "stats": "Vers/Mastery"
     },
     "chest": {
-     "il": 331,
+     "il": 334,
      "changed": true,
-     "n": "Spellbreaker's Shelter",
-     "id": 237829,
-     "src": "Crafted",
-     "stats": "Vers/Mastery",
+     "n": "Sentinel Challenger's Prize",
+     "id": 251151,
+     "src": "Den of Nalorakk",
+     "cat": 1,
      "enchant": "Mark of the Worldsoul",
      "choice": false
     },
@@ -1053,14 +1067,15 @@
      "n": "Spellbreaker's Bracers",
      "id": 237834,
      "src": "Crafted",
-     "stats": "Haste/Vers",
+     "stats": "Crit/Haste",
+     "emb": "Arcanoweave Lining",
      "gems": [
-      "Flawless Versatile Peridot"
+      "Flawless Versatile Amethyst"
      ]
     },
     "hands": {
      "il": 334,
-     "changed": false,
+     "changed": true,
      "n": "Bonds of the Hash'ura",
      "id": 251214,
      "src": "Den of Nalorakk",
@@ -1072,20 +1087,21 @@
      "n": "Spellbreaker's Girdle",
      "id": 237830,
      "src": "Crafted",
-     "stats": "Haste/Vers",
+     "stats": "Crit/Vers",
      "gems": [
-      "Flawless Masterful Lapis"
+      "Flawless Versatile Peridot"
      ]
     },
     "legs": {
      "il": 334,
      "changed": true,
-     "n": "Venom Warden's Greaves",
-     "id": 268224,
-     "src": "The Venomous Abyss",
+     "n": "Bedrock Breeches",
+     "id": 251182,
+     "src": "The Blinding Vale",
      "cat": 1,
      "enchant": "Forest Hunter's Armor Kit",
-     "choice": false
+     "choice": false,
+     "enchant_note": "Blood Knight's Armor Kit does the same damage. The only difference is defensive: armor instead of stamina. The best choice can differ for other classes."
     },
     "feet": {
      "il": 331,
@@ -1101,9 +1117,9 @@
     "finger1": {
      "il": 334,
      "changed": true,
-     "n": "Pilfered Precious Band",
-     "id": 251148,
-     "src": "Den of Nalorakk",
+     "n": "Lightwarden's Bind",
+     "id": 251194,
+     "src": "The Blinding Vale",
      "gems": [
       "Flawless Versatile Peridot"
      ],
@@ -1116,7 +1132,7 @@
      "n": "Masterwork Sin'dorei Band",
      "id": 240949,
      "src": "Crafted",
-     "stats": "Crit/Vers",
+     "stats": "Haste/Vers",
      "gems": [
       "Flawless Versatile Peridot"
      ],
@@ -1140,21 +1156,21 @@
     "main_hand": {
      "il": 337,
      "changed": true,
-     "n": "Bloomforged Greataxe",
-     "id": 237842,
+     "n": "Blood Knight's Impetus",
+     "id": 237847,
      "src": "Crafted",
-     "stats": "Crit/Mastery",
+     "stats": "Haste/Vers",
      "enchant": "Rune of Sanguination",
      "choice": false
     },
     "flask": {
      "n": "Flask of the Blood Knights",
-     "changed": true,
+     "changed": false,
      "id": 241324
     },
     "potion": {
      "n": "Potion of Recklessness",
-     "changed": true,
+     "changed": false,
      "id": 241288
     },
     "runes": {
@@ -1166,15 +1182,25 @@
       "Empowerment"
      ],
      "changed": true
+    },
+    "gems": {
+     "n": "2x Versatile Amethyst, 3x Versatile Peridot",
+     "stats": "Indecipherable Diamond",
+     "different": 2,
+     "changed": true
+    },
+    "ring_enchants": {
+     "n": "Eyes of the Eagle, Eyes of the Eagle",
+     "changed": false
     }
    },
    "baseline": {
     "head": {
      "il": 334,
      "changed": false,
-     "n": "Greathelm of Temptation",
-     "id": 251126,
-     "src": "Murder Row",
+     "n": "Corroded Hulk's Skullcap",
+     "id": 281239,
+     "src": "The Unbinding of Kith'ix",
      "cat": 1,
      "gems": [
       "Indecipherable Eversong Diamond"
@@ -1196,10 +1222,10 @@
     "shoulders": {
      "il": 334,
      "changed": false,
-     "n": "Tier drop",
-     "id": 271472,
-     "src": "Raid",
-     "tok": 1,
+     "n": "Swelling Sea Spaulders",
+     "id": 268226,
+     "src": "The Venomous Abyss",
+     "cat": 1,
      "enchant": "Akil'zon's Swiftness",
      "choice": true
     },
@@ -1221,13 +1247,11 @@
      "choice": false
     },
     "wrists": {
-     "il": 331,
+     "il": 334,
      "changed": false,
-     "n": "Spellbreaker's Bracers",
-     "id": 237834,
-     "src": "Crafted",
-     "stats": "Vers/Mastery",
-     "emb": "Stabilizing Gemstone Bandolier",
+     "n": "Shellbound Bracers",
+     "id": 268239,
+     "src": "The Venomous Abyss",
      "gems": [
       "Flawless Versatile Peridot"
      ]
@@ -1235,9 +1259,9 @@
     "hands": {
      "il": 334,
      "changed": false,
-     "n": "Bonds of the Hash'ura",
-     "id": 251214,
-     "src": "Den of Nalorakk",
+     "n": "Scaleplate Strangulators",
+     "id": 268220,
+     "src": "The Venomous Abyss",
      "cat": 1
     },
     "waist": {
@@ -1247,7 +1271,7 @@
      "id": 268259,
      "src": "The Venomous Abyss",
      "gems": [
-      "Flawless Masterful Lapis"
+      "Flawless Versatile Peridot"
      ]
     },
     "legs": {
@@ -1258,7 +1282,8 @@
      "src": "The Venomous Abyss",
      "cat": 1,
      "enchant": "Forest Hunter's Armor Kit",
-     "choice": false
+     "choice": false,
+     "enchant_note": "Blood Knight's Armor Kit does the same damage. The only difference is defensive: armor instead of stamina. The best choice can differ for other classes."
     },
     "feet": {
      "il": 334,
@@ -1272,9 +1297,9 @@
     "finger1": {
      "il": 334,
      "changed": false,
-     "n": "Band of the Amani Warlord",
-     "id": 273792,
-     "src": "Altar of Fangs",
+     "n": "Alluring Bubbleband",
+     "id": 268266,
+     "src": "The Venomous Abyss",
      "gems": [
       "Flawless Versatile Peridot"
      ],
@@ -1282,13 +1307,11 @@
      "choice": false
     },
     "finger2": {
-     "il": 331,
+     "il": 334,
      "changed": false,
-     "n": "Masterwork Sin'dorei Band",
-     "id": 240949,
-     "src": "Crafted",
-     "stats": "Vers/Mastery",
-     "emb": "Prismatic Focusing Iris",
+     "n": "Apex Brute's Claw Ring",
+     "id": 268252,
+     "src": "The Venomous Abyss",
      "gems": [
       "Flawless Versatile Peridot"
      ],
@@ -1298,15 +1321,15 @@
     "trinket1": {
      "il": 344,
      "changed": false,
-     "n": "Voracious Heart of Ula'tek",
-     "id": 270175,
+     "n": "Font of Venomous Rage",
+     "id": 270168,
      "src": "The Venomous Abyss"
     },
     "trinket2": {
      "il": 344,
      "changed": false,
-     "n": "Zul'jin's Guillotine Technique",
-     "id": 270173,
+     "n": "Hex Lord's Dooming Idol",
+     "id": 270169,
      "src": "The Venomous Abyss"
     },
     "main_hand": {
@@ -1319,14 +1342,14 @@
      "choice": false
     },
     "flask": {
-     "n": "Flask of Thalassian Resistance",
+     "n": "Flask of the Blood Knights",
      "changed": false,
-     "id": 241320
+     "id": 241324
     },
     "potion": {
-     "n": "Draught of Rampant Abandon",
+     "n": "Potion of Recklessness",
      "changed": false,
-     "id": 241292
+     "id": 241288
     },
     "runes": {
      "n": "Rune of the Versatile Warrior",
@@ -1337,6 +1360,16 @@
       "Empowerment"
      ],
      "changed": false
+    },
+    "gems": {
+     "n": "All Versatile Peridot",
+     "stats": "Indecipherable Diamond",
+     "different": 1,
+     "changed": false
+    },
+    "ring_enchants": {
+     "n": "Eyes of the Eagle, Eyes of the Eagle",
+     "changed": false
     }
    },
    "alts": {
@@ -1344,16 +1377,25 @@
      {
       "il": 334,
       "changed": true,
+      "n": "Greathelm of Temptation",
+      "id": 251126,
+      "src": "Murder Row",
+      "cat": 1,
+      "enchant": "Empowered Blessing of Speed",
+      "choice": true,
+      "d": -116,
+      "close": false
+     },
+     {
+      "il": 334,
+      "changed": false,
       "n": "Corroded Hulk's Skullcap",
       "id": 281239,
       "src": "The Unbinding of Kith'ix",
       "cat": 1,
-      "gems": [
-       "Indecipherable Eversong Diamond"
-      ],
       "enchant": "Empowered Blessing of Speed",
       "choice": true,
-      "d": -15,
+      "d": -131,
       "close": false
      },
      {
@@ -1363,24 +1405,6 @@
       "id": 239050,
       "src": "Kings' Rest",
       "cat": 1,
-      "gems": [
-       "Indecipherable Eversong Diamond"
-      ],
-      "enchant": "Empowered Blessing of Speed",
-      "choice": true,
-      "d": -182,
-      "close": false
-     },
-     {
-      "il": 331,
-      "changed": true,
-      "n": "Spellbreaker's Cover",
-      "id": 237832,
-      "src": "Crafted",
-      "stats": "Vers/Mastery",
-      "gems": [
-       "Indecipherable Eversong Diamond"
-      ],
       "enchant": "Empowered Blessing of Speed",
       "choice": true,
       "d": -299,
@@ -1389,40 +1413,30 @@
     ],
     "neck": [
      {
-      "il": 341,
-      "changed": true,
-      "n": "Pendant of Malefic Fury",
-      "id": 251142,
-      "src": "Murder Row",
-      "gems": [
-       "Flawless Versatile Peridot"
-      ],
-      "d": -62,
-      "close": false
-     },
-     {
       "il": 344,
       "changed": false,
       "n": "Aqirbane Reliquary",
       "id": 268265,
       "src": "The Venomous Abyss",
-      "gems": [
-       "Flawless Versatile Peridot",
-       "Flawless Versatile Peridot"
-      ],
-      "d": -382,
+      "d": -21,
       "close": false
      },
      {
       "il": 341,
       "changed": true,
-      "n": "Strand of Warding Fangs",
-      "id": 273781,
-      "src": "Altar of Fangs",
-      "gems": [
-       "Flawless Versatile Peridot"
-      ],
-      "d": -395,
+      "n": "Graft of the Domanaar",
+      "id": 251234,
+      "src": "Voidscar Arena",
+      "d": -97,
+      "close": false
+     },
+     {
+      "il": 341,
+      "changed": true,
+      "n": "Amulet of the Twin Fangs",
+      "id": 268251,
+      "src": "The Venomous Abyss",
+      "d": -112,
       "close": false
      }
     ],
@@ -1440,6 +1454,18 @@
       "close": false
      },
      {
+      "il": 331,
+      "changed": true,
+      "n": "Spellbreaker's Mantle",
+      "id": 237835,
+      "src": "Crafted",
+      "stats": "Vers/Mastery",
+      "enchant": "Akil'zon's Swiftness",
+      "choice": true,
+      "d": -224,
+      "close": false
+     },
+     {
       "il": 334,
       "changed": true,
       "n": "Pauldrons of the Great Unifier",
@@ -1449,18 +1475,6 @@
       "enchant": "Akil'zon's Swiftness",
       "choice": true,
       "d": -305,
-      "close": false
-     },
-     {
-      "il": 334,
-      "changed": false,
-      "n": "Tier drop",
-      "id": 271472,
-      "src": "Raid",
-      "tok": 1,
-      "enchant": "Akil'zon's Swiftness",
-      "choice": true,
-      "d": -308,
       "close": false
      }
     ],
@@ -1495,41 +1509,50 @@
     ],
     "chest": [
      {
-      "il": 344,
-      "changed": false,
-      "n": "Reckless Spirit Breastplate",
-      "id": 268222,
-      "src": "The Venomous Abyss",
+      "il": 334,
+      "changed": true,
+      "n": "Desert Guardian's Breastplate",
+      "id": 239036,
+      "src": "Temple of Sethraliss",
       "cat": 1,
       "enchant": "Mark of the Worldsoul",
       "choice": false,
-      "d": -416,
+      "d": -77,
+      "close": false
+     },
+     {
+      "il": 331,
+      "changed": true,
+      "n": "Spellbreaker's Shelter",
+      "id": 237829,
+      "src": "Crafted",
+      "stats": "Haste/Vers",
+      "enchant": "Mark of the Worldsoul",
+      "choice": false,
+      "d": -97,
       "close": false
      },
      {
       "il": 334,
       "changed": true,
-      "n": "Aged Interwoven Scaleplate",
-      "id": 273787,
-      "src": "Altar of Fangs",
-      "cat": 1,
+      "n": "Tier drop",
+      "id": 271477,
+      "src": "Raid",
+      "tok": 1,
       "enchant": "Mark of the Worldsoul",
       "choice": false,
-      "d": -499,
+      "d": -173,
       "close": false
      }
     ],
     "wrists": [
      {
       "il": 334,
-      "changed": true,
+      "changed": false,
       "n": "Shellbound Bracers",
       "id": 268239,
       "src": "The Venomous Abyss",
-      "gems": [
-       "Flawless Versatile Peridot"
-      ],
-      "d": -45,
+      "d": -61,
       "close": false
      }
     ],
@@ -1546,7 +1569,7 @@
      },
      {
       "il": 334,
-      "changed": true,
+      "changed": false,
       "n": "Scaleplate Strangulators",
       "id": 268220,
       "src": "The Venomous Abyss",
@@ -1555,13 +1578,13 @@
       "close": false
      },
      {
-      "il": 334,
+      "il": 331,
       "changed": true,
-      "n": "Thornspike Gauntlets",
-      "id": 251197,
-      "src": "The Blinding Vale",
-      "cat": 1,
-      "d": -383,
+      "n": "Spellbreaker's Resolve",
+      "id": 237836,
+      "src": "Crafted",
+      "stats": "Crit/Haste",
+      "d": -357,
       "close": false
      }
     ],
@@ -1569,13 +1592,10 @@
      {
       "il": 334,
       "changed": true,
-      "n": "Forgotten Grotto Girdle",
-      "id": 268244,
-      "src": "The Venomous Abyss",
-      "gems": [
-       "Flawless Masterful Lapis"
-      ],
-      "d": -19,
+      "n": "Girdle of Pestilent Purification",
+      "id": 159418,
+      "src": "Kings' Rest",
+      "d": -250,
       "close": false
      },
      {
@@ -1584,60 +1604,57 @@
       "n": "Autumn's Boon Belt",
       "id": 251144,
       "src": "Den of Nalorakk",
-      "gems": [
-       "Flawless Masterful Lapis"
-      ],
-      "d": -226,
+      "d": -359,
       "close": false
      },
      {
-      "il": 334,
-      "changed": true,
-      "n": "Sand-Scoured Greatbelt",
-      "id": 159442,
-      "src": "Temple of Sethraliss",
-      "gems": [
-       "Flawless Masterful Lapis"
-      ],
-      "d": -233,
+      "il": 344,
+      "changed": false,
+      "n": "Girdle of Toxic Regret",
+      "id": 268259,
+      "src": "The Venomous Abyss",
+      "d": -379,
       "close": false
      }
     ],
     "legs": [
      {
-      "il": 334,
+      "il": 331,
       "changed": true,
-      "n": "Legplates of Charged Duality",
-      "id": 159435,
-      "src": "Temple of Sethraliss",
-      "cat": 1,
+      "n": "Spellbreaker's Legguards",
+      "id": 237833,
+      "src": "Crafted",
+      "stats": "Haste/Vers",
       "enchant": "Forest Hunter's Armor Kit",
       "choice": false,
-      "d": -50,
+      "enchant_note": "Blood Knight's Armor Kit does the same damage. The only difference is defensive: armor instead of stamina. The best choice can differ for other classes.",
+      "d": -11,
       "close": false
      },
      {
       "il": 334,
       "changed": true,
-      "n": "Ancient General's Obsidian Pillars",
-      "id": 273776,
-      "src": "Altar of Fangs",
+      "n": "Venom Warden's Greaves",
+      "id": 268224,
+      "src": "The Venomous Abyss",
       "cat": 1,
       "enchant": "Forest Hunter's Armor Kit",
       "choice": false,
-      "d": -210,
+      "enchant_note": "Blood Knight's Armor Kit does the same damage. The only difference is defensive: armor instead of stamina. The best choice can differ for other classes.",
+      "d": -141,
       "close": false
      },
      {
-      "il": 334,
-      "changed": true,
-      "n": "Bedrock Breeches",
-      "id": 251182,
-      "src": "The Blinding Vale",
+      "il": 344,
+      "changed": false,
+      "n": "Chausses of Unbound Rancor",
+      "id": 271878,
+      "src": "The Venomous Abyss",
       "cat": 1,
       "enchant": "Forest Hunter's Armor Kit",
       "choice": false,
-      "d": -277,
+      "enchant_note": "Blood Knight's Armor Kit does the same damage. The only difference is defensive: armor instead of stamina. The best choice can differ for other classes.",
+      "d": -217,
       "close": false
      }
     ],
@@ -1669,43 +1686,28 @@
      {
       "il": 334,
       "changed": true,
+      "n": "Vile Alchemist's Band",
+      "id": 268249,
+      "src": "The Venomous Abyss",
+      "d": -101,
+      "close": false
+     },
+     {
+      "il": 334,
+      "changed": true,
+      "n": "Signet of Snarling Servitude",
+      "id": 251136,
+      "src": "Murder Row",
+      "d": -169,
+      "close": false
+     },
+     {
+      "il": 334,
+      "changed": true,
       "n": "Band of the Swarmcaller",
       "id": 281029,
       "src": "The Unbinding of Kith'ix",
-      "gems": [
-       "Flawless Versatile Peridot"
-      ],
-      "enchant": "Eyes of the Eagle",
-      "choice": false,
-      "d": -108,
-      "close": false
-     },
-     {
-      "il": 334,
-      "changed": true,
-      "n": "Lightwarden's Bind",
-      "id": 251194,
-      "src": "The Blinding Vale",
-      "gems": [
-       "Flawless Versatile Peridot"
-      ],
-      "enchant": "Eyes of the Eagle",
-      "choice": false,
-      "d": -118,
-      "close": false
-     },
-     {
-      "il": 334,
-      "changed": true,
-      "n": "Ritual Binder's Ring",
-      "id": 159459,
-      "src": "Kings' Rest",
-      "gems": [
-       "Flawless Versatile Peridot"
-      ],
-      "enchant": "Eyes of the Eagle",
-      "choice": false,
-      "d": -335,
+      "d": -278,
       "close": false
      }
     ],
@@ -1713,29 +1715,28 @@
      {
       "il": 334,
       "changed": true,
-      "n": "Band of the Swarmcaller",
-      "id": 281029,
-      "src": "The Unbinding of Kith'ix",
-      "gems": [
-       "Flawless Versatile Peridot"
-      ],
-      "enchant": "Eyes of the Eagle",
-      "choice": false,
-      "d": -31,
+      "n": "Vile Alchemist's Band",
+      "id": 268249,
+      "src": "The Venomous Abyss",
+      "d": -144,
       "close": false
      },
      {
       "il": 334,
       "changed": true,
-      "n": "Lightwarden's Bind",
-      "id": 251194,
-      "src": "The Blinding Vale",
-      "gems": [
-       "Flawless Versatile Peridot"
-      ],
-      "enchant": "Eyes of the Eagle",
-      "choice": false,
-      "d": -41,
+      "n": "Signet of Snarling Servitude",
+      "id": 251136,
+      "src": "Murder Row",
+      "d": -211,
+      "close": false
+     },
+     {
+      "il": 334,
+      "changed": true,
+      "n": "Band of the Swarmcaller",
+      "id": 281029,
+      "src": "The Unbinding of Kith'ix",
+      "d": -321,
       "close": false
      }
     ],
@@ -1799,6 +1800,29 @@
     ],
     "main_hand": [
      {
+      "il": 344,
+      "changed": false,
+      "n": "Maze-roa, Warlord's Fury",
+      "id": 268213,
+      "src": "The Venomous Abyss",
+      "enchant": "Rune of Sanguination",
+      "choice": false,
+      "d": -12,
+      "close": false
+     },
+     {
+      "il": 337,
+      "changed": true,
+      "n": "Bloomforged Greataxe",
+      "id": 237842,
+      "src": "Crafted",
+      "stats": "Crit/Mastery",
+      "enchant": "Rune of Sanguination",
+      "choice": false,
+      "d": -57,
+      "close": false
+     },
+     {
       "il": 337,
       "changed": true,
       "n": "Blood Knight's Warblade",
@@ -1807,30 +1831,7 @@
       "stats": "Haste/Vers",
       "enchant": "Rune of Sanguination",
       "choice": false,
-      "d": -76,
-      "close": false
-     },
-     {
-      "il": 341,
-      "changed": true,
-      "n": "Lu'selama, Light's Justice",
-      "id": 280799,
-      "src": "The Unbinding of Kith'ix",
-      "enchant": "Rune of Sanguination",
-      "choice": false,
-      "d": -142,
-      "close": false
-     },
-     {
-      "il": 337,
-      "changed": true,
-      "n": "Blood Knight's Mercy",
-      "id": 237848,
-      "src": "Crafted",
-      "stats": "Haste/Vers",
-      "enchant": "Rune of Sanguination",
-      "choice": false,
-      "d": -152,
+      "d": -122,
       "close": false
      }
     ],
@@ -1844,7 +1845,7 @@
      },
      {
       "n": "Flask of Thalassian Resistance",
-      "changed": false,
+      "changed": true,
       "id": 241320,
       "d": -345,
       "close": false
@@ -1860,7 +1861,7 @@
     "potion": [
      {
       "n": "Draught of Rampant Abandon",
-      "changed": false,
+      "changed": true,
       "id": 241292,
       "d": -133,
       "close": false
@@ -1905,7 +1906,34 @@
       "d": -53,
       "close": false
      }
-    ]
+    ],
+    "gems": [
+     {
+      "n": "2x Deadly Amethyst, 3x Versatile Peridot",
+      "stats": "Indecipherable Diamond",
+      "different": 2,
+      "changed": true,
+      "d": -197,
+      "close": false
+     },
+     {
+      "n": "2x Versatile Amethyst, Masterful Lapis, Versatile Garnet, Versatile Peridot",
+      "stats": "Indecipherable Diamond",
+      "different": 4,
+      "changed": true,
+      "d": -532,
+      "close": false
+     },
+     {
+      "n": "3x Versatile Amethyst, Masterful Lapis, Versatile Peridot",
+      "stats": "Indecipherable Diamond",
+      "different": 3,
+      "changed": true,
+      "d": -586,
+      "close": false
+     }
+    ],
+    "ring_enchants": []
    },
    "kept": [],
    "tier": {
@@ -1913,7 +1941,7 @@
     "catalyze": 4
    },
    "warnings": [],
-   "paste": "deathknight=\"MID2_Death_Knight_Blood_Deathbringer\"\nsource=default\nspec=blood\nlevel=90\nrace=troll\nrole=tank\nposition=front\ntalents=CoPAAAAAAAAAAAAAAAAAAAAAAwYWGzMmZmZmhZbmZmmZxMjhxAAAAAmZmZGmZGzMjZAgZmZGAAgxsNwAWCWGmADLAmhZAAMzAMYA\nfood=harandar_celebration\naugmentation=void_touched\ntemporary_enchant=main_hand:thalassian_phoenix_oil_2\nhead=,id=271474,ilevel=334,redirected_base_stats=251126,gem_id=240983,enchant_id=7991,bonus_id=13750\nneck=,id=240950,ilevel=337,crafted_stats=36/40,gem_id=240894\nshoulders=,id=271472,ilevel=334,redirected_base_stats=268226,enchant_id=7973\nback=,id=239656,ilevel=331,crafted_stats=40/49\nchest=,id=237829,ilevel=331,crafted_stats=40/49,enchant=mark_of_the_worldsoul_2\nwrists=,id=237834,ilevel=331,crafted_stats=36/40,gem_id=240894,bonus_id=13750\nhands=,id=271475,ilevel=334,redirected_base_stats=251214\nwaist=,id=237830,ilevel=331,crafted_stats=36/40,gem_id=240918,bonus_id=13750\nlegs=,id=271473,ilevel=334,redirected_base_stats=268224,enchant=forest_hunters_armor_kit_2\nfeet=,id=237828,ilevel=331,crafted_stats=32/49,enchant_id=8019,bonus_id=8960/12384\nfinger1=,id=251148,ilevel=334,gem_id=240894,enchant=eyes_of_the_eagle_2,bonus_id=13668\nfinger2=,id=240949,ilevel=331,crafted_stats=32/40,gem_id=240894,enchant=eyes_of_the_eagle_2\ntrinket1=,id=250229,ilevel=341\ntrinket2=,id=270163,ilevel=341\nmain_hand=,id=237842,ilevel=337,crafted_stats=32/49,enchant=rune_of_sanguination\nflask=flask_of_the_blood_knights_2\npotion=potion_of_recklessness_2\nomnium_talents=rune_of_voidtouched_orbs/rune_of_selfmending/rune_of_critical_power/rune_of_overload/rune_of_lingering/rune_of_critical_mass/rune_of_empowerment",
+   "paste": "deathknight=\"MID2_Death_Knight_Blood_Deathbringer\"\nsource=default\nspec=blood\nlevel=90\nrace=troll\nrole=tank\nposition=front\ntalents=CoPAAAAAAAAAAAAAAAAAAAAAAwYWGzMmZmZmhZbmZmmZxMjhxAAAAAmZmZGmZGzMjZAgZmZGAAgxsNwAWCWGmADLAmhZAAMzAMYA\nfood=harandar_celebration\naugmentation=void_touched\ntemporary_enchant=main_hand:thalassian_phoenix_oil_2\nhead=,id=237832,ilevel=331,crafted_stats=40/49,enchant_id=7991,bonus_id=13750,gem_id=240983\nneck=,id=240950,ilevel=337,crafted_stats=32/40,gem_id=240902\nshoulders=,id=271472,ilevel=334,redirected_base_stats=268226,enchant_id=7973\nback=,id=239656,ilevel=331,crafted_stats=40/49\nchest=,id=271477,ilevel=334,redirected_base_stats=251151,enchant_id=7987\nwrists=,id=237834,ilevel=331,crafted_stats=32/36,bonus_id=13750/8960/12384,gem_id=240902\nhands=,id=271475,ilevel=334,redirected_base_stats=251214\nwaist=,id=237830,ilevel=331,crafted_stats=32/40,bonus_id=13750,gem_id=240894\nlegs=,id=271473,ilevel=334,redirected_base_stats=251182,enchant_id=8159\nfeet=,id=237828,ilevel=331,crafted_stats=32/49,enchant_id=8019,bonus_id=8960/12384\nfinger1=,id=251194,ilevel=334,bonus_id=13668,gem_id=240894,enchant_id=7967\nfinger2=,id=240949,ilevel=331,crafted_stats=36/40,gem_id=240894,enchant_id=7967\ntrinket1=,id=250229,ilevel=341\ntrinket2=,id=270163,ilevel=341\nmain_hand=,id=237847,ilevel=337,crafted_stats=36/40,enchant_id=6241\nflask=flask_of_the_blood_knights_2\npotion=potion_of_recklessness_2\nomnium_talents=rune_of_voidtouched_orbs/rune_of_selfmending/rune_of_critical_power/rune_of_overload/rune_of_lingering/rune_of_critical_mass/rune_of_empowerment",
    "starts": {
     "count": 4,
     "finished": 3,
@@ -1922,8 +1950,8 @@
   }
  },
  "San'layn, full, every source": {
-  "batches": 199,
-  "inputs": "c9729fb6182fe6939939ff4068f04c7364f41d40fabcce1a49717a8d46b63b6e",
+  "batches": 226,
+  "inputs": "113dd4f2286e23df1efe67d0c33b92d17179e48a0b96ded9cd9a599e797ffe3b",
   "result": {
    "format": 1,
    "season": "Midnight Season 2 (12.1.7)",
@@ -1945,13 +1973,14 @@
    "length": 300,
    "quick": false,
    "off": [],
-   "dps": 134468.66559853512,
+   "dps": 134439.4827191577,
    "err": 5,
-   "base_dps": 128287.97894254979,
-   "sims": 8916,
+   "base_dps": 128921.59761959262,
+   "plain": 1,
+   "sims": 9425,
    "minutes": 0,
    "early": false,
-   "noise": 152.13392848292867,
+   "noise": 152.10091182388496,
    "gear": {
     "head": {
      "il": 334,
@@ -1967,19 +1996,18 @@
      "choice": true
     },
     "neck": {
-     "il": 337,
+     "il": 341,
      "changed": true,
-     "n": "Masterwork Sin'dorei Amulet",
-     "id": 240950,
-     "src": "Crafted",
-     "stats": "Haste/Vers",
+     "n": "Serpentine Talisman",
+     "id": 272229,
+     "src": "Delves",
      "gems": [
-      "Flawless Versatile Peridot"
+      "Flawless Versatile Amethyst"
      ]
     },
     "shoulders": {
      "il": 334,
-     "changed": true,
+     "changed": false,
      "n": "Swelling Sea Spaulders",
      "id": 268226,
      "src": "The Venomous Abyss",
@@ -2011,9 +2039,10 @@
      "n": "Spellbreaker's Bracers",
      "id": 237834,
      "src": "Crafted",
-     "stats": "Haste/Vers",
+     "stats": "Crit/Haste",
+     "emb": "Arcanoweave Lining",
      "gems": [
-      "Flawless Versatile Peridot"
+      "Flawless Versatile Amethyst"
      ]
     },
     "hands": {
@@ -2043,7 +2072,8 @@
      "src": "Crafted",
      "stats": "Haste/Vers",
      "enchant": "Forest Hunter's Armor Kit",
-     "choice": false
+     "choice": false,
+     "enchant_note": "Blood Knight's Armor Kit does the same damage. The only difference is defensive: armor instead of stamina. The best choice can differ for other classes."
     },
     "feet": {
      "il": 331,
@@ -2106,12 +2136,12 @@
     },
     "flask": {
      "n": "Flask of the Blood Knights",
-     "changed": true,
+     "changed": false,
      "id": 241324
     },
     "potion": {
      "n": "Potion of Recklessness",
-     "changed": true,
+     "changed": false,
      "id": 241288
     },
     "runes": {
@@ -2123,15 +2153,25 @@
       "Empowerment"
      ],
      "changed": true
+    },
+    "gems": {
+     "n": "2x Versatile Amethyst, 3x Versatile Peridot",
+     "stats": "Indecipherable Diamond",
+     "different": 2,
+     "changed": true
+    },
+    "ring_enchants": {
+     "n": "Eyes of the Eagle, Eyes of the Eagle",
+     "changed": false
     }
    },
    "baseline": {
     "head": {
      "il": 334,
      "changed": false,
-     "n": "Skullguard of the Risen Sacrifice",
-     "id": 268229,
-     "src": "The Venomous Abyss",
+     "n": "Corroded Hulk's Skullcap",
+     "id": 281239,
+     "src": "The Unbinding of Kith'ix",
      "cat": 1,
      "gems": [
       "Indecipherable Eversong Diamond"
@@ -2153,10 +2193,10 @@
     "shoulders": {
      "il": 334,
      "changed": false,
-     "n": "Tier drop",
-     "id": 271472,
-     "src": "Raid",
-     "tok": 1,
+     "n": "Swelling Sea Spaulders",
+     "id": 268226,
+     "src": "The Venomous Abyss",
+     "cat": 1,
      "enchant": "Akil'zon's Swiftness",
      "choice": true
     },
@@ -2178,13 +2218,11 @@
      "choice": false
     },
     "wrists": {
-     "il": 331,
+     "il": 334,
      "changed": false,
-     "n": "Spellbreaker's Bracers",
-     "id": 237834,
-     "src": "Crafted",
-     "stats": "Crit/Haste",
-     "emb": "Stabilizing Gemstone Bandolier",
+     "n": "Shellbound Bracers",
+     "id": 268239,
+     "src": "The Venomous Abyss",
      "gems": [
       "Flawless Versatile Peridot"
      ]
@@ -2192,9 +2230,9 @@
     "hands": {
      "il": 334,
      "changed": false,
-     "n": "Bonds of the Hash'ura",
-     "id": 251214,
-     "src": "Den of Nalorakk",
+     "n": "Scaleplate Strangulators",
+     "id": 268220,
+     "src": "The Venomous Abyss",
      "cat": 1
     },
     "waist": {
@@ -2215,13 +2253,14 @@
      "src": "The Venomous Abyss",
      "cat": 1,
      "enchant": "Forest Hunter's Armor Kit",
-     "choice": false
+     "choice": false,
+     "enchant_note": "Blood Knight's Armor Kit does the same damage. The only difference is defensive: armor instead of stamina. The best choice can differ for other classes."
     },
     "feet": {
      "il": 334,
      "changed": false,
-     "n": "Scaled Fiend's Warboots",
-     "id": 268260,
+     "n": "Entombed Cultist's Sabatons",
+     "id": 268245,
      "src": "The Venomous Abyss",
      "enchant": "Farstrider's Hunt",
      "choice": true
@@ -2229,9 +2268,9 @@
     "finger1": {
      "il": 334,
      "changed": false,
-     "n": "Band of the Amani Warlord",
-     "id": 273792,
-     "src": "Altar of Fangs",
+     "n": "Alluring Bubbleband",
+     "id": 268266,
+     "src": "The Venomous Abyss",
      "gems": [
       "Flawless Versatile Peridot"
      ],
@@ -2239,13 +2278,11 @@
      "choice": false
     },
     "finger2": {
-     "il": 331,
+     "il": 334,
      "changed": false,
-     "n": "Masterwork Sin'dorei Band",
-     "id": 240949,
-     "src": "Crafted",
-     "stats": "Crit/Haste",
-     "emb": "Prismatic Focusing Iris",
+     "n": "Apex Brute's Claw Ring",
+     "id": 268252,
+     "src": "The Venomous Abyss",
      "gems": [
       "Flawless Versatile Peridot"
      ],
@@ -2255,15 +2292,15 @@
     "trinket1": {
      "il": 344,
      "changed": false,
-     "n": "Voracious Heart of Ula'tek",
-     "id": 270175,
+     "n": "Font of Venomous Rage",
+     "id": 270168,
      "src": "The Venomous Abyss"
     },
     "trinket2": {
      "il": 344,
      "changed": false,
-     "n": "Zul'jin's Guillotine Technique",
-     "id": 270173,
+     "n": "Hex Lord's Dooming Idol",
+     "id": 270169,
      "src": "The Venomous Abyss"
     },
     "main_hand": {
@@ -2276,14 +2313,14 @@
      "choice": false
     },
     "flask": {
-     "n": "Flask of Thalassian Resistance",
+     "n": "Flask of the Blood Knights",
      "changed": false,
-     "id": 241320
+     "id": 241324
     },
     "potion": {
-     "n": "Draught of Rampant Abandon",
+     "n": "Potion of Recklessness",
      "changed": false,
-     "id": 241292
+     "id": 241288
     },
     "runes": {
      "n": "Rune of Masterful Cunning",
@@ -2293,6 +2330,16 @@
       "Critical Mass",
       "Empowerment"
      ],
+     "changed": false
+    },
+    "gems": {
+     "n": "All Versatile Peridot",
+     "stats": "Indecipherable Diamond",
+     "different": 1,
+     "changed": false
+    },
+    "ring_enchants": {
+     "n": "Eyes of the Eagle, Eyes of the Eagle",
      "changed": false
     }
    },
@@ -2305,9 +2352,6 @@
       "id": 237832,
       "src": "Crafted",
       "stats": "Vers/Mastery",
-      "gems": [
-       "Indecipherable Eversong Diamond"
-      ],
       "enchant": "Empowered Blessing of Speed",
       "choice": true,
       "d": -120,
@@ -2320,9 +2364,6 @@
       "id": 251126,
       "src": "Murder Row",
       "cat": 1,
-      "gems": [
-       "Indecipherable Eversong Diamond"
-      ],
       "enchant": "Empowered Blessing of Speed",
       "choice": true,
       "d": -131,
@@ -2330,14 +2371,11 @@
      },
      {
       "il": 334,
-      "changed": true,
+      "changed": false,
       "n": "Corroded Hulk's Skullcap",
       "id": 281239,
       "src": "The Unbinding of Kith'ix",
       "cat": 1,
-      "gems": [
-       "Indecipherable Eversong Diamond"
-      ],
       "enchant": "Empowered Blessing of Speed",
       "choice": true,
       "d": -146,
@@ -2346,15 +2384,13 @@
     ],
     "neck": [
      {
-      "il": 341,
+      "il": 337,
       "changed": true,
-      "n": "Pendant of Malefic Fury",
-      "id": 251142,
-      "src": "Murder Row",
-      "gems": [
-       "Flawless Versatile Peridot"
-      ],
-      "d": -62,
+      "n": "Masterwork Sin'dorei Amulet",
+      "id": 240950,
+      "src": "Crafted",
+      "stats": "Crit/Vers",
+      "d": -55,
       "close": false
      },
      {
@@ -2363,23 +2399,16 @@
       "n": "Aqirbane Reliquary",
       "id": 268265,
       "src": "The Venomous Abyss",
-      "gems": [
-       "Flawless Versatile Peridot",
-       "Flawless Versatile Peridot"
-      ],
-      "d": -382,
+      "d": -76,
       "close": false
      },
      {
       "il": 341,
       "changed": true,
-      "n": "Whispering Periapt",
-      "id": 272228,
-      "src": "Delves",
-      "gems": [
-       "Flawless Versatile Peridot"
-      ],
-      "d": -390,
+      "n": "Graft of the Domanaar",
+      "id": 251234,
+      "src": "Voidscar Arena",
+      "d": -151,
       "close": false
      }
     ],
@@ -2491,21 +2520,18 @@
     "wrists": [
      {
       "il": 334,
-      "changed": true,
+      "changed": false,
       "n": "Shellbound Bracers",
       "id": 268239,
       "src": "The Venomous Abyss",
-      "gems": [
-       "Flawless Versatile Peridot"
-      ],
-      "d": -45,
+      "d": -61,
       "close": false
      }
     ],
     "hands": [
      {
       "il": 334,
-      "changed": false,
+      "changed": true,
       "n": "Bonds of the Hash'ura",
       "id": 251214,
       "src": "Den of Nalorakk",
@@ -2525,7 +2551,7 @@
      },
      {
       "il": 334,
-      "changed": true,
+      "changed": false,
       "n": "Scaleplate Strangulators",
       "id": 268220,
       "src": "The Venomous Abyss",
@@ -2541,9 +2567,6 @@
       "n": "Pledgebearer's Girdle",
       "id": 272261,
       "src": "Delves",
-      "gems": [
-       "Flawless Versatile Peridot"
-      ],
       "d": -63,
       "close": false
      },
@@ -2553,10 +2576,16 @@
       "n": "Girdle of Pestilent Purification",
       "id": 159418,
       "src": "Kings' Rest",
-      "gems": [
-       "Flawless Versatile Peridot"
-      ],
       "d": -250,
+      "close": false
+     },
+     {
+      "il": 334,
+      "changed": true,
+      "n": "Autumn's Boon Belt",
+      "id": 251144,
+      "src": "Den of Nalorakk",
+      "d": -359,
       "close": false
      }
     ],
@@ -2570,6 +2599,7 @@
       "cat": 1,
       "enchant": "Forest Hunter's Armor Kit",
       "choice": false,
+      "enchant_note": "Blood Knight's Armor Kit does the same damage. The only difference is defensive: armor instead of stamina. The best choice can differ for other classes.",
       "d": -105,
       "close": false
      },
@@ -2582,6 +2612,7 @@
       "cat": 1,
       "enchant": "Forest Hunter's Armor Kit",
       "choice": false,
+      "enchant_note": "Blood Knight's Armor Kit does the same damage. The only difference is defensive: armor instead of stamina. The best choice can differ for other classes.",
       "d": -246,
       "close": false
      },
@@ -2594,6 +2625,7 @@
       "cat": 1,
       "enchant": "Forest Hunter's Armor Kit",
       "choice": false,
+      "enchant_note": "Blood Knight's Armor Kit does the same damage. The only difference is defensive: armor instead of stamina. The best choice can differ for other classes.",
       "d": -250,
       "close": false
      }
@@ -2612,7 +2644,7 @@
      },
      {
       "il": 334,
-      "changed": false,
+      "changed": true,
       "n": "Scaled Fiend's Warboots",
       "id": 268260,
       "src": "The Venomous Abyss",
@@ -2629,11 +2661,6 @@
       "n": "Vile Alchemist's Band",
       "id": 268249,
       "src": "The Venomous Abyss",
-      "gems": [
-       "Flawless Versatile Peridot"
-      ],
-      "enchant": "Eyes of the Eagle",
-      "choice": false,
       "d": -101,
       "close": false
      },
@@ -2643,11 +2670,6 @@
       "n": "Signet of Snarling Servitude",
       "id": 251136,
       "src": "Murder Row",
-      "gems": [
-       "Flawless Versatile Peridot"
-      ],
-      "enchant": "Eyes of the Eagle",
-      "choice": false,
       "d": -169,
       "close": false
      },
@@ -2657,11 +2679,6 @@
       "n": "Band of the Swarmcaller",
       "id": 281029,
       "src": "The Unbinding of Kith'ix",
-      "gems": [
-       "Flawless Versatile Peridot"
-      ],
-      "enchant": "Eyes of the Eagle",
-      "choice": false,
       "d": -278,
       "close": false
      }
@@ -2673,11 +2690,6 @@
       "n": "Vile Alchemist's Band",
       "id": 268249,
       "src": "The Venomous Abyss",
-      "gems": [
-       "Flawless Versatile Peridot"
-      ],
-      "enchant": "Eyes of the Eagle",
-      "choice": false,
       "d": -144,
       "close": false
      },
@@ -2687,11 +2699,6 @@
       "n": "Signet of Snarling Servitude",
       "id": 251136,
       "src": "Murder Row",
-      "gems": [
-       "Flawless Versatile Peridot"
-      ],
-      "enchant": "Eyes of the Eagle",
-      "choice": false,
       "d": -211,
       "close": false
      },
@@ -2701,11 +2708,6 @@
       "n": "Band of the Swarmcaller",
       "id": 281029,
       "src": "The Unbinding of Kith'ix",
-      "gems": [
-       "Flawless Versatile Peridot"
-      ],
-      "enchant": "Eyes of the Eagle",
-      "choice": false,
       "d": -321,
       "close": false
      }
@@ -2815,7 +2817,7 @@
      },
      {
       "n": "Flask of Thalassian Resistance",
-      "changed": false,
+      "changed": true,
       "id": 241320,
       "d": -345,
       "close": false
@@ -2831,7 +2833,7 @@
     "potion": [
      {
       "n": "Draught of Rampant Abandon",
-      "changed": false,
+      "changed": true,
       "id": 241292,
       "d": -133,
       "close": false
@@ -2876,7 +2878,34 @@
       "d": -53,
       "close": false
      }
-    ]
+    ],
+    "gems": [
+     {
+      "n": "2x Versatile Garnet, 3x Versatile Peridot",
+      "stats": "Indecipherable Diamond",
+      "different": 2,
+      "changed": true,
+      "d": -16,
+      "close": false
+     },
+     {
+      "n": "3x Versatile Garnet, Masterful Lapis, Versatile Peridot",
+      "stats": "Indecipherable Diamond",
+      "different": 3,
+      "changed": true,
+      "d": -263,
+      "close": false
+     },
+     {
+      "n": "3x Versatile Garnet, Masterful Lapis, Versatile Amethyst",
+      "stats": "Indecipherable Diamond",
+      "different": 3,
+      "changed": true,
+      "d": -338,
+      "close": false
+     }
+    ],
+    "ring_enchants": []
    },
    "kept": [],
    "tier": {
@@ -2884,7 +2913,7 @@
     "catalyze": 4
    },
    "warnings": [],
-   "paste": "deathknight=\"MID2_Death_Knight_Blood_San'layn\"\nsource=default\nspec=blood\nlevel=90\nrace=mechagnome\nrole=tank\nposition=front\ntalents=CoPAAAAAAAAAAAAAAAAAAAAAAwYWmZmxMmZmhZZmZmmZxMjxMAAAAAmZmZGmZGzMjZAgZmZGAAADMwMW0YZDklBsBYGzAAAmZwgB\nfood=harandar_celebration\naugmentation=void_touched\ntemporary_enchant=main_hand:thalassian_phoenix_oil_2\nhead=,id=271474,ilevel=334,redirected_base_stats=272258,gem_id=240983,enchant_id=7991,bonus_id=13750\nneck=,id=240950,ilevel=337,crafted_stats=36/40,gem_id=240894\nshoulders=,id=271472,ilevel=334,redirected_base_stats=268226,enchant_id=7973\nback=,id=239656,ilevel=331,crafted_stats=40/49\nchest=,id=271477,ilevel=334,redirected_base_stats=251151,enchant_id=7987\nwrists=,id=237834,ilevel=331,crafted_stats=36/40,gem_id=240894,bonus_id=13750\nhands=,id=271475,ilevel=334,redirected_base_stats=272257\nwaist=,id=237830,ilevel=331,crafted_stats=32/40,gem_id=240894,bonus_id=13750\nlegs=,id=237833,ilevel=331,crafted_stats=36/40,enchant_id=8159\nfeet=,id=237828,ilevel=331,crafted_stats=32/49,enchant_id=8019,bonus_id=8960/12384\nfinger1=,id=251194,ilevel=334,gem_id=240894,enchant_id=7967,bonus_id=13668\nfinger2=,id=240949,ilevel=331,crafted_stats=36/40,gem_id=240894,enchant_id=7967\ntrinket1=,id=250229,ilevel=341\ntrinket2=,id=270163,ilevel=341\nmain_hand=,id=272274,ilevel=341,enchant_id=6241\nflask=flask_of_the_blood_knights_2\npotion=potion_of_recklessness_2\nomnium_talents=rune_of_voidtouched_orbs/rune_of_selfmending/rune_of_critical_power/rune_of_overload/rune_of_lingering/rune_of_critical_mass/rune_of_empowerment",
+   "paste": "deathknight=\"MID2_Death_Knight_Blood_San'layn\"\nsource=default\nspec=blood\nlevel=90\nrace=mechagnome\nrole=tank\nposition=front\ntalents=CoPAAAAAAAAAAAAAAAAAAAAAAwYWmZmxMmZmhZZmZmmZxMjxMAAAAAmZmZGmZGzMjZAgZmZGAAADMwMW0YZDklBsBYGzAAAmZwgB\nfood=harandar_celebration\naugmentation=void_touched\ntemporary_enchant=main_hand:thalassian_phoenix_oil_2\nhead=,id=271474,ilevel=334,redirected_base_stats=272258,enchant_id=7991,bonus_id=13750,gem_id=240983\nneck=,id=272229,ilevel=341,bonus_id=13668,gem_id=240902\nshoulders=,id=271472,ilevel=334,redirected_base_stats=268226,enchant_id=7973\nback=,id=239656,ilevel=331,crafted_stats=40/49\nchest=,id=271477,ilevel=334,redirected_base_stats=251151,enchant_id=7987\nwrists=,id=237834,ilevel=331,crafted_stats=32/36,bonus_id=13750/8960/12384,gem_id=240902\nhands=,id=271475,ilevel=334,redirected_base_stats=272257\nwaist=,id=237830,ilevel=331,crafted_stats=32/40,bonus_id=13750,gem_id=240894\nlegs=,id=237833,ilevel=331,crafted_stats=36/40,enchant_id=8159\nfeet=,id=237828,ilevel=331,crafted_stats=32/49,enchant_id=8019,bonus_id=8960/12384\nfinger1=,id=251194,ilevel=334,bonus_id=13668,gem_id=240894,enchant_id=7967\nfinger2=,id=240949,ilevel=331,crafted_stats=36/40,gem_id=240894,enchant_id=7967\ntrinket1=,id=250229,ilevel=341\ntrinket2=,id=270163,ilevel=341\nmain_hand=,id=272274,ilevel=341,enchant_id=6241\nflask=flask_of_the_blood_knights_2\npotion=potion_of_recklessness_2\nomnium_talents=rune_of_voidtouched_orbs/rune_of_selfmending/rune_of_critical_power/rune_of_overload/rune_of_lingering/rune_of_critical_mass/rune_of_empowerment",
    "starts": {
     "count": 4,
     "finished": 3,
@@ -2893,8 +2922,8 @@
   }
  },
  "dungeons only": {
-  "batches": 159,
-  "inputs": "16c06b9d468103930e81225e4430f7c03e5b46b63b5517f6484454f9a0536942",
+  "batches": 180,
+  "inputs": "195be468867c5d72158d09decd40afb1d8ce769ad53602f74a7629bb6fa1258a",
   "result": {
    "format": 1,
    "season": "Midnight Season 2 (12.1.7)",
@@ -2920,13 +2949,14 @@
     "Crafted",
     "The Venomous Abyss"
    ],
-   "dps": 132582.68253604945,
+   "dps": 132628.8532845045,
    "err": 5,
-   "base_dps": 128287.97894254979,
-   "sims": 6065,
+   "base_dps": 128459.14854657814,
+   "plain": 1,
+   "sims": 6210,
    "minutes": 0,
    "early": false,
-   "noise": 281.2503416674315,
+   "noise": 281.34828461540656,
    "gear": {
     "head": {
      "il": 334,
@@ -2948,7 +2978,7 @@
      "id": 251142,
      "src": "Murder Row",
      "gems": [
-      "Flawless Versatile Peridot"
+      "Flawless Quick Lapis"
      ]
     },
     "shoulders": {
@@ -2963,7 +2993,7 @@
     },
     "back": {
      "il": 334,
-     "changed": true,
+     "changed": false,
      "n": "Bloodthorn Burnous",
      "id": 251190,
      "src": "The Blinding Vale"
@@ -2980,17 +3010,17 @@
     },
     "wrists": {
      "il": 334,
-     "changed": true,
-     "n": "Shard-Tipped Vambraces",
-     "id": 159425,
-     "src": "Temple of Sethraliss",
+     "changed": false,
+     "n": "Embalmer's Steadying Bracers",
+     "id": 159409,
+     "src": "Kings' Rest",
      "gems": [
-      "Flawless Versatile Peridot"
+      "Flawless Quick Lapis"
      ]
     },
     "hands": {
      "il": 334,
-     "changed": false,
+     "changed": true,
      "n": "Bonds of the Hash'ura",
      "id": 251214,
      "src": "Den of Nalorakk",
@@ -2998,12 +3028,12 @@
     },
     "waist": {
      "il": 334,
-     "changed": true,
-     "n": "Girdle of Pestilent Purification",
-     "id": 159418,
-     "src": "Kings' Rest",
+     "changed": false,
+     "n": "Autumn's Boon Belt",
+     "id": 251144,
+     "src": "Den of Nalorakk",
      "gems": [
-      "Flawless Versatile Peridot"
+      "Flawless Versatile Amethyst"
      ]
     },
     "legs": {
@@ -3014,11 +3044,12 @@
      "src": "The Blinding Vale",
      "cat": 1,
      "enchant": "Forest Hunter's Armor Kit",
-     "choice": false
+     "choice": false,
+     "enchant_note": "Blood Knight's Armor Kit does the same damage. The only difference is defensive: armor instead of stamina. The best choice can differ for other classes."
     },
     "feet": {
      "il": 334,
-     "changed": true,
+     "changed": false,
      "n": "Auric Puddle Stompers",
      "id": 159412,
      "src": "Kings' Rest",
@@ -3028,25 +3059,25 @@
     "finger1": {
      "il": 334,
      "changed": true,
-     "n": "Lightwarden's Bind",
-     "id": 251194,
-     "src": "The Blinding Vale",
+     "n": "Signet of Snarling Servitude",
+     "id": 251136,
+     "src": "Murder Row",
      "gems": [
-      "Flawless Versatile Peridot"
+      "Flawless Versatile Amethyst"
      ],
      "enchant": "Eyes of the Eagle",
      "choice": false
     },
     "finger2": {
      "il": 334,
-     "changed": true,
-     "n": "Signet of Snarling Servitude",
-     "id": 251136,
-     "src": "Murder Row",
+     "changed": false,
+     "n": "Band of the Amani Warlord",
+     "id": 273792,
+     "src": "Altar of Fangs",
      "gems": [
-      "Flawless Versatile Peridot"
+      "Flawless Versatile Amethyst"
      ],
-     "enchant": "Eyes of the Eagle",
+     "enchant": "Silvermoon's Tenacity",
      "choice": false
     },
     "trinket1": {
@@ -3074,12 +3105,12 @@
     },
     "flask": {
      "n": "Flask of the Blood Knights",
-     "changed": true,
+     "changed": false,
      "id": 241324
     },
     "potion": {
      "n": "Potion of Recklessness",
-     "changed": true,
+     "changed": false,
      "id": 241288
     },
     "runes": {
@@ -3091,15 +3122,25 @@
       "Empowerment"
      ],
      "changed": true
+    },
+    "gems": {
+     "n": "2x Quick Lapis, 3x Versatile Amethyst",
+     "stats": "Indecipherable Diamond",
+     "different": 2,
+     "changed": true
+    },
+    "ring_enchants": {
+     "n": "Eyes of the Eagle, Silvermoon's Tenacity",
+     "changed": true
     }
    },
    "baseline": {
     "head": {
      "il": 334,
      "changed": false,
-     "n": "Skullguard of the Risen Sacrifice",
-     "id": 268229,
-     "src": "The Venomous Abyss",
+     "n": "Corroded Hulk's Skullcap",
+     "id": 281239,
+     "src": "The Unbinding of Kith'ix",
      "cat": 1,
      "gems": [
       "Indecipherable Eversong Diamond"
@@ -3108,13 +3149,12 @@
      "choice": true
     },
     "neck": {
-     "il": 344,
+     "il": 341,
      "changed": false,
-     "n": "Aqirbane Reliquary",
-     "id": 268265,
-     "src": "The Venomous Abyss",
+     "n": "Graft of the Domanaar",
+     "id": 251234,
+     "src": "Voidscar Arena",
      "gems": [
-      "Flawless Versatile Peridot",
       "Flawless Versatile Peridot"
      ]
     },
@@ -3129,30 +3169,28 @@
      "choice": true
     },
     "back": {
-     "il": 344,
+     "il": 334,
      "changed": false,
-     "n": "Silken Voodoo Drape",
-     "id": 268253,
-     "src": "The Venomous Abyss"
+     "n": "Bloodthorn Burnous",
+     "id": 251190,
+     "src": "The Blinding Vale"
     },
     "chest": {
-     "il": 344,
+     "il": 334,
      "changed": false,
-     "n": "Reckless Spirit Breastplate",
-     "id": 268222,
-     "src": "The Venomous Abyss",
-     "cat": 1,
+     "n": "Tier drop",
+     "id": 271477,
+     "src": "Raid",
+     "tok": 1,
      "enchant": "Mark of the Worldsoul",
      "choice": false
     },
     "wrists": {
-     "il": 331,
+     "il": 334,
      "changed": false,
-     "n": "Spellbreaker's Bracers",
-     "id": 237834,
-     "src": "Crafted",
-     "stats": "Crit/Haste",
-     "emb": "Stabilizing Gemstone Bandolier",
+     "n": "Embalmer's Steadying Bracers",
+     "id": 159409,
+     "src": "Kings' Rest",
      "gems": [
       "Flawless Versatile Peridot"
      ]
@@ -3160,41 +3198,54 @@
     "hands": {
      "il": 334,
      "changed": false,
-     "n": "Bonds of the Hash'ura",
-     "id": 251214,
-     "src": "Den of Nalorakk",
-     "cat": 1
+     "n": "Tier drop",
+     "id": 271475,
+     "src": "Raid",
+     "tok": 1
     },
     "waist": {
-     "il": 344,
+     "il": 334,
      "changed": false,
-     "n": "Girdle of Toxic Regret",
-     "id": 268259,
-     "src": "The Venomous Abyss",
+     "n": "Autumn's Boon Belt",
+     "id": 251144,
+     "src": "Den of Nalorakk",
      "gems": [
       "Flawless Versatile Peridot"
      ]
     },
     "legs": {
-     "il": 344,
+     "il": 334,
      "changed": false,
-     "n": "Chausses of Unbound Rancor",
-     "id": 271878,
-     "src": "The Venomous Abyss",
-     "cat": 1,
+     "n": "Tier drop",
+     "id": 271473,
+     "src": "Raid",
+     "tok": 1,
      "enchant": "Forest Hunter's Armor Kit",
-     "choice": false
+     "choice": false,
+     "enchant_note": "Blood Knight's Armor Kit does the same damage. The only difference is defensive: armor instead of stamina. The best choice can differ for other classes."
     },
     "feet": {
      "il": 334,
      "changed": false,
-     "n": "Scaled Fiend's Warboots",
-     "id": 268260,
-     "src": "The Venomous Abyss",
+     "n": "Auric Puddle Stompers",
+     "id": 159412,
+     "src": "Kings' Rest",
      "enchant": "Farstrider's Hunt",
      "choice": true
     },
     "finger1": {
+     "il": 334,
+     "changed": false,
+     "n": "Band of the Swarmcaller",
+     "id": 281029,
+     "src": "The Unbinding of Kith'ix",
+     "gems": [
+      "Flawless Versatile Peridot"
+     ],
+     "enchant": "Eyes of the Eagle",
+     "choice": false
+    },
+    "finger2": {
      "il": 334,
      "changed": false,
      "n": "Band of the Amani Warlord",
@@ -3206,52 +3257,39 @@
      "enchant": "Eyes of the Eagle",
      "choice": false
     },
-    "finger2": {
-     "il": 331,
-     "changed": false,
-     "n": "Masterwork Sin'dorei Band",
-     "id": 240949,
-     "src": "Crafted",
-     "stats": "Crit/Haste",
-     "emb": "Prismatic Focusing Iris",
-     "gems": [
-      "Flawless Versatile Peridot"
-     ],
-     "enchant": "Eyes of the Eagle",
-     "choice": false
-    },
     "trinket1": {
-     "il": 344,
+     "il": 341,
      "changed": false,
-     "n": "Voracious Heart of Ula'tek",
-     "id": 270175,
-     "src": "The Venomous Abyss"
+     "n": "Lightbearer's Shield Fragment",
+     "id": 280617,
+     "src": "The Unbinding of Kith'ix",
+     "miss": 1
     },
     "trinket2": {
-     "il": 344,
+     "il": 341,
      "changed": false,
-     "n": "Zul'jin's Guillotine Technique",
-     "id": 270173,
-     "src": "The Venomous Abyss"
+     "n": "Twisted Horror's Tendril",
+     "id": 281215,
+     "src": "The Unbinding of Kith'ix"
     },
     "main_hand": {
-     "il": 344,
+     "il": 341,
      "changed": false,
-     "n": "Maze-roa, Warlord's Fury",
-     "id": 268213,
-     "src": "The Venomous Abyss",
+     "n": "Lu'selama, Light's Justice",
+     "id": 280799,
+     "src": "The Unbinding of Kith'ix",
      "enchant": "Rune of Sanguination",
      "choice": false
     },
     "flask": {
-     "n": "Flask of Thalassian Resistance",
+     "n": "Flask of the Blood Knights",
      "changed": false,
-     "id": 241320
+     "id": 241324
     },
     "potion": {
-     "n": "Draught of Rampant Abandon",
+     "n": "Potion of Recklessness",
      "changed": false,
-     "id": 241292
+     "id": 241288
     },
     "runes": {
      "n": "Rune of Masterful Cunning",
@@ -3262,20 +3300,27 @@
       "Empowerment"
      ],
      "changed": false
+    },
+    "gems": {
+     "n": "All Versatile Peridot",
+     "stats": "Indecipherable Diamond",
+     "different": 1,
+     "changed": false
+    },
+    "ring_enchants": {
+     "n": "Eyes of the Eagle, Eyes of the Eagle",
+     "changed": false
     }
    },
    "alts": {
     "head": [
      {
       "il": 334,
-      "changed": true,
+      "changed": false,
       "n": "Corroded Hulk's Skullcap",
       "id": 281239,
       "src": "The Unbinding of Kith'ix",
       "cat": 1,
-      "gems": [
-       "Indecipherable Eversong Diamond"
-      ],
       "enchant": "Empowered Blessing of Speed",
       "choice": true,
       "d": -15,
@@ -3288,9 +3333,6 @@
       "id": 239050,
       "src": "Kings' Rest",
       "cat": 1,
-      "gems": [
-       "Indecipherable Eversong Diamond"
-      ],
       "enchant": "Empowered Blessing of Speed",
       "choice": true,
       "d": -182,
@@ -3303,9 +3345,6 @@
       "id": 271474,
       "src": "Raid",
       "tok": 1,
-      "gems": [
-       "Indecipherable Eversong Diamond"
-      ],
       "enchant": "Empowered Blessing of Speed",
       "choice": true,
       "d": -594,
@@ -3319,10 +3358,16 @@
       "n": "Strand of Warding Fangs",
       "id": 273781,
       "src": "Altar of Fangs",
-      "gems": [
-       "Flawless Versatile Peridot"
-      ],
-      "d": -332,
+      "d": -600,
+      "close": false
+     },
+     {
+      "il": 341,
+      "changed": false,
+      "n": "Graft of the Domanaar",
+      "id": 251234,
+      "src": "Voidscar Arena",
+      "d": -701,
       "close": false
      },
      {
@@ -3331,22 +3376,7 @@
       "n": "Yoke of the Charging Bear",
       "id": 251173,
       "src": "Den of Nalorakk",
-      "gems": [
-       "Flawless Versatile Peridot"
-      ],
-      "d": -423,
-      "close": false
-     },
-     {
-      "il": 341,
-      "changed": true,
-      "n": "Graft of the Domanaar",
-      "id": 251234,
-      "src": "Voidscar Arena",
-      "gems": [
-       "Flawless Versatile Peridot"
-      ],
-      "d": -518,
+      "d": -728,
       "close": false
      }
     ],
@@ -3433,7 +3463,7 @@
      },
      {
       "il": 334,
-      "changed": true,
+      "changed": false,
       "n": "Tier drop",
       "id": 271477,
       "src": "Raid",
@@ -3460,13 +3490,10 @@
      {
       "il": 334,
       "changed": true,
-      "n": "Embalmer's Steadying Bracers",
-      "id": 159409,
-      "src": "Kings' Rest",
-      "gems": [
-       "Flawless Versatile Peridot"
-      ],
-      "d": -85,
+      "n": "Shard-Tipped Vambraces",
+      "id": 159425,
+      "src": "Temple of Sethraliss",
+      "d": -395,
       "close": false
      },
      {
@@ -3475,10 +3502,7 @@
       "n": "Overseer's Vambraces",
       "id": 251133,
       "src": "Murder Row",
-      "gems": [
-       "Flawless Versatile Peridot"
-      ],
-      "d": -212,
+      "d": -651,
       "close": false
      }
     ],
@@ -3505,7 +3529,7 @@
      },
      {
       "il": 334,
-      "changed": true,
+      "changed": false,
       "n": "Tier drop",
       "id": 271475,
       "src": "Raid",
@@ -3518,25 +3542,19 @@
      {
       "il": 334,
       "changed": true,
-      "n": "Autumn's Boon Belt",
-      "id": 251144,
-      "src": "Den of Nalorakk",
-      "gems": [
-       "Flawless Versatile Peridot"
-      ],
-      "d": -109,
+      "n": "Sand-Scoured Greatbelt",
+      "id": 159442,
+      "src": "Temple of Sethraliss",
+      "d": -151,
       "close": false
      },
      {
       "il": 334,
       "changed": true,
-      "n": "Sand-Scoured Greatbelt",
-      "id": 159442,
-      "src": "Temple of Sethraliss",
-      "gems": [
-       "Flawless Versatile Peridot"
-      ],
-      "d": -213,
+      "n": "Girdle of Pestilent Purification",
+      "id": 159418,
+      "src": "Kings' Rest",
+      "d": -716,
       "close": false
      }
     ],
@@ -3550,6 +3568,7 @@
       "cat": 1,
       "enchant": "Forest Hunter's Armor Kit",
       "choice": false,
+      "enchant_note": "Blood Knight's Armor Kit does the same damage. The only difference is defensive: armor instead of stamina. The best choice can differ for other classes.",
       "d": -263,
       "close": false
      },
@@ -3562,18 +3581,20 @@
       "cat": 1,
       "enchant": "Forest Hunter's Armor Kit",
       "choice": false,
+      "enchant_note": "Blood Knight's Armor Kit does the same damage. The only difference is defensive: armor instead of stamina. The best choice can differ for other classes.",
       "d": -405,
       "close": false
      },
      {
       "il": 334,
-      "changed": true,
+      "changed": false,
       "n": "Tier drop",
       "id": 271473,
       "src": "Raid",
       "tok": 1,
       "enchant": "Forest Hunter's Armor Kit",
       "choice": false,
+      "enchant_note": "Blood Knight's Armor Kit does the same damage. The only difference is defensive: armor instead of stamina. The best choice can differ for other classes.",
       "d": -481,
       "close": false
      }
@@ -3605,44 +3626,29 @@
     "finger1": [
      {
       "il": 334,
-      "changed": true,
+      "changed": false,
       "n": "Band of the Swarmcaller",
       "id": 281029,
       "src": "The Unbinding of Kith'ix",
-      "gems": [
-       "Flawless Versatile Peridot"
-      ],
-      "enchant": "Eyes of the Eagle",
-      "choice": false,
-      "d": -278,
+      "d": -57,
       "close": false
      },
      {
       "il": 334,
       "changed": true,
-      "n": "Ritual Binder's Ring",
-      "id": 159459,
-      "src": "Kings' Rest",
-      "gems": [
-       "Flawless Versatile Peridot"
-      ],
-      "enchant": "Eyes of the Eagle",
-      "choice": false,
-      "d": -288,
+      "n": "Lightwarden's Bind",
+      "id": 251194,
+      "src": "The Blinding Vale",
+      "d": -88,
       "close": false
      },
      {
       "il": 334,
       "changed": true,
-      "n": "Jade Ophidian Band",
-      "id": 162544,
-      "src": "Temple of Sethraliss",
-      "gems": [
-       "Flawless Versatile Peridot"
-      ],
-      "enchant": "Eyes of the Eagle",
-      "choice": false,
-      "d": -440,
+      "n": "Sickening Signet of Atroxus",
+      "id": 252258,
+      "src": "Voidscar Arena",
+      "d": -190,
       "close": false
      }
     ],
@@ -3653,40 +3659,25 @@
       "n": "Band of the Swarmcaller",
       "id": 281029,
       "src": "The Unbinding of Kith'ix",
-      "gems": [
-       "Flawless Versatile Peridot"
-      ],
-      "enchant": "Eyes of the Eagle",
-      "choice": false,
-      "d": -109,
+      "d": -51,
       "close": false
      },
      {
       "il": 334,
       "changed": true,
-      "n": "Ritual Binder's Ring",
-      "id": 159459,
-      "src": "Kings' Rest",
-      "gems": [
-       "Flawless Versatile Peridot"
-      ],
-      "enchant": "Eyes of the Eagle",
-      "choice": false,
-      "d": -119,
+      "n": "Lightwarden's Bind",
+      "id": 251194,
+      "src": "The Blinding Vale",
+      "d": -82,
       "close": false
      },
      {
       "il": 334,
       "changed": true,
-      "n": "Jade Ophidian Band",
-      "id": 162544,
-      "src": "Temple of Sethraliss",
-      "gems": [
-       "Flawless Versatile Peridot"
-      ],
-      "enchant": "Eyes of the Eagle",
-      "choice": false,
-      "d": -271,
+      "n": "Sickening Signet of Atroxus",
+      "id": 252258,
+      "src": "Voidscar Arena",
+      "d": -184,
       "close": false
      }
     ],
@@ -3740,7 +3731,7 @@
      },
      {
       "il": 341,
-      "changed": true,
+      "changed": false,
       "n": "Twisted Horror's Tendril",
       "id": 281215,
       "src": "The Unbinding of Kith'ix",
@@ -3793,7 +3784,7 @@
      },
      {
       "n": "Flask of Thalassian Resistance",
-      "changed": false,
+      "changed": true,
       "id": 241320,
       "d": -345,
       "close": false
@@ -3809,7 +3800,7 @@
     "potion": [
      {
       "n": "Draught of Rampant Abandon",
-      "changed": false,
+      "changed": true,
       "id": 241292,
       "d": -133,
       "close": false
@@ -3854,6 +3845,40 @@
       "d": -53,
       "close": false
      }
+    ],
+    "gems": [
+     {
+      "n": "3x Quick Amethyst, Quick Garnet, Masterful Peridot",
+      "stats": "Indecipherable Diamond",
+      "different": 3,
+      "changed": true,
+      "d": -97,
+      "close": false
+     },
+     {
+      "n": "4x Quick Amethyst, Quick Garnet",
+      "stats": "Indecipherable Diamond",
+      "different": 2,
+      "changed": true,
+      "d": -130,
+      "close": false
+     },
+     {
+      "n": "All Quick Garnet",
+      "stats": "Indecipherable Diamond",
+      "different": 1,
+      "changed": true,
+      "d": -172,
+      "close": false
+     }
+    ],
+    "ring_enchants": [
+     {
+      "n": "Eyes of the Eagle, Eyes of the Eagle",
+      "changed": false,
+      "d": 0,
+      "close": true
+     }
     ]
    },
    "kept": [],
@@ -3862,7 +3887,7 @@
     "catalyze": 5
    },
    "warnings": [],
-   "paste": "deathknight=\"MID2_Death_Knight_Blood_San'layn\"\nsource=default\nspec=blood\nlevel=90\nrace=mechagnome\nrole=tank\nposition=front\ntalents=CoPAAAAAAAAAAAAAAAAAAAAAAwYWmZmxMmZmhZZmZmmZxMjxMAAAAAmZmZGmZGzMjZAgZmZGAAADMwMW0YZDklBsBYGzAAAmZwgB\nfood=harandar_celebration\naugmentation=void_touched\ntemporary_enchant=main_hand:thalassian_phoenix_oil_2\nhead=,id=271474,ilevel=334,redirected_base_stats=251126,gem_id=240983,enchant_id=7991,bonus_id=13750\nneck=,id=251142,ilevel=341,gem_id=240894,bonus_id=13668\nshoulders=,id=271472,ilevel=334,redirected_base_stats=251138,enchant_id=7973\nback=,id=251190,ilevel=334\nchest=,id=271477,ilevel=334,redirected_base_stats=251151,enchant_id=7987\nwrists=,id=159425,ilevel=334,gem_id=240894,bonus_id=13750\nhands=,id=271475,ilevel=334,redirected_base_stats=251214\nwaist=,id=159418,ilevel=334,gem_id=240894,bonus_id=13750\nlegs=,id=271473,ilevel=334,redirected_base_stats=251182,enchant_id=8159\nfeet=,id=159412,ilevel=334,enchant_id=8019\nfinger1=,id=251194,ilevel=334,gem_id=240894,enchant_id=7967,bonus_id=13668\nfinger2=,id=251136,ilevel=334,gem_id=240894,enchant_id=7967,bonus_id=13668\ntrinket1=,id=250229,ilevel=341\ntrinket2=,id=193757,ilevel=341\nmain_hand=,id=251230,ilevel=341,enchant_id=6241\nflask=flask_of_the_blood_knights_2\npotion=potion_of_recklessness_2\nomnium_talents=rune_of_voidtouched_orbs/rune_of_selfmending/rune_of_critical_power/rune_of_overload/rune_of_lingering/rune_of_critical_mass/rune_of_empowerment",
+   "paste": "deathknight=\"MID2_Death_Knight_Blood_San'layn\"\nsource=default\nspec=blood\nlevel=90\nrace=mechagnome\nrole=tank\nposition=front\ntalents=CoPAAAAAAAAAAAAAAAAAAAAAAwYWmZmxMmZmhZZmZmmZxMjxMAAAAAmZmZGmZGzMjZAgZmZGAAADMwMW0YZDklBsBYGzAAAmZwgB\nfood=harandar_celebration\naugmentation=void_touched\ntemporary_enchant=main_hand:thalassian_phoenix_oil_2\nhead=,id=271474,ilevel=334,redirected_base_stats=251126,enchant_id=7991,bonus_id=13750,gem_id=240983\nneck=,id=251142,ilevel=341,bonus_id=13668,gem_id=240916\nshoulders=,id=271472,ilevel=334,redirected_base_stats=251138,enchant_id=7973\nback=,id=251190,ilevel=334\nchest=,id=271477,ilevel=334,redirected_base_stats=251151,enchant_id=7987\nwrists=,id=159409,ilevel=334,bonus_id=13750,gem_id=240916\nhands=,id=271475,ilevel=334,redirected_base_stats=251214\nwaist=,id=251144,ilevel=334,bonus_id=13750,gem_id=240902\nlegs=,id=271473,ilevel=334,redirected_base_stats=251182,enchant_id=8159\nfeet=,id=159412,ilevel=334,enchant_id=8019\nfinger1=,id=251136,ilevel=334,bonus_id=13668,gem_id=240902,enchant_id=7967\nfinger2=,id=273792,ilevel=334,bonus_id=13668,gem_id=240902,enchant_id=8027\ntrinket1=,id=250229,ilevel=341\ntrinket2=,id=193757,ilevel=341\nmain_hand=,id=251230,ilevel=341,enchant_id=6241\nflask=flask_of_the_blood_knights_2\npotion=potion_of_recklessness_2\nomnium_talents=rune_of_voidtouched_orbs/rune_of_selfmending/rune_of_critical_power/rune_of_overload/rune_of_lingering/rune_of_critical_mass/rune_of_empowerment",
    "starts": {
     "count": 4,
     "finished": 3,
@@ -3871,8 +3896,8 @@
   }
  },
  "one dungeon": {
-  "batches": 67,
-  "inputs": "b31705e7c3b8cd78d8ec0bb994077d0ebbb1462236e18780f50fd67a2a11d200",
+  "batches": 112,
+  "inputs": "b161befa233ddecaa2dd35edf0ac5dac9b07ff02a10530bbd2232a90105fc67b",
   "result": {
    "format": 1,
    "season": "Midnight Season 2 (12.1.7)",
@@ -3906,17 +3931,201 @@
     "Crafted",
     "Delves"
    ],
-   "dps": 127682.03250171665,
+   "dps": 129434.00778210117,
    "err": 5,
-   "base_dps": 128217.34950789656,
-   "sims": 838,
+   "base_dps": 127855.6466010529,
+   "plain": 1,
+   "sims": 1392,
    "minutes": 0,
    "early": false,
-   "noise": 270.854493052935,
+   "noise": 274.5709938566283,
    "gear": {
     "head": {
      "il": 334,
-     "changed": true,
+     "changed": false,
+     "n": "Tier drop",
+     "id": 271474,
+     "src": "Raid",
+     "tok": 1,
+     "gems": [
+      "Indecipherable Eversong Diamond"
+     ],
+     "enchant": "Empowered Blessing of Speed",
+     "choice": true
+    },
+    "neck": {
+     "il": 344,
+     "changed": false,
+     "n": "Aqirbane Reliquary",
+     "id": 268265,
+     "src": "The Venomous Abyss",
+     "gems": [
+      "Flawless Deadly Amethyst",
+      "Flawless Deadly Amethyst"
+     ],
+     "kept": 1
+    },
+    "shoulders": {
+     "il": 334,
+     "changed": false,
+     "n": "Tier drop",
+     "id": 271472,
+     "src": "Raid",
+     "tok": 1,
+     "enchant": "Akil'zon's Swiftness",
+     "choice": true
+    },
+    "back": {
+     "il": 334,
+     "changed": false,
+     "n": "Fireproof Drape",
+     "id": 193763,
+     "src": "Ruby Life Pools"
+    },
+    "chest": {
+     "il": 334,
+     "changed": false,
+     "n": "Tier drop",
+     "id": 271477,
+     "src": "Raid",
+     "tok": 1,
+     "enchant": "Mark of the Worldsoul",
+     "choice": false
+    },
+    "wrists": {
+     "il": 334,
+     "changed": false,
+     "n": "Shellbound Bracers",
+     "id": 268239,
+     "src": "The Venomous Abyss",
+     "gems": [
+      "Flawless Deadly Amethyst"
+     ],
+     "kept": 1
+    },
+    "hands": {
+     "il": 334,
+     "changed": false,
+     "n": "Tier drop",
+     "id": 271475,
+     "src": "Raid",
+     "tok": 1
+    },
+    "waist": {
+     "il": 344,
+     "changed": false,
+     "n": "Girdle of Toxic Regret",
+     "id": 268259,
+     "src": "The Venomous Abyss",
+     "gems": [
+      "Flawless Deadly Amethyst"
+     ],
+     "kept": 1
+    },
+    "legs": {
+     "il": 334,
+     "changed": false,
+     "n": "Tier drop",
+     "id": 271473,
+     "src": "Raid",
+     "tok": 1,
+     "enchant": "Forest Hunter's Armor Kit",
+     "choice": false,
+     "enchant_note": "Blood Knight's Armor Kit does the same damage. The only difference is defensive: armor instead of stamina. The best choice can differ for other classes."
+    },
+    "feet": {
+     "il": 334,
+     "changed": false,
+     "n": "Scaleguard's Stalwart Greatboots",
+     "id": 193728,
+     "src": "Ruby Life Pools",
+     "enchant": "Farstrider's Hunt",
+     "choice": true
+    },
+    "finger1": {
+     "il": 334,
+     "changed": false,
+     "n": "Alluring Bubbleband",
+     "id": 268266,
+     "src": "The Venomous Abyss",
+     "gems": [
+      "Flawless Deadly Amethyst"
+     ],
+     "enchant": "Eyes of the Eagle",
+     "choice": false,
+     "kept": 1
+    },
+    "finger2": {
+     "il": 334,
+     "changed": false,
+     "n": "Apex Brute's Claw Ring",
+     "id": 268252,
+     "src": "The Venomous Abyss",
+     "gems": [
+      "Flawless Deadly Amethyst"
+     ],
+     "enchant": "Thalassian Haste",
+     "choice": false,
+     "kept": 1
+    },
+    "trinket1": {
+     "il": 341,
+     "changed": false,
+     "n": "Blazebinder's Hoof",
+     "id": 193762,
+     "src": "Ruby Life Pools"
+    },
+    "trinket2": {
+     "il": 341,
+     "changed": false,
+     "n": "Ruby Whelp Shell",
+     "id": 193757,
+     "src": "Ruby Life Pools"
+    },
+    "main_hand": {
+     "il": 341,
+     "changed": false,
+     "n": "Backdraft Cleaver",
+     "id": 193755,
+     "src": "Ruby Life Pools",
+     "enchant": "Rune of Sanguination",
+     "choice": false
+    },
+    "flask": {
+     "n": "Flask of the Blood Knights",
+     "changed": false,
+     "id": 241324
+    },
+    "potion": {
+     "n": "Potion of Recklessness",
+     "changed": false,
+     "id": 241288
+    },
+    "runes": {
+     "n": "Rune of Critical Power",
+     "stats": "Void-Touched Orbs, Overload",
+     "everyone": [
+      "Lingering",
+      "Critical Mass",
+      "Empowerment"
+     ],
+     "changed": true
+    },
+    "gems": {
+     "n": "All Deadly Amethyst",
+     "stats": "Indecipherable Diamond",
+     "different": 1,
+     "changed": true
+    },
+    "ring_enchants": {
+     "n": "Eyes of the Eagle, Thalassian Haste",
+     "changed": true
+    }
+   },
+   "baseline": {
+    "head": {
+     "il": 334,
+     "changed": false,
      "n": "Tier drop",
      "id": 271474,
      "src": "Raid",
@@ -3951,14 +4160,14 @@
     },
     "back": {
      "il": 334,
-     "changed": true,
+     "changed": false,
      "n": "Fireproof Drape",
      "id": 193763,
      "src": "Ruby Life Pools"
     },
     "chest": {
      "il": 334,
-     "changed": true,
+     "changed": false,
      "n": "Tier drop",
      "id": 271477,
      "src": "Raid",
@@ -3967,13 +4176,11 @@
      "choice": false
     },
     "wrists": {
-     "il": 331,
+     "il": 334,
      "changed": false,
-     "n": "Spellbreaker's Bracers",
-     "id": 237834,
-     "src": "Crafted",
-     "stats": "Vers/Mastery",
-     "emb": "Stabilizing Gemstone Bandolier",
+     "n": "Shellbound Bracers",
+     "id": 268239,
+     "src": "The Venomous Abyss",
      "gems": [
       "Flawless Versatile Peridot"
      ],
@@ -3981,7 +4188,7 @@
     },
     "hands": {
      "il": 334,
-     "changed": true,
+     "changed": false,
      "n": "Tier drop",
      "id": 271475,
      "src": "Raid",
@@ -3994,23 +4201,24 @@
      "id": 268259,
      "src": "The Venomous Abyss",
      "gems": [
-      "Flawless Masterful Lapis"
+      "Flawless Versatile Peridot"
      ],
      "kept": 1
     },
     "legs": {
      "il": 334,
-     "changed": true,
+     "changed": false,
      "n": "Tier drop",
      "id": 271473,
      "src": "Raid",
      "tok": 1,
      "enchant": "Forest Hunter's Armor Kit",
-     "choice": false
+     "choice": false,
+     "enchant_note": "Blood Knight's Armor Kit does the same damage. The only difference is defensive: armor instead of stamina. The best choice can differ for other classes."
     },
     "feet": {
      "il": 334,
-     "changed": true,
+     "changed": false,
      "n": "Scaleguard's Stalwart Greatboots",
      "id": 193728,
      "src": "Ruby Life Pools",
@@ -4020,9 +4228,9 @@
     "finger1": {
      "il": 334,
      "changed": false,
-     "n": "Band of the Amani Warlord",
-     "id": 273792,
-     "src": "Altar of Fangs",
+     "n": "Alluring Bubbleband",
+     "id": 268266,
+     "src": "The Venomous Abyss",
      "gems": [
       "Flawless Versatile Peridot"
      ],
@@ -4031,13 +4239,11 @@
      "kept": 1
     },
     "finger2": {
-     "il": 331,
+     "il": 334,
      "changed": false,
-     "n": "Masterwork Sin'dorei Band",
-     "id": 240949,
-     "src": "Crafted",
-     "stats": "Vers/Mastery",
-     "emb": "Prismatic Focusing Iris",
+     "n": "Apex Brute's Claw Ring",
+     "id": 268252,
+     "src": "The Venomous Abyss",
      "gems": [
       "Flawless Versatile Peridot"
      ],
@@ -4047,21 +4253,21 @@
     },
     "trinket1": {
      "il": 341,
-     "changed": true,
-     "n": "Ruby Whelp Shell",
-     "id": 193757,
-     "src": "Ruby Life Pools"
-    },
-    "trinket2": {
-     "il": 341,
-     "changed": true,
+     "changed": false,
      "n": "Blazebinder's Hoof",
      "id": 193762,
      "src": "Ruby Life Pools"
     },
+    "trinket2": {
+     "il": 341,
+     "changed": false,
+     "n": "Ruby Whelp Shell",
+     "id": 193757,
+     "src": "Ruby Life Pools"
+    },
     "main_hand": {
      "il": 341,
-     "changed": true,
+     "changed": false,
      "n": "Backdraft Cleaver",
      "id": 193755,
      "src": "Ruby Life Pools",
@@ -4070,189 +4276,13 @@
     },
     "flask": {
      "n": "Flask of the Blood Knights",
-     "changed": true,
+     "changed": false,
      "id": 241324
     },
     "potion": {
      "n": "Potion of Recklessness",
-     "changed": true,
+     "changed": false,
      "id": 241288
-    },
-    "runes": {
-     "n": "Rune of Critical Power",
-     "stats": "Void-Touched Orbs, Overload",
-     "everyone": [
-      "Lingering",
-      "Critical Mass",
-      "Empowerment"
-     ],
-     "changed": true
-    }
-   },
-   "baseline": {
-    "head": {
-     "il": 334,
-     "changed": false,
-     "n": "Greathelm of Temptation",
-     "id": 251126,
-     "src": "Murder Row",
-     "cat": 1,
-     "gems": [
-      "Indecipherable Eversong Diamond"
-     ],
-     "enchant": "Empowered Blessing of Speed",
-     "choice": true
-    },
-    "neck": {
-     "il": 344,
-     "changed": false,
-     "n": "Aqirbane Reliquary",
-     "id": 268265,
-     "src": "The Venomous Abyss",
-     "gems": [
-      "Flawless Versatile Peridot",
-      "Flawless Versatile Peridot"
-     ],
-     "kept": 1
-    },
-    "shoulders": {
-     "il": 334,
-     "changed": false,
-     "n": "Tier drop",
-     "id": 271472,
-     "src": "Raid",
-     "tok": 1,
-     "enchant": "Akil'zon's Swiftness",
-     "choice": true
-    },
-    "back": {
-     "il": 344,
-     "changed": false,
-     "n": "Silken Voodoo Drape",
-     "id": 268253,
-     "src": "The Venomous Abyss"
-    },
-    "chest": {
-     "il": 344,
-     "changed": false,
-     "n": "Reckless Spirit Breastplate",
-     "id": 268222,
-     "src": "The Venomous Abyss",
-     "cat": 1,
-     "enchant": "Mark of the Worldsoul",
-     "choice": false
-    },
-    "wrists": {
-     "il": 331,
-     "changed": false,
-     "n": "Spellbreaker's Bracers",
-     "id": 237834,
-     "src": "Crafted",
-     "stats": "Vers/Mastery",
-     "emb": "Stabilizing Gemstone Bandolier",
-     "gems": [
-      "Flawless Versatile Peridot"
-     ],
-     "kept": 1
-    },
-    "hands": {
-     "il": 334,
-     "changed": false,
-     "n": "Bonds of the Hash'ura",
-     "id": 251214,
-     "src": "Den of Nalorakk",
-     "cat": 1
-    },
-    "waist": {
-     "il": 344,
-     "changed": false,
-     "n": "Girdle of Toxic Regret",
-     "id": 268259,
-     "src": "The Venomous Abyss",
-     "gems": [
-      "Flawless Masterful Lapis"
-     ],
-     "kept": 1
-    },
-    "legs": {
-     "il": 344,
-     "changed": false,
-     "n": "Chausses of Unbound Rancor",
-     "id": 271878,
-     "src": "The Venomous Abyss",
-     "cat": 1,
-     "enchant": "Forest Hunter's Armor Kit",
-     "choice": false
-    },
-    "feet": {
-     "il": 334,
-     "changed": false,
-     "n": "Entombed Cultist's Sabatons",
-     "id": 268245,
-     "src": "The Venomous Abyss",
-     "enchant": "Farstrider's Hunt",
-     "choice": true
-    },
-    "finger1": {
-     "il": 334,
-     "changed": false,
-     "n": "Band of the Amani Warlord",
-     "id": 273792,
-     "src": "Altar of Fangs",
-     "gems": [
-      "Flawless Versatile Peridot"
-     ],
-     "enchant": "Eyes of the Eagle",
-     "choice": false,
-     "kept": 1
-    },
-    "finger2": {
-     "il": 331,
-     "changed": false,
-     "n": "Masterwork Sin'dorei Band",
-     "id": 240949,
-     "src": "Crafted",
-     "stats": "Vers/Mastery",
-     "emb": "Prismatic Focusing Iris",
-     "gems": [
-      "Flawless Versatile Peridot"
-     ],
-     "enchant": "Eyes of the Eagle",
-     "choice": false,
-     "kept": 1
-    },
-    "trinket1": {
-     "il": 344,
-     "changed": false,
-     "n": "Voracious Heart of Ula'tek",
-     "id": 270175,
-     "src": "The Venomous Abyss"
-    },
-    "trinket2": {
-     "il": 344,
-     "changed": false,
-     "n": "Zul'jin's Guillotine Technique",
-     "id": 270173,
-     "src": "The Venomous Abyss"
-    },
-    "main_hand": {
-     "il": 344,
-     "changed": false,
-     "n": "Maze-roa, Warlord's Fury",
-     "id": 268213,
-     "src": "The Venomous Abyss",
-     "enchant": "Rune of Sanguination",
-     "choice": false
-    },
-    "flask": {
-     "n": "Flask of Thalassian Resistance",
-     "changed": false,
-     "id": 241320
-    },
-    "potion": {
-     "n": "Draught of Rampant Abandon",
-     "changed": false,
-     "id": 241292
     },
     "runes": {
      "n": "Rune of the Versatile Warrior",
@@ -4262,6 +4292,16 @@
       "Critical Mass",
       "Empowerment"
      ],
+     "changed": false
+    },
+    "gems": {
+     "n": "All Versatile Peridot",
+     "stats": "Indecipherable Diamond",
+     "different": 1,
+     "changed": false
+    },
+    "ring_enchants": {
+     "n": "Eyes of the Eagle, Eyes of the Eagle",
      "changed": false
     }
    },
@@ -4280,7 +4320,7 @@
       "cat": 1,
       "enchant": "Mark of the Worldsoul",
       "choice": false,
-      "d": -16,
+      "d": -40,
       "close": false
      }
     ],
@@ -4304,7 +4344,7 @@
      },
      {
       "n": "Flask of Thalassian Resistance",
-      "changed": false,
+      "changed": true,
       "id": 241320,
       "d": -345,
       "close": false
@@ -4320,7 +4360,7 @@
     "potion": [
      {
       "n": "Draught of Rampant Abandon",
-      "changed": false,
+      "changed": true,
       "id": 241292,
       "d": -133,
       "close": false
@@ -4365,6 +4405,40 @@
       "d": -53,
       "close": false
      }
+    ],
+    "gems": [
+     {
+      "n": "3x Quick Garnet, 3x Deadly Amethyst",
+      "stats": "Indecipherable Diamond",
+      "different": 2,
+      "changed": true,
+      "d": -155,
+      "close": false
+     },
+     {
+      "n": "3x Quick Amethyst, 3x Deadly Amethyst",
+      "stats": "Indecipherable Diamond",
+      "different": 2,
+      "changed": true,
+      "d": -241,
+      "close": false
+     },
+     {
+      "n": "5x Deadly Amethyst, Quick Garnet",
+      "stats": "Indecipherable Diamond",
+      "different": 2,
+      "changed": true,
+      "d": -428,
+      "close": false
+     }
+    ],
+    "ring_enchants": [
+     {
+      "n": "Eyes of the Eagle, Eyes of the Eagle",
+      "changed": false,
+      "d": 0,
+      "close": true
+     }
     ]
    },
    "kept": [
@@ -4379,7 +4453,7 @@
     "catalyze": 0
    },
    "warnings": [],
-   "paste": "deathknight=\"MID2_Death_Knight_Blood_Deathbringer\"\nsource=default\nspec=blood\nlevel=90\nrace=troll\nrole=tank\nposition=front\ntalents=CoPAAAAAAAAAAAAAAAAAAAAAAwYWGzMmZmZmhZbmZmmZxMjhxAAAAAmZmZGmZGzMjZAgZmZGAAgxsNwAWCWGmADLAmhZAAMzAMYA\nfood=harandar_celebration\naugmentation=void_touched\ntemporary_enchant=main_hand:thalassian_phoenix_oil_2\nhead=,id=271474,ilevel=334,gem_id=240983,enchant_id=7991,bonus_id=13750\nneck=,id=268265,ilevel=344,gem_id=240894/240894,bonus_id=13668/13987\nshoulders=,id=271472,ilevel=334,enchant_id=7973\nback=,id=193763,ilevel=334\nchest=,id=271477,ilevel=334,enchant=mark_of_the_worldsoul_2\nwrists=,id=237834,ilevel=331,gem_id=240894,crafted_stats=40/49,bonus_id=13750/8960/13454\nhands=,id=271475,ilevel=334\nwaist=,id=268259,ilevel=344,gem_id=240918,bonus_id=13750\nlegs=,id=271473,ilevel=334,enchant=forest_hunters_armor_kit_2\nfeet=,id=193728,ilevel=334,enchant_id=8019\nfinger1=,id=273792,ilevel=334,gem_id=240894,enchant=eyes_of_the_eagle_2,bonus_id=13668\nfinger2=,id=240949,ilevel=331,gem_id=240894,enchant=eyes_of_the_eagle_2,crafted_stats=40/49,bonus_id=8960/13453\ntrinket1=,id=193757,ilevel=341\ntrinket2=,id=193762,ilevel=341\nmain_hand=,id=193755,ilevel=341,enchant=rune_of_sanguination\nflask=flask_of_the_blood_knights_2\npotion=potion_of_recklessness_2\nomnium_talents=rune_of_voidtouched_orbs/rune_of_selfmending/rune_of_critical_power/rune_of_overload/rune_of_lingering/rune_of_critical_mass/rune_of_empowerment",
+   "paste": "deathknight=\"MID2_Death_Knight_Blood_Deathbringer\"\nsource=default\nspec=blood\nlevel=90\nrace=troll\nrole=tank\nposition=front\ntalents=CoPAAAAAAAAAAAAAAAAAAAAAAwYWGzMmZmZmhZbmZmmZxMjhxAAAAAmZmZGmZGzMjZAgZmZGAAgxsNwAWCWGmADLAmhZAAMzAMYA\nfood=harandar_celebration\naugmentation=void_touched\ntemporary_enchant=main_hand:thalassian_phoenix_oil_2\nhead=,id=271474,ilevel=334,enchant_id=7991,bonus_id=13750,gem_id=240983\nneck=,id=268265,ilevel=344,bonus_id=13668/13987,gem_id=240898/240898\nshoulders=,id=271472,ilevel=334,enchant_id=7973\nback=,id=193763,ilevel=334\nchest=,id=271477,ilevel=334,enchant_id=7987\nwrists=,id=268239,ilevel=334,bonus_id=13750,gem_id=240898\nhands=,id=271475,ilevel=334\nwaist=,id=268259,ilevel=344,bonus_id=13750,gem_id=240898\nlegs=,id=271473,ilevel=334,enchant_id=8159\nfeet=,id=193728,ilevel=334,enchant_id=8019\nfinger1=,id=268266,ilevel=334,bonus_id=13668,gem_id=240898,enchant_id=7967\nfinger2=,id=268252,ilevel=334,bonus_id=13668,gem_id=240898,enchant_id=8021\ntrinket1=,id=193762,ilevel=341\ntrinket2=,id=193757,ilevel=341\nmain_hand=,id=193755,ilevel=341,enchant_id=6241\nflask=flask_of_the_blood_knights_2\npotion=potion_of_recklessness_2\nomnium_talents=rune_of_voidtouched_orbs/rune_of_selfmending/rune_of_critical_power/rune_of_overload/rune_of_lingering/rune_of_critical_mass/rune_of_empowerment",
    "starts": {
     "count": 4,
     "finished": 3,

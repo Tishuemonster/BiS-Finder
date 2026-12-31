@@ -115,6 +115,12 @@ test('season.json is complete', () => {
   assert.equal(Object.keys(everyone).length + Object.keys(choices).length, count);
   for (const rune of [everyone, ...Object.values(choices)].flatMap((runes) => Object.keys(runes)))
     assert.match(season.names.runes[rune], /^Rune of /);
+  const { default: usual, diamonds, colors } = season.gems;
+  assert.equal(Object.keys(colors).length, 4);
+  assert.ok(Object.values(colors).flat().includes(usual));
+  for (const gem of [...diamonds, ...Object.values(colors).flat()]) assert.ok(season.names.gems[gem], gem);
+  for (const enchant of [...Object.values(season.enchants.blood), ...season.ring_enchants])
+    assert.ok(season.names.enchants[enchant], enchant);
   assert.ok(season.talents.count > 100, 'run fill_talents.py');
   for (const file of Object.values(season.profiles)) assert.ok(fs.existsSync(path.join(SITE, file)), file);
 });

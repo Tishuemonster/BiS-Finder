@@ -539,13 +539,23 @@ test('Start waits for a race, and the race reaches every sim and the result', as
     localStorage.setItem('tank-bis-runs', JSON.stringify(runs));
   });
   assert.equal(await page.isVisible('#d-res [data-slot=runes]'), true);
+  assert.match(await page.innerText('#d-res .o2'), /vs a plain set/);
+  assert.match(await page.innerText('#base-t'), /^Your baseline is a plain set/);
+  await page.click('#d-res [data-slot=legs]');
+  assert.match(await page.innerText('#det'), /Blood Knight's Armor Kit does the same damage/);
+  await page.click('#d-res [data-slot=gems]');
+  assert.match(await page.innerText('#det'), /Diamond[^]*fewest different gems/);
   await page.click('#d-res [data-slot=runes]');
   assert.match(await page.innerText('#det'), /Rune of [^]*Critical Mass[^]*Defense[^]*Your choice/);
   assert.doesNotMatch(await page.innerText('#det'), /Wowhead/, 'runes have no item page');
   /* results from before version 0.10 have no runes on the board */
   await page.evaluate(() => {
     const runs = JSON.parse(localStorage.getItem('tank-bis-runs'));
-    for (const part of ['gear', 'baseline', 'alts']) delete runs[0][part].runes;
+    for (const part of ['gear', 'baseline', 'alts']) {
+      delete runs[0][part].runes;
+      delete runs[0][part].gems;
+    }
+    delete runs[0].plain;
     localStorage.setItem('tank-bis-runs', JSON.stringify(runs));
   });
   await page.reload();
@@ -554,6 +564,8 @@ test('Start waits for a race, and the race reaches every sim and the result', as
   assert.match(await row(page, 0).innerText(), /^Mechagnome, San'layn/);
   await row(page, 0).locator('.open').click();
   assert.equal(await page.locator('#d-res .sl').count(), 17);
+  assert.match(await page.innerText('#d-res .o2'), /SimC's set/);
+  assert.match(await page.innerText('#base-t'), /older run/);
   await finish(tab);
 });
 

@@ -3,7 +3,8 @@
      say(message)                   hears about progress
 
    Words used in this file:
-     slot     one place on the character. Flask, potion and the Omnium runes count as slots too.
+     slot     one place on the character. Flask, potion, the Omnium runes, all gems together and the two ring
+              enchants count as slots too.
      item     { name, options }. "options" is what SimC needs to know: id, ilevel, bonus_id, gem_id and so on.
      set      a full set of gear: { head: item, neck: item, ... }
      season   everything from season.json */
@@ -31,7 +32,14 @@ const GEAR_SLOTS = [
 const CONSUMABLES = ['flask', 'potion'];
 const RUNES = 'runes'; /* all Omnium runes together are one item */
 const RUNES_LINE = 'omnium_talents=';
-const SLOTS = [...GEAR_SLOTS, ...CONSUMABLES, RUNES];
+/* All gems of a set together are one item: "diamond/gem/gem/...". So are the enchants of the two rings. That way
+   the search can change them without making every piece of gear again. */
+const GEMS = 'gems';
+const RING_ENCHANTS = 'ring_enchants';
+/* the diamond goes in the head, and the other gems in these slots, in this order */
+const GEM_SLOTS = ['finger1', 'finger2', 'waist', 'wrists', 'neck'];
+const SLOTS = [...GEAR_SLOTS, ...CONSUMABLES, RUNES, GEMS, RING_ENCHANTS];
+const SPEC = 'blood';
 const PAIRS = [
   ['finger1', 'finger2'],
   ['trinket1', 'trinket2'],
@@ -69,6 +77,8 @@ const HOPELESS = 0.02;
 const SECOND_LOOK = 6;
 const DOUBLE_CHECK = 5;
 const MAX_STRONG = 3;
+/* after the first round, only this many of the 12 gems are tried in all sockets again */
+const GEMS_TRIED_AGAIN = 5;
 
 /* ---------- small helpers ---------- */
 
@@ -110,12 +120,33 @@ const slotType = (slot) => slot.replace(/[12]$/, ''); /* finger1 and finger2 are
 const idOf = (item) => item.options.id;
 const bonusCodes = (item) => (item.options.bonus_id || '').split('/').filter(Boolean);
 
-/* the line SimC reads for one slot */
-function simcLine(slot, item) {
-  if (CONSUMABLES.includes(slot)) return `${slot}=${item.options.id}`;
-  if (slot === RUNES) return RUNES_LINE + item.options.id;
-  const options = Object.entries(item.options).map(([name, value]) => `${name}=${value}`);
-  return `${slot}=,${options.join(',')}`;
+/* the gems in one piece of gear */
+function gemsIn(slot, set) {
+  const { sockets = 0 } = set[slot];
+  const [diamond, ...others] = set[GEMS].options.id.split('/');
+  if (!sockets) return [];
+  if (slot === 'head') return [diamond];
+  const before = GEM_SLOTS.slice(0, GEM_SLOTS.indexOf(slot));
+  const first = sum(before.map((other) => set[other].sockets));
+  return others.slice(first, first + sockets);
+}
+const ringEnchant = (slot, set) => set[RING_ENCHANTS].options.id.split('/')[slot === 'finger1' ? 0 : 1];
+
+/* The lines SimC reads for a set, one for each slot. An item that already has its own gem or enchant keeps it. */
+function simcLines(set) {
+  const lines = {};
+  for (const slot of GEAR_SLOTS) {
+    const options = { ...set[slot].options };
+    const gems = gemsIn(slot, set);
+    if (gems.length && !options.gem_id) options.gem_id = gems.join('/');
+    if (slotType(slot) === 'finger' && !options.enchant_id && !options.enchant)
+      options.enchant_id = ringEnchant(slot, set);
+    const written = Object.entries(options).map(([name, value]) => `${name}=${value}`);
+    lines[slot] = `${slot}=,${written.join(',')}`;
+  }
+  for (const slot of CONSUMABLES) lines[slot] = `${slot}=${set[slot].options.id}`;
+  lines[RUNES] = RUNES_LINE + set[RUNES].options.id;
+  return lines;
 }
 
 /* two items with the same key are the same item with the same gem, enchant and stats. Kept, because it is asked often. */
@@ -137,7 +168,8 @@ const isWarning = (line) => /unknown|unsupported|not implemented|ignoring|invali
 
 /* ---------- reading SimC's profile ---------- */
 
-/* Turns the profile into the gear it wears ("gear") and every other line ("otherLines"). */
+/* Turns the profile into the gear it wears ("gear", or null when it has none) and every other line
+   ("otherLines"). At the start of a season SimC has no gear for anybody. */
 function readProfile(profile, season) {
   const lines = profile.replace(/\r?\n$/, '').split(/\r?\n/);
   const gearLine = new RegExp(`^(${GEAR_SLOTS.join('|')})=`);
@@ -163,14 +195,13 @@ function readProfile(profile, season) {
     const name = line.slice(slot.length + 1).trim();
     gear[slot] = { name, options: { id: name } };
   }
-  gear[RUNES] = runesItem(readRunes(lines.find((text) => text.startsWith(RUNES_LINE)) || RUNES_LINE, season));
-  const missing = SLOTS.filter((slot) => !gear[slot]);
-  if (missing.length) throw new Error('The profile is missing: ' + missing.join(', '));
+  const runes = runesItem(readRunes(lines.find((text) => text.startsWith(RUNES_LINE)) || RUNES_LINE, season));
+  const isComplete = [...GEAR_SLOTS, ...CONSUMABLES].every((slot) => gear[slot]);
 
   const otherLines = lines
     .filter((line) => !anySlotLine.test(line) && !line.startsWith(RUNES_LINE))
     .map((line) => (line.startsWith('food=') ? 'food=' + season.consumables.food : line));
-  return { gear, otherLines };
+  return { gear: isComplete ? { ...gear, [RUNES]: runes } : null, runes, otherLines };
 }
 
 /* The races a class can be, from season.json: "except" lists the ones it cannot be, "only" the ones it can.
@@ -213,7 +244,8 @@ async function findBest({
   clock = () => 0,
 }) {
   const [ROUGH, MIDDLE, PRECISE, FINAL] = PRECISION[settings.prec === 'quick' ? 'quick' : 'full'];
-  const { gear: baseline, otherLines: profileLines } = readProfile(profile, season);
+  let baseline = null; /* made by plainSet() */
+  const { gear: simcGear, runes: profileRunes, otherLines: profileLines } = readProfile(profile, season);
   if (settings.talents) {
     const line = profileLines.findIndex((text) => text.startsWith('talents='));
     profileLines[line] = 'talents=' + settings.talents;
@@ -244,22 +276,6 @@ async function findBest({
   /* the entry in season.json. A catalyzed piece still counts as the item it was made from. */
   const lootOf = (item) => lootById[item.options.redirected_base_stats ?? item.options.id];
 
-  /* SimC's profile leaves out the codes of some special effects */
-  for (const slot of GEAR_SLOTS) {
-    const item = baseline[slot];
-    const codes = bonusCodes(item);
-    const missing = (lootOf(item)?.bonus || []).map(String).filter((code) => !codes.includes(code));
-    if (missing.length) item.options.bonus_id = [...codes, ...missing].join('/');
-  }
-
-  /* Every item in a slot gets the gem and the enchant that the baseline has in that slot. */
-  const extras = {};
-  for (const slot of SLOTS) {
-    extras[slot] = {};
-    for (const name of ['gem_id', 'enchant_id', 'enchant'])
-      if (has(baseline[slot].options, name)) extras[slot][name] = baseline[slot].options[name];
-  }
-
   /* Dropped items have their built-in sockets plus 1 added. Crafted items have 1 in total. */
   function socketsOf(slot, loot) {
     const type = slotType(slot);
@@ -271,34 +287,17 @@ async function findBest({
     return { count: builtIn + 1, addCode: String(season.add_socket[type]) };
   }
 
-  /* SimC's profiles are not all written the same way. Use one set of codes, so equal items look equal. */
-  for (const slot of GEAR_SLOTS) {
-    const { options } = baseline[slot];
-    const codes = bonusCodes(baseline[slot]);
-    const written = options.embellishment;
-    delete options.embellishment;
-    if (written) {
-      const matches = Object.entries(season.embellishments).filter(([name]) => written.includes(name));
-      if (matches.length !== 1) throw new Error('Unknown embellishment in the baseline profile: ' + written);
-      codes.push(EMBELLISHED, String(matches[0][1]));
-    }
-    const { addCode } = socketsOf(slot, lootOf(baseline[slot]));
-    if (addCode && !codes.includes(addCode)) codes.unshift(addCode);
-    if (codes.length) options.bonus_id = codes.join('/');
-  }
+  const enchants = season.enchants[SPEC];
 
   function makeItem(slot, { name, id, ilevel, codes = [], loot = null, more = {} }) {
     const { count, addCode } = socketsOf(slot, loot);
     const allCodes = [...(addCode ? [addCode] : []), ...codes.map(String)];
     const options = { id: String(id), ilevel: String(ilevel) };
     for (const [option, value] of Object.entries(more)) options[option] = String(value);
-    Object.assign(options, extras[slot]);
-    if (has(options, 'gem_id')) {
-      const gem = options.gem_id.split('/')[0];
-      options.gem_id = Array(count).fill(gem).join('/');
-    }
+    /* the enchants of the rings are a choice, see RING_ENCHANTS */
+    if (slotType(slot) !== 'finger' && has(enchants, slot)) options.enchant_id = enchants[slot];
     if (allCodes.length) options.bonus_id = allCodes.join('/');
-    return { name, options };
+    return { name, options, sockets: count };
   }
 
   const embellishmentsOn = (item) =>
@@ -329,7 +328,7 @@ async function findBest({
   )) {
     const picked = { main, stat, last };
     const runes = Object.keys(season.omnium_runes.choices).map(
-      (choice, index) => picked[choice] ?? runesOf(baseline[RUNES])[index],
+      (choice, index) => picked[choice] ?? runesOf(profileRunes)[index],
     );
     candidates[RUNES].push(runesItem([...runes, ...Object.keys(season.omnium_runes.everyone)]));
   }
@@ -376,34 +375,120 @@ async function findBest({
           candidates[slot].push(makeItem(slot, { ...common, name }));
         }
 
-  /* The baseline wears gear from every source: replace what comes from a source that is turned off. */
-  const startSet = { ...baseline };
-  const keptSlots = []; /* nothing to replace it with, so the baseline item stays */
-  for (const slot of GEAR_SLOTS) {
-    const loot = lootOf(baseline[slot]);
-    if (!loot || !sourcesOff.includes(loot.source)) continue;
-    const other = OTHER_OF_PAIR[slot];
-    const possible = candidates[slot].filter(
-      (item) => (!isTierSlot(slot) || isTier(slot, item)) && !(other && idOf(item) === idOf(startSet[other])),
-    );
-    if (possible.length)
-      startSet[slot] = possible.reduce((best, item) =>
-        +item.options.ilevel > +best.options.ilevel ? item : best,
-      );
-    else keptSlots.push(slot);
+  /* ----- the baseline -----
+     A plain set that needs nothing but the loot list, so it also works when SimC has no gear for a new season yet:
+     tier in every tier slot, and the highest item level everywhere else. Ties go by source and then by name, so
+     the same settings always give the same baseline. */
+
+  const everyLoot = Object.values(lootById);
+  const keptSlots =
+    []; /* no ticked source has anything for these slots, so they get an item that is not ticked */
+  const byItemLevel = (a, b) =>
+    b.options.ilevel - a.options.ilevel || (preference(a.slot, a) < preference(b.slot, b) ? -1 : 1);
+
+  function plainItems(slot, count) {
+    const possible = candidates[slot].filter((item) => !isTierSlot(slot) || isTier(slot, item));
+    const listed = possible.length ? possible : itemsNotTicked(slot);
+    if (!possible.length) keptSlots.push(slot);
+    const seen = new Set();
+    const best = listed
+      .map((item) => ({ ...item, slot }))
+      .sort(byItemLevel)
+      .filter((item) => !seen.has(idOf(item)) && seen.add(idOf(item)))
+      .slice(0, count);
+    return best.map(({ name, options, sockets }) => ({ name, options, sockets }));
+  }
+  function itemsNotTicked(slot) {
+    return everyLoot
+      .filter((loot) => slotsFor(loot).includes(slot))
+      .map((loot) => {
+        const more = loot.source === 'Crafted' ? { crafted_stats: CRAFTED_STATS[0] } : {};
+        return makeItem(slot, { ...loot, codes: loot.bonus, loot, more });
+      });
+  }
+
+  const { default: DEFAULT_GEM, diamonds: DIAMONDS, colors: GEM_COLORS } = season.gems;
+  const ALL_GEMS = Object.values(GEM_COLORS).flat();
+  /* the most sockets a set can have, without the head */
+  const GEM_COUNT = sum(
+    GEM_SLOTS.map((slot) =>
+      Math.max(
+        ...everyLoot
+          .filter((loot) => slotsFor(loot).includes(slot))
+          .map((loot) => socketsOf(slot, loot).count),
+      ),
+    ),
+  );
+  /* Gems that are in the mix only once come first, so a set with fewer sockets does not lose one of them. */
+  function gemsItem(diamond, gems) {
+    const count = (gem) => gems.filter((other) => other === gem).length;
+    const ordered = [...gems].sort((a, b) => count(a) - count(b) || (a < b ? -1 : a > b ? 1 : 0));
+    return { name: 'Gems', options: { id: [diamond, ...ordered].join('/') } };
+  }
+  const allTheSame = (gem) => Array(GEM_COUNT).fill(gem);
+  const ringEnchantsItem = (first, second) => ({
+    name: 'Ring enchants',
+    options: { id: first + '/' + second },
+  });
+
+  /* A function, because it needs describe(), which needs the baseline to say what changed. */
+  function plainSet() {
+    const set = {
+      flask: candidates.flask[0],
+      potion: candidates.potion[0],
+      [RUNES]: profileRunes,
+      [GEMS]: gemsItem(DIAMONDS[0], allTheSame(DEFAULT_GEM)),
+      [RING_ENCHANTS]: ringEnchantsItem(enchants.finger, enchants.finger),
+    };
+    for (const slot of GEAR_SLOTS) {
+      const other = OTHER_OF_PAIR[slot];
+      if (!other) [set[slot]] = plainItems(slot, 1);
+      else if (slot.endsWith('1')) {
+        [set[slot], set[other]] = plainItems(slot, 2);
+        if (keptSlots.includes(slot)) keptSlots.push(other);
+        /* only one ring or trinket is ticked */
+        if (!set[other]) {
+          set[other] = itemsNotTicked(other)
+            .sort(byLevelOnly)
+            .find((item) => idOf(item) !== idOf(set[slot]));
+          keptSlots.push(other);
+        }
+      }
+    }
+    return set;
+  }
+  const byLevelOnly = (a, b) => b.options.ilevel - a.options.ilevel || (a.name < b.name ? -1 : 1);
+
+  /* SimC's own set, when it has one. It is only used to check the result at the end. */
+  function readySimcSet() {
+    if (!simcGear) return null;
+    const set = { ...simcGear, [GEMS]: baseline[GEMS], [RING_ENCHANTS]: baseline[RING_ENCHANTS] };
+    for (const slot of GEAR_SLOTS) {
+      const loot = lootOf(set[slot]);
+      if (loot && sourcesOff.includes(loot.source)) return null;
+      /* the profile leaves out the codes of some special effects */
+      const codes = bonusCodes(set[slot]);
+      const missing = (loot?.bonus || []).map(String).filter((code) => !codes.includes(code));
+      const { addCode } = socketsOf(slot, loot);
+      if (addCode && !codes.includes(addCode)) missing.push(addCode);
+      const options = { ...set[slot].options };
+      if (missing.length) options.bonus_id = [...codes, ...missing].join('/');
+      set[slot] = { ...set[slot], options };
+    }
+    return set;
   }
 
   /* ----- running sims ----- */
 
   const warnings = new Set();
-  const runeCount = runesOf(baseline[RUNES]).length;
+  const runeCount = runesOf(profileRunes).length;
   if (runeCount !== season.omnium_runes.count)
     warnings.add(
       `CHECK THE RUNES: this search used ${runeCount} Omnium runes, but a full folio has ${season.omnium_runes.count}. The DPS is not right.`,
     );
   let setsSimmed = 0;
   let simcVersion = '?';
-  let best = { set: startSet, dps: 0 }; /* the best set so far, of all starting points */
+  let best = { set: null, dps: 0 }; /* the best set so far, of all starting points */
   /* for the progress on the page: the current step, which part of it is running, and the slot of each set */
   let currentStep = 0;
   let progressSpan = [0, 1];
@@ -419,15 +504,13 @@ async function findBest({
 
   /* SimC reads one full set, and for the others only what is different */
   function writeInput(reference, others, precision) {
-    const lines = [
-      ...profileLines,
-      ...SLOTS.map((slot) => simcLine(slot, reference[slot])),
-      ...commonLines(precision),
-    ];
+    const lines = [...profileLines, ...Object.values(simcLines(reference)), ...commonLines(precision)];
+    const referenceLines = simcLines(reference);
     others.forEach((set, index) => {
-      const different = SLOTS.filter((slot) => !sameItem(set[slot], reference[slot]));
+      const written = simcLines(set);
+      const different = Object.keys(written).filter((slot) => written[slot] !== referenceLines[slot]);
       if (!different.length) different.push('head'); /* SimC wants at least one line */
-      for (const slot of different) lines.push(`profileset."c${index + 1}"+=${simcLine(slot, set[slot])}`);
+      for (const slot of different) lines.push(`profileset."c${index + 1}"+=${written[slot]}`);
     });
     return lines.join('\n') + '\n';
   }
@@ -484,10 +567,37 @@ async function findBest({
   /* ----- items in words, for the page -----
      These short names are also in the results that visitors have saved, so they must not change. */
 
-  function describe(slot, item) {
+  const gemName = (gem) => names.gems[gem] ?? 'Gem ' + gem;
+  const shortGemName = (gem) => gemName(gem).replace(/^Flawless | Eversong/g, '');
+
+  /* "3x Versatile Peridot, Quick Lapis" */
+  function describeGems(item, changed, set) {
+    const [diamond, ...all] = item.options.id.split('/');
+    /* a set with fewer sockets than others does not use the last ones */
+    const gems = set ? all.slice(0, sum(GEM_SLOTS.map((slot) => set[slot].sockets))) : all;
+    const different = [...new Set(gems)].reverse();
+    const inWords = different.map((gem) => {
+      const count = gems.filter((other) => other === gem).length;
+      return (count > 1 ? count + 'x ' : '') + shortGemName(gem);
+    });
+    const n = different.length === 1 ? 'All ' + shortGemName(different[0]) : inWords.join(', ');
+    return { n, stats: shortGemName(diamond), different: different.length, changed };
+  }
+
+  const { names } = season;
+  /* "set" is only needed for the gems and the ring enchants of an item */
+  function describe(slot, item, set) {
     const { options } = item;
-    const changed = !sameItem(item, baseline[slot]);
-    const { names } = season;
+    const changed = Boolean(baseline) && !sameItem(item, baseline[slot]);
+    if (slot === GEMS) return describeGems(item, changed, set);
+    if (slot === RING_ENCHANTS)
+      return {
+        n: options.id
+          .split('/')
+          .map((id) => names.enchants[id])
+          .join(', '),
+        changed,
+      };
     if (CONSUMABLES.includes(slot)) {
       const words = { n: names.consumables[options.id] ?? titleCase(item.name), changed };
       const id = season.consumable_item_ids[options.id];
@@ -513,17 +623,19 @@ async function findBest({
     const embellishments = embellishmentsOn(item);
     if (embellishments.length)
       words.emb = embellishments.map((name) => names.embellishments[name] ?? name).join(', ');
-    if (options.gem_id) words.gems = options.gem_id.split('/').map((gem) => names.gems[gem] ?? 'Gem ' + gem);
-    const enchant = options.enchant_id ?? options.enchant;
+    if (set && item.sockets) words.gems = gemsIn(slot, set).map(gemName);
+    const enchant = slotType(slot) === 'finger' ? set && ringEnchant(slot, set) : options.enchant_id;
     if (enchant) {
       words.enchant = names.enchants[enchant] ?? enchant;
       words.choice = season.your_choice_enchants.includes(enchant);
+      if (season.enchant_notes[enchant]) words.enchant_note = season.enchant_notes[enchant];
     }
     if (keptSlots.includes(slot) && !changed) words.kept = 1;
     if (loot?.effect === 'missing') words.miss = 1; /* SimC cannot sim its effect */
     return words;
   }
-  const describeSet = (set) => Object.fromEntries(SLOTS.map((slot) => [slot, describe(slot, set[slot])]));
+  const describeSet = (set) =>
+    Object.fromEntries(SLOTS.map((slot) => [slot, describe(slot, set[slot], set)]));
 
   /* ----- comparing sets ----- */
 
@@ -538,7 +650,7 @@ async function findBest({
     });
   }
 
-  /* The 7 steps of a round are numbered. Everything else has no number (null). */
+  /* The 8 steps of a round are numbered. Everything else has no number (null). */
   function startStep(step, { slots = null, span = [0, 1] } = {}) {
     currentStep = step;
     progressSpan = span;
@@ -696,7 +808,7 @@ async function findBest({
     return [current, ...mixes].flatMap((set) => flasks.map((flask) => change(set, { flask })));
   }
 
-  /* Step 3: which one of the five tier slots is not tier, if any */
+  /* Step 4: which one of the five tier slots is not tier, if any */
   function tierLayouts(current, ranking) {
     const bestItems = (slot, tier) => [
       ...ranking[slot]
@@ -732,9 +844,9 @@ async function findBest({
       .slice(0, count);
   }
 
-  /* Step 6: take every embellishment off, then try every allowed pair of them */
+  /* Step 7: take every embellishment off, then try every allowed pair of them */
   async function tryEmbellishments(current, ranking) {
-    startStep(6, { span: [0, 0.3] });
+    startStep(7, { span: [0, 0.3] });
     const bare = { ...current };
     for (const slot of SLOTS) {
       if (!embellishmentsOn(current[slot]).length) continue;
@@ -775,6 +887,70 @@ async function findBest({
     return pickBest(current, sets, 8, { span: [0.4, 1] });
   }
 
+  /* Step 3: gems. First every gem in all sockets. Then mixes of the best ones: half and half, and with one gem of
+     2, 3 or 4 colors, because some effects get stronger with every color. The good diamond for that is only tried
+     with 3 colors or more. Swapping one single gem changes less than the margin of error, so that is not tried. */
+  async function tryGems(current, point) {
+    startStep(3, { span: [0, 0.35] });
+    const [diamond] = current[GEMS].options.id.split('/');
+    const plain = (point.gemOrder?.slice(0, GEMS_TRIED_AGAIN) || ALL_GEMS).map((gem) => ({ gem }));
+    const setOf = (gems, withDiamond = diamond) => change(current, { [GEMS]: gemsItem(withDiamond, gems) });
+    const [now, ...results] = await simAll(
+      [current, ...plain.map(({ gem }) => setOf(allTheSame(gem)))],
+      MIDDLE,
+    );
+    plain.forEach((entry, index) => (entry.dps = results[index][0]));
+    const order = plain.sort(highestFirst(({ dps }) => dps)).map(({ gem }) => gem);
+    point.gemOrder ||= order;
+
+    const colorOf = (gem) => Object.keys(GEM_COLORS).find((color) => GEM_COLORS[color].includes(gem));
+    const bestOfColor = Object.keys(GEM_COLORS).map((color) =>
+      [...order, ...point.gemOrder].find((gem) => colorOf(gem) === color),
+    );
+    const mixes = [];
+    for (const main of order.slice(0, 2)) {
+      const otherColors = bestOfColor.filter((gem) => colorOf(gem) !== colorOf(main));
+      for (const count of [1, 2, 3])
+        for (const others of combinations(otherColors, count)) {
+          const gems = [...others, ...allTheSame(main)].slice(0, GEM_COUNT);
+          for (const other of DIAMONDS)
+            if (count > 1 || other === DIAMONDS[0]) mixes.push(setOf(gems, other));
+        }
+    }
+    for (const [a, b] of combinations(order.slice(0, 3), 2))
+      mixes.push(setOf(allTheSame(a).map((gem, index) => (index % 2 ? b : gem))));
+    const best = order.slice(0, 3).map((gem) => setOf(allTheSame(gem), DIAMONDS[0]));
+
+    const options = onlyAllowed([current, ...best, ...mixes]).slice(1);
+    progressSpan = [0.35, 0.7];
+    const rough = options.length ? (await simAll([current, ...options], MIDDLE)).slice(1) : [];
+    const ranked = options
+      .map((set, index) => [rough[index][0] - now[0], set[GEMS]])
+      .sort(highestFirst(([gain]) => gain));
+    /* the double-check only looks at the first few, and it must know the simplest good choice */
+    const isSimple = ([, gems]) => describeGems(gems).different === 1;
+    const simplest = ranked.find(isSimple);
+    const others = ranked.filter((entry) => entry !== simplest);
+    point.ranking[GEMS] = [
+      ...others.slice(0, DOUBLE_CHECK - 1),
+      ...(simplest ? [simplest] : []),
+      ...others.slice(DOUBLE_CHECK - 1),
+    ];
+    const finalists = point.ranking[GEMS].slice(0, DOUBLE_CHECK).map(([, gems]) =>
+      change(current, { [GEMS]: gems }),
+    );
+    return pickBest(current, finalists, DOUBLE_CHECK, { span: [0.7, 1], from: MIDDLE });
+  }
+
+  /* Once, on the final set: another enchant on both rings, or on one of them. */
+  function otherRingEnchants(set) {
+    const usual = enchants.finger;
+    const others = season.ring_enchants.filter((enchant) => enchant !== usual);
+    return others
+      .flatMap((enchant) => [ringEnchantsItem(enchant, enchant), ringEnchantsItem(usual, enchant)])
+      .map((item) => change(set, { [RING_ENCHANTS]: item }));
+  }
+
   /* All steps once. A starting point keeps its own flask in the first round, so its gear can adapt to it. */
   async function playRound(point, { keepFlask }) {
     let current = point.set;
@@ -799,7 +975,9 @@ async function findBest({
     ];
     current = await pickBest(current, withDrinks, 6, { from: MIDDLE });
 
-    startStep(3);
+    current = await tryGems(current, point);
+
+    startStep(4);
     current = await pickBest(current, tierLayouts(current, ranking), 8);
 
     const weapons = [current.main_hand, ...ranking.main_hand.slice(0, 2).map(([, item]) => item)];
@@ -807,14 +985,14 @@ async function findBest({
     const withTrinkets = combinations(trinkets, 2).flatMap(([trinket1, trinket2]) =>
       weapons.map((weapon) => change(current, { trinket1, trinket2, main_hand: weapon })),
     );
-    startStep(4);
+    startStep(5);
     current = await pickBest(current, withTrinkets, 6);
 
     const rings = bestForPair(current, ranking, ['finger1', 'finger2'], 8);
     const withRings = combinations(rings, 2).map(([finger1, finger2]) =>
       change(current, { finger1, finger2 }),
     );
-    startStep(5);
+    startStep(6);
     current = await pickBest(current, withRings, 8);
 
     current = await tryEmbellishments(current, ranking);
@@ -894,10 +1072,15 @@ async function findBest({
     from + ((to - from) * (index + 1)) / count,
   ];
 
-  async function search(set) {
-    startPart('choose', 0, 0.03);
+  async function search(plain) {
+    /* The plain set is far from good. One round first makes the choice between the flasks much fairer: without it,
+       good starting points were dropped too early. */
+    startPart('choose', 0, 0.1);
+    const warmUp = { set: plain, rounds: 0, hopeless: new Set() };
+    await playRound(warmUp, { keepFlask: false });
+    startPart('choose', 0.1, 0.13);
     startStep(null);
-    const points = await chooseStartingPoints(set);
+    const points = await chooseStartingPoints(warmUp.set);
     const nameOf = (point) => describe('flask', point.startFlask).n;
     const show = (point, state) => {
       if (point) point.state = state;
@@ -910,7 +1093,7 @@ async function findBest({
 
     /* 1. one round from every starting point */
     for (const [index, point] of shownOrder.entries()) {
-      startPart('round', ...piece(0.03, 0.45, index, points.length), { about: nameOf(point) });
+      startPart('round', ...piece(0.13, 0.48, index, points.length), { about: nameOf(point) });
       show(point, 'now');
       await playRound(point, { keepFlask: true });
       show(point, 'waiting');
@@ -930,7 +1113,7 @@ async function findBest({
     /* 2. the strong ones go on until a whole round changes nothing */
     const finished = [];
     for (const [index, point] of strong.entries()) {
-      startPart('round', ...piece(0.45, 0.75, index, strong.length), { open: true, about: nameOf(point) });
+      startPart('round', ...piece(0.48, 0.75, index, strong.length), { open: true, about: nameOf(point) });
       show(point, 'now');
       while (point.rounds < MAX_ROUNDS) {
         const changed = await playRound(point, { keepFlask: false });
@@ -970,6 +1153,10 @@ async function findBest({
     const usesOtherDrinks = (set) => CONSUMABLES.some((slot) => !sameItem(set[slot], main.set[slot]));
     const second = tied.map((index) => different[index]).find(({ set }) => usesOtherDrinks(set));
     if (second) second.set = await settleTies(second);
+    for (const point of second ? [main, second] : [main]) {
+      startStep(null);
+      point.set = await pickBest(point.set, otherRingEnchants(point.set), 4, { from: MIDDLE });
+    }
     const isReallyOther = second && usesOtherDrinks(second.set);
 
     const agree = finished.filter((point) =>
@@ -991,6 +1178,11 @@ async function findBest({
   for (const [group, sources] of season.source_groups)
     for (const source of sources) groupOfSource[source] = SOURCE_ORDER.includes(group) ? group : source;
   function preference(slot, item) {
+    /* the fewest different gems, because that is the easiest to buy */
+    if (slot === GEMS) {
+      const { different, n, stats } = describe(slot, item);
+      return [different, stats, n].join('|');
+    }
     const { n: name, src: source, stats = '', emb = '' } = describe(slot, item);
     const place = SOURCE_ORDER.indexOf(source === 'Raid' ? 'Raid' : groupOfSource[source]);
     return [String(place < 0 ? SOURCE_ORDER.length : place), name, stats, emb].join('|');
@@ -1034,17 +1226,19 @@ async function findBest({
 
   /* ----- run it ----- */
 
-  if (!isAllowed(startSet)) throw new Error('The baseline gear breaks the rules.');
+  baseline = plainSet();
+  best.set = baseline;
+  if (!isAllowed(baseline)) throw new Error('The baseline gear breaks the rules.');
   let finalSet;
   let main = null; /* the starting points that ended on the best set, and on a set that ties with it */
   let second = null;
   let starts = null;
   let stoppedEarly = false;
-  say({ type: 'begin', gear: describeSet(startSet) });
+  say({ type: 'begin', gear: describeSet(baseline) });
   try {
-    const [[baselineDps], [startDps]] = await simAll([baseline, startSet], PRECISE);
-    say({ type: 'baseline', baselineDps, dps: startDps, gear: describeSet(startSet) });
-    ({ main, second, starts } = await search(startSet));
+    const [[dps]] = await simAll([baseline], PRECISE);
+    say({ type: 'baseline', baselineDps: dps, dps, gear: describeSet(baseline) });
+    ({ main, second, starts } = await search(baseline));
     finalSet = main.set;
   } catch (error) {
     if (!(error instanceof Stopped)) throw error;
@@ -1073,10 +1267,20 @@ async function findBest({
   progressSpan = [0, 1];
   slotOfSet = null;
   say({ type: 'final-check' });
-  const [[baselineDps], [finalDps, finalError], secondResult] = await simAll(
-    [baseline, finalSet, ...(secondSet ? [secondSet] : [])],
+  const simcSet = stoppedEarly ? null : readySimcSet();
+  const [[baselineDps], final, ...more] = await simAll(
+    [baseline, finalSet, ...(secondSet ? [secondSet] : []), ...(simcSet ? [simcSet] : [])],
     stoppedEarly ? PRECISE : FINAL,
   );
+  const [finalDps, finalError] = final;
+  const secondResult = secondSet ? more[0] : null;
+  if (simcSet) {
+    const ofSimc = more.at(-1);
+    if (ofSimc[0] - finalDps > marginOf(ofSimc, final))
+      warnings.add(
+        `CHECK THE SEARCH: SimC's own set does ${Math.round(ofSimc[0] - finalDps)} DPS more than this one, so the search missed something.`,
+      );
+  }
 
   /* Up to 3 rivals for each slot, from the precise sims of the double-check. "seen" keeps the same item with
      other stats from being listed twice. */
@@ -1087,12 +1291,13 @@ async function findBest({
       /* a tie was settled here: the item that was worn before is a rival too */
       if (point && !sameItem(point.checkedSet[slot], set[slot])) list.push([0, point.checkedSet[slot], 1]);
       list.sort(highestFirst(([gain]) => gain));
-      const seen = new Set([describe(slot, set[slot]).n]);
+      const nameOf = ({ n, stats }) => (slot === GEMS ? n + stats : n);
+      const seen = new Set([nameOf(describe(slot, set[slot], set))]);
       rivals[slot] = [];
       for (const [gain, item, margin] of list) {
-        const words = describe(slot, item);
-        if (seen.has(words.n) || rivals[slot].length >= 3) continue;
-        seen.add(words.n);
+        const words = describe(slot, item, slot === GEMS ? set : undefined);
+        if (seen.has(nameOf(words)) || rivals[slot].length >= 3) continue;
+        seen.add(nameOf(words));
         rivals[slot].push({ ...words, d: Math.round(gain), close: gain >= -margin });
       }
     }
@@ -1110,7 +1315,7 @@ async function findBest({
   const pasteText = (set) =>
     [
       ...profileLines.filter((line) => line && !/^(#|actions)/.test(line)),
-      ...SLOTS.map((slot) => simcLine(slot, set[slot])),
+      ...Object.values(simcLines(set)),
     ].join('\n');
 
   /* visitors have results in this form saved in their browser: add to it, but do not rename anything */
@@ -1131,6 +1336,7 @@ async function findBest({
     dps: finalDps,
     err: finalError,
     base_dps: baselineDps,
+    plain: 1 /* the baseline is our own plain set. Before version 0.11 it was SimC's set. */,
     sims: setsSimmed,
     minutes: Math.round(clock() / 6) / 10,
     early: stoppedEarly,

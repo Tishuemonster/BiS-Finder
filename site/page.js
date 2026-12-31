@@ -30,10 +30,11 @@
     flask: 'Flask',
     potion: 'Potion',
     runes: 'Stat rune',
+    gems: 'Gems',
   };
   const LEFT_SLOTS = ['head', 'neck', 'shoulders', 'back', 'chest', 'wrists', 'flask', 'potion'];
   const RIGHT_SLOTS = ['hands', 'waist', 'legs', 'feet', 'finger1', 'finger2', 'trinket1', 'trinket2'];
-  const MIDDLE_SLOTS = ['runes', 'main_hand'];
+  const MIDDLE_SLOTS = ['runes', 'gems', 'main_hand'];
   const ALL_SLOTS = [...LEFT_SLOTS, ...MIDDLE_SLOTS, ...RIGHT_SLOTS];
 
   const buildName = (build, isOwn) => BUILD_NAMES[build] + (isOwn ? ' with your talents' : '');
@@ -53,6 +54,7 @@
     flask: lineDrawing('M9 3h6M10 3v6L5 19q-1 2 2 2h10q3 0 2-2L14 9V3M8 15h8'),
     potion: lineDrawing('M10 3h4v5a7 7 0 1 1-4 0zM6 15h12'),
     runes: lineDrawing('M12 2 20 8v8l-8 6-8-6V8zM12 7v10M12 7l4 4M12 12l-4 4'),
+    gems: lineDrawing('M7 4h10l4 6-9 11L3 10zM3 10h18M12 21 8 10l4-6 4 6z'),
   };
   const TANK_DRAWINGS = {
     drop: drawing(
@@ -283,7 +285,7 @@
       {
         value: 'quick',
         title: 'Quick',
-        text: 'About 70 minutes on a fast desktop PC. Varies a lot by processor',
+        text: 'About 85 minutes on a fast desktop PC. Varies a lot by processor',
       },
       { value: 'full', title: 'Full', text: 'About 3 to 4 times as long, with a smaller margin of error' },
     ]);
@@ -303,7 +305,7 @@
         ? isWrong
           ? own.error + '.'
           : ''
-        : `${BUILD_NAMES[own.build]} talents. The gear to beat is still SimC's own ${BUILD_NAMES[own.build]} set.`;
+        : `${BUILD_NAMES[own.build]} talents.`;
       drawSummary();
     };
     byId('f-t').value = fight.enemies;
@@ -337,9 +339,9 @@
   /* ---------- the gear board (used while searching and for the result) ----------
      The short names of an item (n, il, src and so on) are explained in search.js, describe(). */
 
-  function boardSlot(slot, item, withDetails) {
+  function boardSlot(slot, item, withDetails, showChanged) {
     const picture = CONSUMABLE_DRAWINGS[slot];
-    const state = item.kept ? ' kept' : item.changed ? ' new' : '';
+    const state = item.kept ? ' kept' : item.changed && showChanged ? ' new' : '';
     const facts = [
       SLOT_NAMES[slot],
       item.il && Number(item.il),
@@ -352,9 +354,10 @@
     const extras = [];
     if (item.emb) extras.push(extra(item.emb));
     if (withDetails && item.gems) {
-      const count = item.gems.length > 1 ? item.gems.length + 'x ' : '';
-      const shortName = item.gems[0].replace(/^(Flawless|Indecipherable) /, '');
-      extras.push(extra(count + shortName, item.gems.join(', ')));
+      for (const gem of new Set(item.gems)) {
+        const count = item.gems.filter((other) => other === gem).length;
+        extras.push(extra((count > 1 ? count + 'x ' : '') + gem.replace(/^Flawless | Eversong/g, ''), gem));
+      }
     }
     if (withDetails && item.enchant && !item.choice) extras.push(extra(item.enchant));
 
@@ -363,12 +366,12 @@
 
   const ORB = `<div class="orb"><div class="fill"><svg viewBox="0 0 200 8" preserveAspectRatio="none"><path fill="#d3203f" d="M0 8V4Q12.500 0 25 4T50 4T75 4T100 4T125 4T150 4T175 4T200 4V8Z"/></svg></div><div><strong class="n"></strong><span class="o1"></span><span class="o2 s"></span></div></div>`;
 
-  function drawBoard(board, gear, withDetails) {
+  function drawBoard(board, gear, withDetails, showChanged = true) {
     /* results from before version 0.10 have no runes */
     const column = (slots) =>
       slots
         .filter((slot) => gear[slot])
-        .map((slot) => boardSlot(slot, gear[slot], withDetails))
+        .map((slot) => boardSlot(slot, gear[slot], withDetails, showChanged))
         .join('');
     board.innerHTML = `<div class="col">${column(LEFT_SLOTS)}</div><div class="mid">${ORB}<div class="mids">${column(MIDDLE_SLOTS)}</div></div><div class="col rt">${column(RIGHT_SLOTS)}</div>`;
   }
@@ -380,9 +383,10 @@
     board.querySelector('.o2').textContent = note;
   }
 
-  const comparedWith = (dps, baselineDps) => {
+  /* results from before version 0.11 were compared with SimC's own set */
+  const comparedWith = (dps, baselineDps, isPlain = true) => {
     const percent = Math.abs((dps / baselineDps - 1) * 100).toFixed(2);
-    return `${dps < baselineDps ? '−' : '+'}${percent}% vs baseline`;
+    return `${dps < baselineDps ? '−' : '+'}${percent}% vs ${isPlain ? 'a plain set' : "SimC's set"}`;
   };
 
   /* ---------- while searching ---------- */
@@ -391,6 +395,7 @@
     { name: 'Every item' } /* one slot at a time, so the engine says which */,
     { name: 'Best swaps together' },
     { name: 'Flask, potion and runes', slots: ['flask', 'potion', 'runes'] },
+    { name: 'Gems', slots: ['gems'] },
     { name: 'Tier layouts', slots: ['head', 'shoulders', 'chest', 'hands', 'legs'] },
     { name: 'Trinkets and weapons', slots: ['trinket1', 'trinket2', 'main_hand'] },
     { name: 'Ring pairs', slots: ['finger1', 'finger2'] },
@@ -629,7 +634,7 @@
       SLOT_NAMES[slot],
       item.il && 'item level ' + item.il,
       item.src,
-      !item.everyone && item.stats,
+      !['runes', 'gems'].includes(slot) && item.stats,
     ];
     const extras = [];
     if (item.emb) extras.push(['Extra', safe(item.emb)]);
@@ -645,7 +650,13 @@
       extras.push(['With', safe(item.stats)], ['Always', item.everyone.map(safe).join('<br>')]);
       extras.push(['Defense', 'Your choice. This rune adds no damage, so it is not tested.']);
     }
+    if (slot === 'gems') extras.push(['Diamond', safe(item.stats)]);
     const notes = [];
+    if (item.enchant_note) notes.push(safe(item.enchant_note));
+    if (slot === 'gems')
+      notes.push(
+        'When mixes of gems tie, this is the one with the fewest different gems, because it is the easiest to buy.',
+      );
     if (item.kept)
       notes.push(
         'None of your loot sources has an item for this slot, so the baseline item stays. It is not from a source you ticked.',
@@ -700,10 +711,17 @@
       : 'You already have enough tier drops.';
     byId('ord').innerHTML =
       `<div><h3>Tier set</h3><p class="m ord-t">Your 4-piece bonus is always counted. ${text}</p></div>` +
-      `<div class="soon"><h3>Trinket order <span>Coming soon</span></h3><p class="s">Which on-use trinket to press first, when you wear two.</p></div>`;
+      `<div><h3>On-use trinkets</h3><p class="m ord-t">They follow SimC's default timing, the same as in Raidbots. A trinket that needs special timing may be better than shown.</p></div>`;
   }
 
+  const BASELINE_WORDS = {
+    plain:
+      'Your baseline is a plain set: the 4-piece tier bonus plus the highest item level piece in every other slot. It is a starting point, not a recommendation.',
+    simc: "The baseline of this older run is SimC's own set.",
+  };
+
   function drawChanges() {
+    byId('base-t').textContent = BASELINE_WORDS[result.plain ? 'plain' : 'simc'];
     const changed = ALL_SLOTS.filter((slot) => shown.gear[slot]?.changed);
     const fullName = (item) =>
       safe(item.n) + (item.stats ? ` <span class="m">(${safe(item.stats)})</span>` : '');
@@ -752,12 +770,15 @@
   function drawResult() {
     drawResultHeader();
     drawSetPicker();
-    drawBoard(byId('d-res'), shown.gear, true);
+    /* almost everything differs from a plain set, so marking that would say nothing */
+    drawBoard(byId('d-res'), shown.gear, true, !result.plain);
     fillOrb(byId('d-res'), {
       filled: 1,
       dps: shown.dps,
       label: 'DPS, ± ' + whole(shown.err),
-      note: isTieWithBaseline() ? 'tie with the baseline' : comparedWith(shown.dps, result.base_dps),
+      note: isTieWithBaseline()
+        ? 'tie with the baseline'
+        : comparedWith(shown.dps, result.base_dps, Boolean(result.plain)),
     });
     drawTierNote();
     drawChanges();

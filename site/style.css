@@ -1034,6 +1034,9 @@ label.alt:has(:disabled) {
   gap: 10px;
   align-items: center;
 }
+#base-t {
+  margin-top: 6px;
+}
 #chn {
   margin-top: 10px;
 }

@@ -37,32 +37,42 @@ async function runSimc(input) {
   return { json: JSON.parse(simc.FS.readFile('/result.json', { encoding: 'utf8' })), log };
 }
 
-test('SimC runs the first batch of a real search', { timeout: 600000 }, async () => {
-  let answer;
-  const profile = fs.readFileSync(path.join(SITE, season.profiles.sanlayn), 'utf8');
-  const search = findBest({
-    season,
-    profile,
-    settings: { build: 'sanlayn', race: 'orc', prec: 'quick', off: [], targets: 1, length: 60 },
-    say: () => {},
-    sim: async (input) => {
-      /* less precise than a real search, to keep the test short */
-      answer = await runSimc(input.replace(/target_error=.*/, 'target_error=2'));
-      throw new Error('one batch is enough');
-    },
-  });
-  await assert.rejects(search, /one batch is enough/);
+test(
+  'SimC runs the first two batches of a real search: the baseline, and 128 swaps',
+  { timeout: 600000 },
+  async () => {
+    const answers = [];
+    const profile = fs.readFileSync(path.join(SITE, season.profiles.sanlayn), 'utf8');
+    const search = findBest({
+      season,
+      profile,
+      settings: { build: 'sanlayn', race: 'orc', prec: 'quick', off: [], targets: 1, length: 30 },
+      say: () => {},
+      sim: async (input) => {
+        if (answers.length === 2) throw new Error('two batches are enough');
+        /* much less precise than a real search, to keep the test short */
+        const quick = input
+          .replace(/target_error=.*/, 'target_error=0')
+          .replace(/iterations=.*/, 'iterations=20');
+        answers.push(await runSimc(quick));
+        return answers.at(-1);
+      },
+    });
+    await assert.rejects(search, /two batches are enough/);
 
-  const { players, profilesets } = answer.json.sim;
-  const dps = players[0].collected_data.dps.mean;
-  assert.ok(dps > 50000 && dps < 1000000, `strange DPS: ${dps}`);
-  assert.equal(profilesets.results.length, 1);
-  const problems = answer.log.filter((line) =>
-    /^error|\berror:|unknown (item|option|talent)|unsupported|not implemented/i.test(line),
-  );
-  assert.deepEqual(problems, []);
-  console.log(`SimC ${answer.json.version} ${answer.json.git_revision}: ${Math.round(dps)} DPS`);
-});
+    const [baseline, swaps] = answers;
+    const dps = baseline.json.sim.players[0].collected_data.dps.mean;
+    assert.ok(dps > 50000 && dps < 1000000, `strange DPS: ${dps}`);
+    assert.equal(swaps.json.sim.profilesets.results.length, 128);
+    const problems = answers
+      .flatMap(({ log }) => log)
+      .filter((line) =>
+        /^error|\berror:|unknown (item|option|talent)|unsupported|not implemented/i.test(line),
+      );
+    assert.deepEqual(problems, []);
+    console.log(`SimC ${baseline.json.version} ${baseline.json.git_revision}: ${Math.round(dps)} DPS`);
+  },
+);
 
 test('SimC knows every rune, and a different one changes the DPS', { timeout: 600000 }, async () => {
   const { choices, everyone } = season.omnium_runes;
