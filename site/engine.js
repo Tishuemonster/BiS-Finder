@@ -2,7 +2,8 @@
 
    The page gets a "run" on every change:
      phase         idle, running, paused, stopping, final (last check), done or error
-     round, step   where the search is. "stepDone" is 0 to 1, "stepResults" has the DPS gained by each step
+     part, round, step   where the search is. "stepDone" is 0 to 1, "stepResults" has the DPS gained by each step
+     points        the starting points: { name, state, dps }, and "overall" is how far the whole search is
      sims, slot    how many sets were tried, and which slot is being tried
      dps, baselineDps, gear, history   the best set so far. "history" is a list of [seconds, dps]
      canContinue   false when this search cannot be continued after the tab is closed */
@@ -91,6 +92,7 @@ const Engine = (() => {
 
   function update(changes = {}) {
     Object.assign(run, changes);
+    if (isRunning()) run.overall = Math.max(run.overall, overallProgress());
     if (replayedUntil !== null) return; /* the page only sees where it ends */
     tellPage({ ...run, elapsed: secondsElapsed() });
   }
@@ -138,21 +140,48 @@ const Engine = (() => {
     begin: ({ gear }) => update({ gear }),
     baseline: ({ baselineDps, dps, gear }) =>
       update({ baselineDps, dps, gear, history: [[secondsElapsed(), dps]] }),
-    round: ({ round }) => update({ round, step: 0, stepDone: 0, stepResults: Array(STEP_COUNT).fill(null) }),
+    part: ({ part, from, to, open, about }) =>
+      update({ part: { name: part, from, to, open, about }, roundInPart: 0, step: null, stepDone: 0 }),
+    points: ({ points }) => update({ points }),
+    round: ({ round }) =>
+      update({
+        round,
+        roundInPart: run.roundInPart + 1,
+        step: null,
+        stepDone: 0,
+        stepResults: Array(STEP_COUNT).fill(null),
+      }),
     step: ({ step }) => update({ step, stepDone: 0, slot: null }),
-    progress: ({ done, sims, slot }) =>
+    progress: ({ done, sims, slot }) => {
       /* a batch that starts again after a pause must not move the numbers back */
-      update({ stepDone: Math.max(run.stepDone, done), sims: Math.max(run.sims, sims), slot }),
-    'better-set': ({ gain, gear }) => {
-      const dps = run.dps + gain;
-      update({ dps, gear, history: [...run.history, [secondsElapsed(), dps]] });
+      run.stepDone = Math.max(run.stepDone, done);
+      update({ sims: Math.max(run.sims, sims), slot });
     },
+    'better-set': ({ dps, gear }) =>
+      update({ dps, gear, history: [...run.history, [secondsElapsed(), dps]] }),
     'step-done': ({ step, gain }) => {
       run.stepResults[step] = gain === null ? 'done' : gain;
       update();
     },
-    'final-check': () => update({ phase: 'final', stepDone: 0, slot: null }),
+    'final-check': () =>
+      update({
+        phase: 'final',
+        part: { name: 'final', from: 0.95, to: 1 },
+        step: null,
+        stepDone: 0,
+        slot: null,
+      }),
   };
+
+  /* How far the whole search is, from 0 to 1. Nobody knows how many rounds an open part will take, so every
+     round fills half of what is left of it. */
+  function overallProgress() {
+    if (!run.part) return 0;
+    const { from, to, open } = run.part;
+    const inRound = run.step === null ? run.stepDone : (run.step + run.stepDone) / STEP_COUNT;
+    const inPart = open ? 1 - Math.pow(0.5, Math.max(0, run.roundInPart - 1) + inRound) : inRound;
+    return from + (to - from) * inPart;
+  }
 
   /* ---------- the unfinished search ----------
      After every batch SimC's answer is saved, so a closed tab does not lose the search (see storage.js).
@@ -320,8 +349,12 @@ const Engine = (() => {
       startedAt: performance.now(),
       pausedTime: -1000 * (earlier?.elapsed || 0) /* the time from before counts too */,
       pausedAt: null,
+      part: null,
+      points: [],
+      overall: 0,
       round: 0,
-      step: 0,
+      roundInPart: 0,
+      step: null,
       stepDone: 0,
       stepResults: Array(STEP_COUNT).fill(null),
       sims: 0,

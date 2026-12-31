@@ -10,7 +10,7 @@ Finds the highest-DPS gear set for a World of Warcraft spec. SimulationCraft run
 **It only sims damage. It does not measure survival.**
 
 ## Good to know
-- A Quick search took 23 minutes on a fast desktop PC. You can minimize the page while it runs.
+- A Quick search takes about an hour on a fast desktop PC, and longer on others. You can minimize the page while it runs, and continue later if you close it.
 - Results have a margin of error, and two runs can end on slightly different sets.
 - Results are saved in your own browser and are not sent anywhere. You can delete them at the bottom of the page.
 - Works in current versions of Chrome, Edge and Firefox. Safari has not been tested.

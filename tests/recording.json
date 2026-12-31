@@ -1,7 +1,7 @@
 {
  "San'layn, quick": {
-  "batches": 77,
-  "inputs": "dcdaf7da605d4c481403e053555853afd75758663b9337fc1e9598938b14a122",
+  "batches": 194,
+  "inputs": "710dbd426cef6ca749510c53a00b7bee36c5d0910a504f702aecd7f324776747",
   "result": {
    "format": 1,
    "season": "Midnight Season 2 (12.1.7)",
@@ -27,10 +27,10 @@
    "dps": 133324.25726710918,
    "err": 5,
    "base_dps": 127466.62851911192,
-   "sims": 3740,
+   "sims": 7851,
    "minutes": 0,
    "early": false,
-   "noise": 1306.5777212176697,
+   "noise": 282.82345923069823,
    "gear": {
     "head": {
      "il": 331,
@@ -371,7 +371,7 @@
       "enchant": "Empowered Blessing of Speed",
       "choice": true,
       "d": -116,
-      "close": true
+      "close": false
      },
      {
       "il": 334,
@@ -386,7 +386,7 @@
       "enchant": "Empowered Blessing of Speed",
       "choice": true,
       "d": -131,
-      "close": true
+      "close": false
      },
      {
       "il": 334,
@@ -401,7 +401,7 @@
       "enchant": "Empowered Blessing of Speed",
       "choice": true,
       "d": -299,
-      "close": true
+      "close": false
      }
     ],
     "neck": [
@@ -415,7 +415,7 @@
        "Flawless Versatile Peridot"
       ],
       "d": -62,
-      "close": true
+      "close": false
      },
      {
       "il": 344,
@@ -428,7 +428,7 @@
        "Flawless Versatile Peridot"
       ],
       "d": -382,
-      "close": true
+      "close": false
      },
      {
       "il": 341,
@@ -440,7 +440,7 @@
        "Flawless Versatile Peridot"
       ],
       "d": -395,
-      "close": true
+      "close": false
      }
     ],
     "shoulders": [
@@ -454,7 +454,19 @@
       "enchant": "Akil'zon's Swiftness",
       "choice": true,
       "d": -195,
-      "close": true
+      "close": false
+     },
+     {
+      "il": 331,
+      "changed": true,
+      "n": "Spellbreaker's Mantle",
+      "id": 237835,
+      "src": "Crafted",
+      "stats": "Vers/Mastery",
+      "enchant": "Akil'zon's Swiftness",
+      "choice": true,
+      "d": -224,
+      "close": false
      },
      {
       "il": 334,
@@ -466,19 +478,7 @@
       "enchant": "Akil'zon's Swiftness",
       "choice": true,
       "d": -305,
-      "close": true
-     },
-     {
-      "il": 334,
-      "changed": false,
-      "n": "Tier drop",
-      "id": 271472,
-      "src": "Raid",
-      "tok": 1,
-      "enchant": "Akil'zon's Swiftness",
-      "choice": true,
-      "d": -308,
-      "close": true
+      "close": false
      }
     ],
     "back": [
@@ -489,7 +489,7 @@
       "id": 251190,
       "src": "The Blinding Vale",
       "d": -111,
-      "close": true
+      "close": false
      },
      {
       "il": 344,
@@ -498,7 +498,7 @@
       "id": 268253,
       "src": "The Venomous Abyss",
       "d": -277,
-      "close": true
+      "close": false
      },
      {
       "il": 334,
@@ -507,7 +507,7 @@
       "id": 251132,
       "src": "Murder Row",
       "d": -317,
-      "close": true
+      "close": false
      }
     ],
     "chest": [
@@ -521,7 +521,19 @@
       "enchant": "Mark of the Worldsoul",
       "choice": false,
       "d": -77,
-      "close": true
+      "close": false
+     },
+     {
+      "il": 331,
+      "changed": true,
+      "n": "Spellbreaker's Shelter",
+      "id": 237829,
+      "src": "Crafted",
+      "stats": "Haste/Vers",
+      "enchant": "Mark of the Worldsoul",
+      "choice": false,
+      "d": -97,
+      "close": false
      },
      {
       "il": 334,
@@ -533,19 +545,7 @@
       "enchant": "Mark of the Worldsoul",
       "choice": false,
       "d": -173,
-      "close": true
-     },
-     {
-      "il": 334,
-      "changed": true,
-      "n": "Breastplate of Soaring Terror",
-      "id": 193753,
-      "src": "Ruby Life Pools",
-      "cat": 1,
-      "enchant": "Mark of the Worldsoul",
-      "choice": false,
-      "d": -212,
-      "close": true
+      "close": false
      }
     ],
     "wrists": [
@@ -559,31 +559,7 @@
        "Flawless Versatile Peridot"
       ],
       "d": -45,
-      "close": true
-     },
-     {
-      "il": 334,
-      "changed": true,
-      "n": "Shard-Tipped Vambraces",
-      "id": 159425,
-      "src": "Temple of Sethraliss",
-      "gems": [
-       "Flawless Versatile Peridot"
-      ],
-      "d": -472,
-      "close": true
-     },
-     {
-      "il": 334,
-      "changed": true,
-      "n": "Embalmer's Steadying Bracers",
-      "id": 159409,
-      "src": "Kings' Rest",
-      "gems": [
-       "Flawless Versatile Peridot"
-      ],
-      "d": -557,
-      "close": true
+      "close": false
      }
     ],
     "hands": [
@@ -595,7 +571,7 @@
       "src": "Voidscar Arena",
       "cat": 1,
       "d": -26,
-      "close": true
+      "close": false
      },
      {
       "il": 334,
@@ -605,17 +581,17 @@
       "src": "The Venomous Abyss",
       "cat": 1,
       "d": -92,
-      "close": true
+      "close": false
      },
      {
-      "il": 334,
+      "il": 331,
       "changed": true,
-      "n": "Thornspike Gauntlets",
-      "id": 251197,
-      "src": "The Blinding Vale",
-      "cat": 1,
-      "d": -383,
-      "close": true
+      "n": "Spellbreaker's Resolve",
+      "id": 237836,
+      "src": "Crafted",
+      "stats": "Crit/Haste",
+      "d": -357,
+      "close": false
      }
     ],
     "waist": [
@@ -629,34 +605,22 @@
        "Flawless Versatile Peridot"
       ],
       "d": -250,
-      "close": true
-     },
-     {
-      "il": 334,
-      "changed": true,
-      "n": "Autumn's Boon Belt",
-      "id": 251144,
-      "src": "Den of Nalorakk",
-      "gems": [
-       "Flawless Versatile Peridot"
-      ],
-      "d": -359,
-      "close": true
-     },
-     {
-      "il": 344,
-      "changed": false,
-      "n": "Girdle of Toxic Regret",
-      "id": 268259,
-      "src": "The Venomous Abyss",
-      "gems": [
-       "Flawless Versatile Peridot"
-      ],
-      "d": -379,
-      "close": true
+      "close": false
      }
     ],
     "legs": [
+     {
+      "il": 331,
+      "changed": true,
+      "n": "Spellbreaker's Legguards",
+      "id": 237833,
+      "src": "Crafted",
+      "stats": "Haste/Vers",
+      "enchant": "Forest Hunter's Armor Kit",
+      "choice": false,
+      "d": -11,
+      "close": false
+     },
      {
       "il": 334,
       "changed": true,
@@ -667,7 +631,7 @@
       "enchant": "Forest Hunter's Armor Kit",
       "choice": false,
       "d": -141,
-      "close": true
+      "close": false
      },
      {
       "il": 344,
@@ -679,19 +643,7 @@
       "enchant": "Forest Hunter's Armor Kit",
       "choice": false,
       "d": -217,
-      "close": true
-     },
-     {
-      "il": 334,
-      "changed": true,
-      "n": "Legplates of Charged Duality",
-      "id": 159435,
-      "src": "Temple of Sethraliss",
-      "cat": 1,
-      "enchant": "Forest Hunter's Armor Kit",
-      "choice": false,
-      "d": -263,
-      "close": true
+      "close": false
      }
     ],
     "feet": [
@@ -704,7 +656,7 @@
       "enchant": "Farstrider's Hunt",
       "choice": true,
       "d": -42,
-      "close": true
+      "close": false
      },
      {
       "il": 334,
@@ -715,18 +667,7 @@
       "enchant": "Farstrider's Hunt",
       "choice": true,
       "d": -78,
-      "close": true
-     },
-     {
-      "il": 334,
-      "changed": true,
-      "n": "Scaleguard's Stalwart Greatboots",
-      "id": 193728,
-      "src": "Ruby Life Pools",
-      "enchant": "Farstrider's Hunt",
-      "choice": true,
-      "d": -573,
-      "close": true
+      "close": false
      }
     ],
     "finger1": [
@@ -742,7 +683,7 @@
       "enchant": "Eyes of the Eagle",
       "choice": false,
       "d": -101,
-      "close": true
+      "close": false
      },
      {
       "il": 334,
@@ -756,7 +697,7 @@
       "enchant": "Eyes of the Eagle",
       "choice": false,
       "d": -169,
-      "close": true
+      "close": false
      },
      {
       "il": 334,
@@ -770,7 +711,7 @@
       "enchant": "Eyes of the Eagle",
       "choice": false,
       "d": -278,
-      "close": true
+      "close": false
      }
     ],
     "finger2": [
@@ -786,7 +727,7 @@
       "enchant": "Eyes of the Eagle",
       "choice": false,
       "d": -144,
-      "close": true
+      "close": false
      },
      {
       "il": 334,
@@ -800,7 +741,7 @@
       "enchant": "Eyes of the Eagle",
       "choice": false,
       "d": -211,
-      "close": true
+      "close": false
      },
      {
       "il": 334,
@@ -814,7 +755,7 @@
       "enchant": "Eyes of the Eagle",
       "choice": false,
       "d": -321,
-      "close": true
+      "close": false
      }
     ],
     "trinket1": [
@@ -825,7 +766,7 @@
       "id": 193757,
       "src": "Ruby Life Pools",
       "d": -241,
-      "close": true
+      "close": false
      },
      {
       "il": 341,
@@ -834,7 +775,7 @@
       "id": 250244,
       "src": "Den of Nalorakk",
       "d": -301,
-      "close": true
+      "close": false
      },
      {
       "il": 337,
@@ -843,7 +784,7 @@
       "id": 246307,
       "src": "Crafted",
       "d": -322,
-      "close": true
+      "close": false
      }
     ],
     "trinket2": [
@@ -863,7 +804,7 @@
       "id": 250244,
       "src": "Den of Nalorakk",
       "d": -60,
-      "close": true
+      "close": false
      },
      {
       "il": 337,
@@ -872,7 +813,7 @@
       "id": 246307,
       "src": "Crafted",
       "d": -81,
-      "close": true
+      "close": false
      }
     ],
     "main_hand": [
@@ -885,7 +826,7 @@
       "enchant": "Rune of Sanguination",
       "choice": false,
       "d": -12,
-      "close": true
+      "close": false
      },
      {
       "il": 337,
@@ -897,7 +838,7 @@
       "enchant": "Rune of Sanguination",
       "choice": false,
       "d": -57,
-      "close": true
+      "close": false
      },
      {
       "il": 337,
@@ -909,7 +850,7 @@
       "enchant": "Rune of Sanguination",
       "choice": false,
       "d": -122,
-      "close": true
+      "close": false
      }
     ],
     "flask": [
@@ -918,21 +859,21 @@
       "changed": true,
       "id": 241322,
       "d": -14,
-      "close": true
+      "close": false
      },
      {
       "n": "Flask of Thalassian Resistance",
       "changed": false,
       "id": 241320,
       "d": -345,
-      "close": true
+      "close": false
      },
      {
       "n": "Flask of the Shattered Sun",
       "changed": true,
       "id": 241326,
       "d": -412,
-      "close": true
+      "close": false
      }
     ],
     "potion": [
@@ -941,21 +882,21 @@
       "changed": false,
       "id": 241292,
       "d": -133,
-      "close": true
+      "close": false
      },
      {
       "n": "Liquid Luster",
       "changed": true,
       "id": 271887,
       "d": -149,
-      "close": true
+      "close": false
      },
      {
       "n": "Light's Potential",
       "changed": true,
       "id": 241308,
       "d": -272,
-      "close": true
+      "close": false
      }
     ]
    },
@@ -965,12 +906,17 @@
     "catalyze": 4
    },
    "warnings": [],
-   "paste": "deathknight=\"MID2_Death_Knight_Blood_San'layn\"\nsource=default\nspec=blood\nlevel=90\nrace=mechagnome\nrole=tank\nposition=front\ntalents=CoPAAAAAAAAAAAAAAAAAAAAAAwYWmZmxMmZmhZZmZmmZxMjxMAAAAAmZmZGmZGzMjZAgZmZGAAADMwMW0YZDklBsBYGzAAAmZwgB\nomnium_talents=rune_of_unleashed_fire/rune_of_selfmending/rune_of_lingering/rune_of_masterful_cunning/rune_of_overload/rune_of_critical_mass/rune_of_empowerment\nfood=harandar_celebration\naugmentation=void_touched\ntemporary_enchant=main_hand:thalassian_phoenix_oil_2\nhead=,id=237832,ilevel=331,crafted_stats=40/49,gem_id=240983,enchant_id=7991,bonus_id=13750\nneck=,id=240950,ilevel=337,crafted_stats=36/40,gem_id=240894\nshoulders=,id=271472,ilevel=334,redirected_base_stats=268226,enchant_id=7973\nback=,id=239656,ilevel=331,crafted_stats=40/49\nchest=,id=271477,ilevel=334,redirected_base_stats=251151,enchant_id=7987\nwrists=,id=237834,ilevel=331,crafted_stats=36/40,gem_id=240894,bonus_id=13750\nhands=,id=271475,ilevel=334,redirected_base_stats=251214\nwaist=,id=237830,ilevel=331,crafted_stats=32/40,gem_id=240894,bonus_id=13750\nlegs=,id=271473,ilevel=334,redirected_base_stats=251182,enchant_id=8159\nfeet=,id=237828,ilevel=331,crafted_stats=32/49,enchant_id=8019,bonus_id=8960/12384\nfinger1=,id=251194,ilevel=334,gem_id=240894,enchant_id=7967,bonus_id=13668\nfinger2=,id=240949,ilevel=331,crafted_stats=36/40,gem_id=240894,enchant_id=7967\ntrinket1=,id=250229,ilevel=341\ntrinket2=,id=270163,ilevel=341\nmain_hand=,id=237847,ilevel=337,crafted_stats=36/40,enchant_id=6241\nflask=flask_of_the_blood_knights_2\npotion=potion_of_recklessness_2"
+   "paste": "deathknight=\"MID2_Death_Knight_Blood_San'layn\"\nsource=default\nspec=blood\nlevel=90\nrace=mechagnome\nrole=tank\nposition=front\ntalents=CoPAAAAAAAAAAAAAAAAAAAAAAwYWmZmxMmZmhZZmZmmZxMjxMAAAAAmZmZGmZGzMjZAgZmZGAAADMwMW0YZDklBsBYGzAAAmZwgB\nomnium_talents=rune_of_unleashed_fire/rune_of_selfmending/rune_of_lingering/rune_of_masterful_cunning/rune_of_overload/rune_of_critical_mass/rune_of_empowerment\nfood=harandar_celebration\naugmentation=void_touched\ntemporary_enchant=main_hand:thalassian_phoenix_oil_2\nhead=,id=237832,ilevel=331,crafted_stats=40/49,gem_id=240983,enchant_id=7991,bonus_id=13750\nneck=,id=240950,ilevel=337,crafted_stats=36/40,gem_id=240894\nshoulders=,id=271472,ilevel=334,redirected_base_stats=268226,enchant_id=7973\nback=,id=239656,ilevel=331,crafted_stats=40/49\nchest=,id=271477,ilevel=334,redirected_base_stats=251151,enchant_id=7987\nwrists=,id=237834,ilevel=331,crafted_stats=36/40,gem_id=240894,bonus_id=13750\nhands=,id=271475,ilevel=334,redirected_base_stats=251214\nwaist=,id=237830,ilevel=331,crafted_stats=32/40,gem_id=240894,bonus_id=13750\nlegs=,id=271473,ilevel=334,redirected_base_stats=251182,enchant_id=8159\nfeet=,id=237828,ilevel=331,crafted_stats=32/49,enchant_id=8019,bonus_id=8960/12384\nfinger1=,id=251194,ilevel=334,gem_id=240894,enchant_id=7967,bonus_id=13668\nfinger2=,id=240949,ilevel=331,crafted_stats=36/40,gem_id=240894,enchant_id=7967\ntrinket1=,id=250229,ilevel=341\ntrinket2=,id=270163,ilevel=341\nmain_hand=,id=237847,ilevel=337,crafted_stats=36/40,enchant_id=6241\nflask=flask_of_the_blood_knights_2\npotion=potion_of_recklessness_2",
+   "starts": {
+    "count": 4,
+    "finished": 3,
+    "agree": 3
+   }
   }
  },
  "Deathbringer, quick, 3 enemies": {
-  "batches": 81,
-  "inputs": "5b4270d631bfbd243d6177365ca65669175a37196c2d71ef4e9c6ea071230cc7",
+  "batches": 205,
+  "inputs": "95e1231cc4ca207b08e15a5d234c9ef823be592d2d2a1da073cb3197b28957b0",
   "result": {
    "format": 1,
    "season": "Midnight Season 2 (12.1.7)",
@@ -996,10 +942,10 @@
    "dps": 133761.13527122914,
    "err": 5,
    "base_dps": 127398.99290455483,
-   "sims": 4135,
+   "sims": 8843,
    "minutes": 0,
    "early": false,
-   "noise": 1310.8591256580453,
+   "noise": 283.7502174284916,
    "gear": {
     "head": {
      "il": 334,
@@ -1340,7 +1286,7 @@
       "enchant": "Empowered Blessing of Speed",
       "choice": true,
       "d": -15,
-      "close": true
+      "close": false
      },
      {
       "il": 334,
@@ -1355,22 +1301,22 @@
       "enchant": "Empowered Blessing of Speed",
       "choice": true,
       "d": -182,
-      "close": true
+      "close": false
      },
      {
-      "il": 334,
+      "il": 331,
       "changed": true,
-      "n": "Skullguard of the Risen Sacrifice",
-      "id": 268229,
-      "src": "The Venomous Abyss",
-      "cat": 1,
+      "n": "Spellbreaker's Cover",
+      "id": 237832,
+      "src": "Crafted",
+      "stats": "Vers/Mastery",
       "gems": [
        "Indecipherable Eversong Diamond"
       ],
       "enchant": "Empowered Blessing of Speed",
       "choice": true,
-      "d": -470,
-      "close": true
+      "d": -299,
+      "close": false
      }
     ],
     "neck": [
@@ -1384,7 +1330,7 @@
        "Flawless Versatile Peridot"
       ],
       "d": -62,
-      "close": true
+      "close": false
      },
      {
       "il": 344,
@@ -1397,7 +1343,7 @@
        "Flawless Versatile Peridot"
       ],
       "d": -382,
-      "close": true
+      "close": false
      },
      {
       "il": 341,
@@ -1409,7 +1355,7 @@
        "Flawless Versatile Peridot"
       ],
       "d": -395,
-      "close": true
+      "close": false
      }
     ],
     "shoulders": [
@@ -1423,7 +1369,7 @@
       "enchant": "Akil'zon's Swiftness",
       "choice": true,
       "d": -195,
-      "close": true
+      "close": false
      },
      {
       "il": 334,
@@ -1435,7 +1381,7 @@
       "enchant": "Akil'zon's Swiftness",
       "choice": true,
       "d": -305,
-      "close": true
+      "close": false
      },
      {
       "il": 334,
@@ -1447,7 +1393,7 @@
       "enchant": "Akil'zon's Swiftness",
       "choice": true,
       "d": -308,
-      "close": true
+      "close": false
      }
     ],
     "back": [
@@ -1458,7 +1404,7 @@
       "id": 251190,
       "src": "The Blinding Vale",
       "d": -111,
-      "close": true
+      "close": false
      },
      {
       "il": 344,
@@ -1467,7 +1413,7 @@
       "id": 268253,
       "src": "The Venomous Abyss",
       "d": -277,
-      "close": true
+      "close": false
      },
      {
       "il": 334,
@@ -1476,7 +1422,7 @@
       "id": 251132,
       "src": "Murder Row",
       "d": -317,
-      "close": true
+      "close": false
      }
     ],
     "chest": [
@@ -1490,7 +1436,7 @@
       "enchant": "Mark of the Worldsoul",
       "choice": false,
       "d": -416,
-      "close": true
+      "close": false
      },
      {
       "il": 334,
@@ -1502,19 +1448,7 @@
       "enchant": "Mark of the Worldsoul",
       "choice": false,
       "d": -499,
-      "close": true
-     },
-     {
-      "il": 334,
-      "changed": true,
-      "n": "Tier drop",
-      "id": 271477,
-      "src": "Raid",
-      "tok": 1,
-      "enchant": "Mark of the Worldsoul",
-      "choice": false,
-      "d": -707,
-      "close": true
+      "close": false
      }
     ],
     "wrists": [
@@ -1528,31 +1462,7 @@
        "Flawless Versatile Peridot"
       ],
       "d": -45,
-      "close": true
-     },
-     {
-      "il": 334,
-      "changed": true,
-      "n": "Shard-Tipped Vambraces",
-      "id": 159425,
-      "src": "Temple of Sethraliss",
-      "gems": [
-       "Flawless Versatile Peridot"
-      ],
-      "d": -472,
-      "close": true
-     },
-     {
-      "il": 334,
-      "changed": true,
-      "n": "Embalmer's Steadying Bracers",
-      "id": 159409,
-      "src": "Kings' Rest",
-      "gems": [
-       "Flawless Versatile Peridot"
-      ],
-      "d": -557,
-      "close": true
+      "close": false
      }
     ],
     "hands": [
@@ -1564,7 +1474,7 @@
       "src": "Voidscar Arena",
       "cat": 1,
       "d": -26,
-      "close": true
+      "close": false
      },
      {
       "il": 334,
@@ -1574,7 +1484,7 @@
       "src": "The Venomous Abyss",
       "cat": 1,
       "d": -92,
-      "close": true
+      "close": false
      },
      {
       "il": 334,
@@ -1584,7 +1494,7 @@
       "src": "The Blinding Vale",
       "cat": 1,
       "d": -383,
-      "close": true
+      "close": false
      }
     ],
     "waist": [
@@ -1598,7 +1508,7 @@
        "Flawless Masterful Lapis"
       ],
       "d": -19,
-      "close": true
+      "close": false
      },
      {
       "il": 334,
@@ -1610,7 +1520,7 @@
        "Flawless Masterful Lapis"
       ],
       "d": -226,
-      "close": true
+      "close": false
      },
      {
       "il": 334,
@@ -1622,7 +1532,7 @@
        "Flawless Masterful Lapis"
       ],
       "d": -233,
-      "close": true
+      "close": false
      }
     ],
     "legs": [
@@ -1636,7 +1546,7 @@
       "enchant": "Forest Hunter's Armor Kit",
       "choice": false,
       "d": -50,
-      "close": true
+      "close": false
      },
      {
       "il": 334,
@@ -1648,7 +1558,7 @@
       "enchant": "Forest Hunter's Armor Kit",
       "choice": false,
       "d": -210,
-      "close": true
+      "close": false
      },
      {
       "il": 334,
@@ -1660,7 +1570,7 @@
       "enchant": "Forest Hunter's Armor Kit",
       "choice": false,
       "d": -277,
-      "close": true
+      "close": false
      }
     ],
     "feet": [
@@ -1673,7 +1583,7 @@
       "enchant": "Farstrider's Hunt",
       "choice": true,
       "d": -42,
-      "close": true
+      "close": false
      },
      {
       "il": 334,
@@ -1684,18 +1594,7 @@
       "enchant": "Farstrider's Hunt",
       "choice": true,
       "d": -78,
-      "close": true
-     },
-     {
-      "il": 334,
-      "changed": true,
-      "n": "Scaleguard's Stalwart Greatboots",
-      "id": 193728,
-      "src": "Ruby Life Pools",
-      "enchant": "Farstrider's Hunt",
-      "choice": true,
-      "d": -573,
-      "close": true
+      "close": false
      }
     ],
     "finger1": [
@@ -1711,7 +1610,7 @@
       "enchant": "Eyes of the Eagle",
       "choice": false,
       "d": -108,
-      "close": true
+      "close": false
      },
      {
       "il": 334,
@@ -1725,7 +1624,7 @@
       "enchant": "Eyes of the Eagle",
       "choice": false,
       "d": -118,
-      "close": true
+      "close": false
      },
      {
       "il": 334,
@@ -1739,7 +1638,7 @@
       "enchant": "Eyes of the Eagle",
       "choice": false,
       "d": -335,
-      "close": true
+      "close": false
      }
     ],
     "finger2": [
@@ -1755,7 +1654,7 @@
       "enchant": "Eyes of the Eagle",
       "choice": false,
       "d": -31,
-      "close": true
+      "close": false
      },
      {
       "il": 334,
@@ -1769,21 +1668,7 @@
       "enchant": "Eyes of the Eagle",
       "choice": false,
       "d": -41,
-      "close": true
-     },
-     {
-      "il": 334,
-      "changed": true,
-      "n": "Ritual Binder's Ring",
-      "id": 159459,
-      "src": "Kings' Rest",
-      "gems": [
-       "Flawless Versatile Peridot"
-      ],
-      "enchant": "Eyes of the Eagle",
-      "choice": false,
-      "d": -258,
-      "close": true
+      "close": false
      }
     ],
     "trinket1": [
@@ -1794,7 +1679,7 @@
       "id": 193757,
       "src": "Ruby Life Pools",
       "d": -241,
-      "close": true
+      "close": false
      },
      {
       "il": 341,
@@ -1803,7 +1688,7 @@
       "id": 250244,
       "src": "Den of Nalorakk",
       "d": -301,
-      "close": true
+      "close": false
      },
      {
       "il": 337,
@@ -1812,7 +1697,7 @@
       "id": 246307,
       "src": "Crafted",
       "d": -322,
-      "close": true
+      "close": false
      }
     ],
     "trinket2": [
@@ -1832,7 +1717,7 @@
       "id": 250244,
       "src": "Den of Nalorakk",
       "d": -60,
-      "close": true
+      "close": false
      },
      {
       "il": 337,
@@ -1841,7 +1726,7 @@
       "id": 246307,
       "src": "Crafted",
       "d": -81,
-      "close": true
+      "close": false
      }
     ],
     "main_hand": [
@@ -1855,7 +1740,7 @@
       "enchant": "Rune of Sanguination",
       "choice": false,
       "d": -76,
-      "close": true
+      "close": false
      },
      {
       "il": 341,
@@ -1866,7 +1751,7 @@
       "enchant": "Rune of Sanguination",
       "choice": false,
       "d": -142,
-      "close": true
+      "close": false
      },
      {
       "il": 337,
@@ -1878,7 +1763,7 @@
       "enchant": "Rune of Sanguination",
       "choice": false,
       "d": -152,
-      "close": true
+      "close": false
      }
     ],
     "flask": [
@@ -1887,21 +1772,21 @@
       "changed": true,
       "id": 241322,
       "d": -14,
-      "close": true
+      "close": false
      },
      {
       "n": "Flask of Thalassian Resistance",
       "changed": false,
       "id": 241320,
       "d": -345,
-      "close": true
+      "close": false
      },
      {
       "n": "Flask of the Shattered Sun",
       "changed": true,
       "id": 241326,
       "d": -412,
-      "close": true
+      "close": false
      }
     ],
     "potion": [
@@ -1910,21 +1795,21 @@
       "changed": false,
       "id": 241292,
       "d": -133,
-      "close": true
+      "close": false
      },
      {
       "n": "Liquid Luster",
       "changed": true,
       "id": 271887,
       "d": -149,
-      "close": true
+      "close": false
      },
      {
       "n": "Light's Potential",
       "changed": true,
       "id": 241308,
       "d": -272,
-      "close": true
+      "close": false
      }
     ]
    },
@@ -1934,12 +1819,17 @@
     "catalyze": 4
    },
    "warnings": [],
-   "paste": "deathknight=\"MID2_Death_Knight_Blood_Deathbringer\"\nsource=default\nspec=blood\nlevel=90\nrace=troll\nrole=tank\nposition=front\ntalents=CoPAAAAAAAAAAAAAAAAAAAAAAwYWGzMmZmZmhZbmZmmZxMjhxAAAAAmZmZGmZGzMjZAgZmZGAAgxsNwAWCWGmADLAmhZAAMzAMYA\nomnium_talents=rune_of_unleashed_fire/rune_of_selfmending/rune_of_lingering/rune_of_the_versatile_warrior/rune_of_overload/rune_of_critical_mass/rune_of_empowerment\nfood=harandar_celebration\naugmentation=void_touched\ntemporary_enchant=main_hand:thalassian_phoenix_oil_2\nhead=,id=271474,ilevel=334,redirected_base_stats=251126,gem_id=240983,enchant_id=7991,bonus_id=13750\nneck=,id=240950,ilevel=337,crafted_stats=36/40,gem_id=240894\nshoulders=,id=271472,ilevel=334,redirected_base_stats=268226,enchant_id=7973\nback=,id=239656,ilevel=331,crafted_stats=40/49\nchest=,id=237829,ilevel=331,crafted_stats=40/49,enchant=mark_of_the_worldsoul_2\nwrists=,id=237834,ilevel=331,crafted_stats=36/40,gem_id=240894,bonus_id=13750\nhands=,id=271475,ilevel=334,redirected_base_stats=251214\nwaist=,id=237830,ilevel=331,crafted_stats=36/40,gem_id=240918,bonus_id=13750\nlegs=,id=271473,ilevel=334,redirected_base_stats=268224,enchant=forest_hunters_armor_kit_2\nfeet=,id=237828,ilevel=331,crafted_stats=32/49,enchant_id=8019,bonus_id=8960/12384\nfinger1=,id=251148,ilevel=334,gem_id=240894,enchant=eyes_of_the_eagle_2,bonus_id=13668\nfinger2=,id=240949,ilevel=331,crafted_stats=32/40,gem_id=240894,enchant=eyes_of_the_eagle_2\ntrinket1=,id=250229,ilevel=341\ntrinket2=,id=270163,ilevel=341\nmain_hand=,id=237842,ilevel=337,crafted_stats=32/49,enchant=rune_of_sanguination\nflask=flask_of_the_blood_knights_2\npotion=potion_of_recklessness_2"
+   "paste": "deathknight=\"MID2_Death_Knight_Blood_Deathbringer\"\nsource=default\nspec=blood\nlevel=90\nrace=troll\nrole=tank\nposition=front\ntalents=CoPAAAAAAAAAAAAAAAAAAAAAAwYWGzMmZmZmhZbmZmmZxMjhxAAAAAmZmZGmZGzMjZAgZmZGAAgxsNwAWCWGmADLAmhZAAMzAMYA\nomnium_talents=rune_of_unleashed_fire/rune_of_selfmending/rune_of_lingering/rune_of_the_versatile_warrior/rune_of_overload/rune_of_critical_mass/rune_of_empowerment\nfood=harandar_celebration\naugmentation=void_touched\ntemporary_enchant=main_hand:thalassian_phoenix_oil_2\nhead=,id=271474,ilevel=334,redirected_base_stats=251126,gem_id=240983,enchant_id=7991,bonus_id=13750\nneck=,id=240950,ilevel=337,crafted_stats=36/40,gem_id=240894\nshoulders=,id=271472,ilevel=334,redirected_base_stats=268226,enchant_id=7973\nback=,id=239656,ilevel=331,crafted_stats=40/49\nchest=,id=237829,ilevel=331,crafted_stats=40/49,enchant=mark_of_the_worldsoul_2\nwrists=,id=237834,ilevel=331,crafted_stats=36/40,gem_id=240894,bonus_id=13750\nhands=,id=271475,ilevel=334,redirected_base_stats=251214\nwaist=,id=237830,ilevel=331,crafted_stats=36/40,gem_id=240918,bonus_id=13750\nlegs=,id=271473,ilevel=334,redirected_base_stats=268224,enchant=forest_hunters_armor_kit_2\nfeet=,id=237828,ilevel=331,crafted_stats=32/49,enchant_id=8019,bonus_id=8960/12384\nfinger1=,id=251148,ilevel=334,gem_id=240894,enchant=eyes_of_the_eagle_2,bonus_id=13668\nfinger2=,id=240949,ilevel=331,crafted_stats=32/40,gem_id=240894,enchant=eyes_of_the_eagle_2\ntrinket1=,id=250229,ilevel=341\ntrinket2=,id=270163,ilevel=341\nmain_hand=,id=237842,ilevel=337,crafted_stats=32/49,enchant=rune_of_sanguination\nflask=flask_of_the_blood_knights_2\npotion=potion_of_recklessness_2",
+   "starts": {
+    "count": 4,
+    "finished": 3,
+    "agree": 3
+   }
   }
  },
  "San'layn, full, every source": {
-  "batches": 75,
-  "inputs": "ef10c16d2dece9a7dbd31f995010a09ff5d96132e01504fd246015ab9814302f",
+  "batches": 197,
+  "inputs": "c8486fe848755a70c0658734d9e37032bd1ee7c048bdf0956aaab93d3a9b8857",
   "result": {
    "format": 1,
    "season": "Midnight Season 2 (12.1.7)",
@@ -1963,10 +1853,10 @@
    "dps": 133597.46395056075,
    "err": 5,
    "base_dps": 127466.62851911192,
-   "sims": 3548,
+   "sims": 8379,
    "minutes": 0,
    "early": false,
-   "noise": 561.1093485923551,
+   "noise": 151.14827633402695,
    "gear": {
     "head": {
      "il": 334,
@@ -2294,6 +2184,21 @@
    "alts": {
     "head": [
      {
+      "il": 331,
+      "changed": true,
+      "n": "Spellbreaker's Cover",
+      "id": 237832,
+      "src": "Crafted",
+      "stats": "Vers/Mastery",
+      "gems": [
+       "Indecipherable Eversong Diamond"
+      ],
+      "enchant": "Empowered Blessing of Speed",
+      "choice": true,
+      "d": -120,
+      "close": false
+     },
+     {
       "il": 334,
       "changed": true,
       "n": "Greathelm of Temptation",
@@ -2306,7 +2211,7 @@
       "enchant": "Empowered Blessing of Speed",
       "choice": true,
       "d": -131,
-      "close": true
+      "close": false
      },
      {
       "il": 334,
@@ -2321,22 +2226,7 @@
       "enchant": "Empowered Blessing of Speed",
       "choice": true,
       "d": -146,
-      "close": true
-     },
-     {
-      "il": 334,
-      "changed": true,
-      "n": "Helm of the Raptor King",
-      "id": 239050,
-      "src": "Kings' Rest",
-      "cat": 1,
-      "gems": [
-       "Indecipherable Eversong Diamond"
-      ],
-      "enchant": "Empowered Blessing of Speed",
-      "choice": true,
-      "d": -313,
-      "close": true
+      "close": false
      }
     ],
     "neck": [
@@ -2350,7 +2240,7 @@
        "Flawless Versatile Peridot"
       ],
       "d": -62,
-      "close": true
+      "close": false
      },
      {
       "il": 344,
@@ -2363,7 +2253,7 @@
        "Flawless Versatile Peridot"
       ],
       "d": -382,
-      "close": true
+      "close": false
      },
      {
       "il": 341,
@@ -2375,7 +2265,7 @@
        "Flawless Versatile Peridot"
       ],
       "d": -390,
-      "close": true
+      "close": false
      }
     ],
     "shoulders": [
@@ -2389,7 +2279,7 @@
       "enchant": "Akil'zon's Swiftness",
       "choice": true,
       "d": -117,
-      "close": true
+      "close": false
      },
      {
       "il": 334,
@@ -2401,19 +2291,19 @@
       "enchant": "Akil'zon's Swiftness",
       "choice": true,
       "d": -195,
-      "close": true
+      "close": false
      },
      {
-      "il": 334,
+      "il": 331,
       "changed": true,
-      "n": "Pauldrons of the Great Unifier",
-      "id": 239051,
-      "src": "Kings' Rest",
-      "cat": 1,
+      "n": "Spellbreaker's Mantle",
+      "id": 237835,
+      "src": "Crafted",
+      "stats": "Vers/Mastery",
       "enchant": "Akil'zon's Swiftness",
       "choice": true,
-      "d": -305,
-      "close": true
+      "d": -213,
+      "close": false
      }
     ],
     "back": [
@@ -2424,7 +2314,7 @@
       "id": 251190,
       "src": "The Blinding Vale",
       "d": -111,
-      "close": true
+      "close": false
      },
      {
       "il": 334,
@@ -2433,7 +2323,7 @@
       "id": 272230,
       "src": "Delves",
       "d": -260,
-      "close": true
+      "close": false
      },
      {
       "il": 344,
@@ -2442,7 +2332,7 @@
       "id": 268253,
       "src": "The Venomous Abyss",
       "d": -277,
-      "close": true
+      "close": false
      }
     ],
     "chest": [
@@ -2456,7 +2346,7 @@
       "enchant": "Mark of the Worldsoul",
       "choice": false,
       "d": -15,
-      "close": true
+      "close": false
      },
      {
       "il": 334,
@@ -2468,19 +2358,19 @@
       "enchant": "Mark of the Worldsoul",
       "choice": false,
       "d": -77,
-      "close": true
+      "close": false
      },
      {
-      "il": 334,
+      "il": 331,
       "changed": true,
-      "n": "Tier drop",
-      "id": 271477,
-      "src": "Raid",
-      "tok": 1,
+      "n": "Spellbreaker's Shelter",
+      "id": 237829,
+      "src": "Crafted",
+      "stats": "Haste/Vers",
       "enchant": "Mark of the Worldsoul",
       "choice": false,
-      "d": -173,
-      "close": true
+      "d": -85,
+      "close": false
      }
     ],
     "wrists": [
@@ -2494,31 +2384,7 @@
        "Flawless Versatile Peridot"
       ],
       "d": -45,
-      "close": true
-     },
-     {
-      "il": 334,
-      "changed": true,
-      "n": "Shard-Tipped Vambraces",
-      "id": 159425,
-      "src": "Temple of Sethraliss",
-      "gems": [
-       "Flawless Versatile Peridot"
-      ],
-      "d": -472,
-      "close": true
-     },
-     {
-      "il": 334,
-      "changed": true,
-      "n": "Embalmer's Steadying Bracers",
-      "id": 159409,
-      "src": "Kings' Rest",
-      "gems": [
-       "Flawless Versatile Peridot"
-      ],
-      "d": -557,
-      "close": true
+      "close": false
      }
     ],
     "hands": [
@@ -2530,7 +2396,7 @@
       "src": "Den of Nalorakk",
       "cat": 1,
       "d": -87,
-      "close": true
+      "close": false
      },
      {
       "il": 334,
@@ -2540,7 +2406,7 @@
       "src": "Voidscar Arena",
       "cat": 1,
       "d": -113,
-      "close": true
+      "close": false
      },
      {
       "il": 334,
@@ -2550,7 +2416,7 @@
       "src": "The Venomous Abyss",
       "cat": 1,
       "d": -179,
-      "close": true
+      "close": false
      }
     ],
     "waist": [
@@ -2564,7 +2430,7 @@
        "Flawless Versatile Peridot"
       ],
       "d": -63,
-      "close": true
+      "close": false
      },
      {
       "il": 334,
@@ -2576,19 +2442,7 @@
        "Flawless Versatile Peridot"
       ],
       "d": -250,
-      "close": true
-     },
-     {
-      "il": 334,
-      "changed": true,
-      "n": "Autumn's Boon Belt",
-      "id": 251144,
-      "src": "Den of Nalorakk",
-      "gems": [
-       "Flawless Versatile Peridot"
-      ],
-      "d": -359,
-      "close": true
+      "close": false
      }
     ],
     "legs": [
@@ -2602,7 +2456,7 @@
       "enchant": "Forest Hunter's Armor Kit",
       "choice": false,
       "d": -105,
-      "close": true
+      "close": false
      },
      {
       "il": 334,
@@ -2614,7 +2468,7 @@
       "enchant": "Forest Hunter's Armor Kit",
       "choice": false,
       "d": -246,
-      "close": true
+      "close": false
      },
      {
       "il": 334,
@@ -2626,7 +2480,7 @@
       "enchant": "Forest Hunter's Armor Kit",
       "choice": false,
       "d": -250,
-      "close": true
+      "close": false
      }
     ],
     "feet": [
@@ -2639,7 +2493,7 @@
       "enchant": "Farstrider's Hunt",
       "choice": true,
       "d": -42,
-      "close": true
+      "close": false
      },
      {
       "il": 334,
@@ -2650,17 +2504,6 @@
       "enchant": "Farstrider's Hunt",
       "choice": true,
       "d": -78,
-      "close": true
-     },
-     {
-      "il": 334,
-      "changed": true,
-      "n": "Scaleguard's Stalwart Greatboots",
-      "id": 193728,
-      "src": "Ruby Life Pools",
-      "enchant": "Farstrider's Hunt",
-      "choice": true,
-      "d": -573,
       "close": false
      }
     ],
@@ -2677,7 +2520,7 @@
       "enchant": "Eyes of the Eagle",
       "choice": false,
       "d": -101,
-      "close": true
+      "close": false
      },
      {
       "il": 334,
@@ -2691,7 +2534,7 @@
       "enchant": "Eyes of the Eagle",
       "choice": false,
       "d": -169,
-      "close": true
+      "close": false
      },
      {
       "il": 334,
@@ -2705,7 +2548,7 @@
       "enchant": "Eyes of the Eagle",
       "choice": false,
       "d": -278,
-      "close": true
+      "close": false
      }
     ],
     "finger2": [
@@ -2721,7 +2564,7 @@
       "enchant": "Eyes of the Eagle",
       "choice": false,
       "d": -144,
-      "close": true
+      "close": false
      },
      {
       "il": 334,
@@ -2735,7 +2578,7 @@
       "enchant": "Eyes of the Eagle",
       "choice": false,
       "d": -211,
-      "close": true
+      "close": false
      },
      {
       "il": 334,
@@ -2749,7 +2592,7 @@
       "enchant": "Eyes of the Eagle",
       "choice": false,
       "d": -321,
-      "close": true
+      "close": false
      }
     ],
     "trinket1": [
@@ -2760,7 +2603,7 @@
       "id": 193757,
       "src": "Ruby Life Pools",
       "d": -241,
-      "close": true
+      "close": false
      },
      {
       "il": 341,
@@ -2769,7 +2612,7 @@
       "id": 250244,
       "src": "Den of Nalorakk",
       "d": -301,
-      "close": true
+      "close": false
      },
      {
       "il": 337,
@@ -2778,7 +2621,7 @@
       "id": 246307,
       "src": "Crafted",
       "d": -322,
-      "close": true
+      "close": false
      }
     ],
     "trinket2": [
@@ -2798,7 +2641,7 @@
       "id": 250244,
       "src": "Den of Nalorakk",
       "d": -60,
-      "close": true
+      "close": false
      },
      {
       "il": 337,
@@ -2807,7 +2650,7 @@
       "id": 246307,
       "src": "Crafted",
       "d": -81,
-      "close": true
+      "close": false
      }
     ],
     "main_hand": [
@@ -2821,7 +2664,7 @@
       "enchant": "Rune of Sanguination",
       "choice": false,
       "d": -67,
-      "close": true
+      "close": false
      },
      {
       "il": 344,
@@ -2832,7 +2675,7 @@
       "enchant": "Rune of Sanguination",
       "choice": false,
       "d": -78,
-      "close": true
+      "close": false
      },
      {
       "il": 337,
@@ -2844,7 +2687,7 @@
       "enchant": "Rune of Sanguination",
       "choice": false,
       "d": -124,
-      "close": true
+      "close": false
      }
     ],
     "flask": [
@@ -2853,21 +2696,21 @@
       "changed": true,
       "id": 241322,
       "d": -14,
-      "close": true
+      "close": false
      },
      {
       "n": "Flask of Thalassian Resistance",
       "changed": false,
       "id": 241320,
       "d": -345,
-      "close": true
+      "close": false
      },
      {
       "n": "Flask of the Shattered Sun",
       "changed": true,
       "id": 241326,
       "d": -412,
-      "close": true
+      "close": false
      }
     ],
     "potion": [
@@ -2876,21 +2719,21 @@
       "changed": false,
       "id": 241292,
       "d": -133,
-      "close": true
+      "close": false
      },
      {
       "n": "Liquid Luster",
       "changed": true,
       "id": 271887,
       "d": -149,
-      "close": true
+      "close": false
      },
      {
       "n": "Light's Potential",
       "changed": true,
       "id": 241308,
       "d": -272,
-      "close": true
+      "close": false
      }
     ]
    },
@@ -2900,12 +2743,17 @@
     "catalyze": 4
    },
    "warnings": [],
-   "paste": "deathknight=\"MID2_Death_Knight_Blood_San'layn\"\nsource=default\nspec=blood\nlevel=90\nrace=mechagnome\nrole=tank\nposition=front\ntalents=CoPAAAAAAAAAAAAAAAAAAAAAAwYWmZmxMmZmhZZmZmmZxMjxMAAAAAmZmZGmZGzMjZAgZmZGAAADMwMW0YZDklBsBYGzAAAmZwgB\nomnium_talents=rune_of_unleashed_fire/rune_of_selfmending/rune_of_lingering/rune_of_masterful_cunning/rune_of_overload/rune_of_critical_mass/rune_of_empowerment\nfood=harandar_celebration\naugmentation=void_touched\ntemporary_enchant=main_hand:thalassian_phoenix_oil_2\nhead=,id=271474,ilevel=334,redirected_base_stats=272258,gem_id=240983,enchant_id=7991,bonus_id=13750\nneck=,id=240950,ilevel=337,crafted_stats=36/40,gem_id=240894\nshoulders=,id=271472,ilevel=334,redirected_base_stats=268226,enchant_id=7973\nback=,id=239656,ilevel=331,crafted_stats=40/49\nchest=,id=271477,ilevel=334,redirected_base_stats=251151,enchant_id=7987\nwrists=,id=237834,ilevel=331,crafted_stats=36/40,gem_id=240894,bonus_id=13750\nhands=,id=271475,ilevel=334,redirected_base_stats=272257\nwaist=,id=237830,ilevel=331,crafted_stats=32/40,gem_id=240894,bonus_id=13750\nlegs=,id=237833,ilevel=331,crafted_stats=36/40,enchant_id=8159\nfeet=,id=237828,ilevel=331,crafted_stats=32/49,enchant_id=8019,bonus_id=8960/12384\nfinger1=,id=251194,ilevel=334,gem_id=240894,enchant_id=7967,bonus_id=13668\nfinger2=,id=240949,ilevel=331,crafted_stats=36/40,gem_id=240894,enchant_id=7967\ntrinket1=,id=250229,ilevel=341\ntrinket2=,id=270163,ilevel=341\nmain_hand=,id=272274,ilevel=341,enchant_id=6241\nflask=flask_of_the_blood_knights_2\npotion=potion_of_recklessness_2"
+   "paste": "deathknight=\"MID2_Death_Knight_Blood_San'layn\"\nsource=default\nspec=blood\nlevel=90\nrace=mechagnome\nrole=tank\nposition=front\ntalents=CoPAAAAAAAAAAAAAAAAAAAAAAwYWmZmxMmZmhZZmZmmZxMjxMAAAAAmZmZGmZGzMjZAgZmZGAAADMwMW0YZDklBsBYGzAAAmZwgB\nomnium_talents=rune_of_unleashed_fire/rune_of_selfmending/rune_of_lingering/rune_of_masterful_cunning/rune_of_overload/rune_of_critical_mass/rune_of_empowerment\nfood=harandar_celebration\naugmentation=void_touched\ntemporary_enchant=main_hand:thalassian_phoenix_oil_2\nhead=,id=271474,ilevel=334,redirected_base_stats=272258,gem_id=240983,enchant_id=7991,bonus_id=13750\nneck=,id=240950,ilevel=337,crafted_stats=36/40,gem_id=240894\nshoulders=,id=271472,ilevel=334,redirected_base_stats=268226,enchant_id=7973\nback=,id=239656,ilevel=331,crafted_stats=40/49\nchest=,id=271477,ilevel=334,redirected_base_stats=251151,enchant_id=7987\nwrists=,id=237834,ilevel=331,crafted_stats=36/40,gem_id=240894,bonus_id=13750\nhands=,id=271475,ilevel=334,redirected_base_stats=272257\nwaist=,id=237830,ilevel=331,crafted_stats=32/40,gem_id=240894,bonus_id=13750\nlegs=,id=237833,ilevel=331,crafted_stats=36/40,enchant_id=8159\nfeet=,id=237828,ilevel=331,crafted_stats=32/49,enchant_id=8019,bonus_id=8960/12384\nfinger1=,id=251194,ilevel=334,gem_id=240894,enchant_id=7967,bonus_id=13668\nfinger2=,id=240949,ilevel=331,crafted_stats=36/40,gem_id=240894,enchant_id=7967\ntrinket1=,id=250229,ilevel=341\ntrinket2=,id=270163,ilevel=341\nmain_hand=,id=272274,ilevel=341,enchant_id=6241\nflask=flask_of_the_blood_knights_2\npotion=potion_of_recklessness_2",
+   "starts": {
+    "count": 4,
+    "finished": 3,
+    "agree": 3
+   }
   }
  },
  "dungeons only": {
-  "batches": 68,
-  "inputs": "6d272019be52dd5838e929f9642cdc01c3fd6c97b87cfa635ba7a1e78016395c",
+  "batches": 162,
+  "inputs": "560fbaf33a37dd6c0fc9f32e812956fd83f514acdeae019cb18be21734212bbf",
   "result": {
    "format": 1,
    "season": "Midnight Season 2 (12.1.7)",
@@ -2933,10 +2781,10 @@
    "dps": 131711.48088807508,
    "err": 5,
    "base_dps": 127466.62851911192,
-   "sims": 3506,
+   "sims": 6276,
    "minutes": 0,
    "early": false,
-   "noise": 1290.7725127031356,
+   "noise": 279.4022438882407,
    "gear": {
     "head": {
      "il": 334,
@@ -3269,7 +3117,7 @@
       "enchant": "Empowered Blessing of Speed",
       "choice": true,
       "d": -15,
-      "close": true
+      "close": false
      },
      {
       "il": 334,
@@ -3284,7 +3132,7 @@
       "enchant": "Empowered Blessing of Speed",
       "choice": true,
       "d": -182,
-      "close": true
+      "close": false
      },
      {
       "il": 334,
@@ -3299,7 +3147,7 @@
       "enchant": "Empowered Blessing of Speed",
       "choice": true,
       "d": -594,
-      "close": true
+      "close": false
      }
     ],
     "neck": [
@@ -3313,7 +3161,7 @@
        "Flawless Versatile Peridot"
       ],
       "d": -332,
-      "close": true
+      "close": false
      },
      {
       "il": 341,
@@ -3325,7 +3173,7 @@
        "Flawless Versatile Peridot"
       ],
       "d": -423,
-      "close": true
+      "close": false
      },
      {
       "il": 341,
@@ -3337,7 +3185,7 @@
        "Flawless Versatile Peridot"
       ],
       "d": -518,
-      "close": true
+      "close": false
      }
     ],
     "shoulders": [
@@ -3351,7 +3199,7 @@
       "enchant": "Akil'zon's Swiftness",
       "choice": true,
       "d": -110,
-      "close": true
+      "close": false
      },
      {
       "il": 334,
@@ -3363,7 +3211,7 @@
       "enchant": "Akil'zon's Swiftness",
       "choice": true,
       "d": -113,
-      "close": true
+      "close": false
      },
      {
       "il": 334,
@@ -3375,7 +3223,7 @@
       "enchant": "Akil'zon's Swiftness",
       "choice": true,
       "d": -235,
-      "close": true
+      "close": false
      }
     ],
     "back": [
@@ -3386,7 +3234,7 @@
       "id": 251132,
       "src": "Murder Row",
       "d": -205,
-      "close": true
+      "close": false
      },
      {
       "il": 334,
@@ -3395,7 +3243,7 @@
       "id": 193763,
       "src": "Ruby Life Pools",
       "d": -414,
-      "close": true
+      "close": false
      },
      {
       "il": 334,
@@ -3405,7 +3253,7 @@
       "src": "Kings' Rest",
       "miss": 1,
       "d": -475,
-      "close": true
+      "close": false
      }
     ],
     "chest": [
@@ -3419,7 +3267,7 @@
       "enchant": "Mark of the Worldsoul",
       "choice": false,
       "d": -77,
-      "close": true
+      "close": false
      },
      {
       "il": 334,
@@ -3431,7 +3279,7 @@
       "enchant": "Mark of the Worldsoul",
       "choice": false,
       "d": -173,
-      "close": true
+      "close": false
      },
      {
       "il": 334,
@@ -3443,7 +3291,7 @@
       "enchant": "Mark of the Worldsoul",
       "choice": false,
       "d": -212,
-      "close": true
+      "close": false
      }
     ],
     "wrists": [
@@ -3457,7 +3305,7 @@
        "Flawless Versatile Peridot"
       ],
       "d": -85,
-      "close": true
+      "close": false
      },
      {
       "il": 334,
@@ -3469,7 +3317,7 @@
        "Flawless Versatile Peridot"
       ],
       "d": -212,
-      "close": true
+      "close": false
      }
     ],
     "hands": [
@@ -3481,7 +3329,7 @@
       "src": "Voidscar Arena",
       "cat": 1,
       "d": -26,
-      "close": true
+      "close": false
      },
      {
       "il": 334,
@@ -3491,7 +3339,7 @@
       "src": "The Blinding Vale",
       "cat": 1,
       "d": -383,
-      "close": true
+      "close": false
      },
      {
       "il": 334,
@@ -3501,7 +3349,7 @@
       "src": "Raid",
       "tok": 1,
       "d": -617,
-      "close": true
+      "close": false
      }
     ],
     "waist": [
@@ -3515,7 +3363,7 @@
        "Flawless Versatile Peridot"
       ],
       "d": -109,
-      "close": true
+      "close": false
      },
      {
       "il": 334,
@@ -3527,7 +3375,7 @@
        "Flawless Versatile Peridot"
       ],
       "d": -213,
-      "close": true
+      "close": false
      }
     ],
     "legs": [
@@ -3541,7 +3389,7 @@
       "enchant": "Forest Hunter's Armor Kit",
       "choice": false,
       "d": -263,
-      "close": true
+      "close": false
      },
      {
       "il": 334,
@@ -3553,7 +3401,7 @@
       "enchant": "Forest Hunter's Armor Kit",
       "choice": false,
       "d": -405,
-      "close": true
+      "close": false
      },
      {
       "il": 334,
@@ -3565,7 +3413,7 @@
       "enchant": "Forest Hunter's Armor Kit",
       "choice": false,
       "d": -481,
-      "close": true
+      "close": false
      }
     ],
     "feet": [
@@ -3578,7 +3426,7 @@
       "enchant": "Farstrider's Hunt",
       "choice": true,
       "d": -531,
-      "close": true
+      "close": false
      },
      {
       "il": 334,
@@ -3589,7 +3437,7 @@
       "enchant": "Farstrider's Hunt",
       "choice": true,
       "d": -618,
-      "close": true
+      "close": false
      }
     ],
     "finger1": [
@@ -3605,7 +3453,7 @@
       "enchant": "Eyes of the Eagle",
       "choice": false,
       "d": -278,
-      "close": true
+      "close": false
      },
      {
       "il": 334,
@@ -3619,7 +3467,7 @@
       "enchant": "Eyes of the Eagle",
       "choice": false,
       "d": -288,
-      "close": true
+      "close": false
      },
      {
       "il": 334,
@@ -3633,7 +3481,7 @@
       "enchant": "Eyes of the Eagle",
       "choice": false,
       "d": -440,
-      "close": true
+      "close": false
      }
     ],
     "finger2": [
@@ -3649,7 +3497,7 @@
       "enchant": "Eyes of the Eagle",
       "choice": false,
       "d": -109,
-      "close": true
+      "close": false
      },
      {
       "il": 334,
@@ -3663,7 +3511,7 @@
       "enchant": "Eyes of the Eagle",
       "choice": false,
       "d": -119,
-      "close": true
+      "close": false
      },
      {
       "il": 334,
@@ -3677,7 +3525,7 @@
       "enchant": "Eyes of the Eagle",
       "choice": false,
       "d": -271,
-      "close": true
+      "close": false
      }
     ],
     "trinket1": [
@@ -3688,7 +3536,7 @@
       "id": 250244,
       "src": "Den of Nalorakk",
       "d": -301,
-      "close": true
+      "close": false
      },
      {
       "il": 341,
@@ -3697,7 +3545,7 @@
       "id": 193762,
       "src": "Ruby Life Pools",
       "d": -341,
-      "close": true
+      "close": false
      },
      {
       "il": 341,
@@ -3706,7 +3554,7 @@
       "id": 281215,
       "src": "The Unbinding of Kith'ix",
       "d": -417,
-      "close": true
+      "close": false
      }
     ],
     "trinket2": [
@@ -3717,7 +3565,7 @@
       "id": 250244,
       "src": "Den of Nalorakk",
       "d": -60,
-      "close": true
+      "close": false
      },
      {
       "il": 341,
@@ -3726,7 +3574,7 @@
       "id": 193762,
       "src": "Ruby Life Pools",
       "d": -100,
-      "close": true
+      "close": false
      },
      {
       "il": 341,
@@ -3735,7 +3583,7 @@
       "id": 281215,
       "src": "The Unbinding of Kith'ix",
       "d": -176,
-      "close": true
+      "close": false
      }
     ],
     "main_hand": [
@@ -3748,7 +3596,7 @@
       "enchant": "Rune of Sanguination",
       "choice": false,
       "d": -225,
-      "close": true
+      "close": false
      },
      {
       "il": 341,
@@ -3759,7 +3607,7 @@
       "enchant": "Rune of Sanguination",
       "choice": false,
       "d": -287,
-      "close": true
+      "close": false
      },
      {
       "il": 341,
@@ -3770,7 +3618,7 @@
       "enchant": "Rune of Sanguination",
       "choice": false,
       "d": -367,
-      "close": true
+      "close": false
      }
     ],
     "flask": [
@@ -3779,21 +3627,21 @@
       "changed": true,
       "id": 241322,
       "d": -14,
-      "close": true
+      "close": false
      },
      {
       "n": "Flask of Thalassian Resistance",
       "changed": false,
       "id": 241320,
       "d": -345,
-      "close": true
+      "close": false
      },
      {
       "n": "Flask of the Shattered Sun",
       "changed": true,
       "id": 241326,
       "d": -412,
-      "close": true
+      "close": false
      }
     ],
     "potion": [
@@ -3802,21 +3650,21 @@
       "changed": false,
       "id": 241292,
       "d": -133,
-      "close": true
+      "close": false
      },
      {
       "n": "Liquid Luster",
       "changed": true,
       "id": 271887,
       "d": -149,
-      "close": true
+      "close": false
      },
      {
       "n": "Light's Potential",
       "changed": true,
       "id": 241308,
       "d": -272,
-      "close": true
+      "close": false
      }
     ]
    },
@@ -3826,12 +3674,17 @@
     "catalyze": 5
    },
    "warnings": [],
-   "paste": "deathknight=\"MID2_Death_Knight_Blood_San'layn\"\nsource=default\nspec=blood\nlevel=90\nrace=mechagnome\nrole=tank\nposition=front\ntalents=CoPAAAAAAAAAAAAAAAAAAAAAAwYWmZmxMmZmhZZmZmmZxMjxMAAAAAmZmZGmZGzMjZAgZmZGAAADMwMW0YZDklBsBYGzAAAmZwgB\nomnium_talents=rune_of_unleashed_fire/rune_of_selfmending/rune_of_lingering/rune_of_masterful_cunning/rune_of_overload/rune_of_critical_mass/rune_of_empowerment\nfood=harandar_celebration\naugmentation=void_touched\ntemporary_enchant=main_hand:thalassian_phoenix_oil_2\nhead=,id=271474,ilevel=334,redirected_base_stats=251126,gem_id=240983,enchant_id=7991,bonus_id=13750\nneck=,id=251142,ilevel=341,gem_id=240894,bonus_id=13668\nshoulders=,id=271472,ilevel=334,redirected_base_stats=251138,enchant_id=7973\nback=,id=251190,ilevel=334\nchest=,id=271477,ilevel=334,redirected_base_stats=251151,enchant_id=7987\nwrists=,id=159425,ilevel=334,gem_id=240894,bonus_id=13750\nhands=,id=271475,ilevel=334,redirected_base_stats=251214\nwaist=,id=159418,ilevel=334,gem_id=240894,bonus_id=13750\nlegs=,id=271473,ilevel=334,redirected_base_stats=251182,enchant_id=8159\nfeet=,id=159412,ilevel=334,enchant_id=8019\nfinger1=,id=251194,ilevel=334,gem_id=240894,enchant_id=7967,bonus_id=13668\nfinger2=,id=251136,ilevel=334,gem_id=240894,enchant_id=7967,bonus_id=13668\ntrinket1=,id=250229,ilevel=341\ntrinket2=,id=193757,ilevel=341\nmain_hand=,id=251230,ilevel=341,enchant_id=6241\nflask=flask_of_the_blood_knights_2\npotion=potion_of_recklessness_2"
+   "paste": "deathknight=\"MID2_Death_Knight_Blood_San'layn\"\nsource=default\nspec=blood\nlevel=90\nrace=mechagnome\nrole=tank\nposition=front\ntalents=CoPAAAAAAAAAAAAAAAAAAAAAAwYWmZmxMmZmhZZmZmmZxMjxMAAAAAmZmZGmZGzMjZAgZmZGAAADMwMW0YZDklBsBYGzAAAmZwgB\nomnium_talents=rune_of_unleashed_fire/rune_of_selfmending/rune_of_lingering/rune_of_masterful_cunning/rune_of_overload/rune_of_critical_mass/rune_of_empowerment\nfood=harandar_celebration\naugmentation=void_touched\ntemporary_enchant=main_hand:thalassian_phoenix_oil_2\nhead=,id=271474,ilevel=334,redirected_base_stats=251126,gem_id=240983,enchant_id=7991,bonus_id=13750\nneck=,id=251142,ilevel=341,gem_id=240894,bonus_id=13668\nshoulders=,id=271472,ilevel=334,redirected_base_stats=251138,enchant_id=7973\nback=,id=251190,ilevel=334\nchest=,id=271477,ilevel=334,redirected_base_stats=251151,enchant_id=7987\nwrists=,id=159425,ilevel=334,gem_id=240894,bonus_id=13750\nhands=,id=271475,ilevel=334,redirected_base_stats=251214\nwaist=,id=159418,ilevel=334,gem_id=240894,bonus_id=13750\nlegs=,id=271473,ilevel=334,redirected_base_stats=251182,enchant_id=8159\nfeet=,id=159412,ilevel=334,enchant_id=8019\nfinger1=,id=251194,ilevel=334,gem_id=240894,enchant_id=7967,bonus_id=13668\nfinger2=,id=251136,ilevel=334,gem_id=240894,enchant_id=7967,bonus_id=13668\ntrinket1=,id=250229,ilevel=341\ntrinket2=,id=193757,ilevel=341\nmain_hand=,id=251230,ilevel=341,enchant_id=6241\nflask=flask_of_the_blood_knights_2\npotion=potion_of_recklessness_2",
+   "starts": {
+    "count": 4,
+    "finished": 3,
+    "agree": 3
+   }
   }
  },
  "one dungeon": {
-  "batches": 19,
-  "inputs": "93282a3d550fa576ca00856c5c43649a5f75d92636b30011fcec4d214ed5df81",
+  "batches": 64,
+  "inputs": "479dd5cd3ce4ab2bb501e4a1132304382bb7edf13b5a8bc085995f3d85ac1b95",
   "result": {
    "format": 1,
    "season": "Midnight Season 2 (12.1.7)",
@@ -3867,10 +3720,10 @@
    "dps": 126810.83085374229,
    "err": 5,
    "base_dps": 127398.99290455483,
-   "sims": 201,
+   "sims": 404,
    "minutes": 0,
    "early": false,
-   "noise": 1242.7461423666741,
+   "noise": 269.0063952737443,
    "gear": {
     "head": {
      "il": 334,
@@ -4219,7 +4072,7 @@
       "enchant": "Mark of the Worldsoul",
       "choice": false,
       "d": -16,
-      "close": true
+      "close": false
      }
     ],
     "wrists": [],
@@ -4238,21 +4091,21 @@
       "changed": true,
       "id": 241322,
       "d": -14,
-      "close": true
+      "close": false
      },
      {
       "n": "Flask of Thalassian Resistance",
       "changed": false,
       "id": 241320,
       "d": -345,
-      "close": true
+      "close": false
      },
      {
       "n": "Flask of the Shattered Sun",
       "changed": true,
       "id": 241326,
       "d": -412,
-      "close": true
+      "close": false
      }
     ],
     "potion": [
@@ -4261,21 +4114,21 @@
       "changed": false,
       "id": 241292,
       "d": -133,
-      "close": true
+      "close": false
      },
      {
       "n": "Liquid Luster",
       "changed": true,
       "id": 271887,
       "d": -149,
-      "close": true
+      "close": false
      },
      {
       "n": "Light's Potential",
       "changed": true,
       "id": 241308,
       "d": -272,
-      "close": true
+      "close": false
      }
     ]
    },
@@ -4291,7 +4144,12 @@
     "catalyze": 0
    },
    "warnings": [],
-   "paste": "deathknight=\"MID2_Death_Knight_Blood_Deathbringer\"\nsource=default\nspec=blood\nlevel=90\nrace=troll\nrole=tank\nposition=front\ntalents=CoPAAAAAAAAAAAAAAAAAAAAAAwYWGzMmZmZmhZbmZmmZxMjhxAAAAAmZmZGmZGzMjZAgZmZGAAgxsNwAWCWGmADLAmhZAAMzAMYA\nomnium_talents=rune_of_unleashed_fire/rune_of_selfmending/rune_of_lingering/rune_of_the_versatile_warrior/rune_of_overload/rune_of_critical_mass/rune_of_empowerment\nfood=harandar_celebration\naugmentation=void_touched\ntemporary_enchant=main_hand:thalassian_phoenix_oil_2\nhead=,id=271474,ilevel=334,gem_id=240983,enchant_id=7991,bonus_id=13750\nneck=,id=268265,ilevel=344,gem_id=240894/240894,bonus_id=13668/13987\nshoulders=,id=271472,ilevel=334,enchant_id=7973\nback=,id=193763,ilevel=334\nchest=,id=271477,ilevel=334,enchant=mark_of_the_worldsoul_2\nwrists=,id=237834,ilevel=331,gem_id=240894,crafted_stats=40/49,bonus_id=13750/8960/13454\nhands=,id=271475,ilevel=334\nwaist=,id=268259,ilevel=344,gem_id=240918,bonus_id=13750\nlegs=,id=271473,ilevel=334,enchant=forest_hunters_armor_kit_2\nfeet=,id=193728,ilevel=334,enchant_id=8019\nfinger1=,id=273792,ilevel=334,gem_id=240894,enchant=eyes_of_the_eagle_2,bonus_id=13668\nfinger2=,id=240949,ilevel=331,gem_id=240894,enchant=eyes_of_the_eagle_2,crafted_stats=40/49,bonus_id=8960/13453\ntrinket1=,id=193757,ilevel=341\ntrinket2=,id=193762,ilevel=341\nmain_hand=,id=193755,ilevel=341,enchant=rune_of_sanguination\nflask=flask_of_the_blood_knights_2\npotion=potion_of_recklessness_2"
+   "paste": "deathknight=\"MID2_Death_Knight_Blood_Deathbringer\"\nsource=default\nspec=blood\nlevel=90\nrace=troll\nrole=tank\nposition=front\ntalents=CoPAAAAAAAAAAAAAAAAAAAAAAwYWGzMmZmZmhZbmZmmZxMjhxAAAAAmZmZGmZGzMjZAgZmZGAAgxsNwAWCWGmADLAmhZAAMzAMYA\nomnium_talents=rune_of_unleashed_fire/rune_of_selfmending/rune_of_lingering/rune_of_the_versatile_warrior/rune_of_overload/rune_of_critical_mass/rune_of_empowerment\nfood=harandar_celebration\naugmentation=void_touched\ntemporary_enchant=main_hand:thalassian_phoenix_oil_2\nhead=,id=271474,ilevel=334,gem_id=240983,enchant_id=7991,bonus_id=13750\nneck=,id=268265,ilevel=344,gem_id=240894/240894,bonus_id=13668/13987\nshoulders=,id=271472,ilevel=334,enchant_id=7973\nback=,id=193763,ilevel=334\nchest=,id=271477,ilevel=334,enchant=mark_of_the_worldsoul_2\nwrists=,id=237834,ilevel=331,gem_id=240894,crafted_stats=40/49,bonus_id=13750/8960/13454\nhands=,id=271475,ilevel=334\nwaist=,id=268259,ilevel=344,gem_id=240918,bonus_id=13750\nlegs=,id=271473,ilevel=334,enchant=forest_hunters_armor_kit_2\nfeet=,id=193728,ilevel=334,enchant_id=8019\nfinger1=,id=273792,ilevel=334,gem_id=240894,enchant=eyes_of_the_eagle_2,bonus_id=13668\nfinger2=,id=240949,ilevel=331,gem_id=240894,enchant=eyes_of_the_eagle_2,crafted_stats=40/49,bonus_id=8960/13453\ntrinket1=,id=193757,ilevel=341\ntrinket2=,id=193762,ilevel=341\nmain_hand=,id=193755,ilevel=341,enchant=rune_of_sanguination\nflask=flask_of_the_blood_knights_2\npotion=potion_of_recklessness_2",
+   "starts": {
+    "count": 4,
+    "finished": 3,
+    "agree": 3
+   }
   }
  }
 }

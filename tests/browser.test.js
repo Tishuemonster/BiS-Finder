@@ -345,6 +345,65 @@ test('a SimC problem does not lose the search', async () => {
   await finish(tab);
 });
 
+test('two sets that tie: the page shows one at a time', async () => {
+  const tab = await openPage();
+  const { page } = tab;
+  await page.click('#start');
+  await page.waitForSelector('#res:not([hidden])', { timeout: 60000 });
+  await page.evaluate(() => {
+    const runs = JSON.parse(localStorage.getItem('tank-bis-runs'));
+    const { gear, alts, tier, kept } = runs[0];
+    const flask = { ...gear.flask, n: 'Other Flask' };
+    runs[0].second = {
+      dps: 123456,
+      err: 99,
+      gear: { ...gear, flask },
+      alts,
+      tier,
+      kept,
+      paste: 'second set',
+    };
+    localStorage.setItem('tank-bis-runs', JSON.stringify(runs));
+  });
+  await page.reload();
+  await page.click('#last');
+  const flask = () => page.innerText('#d-res [data-slot=flask] b');
+  const first = await flask();
+  assert.notEqual(first, 'Other Flask');
+  assert.match(await page.innerText('#two-t'), /Set 2 uses Other Flask/);
+  await page.click('#pick-set [data-set="2"]');
+  assert.equal(await flask(), 'Other Flask');
+  assert.equal(await page.innerText('#d-res .orb strong'), '123,456');
+  await page.click('#pick-set [data-set="1"]');
+  assert.equal(await flask(), first);
+  await finish(tab);
+});
+
+test('the orb never drops, and every starting point is shown', async () => {
+  const tab = await openPage();
+  const { page } = tab;
+  await page.evaluate(() => {
+    window.levels = [];
+    const states = (window.seenStates = new Set());
+    new MutationObserver(() => {
+      const style = document.querySelector('#d-run .fill')?.style.transform;
+      if (style) window.levels.push(100 - parseFloat(style.slice('translateY('.length)));
+      for (const box of document.querySelectorAll('#starts div')) states.add(box.textContent);
+    }).observe(document.querySelector('#run'), { subtree: true, childList: true, attributes: true });
+  });
+  await page.click('#start');
+  await page.waitForSelector('#res:not([hidden])', { timeout: 60000 });
+  const { levels, names } = await page.evaluate(() => ({
+    levels: window.levels,
+    names: [...window.seenStates].filter((text) => text.includes('Working on it')).length,
+  }));
+  assert.ok(levels.length > 20);
+  levels.forEach((level, index) => assert.ok(!index || level >= levels[index - 1] - 0.01, 'the orb dropped'));
+  assert.ok(levels.at(-1) >= 95, String(levels.at(-1)));
+  assert.ok(names >= 4, 'not every starting point was shown');
+  await finish(tab);
+});
+
 test('pasted talents: wrong ones are explained, right ones are used', async () => {
   const tab = await openPage();
   const { page } = tab;

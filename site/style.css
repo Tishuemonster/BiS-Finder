@@ -1194,3 +1194,7 @@ footer {
 #own-s {
   margin-top: 4px;
 }
+
+#two p {
+  max-width: 85ch;
+}

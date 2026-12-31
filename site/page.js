@@ -244,8 +244,12 @@
       { value: 'mine', title: 'Paste my own', text: 'Any Blood build' },
     ]);
     drawPicker('prec', 'prec', [
-      { value: 'quick', title: 'Quick', text: 'Roughly 10 to 30 minutes. Varies with your CPU' },
-      { value: 'full', title: 'Full', text: 'Much longer, with a smaller margin of error' },
+      {
+        value: 'quick',
+        title: 'Quick',
+        text: 'About 1 hour on a fast desktop PC. Varies a lot by processor',
+      },
+      { value: 'full', title: 'Full', text: 'About 3 to 4 times as long, with a smaller margin of error' },
     ]);
     drawPicker('cpu', 'cpu', [
       { value: 'quiet', title: 'Quiet', text: 'About a quarter of your CPU' },
@@ -368,16 +372,6 @@
   }
   const elapsedNow = () => run.elapsed + (run.phase === 'paused' ? 0 : (Date.now() - runReceived) / 1000);
 
-  /* Nobody knows how many rounds it will take. Every round fills half of what is left,
-     so the orb never drops and never pretends to know the end. The last 5% is the final check. */
-  function orbLevel() {
-    if (run.phase === 'final') return 0.95 + 0.05 * run.stepDone;
-    if (run.phase === 'stopping') return 0.95;
-    if (!run.round) return 0;
-    const rounds = run.round - 1 + (run.step + run.stepDone) / STEPS.length;
-    return 0.95 * (1 - Math.pow(0.5, rounds));
-  }
-
   function drawClock() {
     if (!isBusy() || view !== 'run') return;
     byId('r-s').textContent = `${duration(elapsedNow())} elapsed. ${whole(run.sims)} gear sets tried.`;
@@ -391,8 +385,9 @@
   }
 
   function slotsBeingTried() {
-    if (run.phase !== 'running' || !run.round) return [];
-    return run.step === 0 ? [run.slot] : STEPS[run.step].slots || [];
+    if (run.phase !== 'running') return [];
+    if (!run.step) return [run.slot]; /* one slot at a time */
+    return STEPS[run.step].slots || [];
   }
 
   function drawRunBoard() {
@@ -409,7 +404,7 @@
     }
     const hasDps = run.dps != null;
     fillOrb(board, {
-      filled: orbLevel(),
+      filled: run.overall,
       dps: run.dps,
       label: hasDps ? 'DPS so far' : 'Simming the baseline',
       note: hasDps ? comparedWith(run.dps, run.baselineDps) : '',
@@ -419,10 +414,37 @@
       button.classList.toggle('test', tried.includes(button.dataset.slot));
   }
 
+  const POINT_STATES = {
+    now: 'Working on it',
+    waiting: 'Waiting',
+    dropped: 'Dropped, behind the others',
+    done: 'Done',
+  };
+  function drawPoints() {
+    byId('starts').hidden = !run.points.length;
+    byId('starts').innerHTML = run.points
+      .map(({ name, state, dps }) => {
+        const result = dps ? `, ${whole(dps)}` : '';
+        return `<div class="${state === 'now' ? 'on' : ''}"><b>${safe(name)}</b>${POINT_STATES[state]}${result}</div>`;
+      })
+      .join('');
+  }
+
+  function partTitle() {
+    if (isFinishing()) return 'Final check against the baseline';
+    const { name, about } = run.part || {};
+    if (name === 'round') return `${about}: round ${run.round}`;
+    if (name === 'check') return `${about}: double-checking the best items`;
+    if (name === 'compare') return 'Comparing the best sets';
+    if (name === 'choose') return 'Choosing starting points';
+    return 'Getting ready';
+  }
+
   function drawSteps() {
+    byId('steps').hidden = run.part?.name !== 'round';
     byId('steps').innerHTML = STEPS.map(({ name }, index) => {
       const result = run.stepResults[index];
-      const isNow = !isFinishing() && run.round && index === run.step && result == null;
+      const isNow = !isFinishing() && index === run.step && result == null;
       let text = '';
       if (isNow) text = Math.round(run.stepDone * 100) + '%';
       else if (result === 'done') text = 'done';
@@ -443,10 +465,9 @@
       : 'Closing this page stops the search, and this one cannot be continued later.';
     byId('pause').hidden = isFinishing();
     byId('stop').hidden = isFinishing();
-    if (isFinishing()) {
-      byId('stopq').hidden = true;
-      byId('r-r').textContent = 'Checking the best set against the baseline';
-    } else byId('r-r').textContent = run.round ? `Round ${run.round}, up to 8` : 'Getting ready';
+    if (isFinishing()) byId('stopq').hidden = true;
+    byId('r-r').textContent = partTitle();
+    drawPoints();
     drawSteps();
     drawClock();
     drawChart();
@@ -502,7 +523,8 @@
 
   /* ---------- results ---------- */
 
-  let result = null;
+  let result = null; /* everything that was saved */
+  let shown = null; /* the set on the page: the result itself, or its second set when two sets tie */
   let chosenSlot = 'main_hand';
 
   const dateAndTime = (date) =>
@@ -514,12 +536,13 @@
     });
 
   /* The two margins of error together. Anything closer than that is a tie, never a gain. */
-  const isTieWithBaseline = () => Math.abs(result.dps - result.base_dps) <= result.err * 1.41;
+  const isTieWithBaseline = () => Math.abs(shown.dps - shown.base_dps) <= shown.err * 1.41;
 
   function openResult(id, saved = true) {
     const found = Engine.result(id);
     if (!found) return;
     result = found;
+    shown = result;
     drawResult();
     byId('unsaved').hidden = saved;
     show('res');
@@ -542,10 +565,10 @@
   }
 
   function rivalList(slot) {
-    const rivals = result.alts[slot] || [];
+    const rivals = shown.alts[slot] || [];
     if (rivals.length)
       return (
-        `<p class="s m riv-s">From rough sims, which can be off by about ${whole(result.noise)} DPS.</p>` +
+        `<p class="s m riv-s">These numbers can be off by about ${whole(result.noise)} DPS.</p>` +
         rivals.map(rivalRow).join('')
       );
     const reason = result.early
@@ -557,7 +580,7 @@
   /* the panel on the right, for the slot that was clicked */
   function drawDetails(slot) {
     chosenSlot = slot;
-    const item = result.gear[slot];
+    const item = shown.gear[slot];
     for (const button of document.querySelectorAll('#d-res .sl'))
       button.setAttribute('aria-pressed', button.dataset.slot === slot);
 
@@ -592,6 +615,16 @@
     ].join('');
   }
 
+  function startsInWords(starts) {
+    if (!starts)
+      return 'This search used one starting point, so another run can end on a slightly different set.';
+    const { count, finished, agree } = starts;
+    return (
+      `${finished} of ${count} starting points were strong enough to finish, and ${agree} of those ended on a set this good. ` +
+      'Small differences and luck can still change a few pieces between runs.'
+    );
+  }
+
   function drawResultHeader() {
     const { early } = result;
     const time = result.minutes < 1 ? 'under a minute' : Math.round(result.minutes) + ' min';
@@ -602,17 +635,17 @@
       `${kind} search, ${whole(result.sims)} sets in ${time}. SimC ${result.simc}.`;
     byId('s-a').textContent = early
       ? 'The search did not finish, so better gear may still be out there.'
-      : 'This search used one starting point, so another run can end on a slightly different set.';
+      : startsInWords(result.starts);
 
-    const kept = result.kept.map((slot) => SLOT_NAMES[slot]);
+    const kept = shown.kept.map((slot) => SLOT_NAMES[slot]);
     byId('keepb').hidden = !kept.length;
     byId('keepb').innerHTML =
       `<b>Baseline item kept: ${kept.join(', ')}.</b> The loot sources you ticked have nothing for ${plural(kept.length, 'this slot', 'these slots')}.`;
   }
 
   function drawTierNote() {
-    const drops = Number(result.tier.drops);
-    const marked = Number(result.tier.catalyze);
+    const drops = Number(shown.tier.drops);
+    const marked = Number(shown.tier.catalyze);
     const needed = Math.max(0, 4 - drops);
     const pieces = needed < marked ? `any ${needed} of the ${marked}` : `all ${marked}`;
     const text = needed
@@ -624,20 +657,20 @@
   }
 
   function drawChanges() {
-    const changed = ALL_SLOTS.filter((slot) => result.gear[slot].changed);
+    const changed = ALL_SLOTS.filter((slot) => shown.gear[slot].changed);
     const fullName = (item) =>
       safe(item.n) + (item.stats ? ` <span class="m">(${safe(item.stats)})</span>` : '');
     byId('chg').innerHTML = changed.length
       ? changed
           .map(
             (slot) =>
-              `<li><span><span class="m">${SLOT_NAMES[slot]}:</span> ${fullName(result.gear[slot])}</span><s>instead of ${fullName(result.baseline[slot])}</s></li>`,
+              `<li><span><span class="m">${SLOT_NAMES[slot]}:</span> ${fullName(shown.gear[slot])}</span><s>instead of ${fullName(result.baseline[slot])}</s></li>`,
           )
           .join('')
       : '<li>None. The baseline is still the best set found.</li>';
 
     const baseline = whole(result.base_dps);
-    const difference = result.dps - result.base_dps;
+    const difference = shown.dps - result.base_dps;
     const amount = whole(Math.abs(difference));
     let summary = '';
     if (changed.length && isTieWithBaseline())
@@ -656,14 +689,28 @@
     box.innerHTML = `<summary>Notes from SimC (${warnings.length})</summary><ul class="s m">${list}</ul>`;
   }
 
+  /* two whole sets that tie, with another flask or potion */
+  function drawSetPicker() {
+    const { second } = result;
+    byId('two').hidden = !second;
+    if (!second) return;
+    const drinks = ({ gear }) => `${gear.flask.n} and ${gear.potion.n}`;
+    byId('two-t').textContent =
+      `Set 1 uses ${drinks(result)}. Set 2 uses ${drinks(second)}. ` +
+      `Pick one and use all of it. Mixing pieces of the two can cost a lot of DPS.`;
+    for (const button of byId('pick-set').children)
+      button.setAttribute('aria-pressed', (button.dataset.set === '2') === (shown !== result));
+  }
+
   function drawResult() {
     drawResultHeader();
-    drawBoard(byId('d-res'), result.gear, true);
+    drawSetPicker();
+    drawBoard(byId('d-res'), shown.gear, true);
     fillOrb(byId('d-res'), {
       filled: 1,
-      dps: result.dps,
-      label: 'DPS, ± ' + whole(result.err),
-      note: isTieWithBaseline() ? 'tie with the baseline' : comparedWith(result.dps, result.base_dps),
+      dps: shown.dps,
+      label: 'DPS, ± ' + whole(shown.err),
+      note: isTieWithBaseline() ? 'tie with the baseline' : comparedWith(shown.dps, result.base_dps),
     });
     drawTierNote();
     drawChanges();
@@ -693,9 +740,15 @@
       if (button) drawDetails(button.dataset.slot);
     };
     byId('copy').onclick = async () => {
-      const copied = await copyText(result.paste);
+      const copied = await copyText(shown.paste);
       byId('copy').textContent = copied ? 'Copied' : 'Copy blocked here';
       setTimeout(() => (byId('copy').textContent = 'Copy for Raidbots'), 1800);
+    };
+    byId('pick-set').onclick = (event) => {
+      const { set } = event.target.dataset;
+      if (!set) return;
+      shown = set === '2' ? { ...result, ...result.second } : result;
+      drawResult();
     };
     byId('again').onclick = () => show('setup');
     byId('last').onclick = () => setup.last && openResult(setup.last);

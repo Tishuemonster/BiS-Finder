@@ -108,4 +108,4 @@ function standIn(season) {
   return { sim, inputs, problems, used };
 }
 
-module.exports = { standIn, hash, readItem };
+module.exports = { standIn, hash, readItem, readSets, madeUpDps };
