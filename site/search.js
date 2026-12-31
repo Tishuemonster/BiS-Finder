@@ -3,16 +3,17 @@
      say(message)                   hears about progress
 
    Words used in this file:
-     slot     one place on the character. Flask, potion, the Omnium runes, all gems together and the two ring
-              enchants count as slots too.
+     slot     one place on the character. Flask, potion, the Omnium runes, the weapon enchant, all gems together
+              and the two ring enchants count as slots too.
+     spec     what is different for one spec: its class, weapons, tier, enchants and so on. See "specs" in season.json
      item     { name, options }. "options" is what SimC needs to know: id, ilevel, bonus_id, gem_id and so on.
      set      a full set of gear: { head: item, neck: item, ... }
-     season   everything from season.json */
+     season   everything from season.json, made ready for one spec by seasonFor() */
 
 class Stopped extends Error {}
 
-const CLASS = 'deathknight';
-const GEAR_SLOTS = [
+/* The off hand is only there when the spec uses one, see slotsOf() */
+const EVERY_GEAR_SLOT = [
   'head',
   'neck',
   'shoulders',
@@ -28,6 +29,7 @@ const GEAR_SLOTS = [
   'trinket1',
   'trinket2',
   'main_hand',
+  'off_hand',
 ];
 const CONSUMABLES = ['flask', 'potion'];
 const RUNES = 'runes'; /* all Omnium runes together are one item */
@@ -38,8 +40,11 @@ const GEMS = 'gems';
 const RING_ENCHANTS = 'ring_enchants';
 /* the diamond goes in the head, and the other gems in these slots, in this order */
 const GEM_SLOTS = ['finger1', 'finger2', 'waist', 'wrists', 'neck'];
-const SLOTS = [...GEAR_SLOTS, ...CONSUMABLES, RUNES, GEMS, RING_ENCHANTS];
-const SPEC = 'blood';
+/* Only for specs that can choose one. The rune of a Death Knight is always the same. It is a slot of its own, because
+   like a flask it can change which gear is best. */
+const WEAPON_ENCHANT = 'weapon_enchant';
+/* where a weapon or shield goes: "type" in season.json */
+const WEAPON_SLOTS = { two_hand: 'main_hand', one_hand: 'main_hand', shield: 'off_hand' };
 const PAIRS = [
   ['finger1', 'finger2'],
   ['trinket1', 'trinket2'],
@@ -123,6 +128,30 @@ const statNames = (craftedStats) =>
     .map((stat) => STAT_NAMES[stat])
     .join('/');
 
+/* season.json for one spec: only the loot it can use, with its own tier and profiles */
+function seasonFor(season, specId) {
+  if (!has(season.specs, specId)) throw new Error('This spec is not in the tool.');
+  const spec = { id: specId, ...season.specs[specId] };
+  const canUse = ({ type }) => !type || spec.weapons.includes(type);
+  return {
+    ...season,
+    spec,
+    tier: spec.tier,
+    profiles: spec.profiles,
+    talents: { ...spec.talents, name: spec.name },
+    items: season.items.filter(canUse),
+    crafted: season.crafted.filter(canUse),
+  };
+}
+
+/* every slot of a spec, and the ones with gear */
+function slotsOf({ weapons, weapon_enchants: weaponEnchants }) {
+  const used = weapons.map((type) => WEAPON_SLOTS[type]);
+  const gear = EVERY_GEAR_SLOT.filter((slot) => slot !== 'off_hand' || used.includes(slot));
+  const enchant = weaponEnchants ? [WEAPON_ENCHANT] : [];
+  return { gear, all: [...gear, ...CONSUMABLES, RUNES, ...enchant, GEMS, RING_ENCHANTS] };
+}
+
 const slotType = (slot) => slot.replace(/[12]$/, ''); /* finger1 and finger2 are both "finger" */
 const idOf = (item) => item.options.id;
 const bonusCodes = (item) => (item.options.bonus_id || '').split('/').filter(Boolean);
@@ -142,13 +171,16 @@ const ringEnchant = (slot, set) => set[RING_ENCHANTS].options.id.split('/')[slot
 /* The lines SimC reads for a set, one for each slot. An item that already has its own gem or enchant keeps it. */
 function simcLines(set) {
   const lines = {};
-  for (const slot of GEAR_SLOTS) {
+  for (const slot of EVERY_GEAR_SLOT) {
+    if (!set[slot]) continue; /* no off hand */
     const options = { ...set[slot].options };
     const { asItIs } = set[slot]; /* gear that the visitor pasted */
     const gems = gemsIn(slot, set);
     if (gems.length && !options.gem_id && !asItIs) options.gem_id = gems.join('/');
     if (slotType(slot) === 'finger' && !options.enchant_id && !options.enchant && !asItIs)
       options.enchant_id = ringEnchant(slot, set);
+    if (slot === 'main_hand' && set[WEAPON_ENCHANT] && !options.enchant_id && !options.enchant && !asItIs)
+      options.enchant_id = set[WEAPON_ENCHANT].options.id;
     const written = Object.entries(options).map(([name, value]) => `${name}=${value}`);
     lines[slot] = `${slot}=,${written.join(',')}`;
   }
@@ -172,7 +204,9 @@ function keyOf(item) {
 const sameItem = (a, b) => keyOf(a) === keyOf(b);
 
 /* the lines of SimC's output that the visitor should know about */
-const isWarning = (line) => /unknown|unsupported|not implemented|ignoring|invalid/i.test(line);
+/* ("Target: ..." describes the training dummy, whose type SimC calls "unknown") */
+const isWarning = (line) =>
+  !/^\s*Target:/.test(line) && /unknown|unsupported|not implemented|ignoring|invalid/i.test(line);
 
 /* ---------- reading SimC's profile ---------- */
 
@@ -180,8 +214,9 @@ const isWarning = (line) => /unknown|unsupported|not implemented|ignoring|invali
    ("otherLines"). At the start of a season SimC has no gear for anybody. */
 function readProfile(profile, season) {
   const lines = profile.replace(/\r?\n$/, '').split(/\r?\n/);
-  const gearLine = new RegExp(`^(${GEAR_SLOTS.join('|')})=`);
-  const anySlotLine = new RegExp(`^(${SLOTS.join('|')}|off_hand)=`);
+  const { gear: gearSlots } = slotsOf(season.spec);
+  const gearLine = new RegExp(`^(${gearSlots.join('|')})=`);
+  const anySlotLine = new RegExp(`^(${[...EVERY_GEAR_SLOT, ...CONSUMABLES].join('|')})=`);
   const gear = {};
 
   for (const line of lines.filter((text) => gearLine.test(text))) {
@@ -204,7 +239,7 @@ function readProfile(profile, season) {
     gear[slot] = { name, options: { id: name } };
   }
   const runes = runesItem(readRunes(lines.find((text) => text.startsWith(RUNES_LINE)) || RUNES_LINE, season));
-  const isComplete = [...GEAR_SLOTS, ...CONSUMABLES].every((slot) => gear[slot]);
+  const isComplete = [...gearSlots, ...CONSUMABLES].every((slot) => gear[slot]);
 
   const otherLines = lines
     .filter((line) => !anySlotLine.test(line) && !line.startsWith(RUNES_LINE))
@@ -252,6 +287,8 @@ async function findBest({
   clock = () => 0,
   task = null /* something small instead of a search, see runTask() */,
 }) {
+  const { spec } = season;
+  const { gear: GEAR_SLOTS, all: SLOTS } = slotsOf(spec);
   const [ROUGH, MIDDLE, PRECISE, FINAL] = PRECISION[settings.prec === 'quick' ? 'quick' : 'full'];
   let baseline = null; /* made by plainSet() */
   const { gear: simcGear, runes: profileRunes, otherLines: profileLines } = readProfile(profile, season);
@@ -260,7 +297,7 @@ async function findBest({
     profileLines[line] = 'talents=' + settings.talents;
   }
   /* The race goes into the lines that every sim starts with, so the baseline has the same one. */
-  if (!racesOf(season, CLASS).some(({ id }) => id === settings.race))
+  if (!racesOf(season, spec.class).some(({ id }) => id === settings.race))
     throw new Error('Pick a race that this class can be.');
   const raceLine = profileLines.findIndex((text) => text.startsWith('race='));
   if (raceLine < 0) throw new Error('The profile has no race.');
@@ -296,7 +333,7 @@ async function findBest({
     return { count: builtIn + 1, addCode: String(season.add_socket[type]) };
   }
 
-  const enchants = season.enchants[SPEC];
+  const { enchants } = spec;
 
   function makeItem(slot, { name, id, ilevel, codes = [], loot = null, more = {} }) {
     const { count, addCode } = socketsOf(slot, loot);
@@ -330,6 +367,13 @@ async function findBest({
   }
   for (const slot of CONSUMABLES)
     candidates[slot] = season.consumables[slot].map((name) => ({ name, options: { id: name } }));
+
+  const hasWeaponEnchants = SLOTS.includes(WEAPON_ENCHANT);
+  if (hasWeaponEnchants)
+    candidates[WEAPON_ENCHANT] = spec.weapon_enchants.map((id) => ({
+      name: season.names.enchants[id],
+      options: { id },
+    }));
 
   /* Every main rune with every stat rune and every last rune. The defensive rune adds no damage, so it stays. */
   for (const [main, stat, last] of onePerList(
@@ -446,6 +490,7 @@ async function findBest({
       flask: candidates.flask[0],
       potion: candidates.potion[0],
       [RUNES]: profileRunes,
+      ...(hasWeaponEnchants && { [WEAPON_ENCHANT]: candidates[WEAPON_ENCHANT][0] }),
       [GEMS]: gemsItem(DIAMONDS[0], allTheSame(DEFAULT_GEM)),
       [RING_ENCHANTS]: ringEnchantsItem(enchants.finger, enchants.finger),
     };
@@ -471,7 +516,7 @@ async function findBest({
   /* SimC's own set, when it has one. It is only used to check the result at the end. */
   function readySimcSet() {
     if (!simcGear) return null;
-    const set = { ...simcGear, [GEMS]: baseline[GEMS], [RING_ENCHANTS]: baseline[RING_ENCHANTS] };
+    const set = { ...baseline, ...simcGear }; /* its gear has its own gems and enchants */
     for (const slot of GEAR_SLOTS) {
       const loot = lootOf(set[slot]);
       if (loot && sourcesOff.includes(loot.source)) return null;
@@ -622,6 +667,7 @@ async function findBest({
         changed,
       };
     }
+    if (slot === WEAPON_ENCHANT) return { n: names.enchants[options.id], changed };
     const loot = lootOf(item);
     const tier = isTier(slot, item);
     const words = { il: +options.ilevel, changed };
@@ -633,7 +679,9 @@ async function findBest({
     if (embellishments.length)
       words.emb = embellishments.map((name) => names.embellishments[name] ?? name).join(', ');
     if (set && item.sockets) words.gems = gemsIn(slot, set).map(gemName);
-    const enchant = slotType(slot) === 'finger' ? set && ringEnchant(slot, set) : options.enchant_id;
+    let enchant = options.enchant_id;
+    if (slotType(slot) === 'finger') enchant = set && ringEnchant(slot, set);
+    if (slot === 'main_hand' && hasWeaponEnchants) enchant = set?.[WEAPON_ENCHANT].options.id;
     if (enchant) {
       words.enchant = names.enchants[enchant] ?? enchant;
       words.choice = season.your_choice_enchants.includes(enchant);
@@ -992,6 +1040,9 @@ async function findBest({
       ...onePerList([flasks, statRunesFor(current)]).map(([flask, runes]) =>
         change(current, { flask, runes }),
       ),
+      ...onePerList([flasks, weaponEnchants]).map(([flask, enchant]) =>
+        change(current, { flask, [WEAPON_ENCHANT]: enchant }),
+      ),
     ];
     current = await pickBest(current, withDrinks, 6, { from: MIDDLE });
 
@@ -1022,6 +1073,7 @@ async function findBest({
     return changed;
   }
 
+  const weaponEnchants = hasWeaponEnchants ? candidates[WEAPON_ENCHANT] : [];
   const sameSet = (a, b) => SLOTS.every((slot) => sameItem(a[slot], b[slot]));
 
   /* the runes that are worn now, with each of the stat runes */
@@ -1030,7 +1082,7 @@ async function findBest({
       ['main', 'last'].every((choice) => runeIn(item, choice) === runeIn(set[RUNES], choice)),
     );
 
-  /* One starting point for every flask, each with the potion and the stat rune that go best with it. */
+  /* One starting point for every flask, each with the potion, stat rune and weapon enchant that go best with it. */
   async function chooseStartingPoints(set) {
     const drinks = onePerList([candidates.flask, candidates.potion]).map(([flask, potion]) => ({
       flask,
@@ -1040,7 +1092,11 @@ async function findBest({
       flask,
       runes,
     }));
-    const changes = [...drinks, ...statRunes];
+    const enchantChoices = onePerList([candidates.flask, weaponEnchants]).map(([flask, enchant]) => ({
+      flask,
+      [WEAPON_ENCHANT]: enchant,
+    }));
+    const changes = [...drinks, ...statRunes, ...enchantChoices];
     const results = await simAll(
       changes.map((changed) => change(set, changed)),
       MIDDLE,
@@ -1050,7 +1106,12 @@ async function findBest({
       .map((index) => changes[index]);
     return candidates.flask.map((flask) => {
       const bestWith = (slot) => ranked.find((changed) => changed.flask === flask && changed[slot])[slot];
-      const start = { flask, potion: bestWith('potion'), runes: bestWith(RUNES) };
+      const start = {
+        flask,
+        potion: bestWith('potion'),
+        runes: bestWith(RUNES),
+        ...(hasWeaponEnchants && { [WEAPON_ENCHANT]: bestWith(WEAPON_ENCHANT) }),
+      };
       return { set: change(set, start), startFlask: flask, rounds: 0, hopeless: new Set(), state: 'waiting' };
     });
   }
@@ -1270,7 +1331,8 @@ async function findBest({
       startStep(null);
       const optionsFor = (slot) =>
         slot === RUNES ? statRunesFor(set) : [...candidates[slot], ...embellishedCandidates[slot]];
-      const entries = [...GEAR_SLOTS, ...CONSUMABLES, RUNES].flatMap((slot) =>
+      const extras = hasWeaponEnchants ? [RUNES, WEAPON_ENCHANT] : [RUNES];
+      const entries = [...GEAR_SLOTS, ...CONSUMABLES, ...extras].flatMap((slot) =>
         optionsFor(slot)
           .filter((item) => !sameItem(item, set[slot]))
           .map((item) => {
@@ -1432,7 +1494,8 @@ async function findBest({
     const set = {};
     for (const slot of GEAR_SLOTS)
       set[slot] = find(slot, [...candidates[slot], ...embellishedCandidates[slot], ...itemsNotTicked(slot)]);
-    for (const slot of [...CONSUMABLES, RUNES]) set[slot] = find(slot, candidates[slot]);
+    for (const slot of [...CONSUMABLES, RUNES, ...(hasWeaponEnchants ? [WEAPON_ENCHANT] : [])])
+      set[slot] = find(slot, candidates[slot]);
     const [diamond, ...gems] = String(keys[GEMS]).split('/');
     const enchantIds = String(keys[RING_ENCHANTS]).split('/');
     const areKnown =
@@ -1448,8 +1511,8 @@ async function findBest({
     return set;
   }
 
-  /* The gems, flask, potion and stat rune were chosen for the best set. Another set can need others, and the wrong
-     gems can cost thousands of DPS. So they are chosen again, until nothing changes. */
+  /* The gems, flask, potion, stat rune and weapon enchant were chosen for the best set. Another set can need others,
+     and the wrong gems can cost thousands of DPS. So they are chosen again, until nothing changes. */
   async function tuneExtras(set) {
     let current = set;
     const point = { ranking: {} };
@@ -1464,6 +1527,10 @@ async function findBest({
       const options = [
         ...onePerList([candidates.flask, candidates.potion]).map(([flask, potion]) => ({ flask, potion })),
         ...onePerList([candidates.flask, statRunesFor(current)]).map(([flask, runes]) => ({ flask, runes })),
+        ...onePerList([candidates.flask, weaponEnchants]).map(([flask, enchant]) => ({
+          flask,
+          [WEAPON_ENCHANT]: enchant,
+        })),
       ];
       current = await pickBest(
         current,
@@ -1622,7 +1689,7 @@ async function findBest({
     format: 1,
     season: season.season,
     simc: simcVersion,
-    spec: 'blood',
+    spec: spec.id,
     hero: settings.build,
     race: settings.race,
     ...(settings.talents && { own: 1 }) /* the visitor's own talents */,
@@ -1667,4 +1734,4 @@ async function findBest({
 }
 
 /* lets the automatic tests use this file outside a browser */
-if (typeof module !== 'undefined') module.exports = { findBest, racesOf, CLASS, Stopped };
+if (typeof module !== 'undefined') module.exports = { findBest, racesOf, seasonFor, slotsOf, Stopped };

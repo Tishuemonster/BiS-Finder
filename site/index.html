@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="version" content="0.13">
+<meta name="version" content="0.14">
 <title>BiS Finder</title>
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
@@ -13,16 +13,16 @@
 <main id="setup">
 <div class="w cont" id="cont" hidden><div class="stopq"><p><b>Continue your search?</b> <span id="cont-t"></span></p><button class="btn go" id="cont-y">Continue</button></div></div>
 <div class="w cont" id="cont-old" hidden><p class="keepb"><b>Your unfinished search cannot be continued.</b> This website was updated since then, and old and new numbers must not be mixed. Please start it again.</p></div>
-<section><div class="w"><div class="hd"><h1>Set up your search</h1><p class="m">This only sims damage. It does not measure survival.</p><button class="lnk" id="last" hidden>See the last result</button><button class="lnk" id="topast" hidden>See past runs</button></div>
-<div class="fg"><div>
+<section><div class="w"><div class="hd"><h1 id="s-title" hidden>Set up your search</h1><p class="m">This only sims damage. It does not measure survival.</p><button class="lnk" id="last" hidden>See the last result</button><button class="lnk" id="topast" hidden>See past runs</button></div>
+<div data-needs-tank hidden><div class="fg"><div>
 <div class="fr"><div><h2>Fight</h2><div class="flds"><label>Enemies<input id="f-t" type="number" min="1" max="20"></label><label>Length (min:sec)<input id="f-l"></label></div></div>
 <div class="race"><h2>Race</h2><span class="race-l" id="race-l">Your race</span><button class="race-b need" id="race" type="button" role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-controls="race-list" aria-labelledby="race-l" aria-required="true">Pick your race</button><div class="race-list" id="race-list" role="listbox" aria-labelledby="race-l" hidden></div></div>
 <div><h2>Talents</h2><div class="two" id="builds"></div><div id="own" hidden><label for="own-t">Your talent string</label><input id="own-t" maxlength="400" autocomplete="off" spellcheck="false" placeholder="Paste it here" aria-describedby="own-s"><p class="s" id="own-s" role="status"></p></div></div></div>
-</div><aside class="soon"><h3>Custom fights <span>Coming soon</span></h3><p class="s">Save a fight with its own settings and talents, then pick it in one click.</p></aside></div><div role="status"><p class="race-n" id="race-n" hidden></p></div></div></section>
+</div><aside class="soon"><h3>Custom fights <span>Coming soon</span></h3><p class="s">Save a fight with its own settings and talents, then pick it in one click.</p></aside></div><div role="status"><p class="race-n" id="race-n" hidden></p></div></div></div></section>
 
-<section><div class="w"><div class="hd"><h2>Loot sources</h2><p class="m"><b class="n" id="pool"></b> items in the search, plus tier.</p></div><div id="srcs"></div></div></section>
-<section><div class="w opt"><div><h2>Precision</h2><div class="two" id="prec"></div></div><div><h2>How hard your PC works</h2><div class="two" id="cpu"></div></div></div></section>
-<div class="bar"><div class="w"><p id="sum" role="status"></p><button class="btn go" id="start">Start</button></div></div>
+<section data-needs-tank hidden><div class="w"><div class="hd"><h2>Loot sources</h2><p class="m"><b class="n" id="pool"></b> items in the search, plus tier.</p></div><div id="srcs"></div></div></section>
+<section data-needs-tank hidden><div class="w opt"><div><h2>Precision</h2><div class="two" id="prec"></div></div><div><h2>How hard your PC works</h2><div class="two" id="cpu"></div></div></div></section>
+<div class="bar" data-needs-tank hidden><div class="w"><p id="sum" role="status"></p><button class="btn go" id="start">Start</button></div></div>
 </main>
 
 <main id="run" hidden><div class="w"><div class="top"><div><h1 id="r-h">Searching</h1><p class="m" id="r-s"></p><p class="sub">You can minimize this window and walk away. Keep your PC on and awake. <span id="r-close"></span></p></div><button class="btn" id="pause">Pause</button><button class="btn" id="stop">Stop</button></div>
@@ -46,7 +46,7 @@
 <p class="m" id="past-none" hidden>There are no past runs in this browser yet.</p><p class="keepb" id="past-err" role="alert" hidden>This browser did not allow the change.</p><ul class="runs" id="runs"></ul></div></main>
 
 <footer><div class="w">
-<p><b>Designed by Tishuemonster. Coded by Claude, an AI.</b> <a href="https://github.com/Tishuemonster/BiS-Finder" target="_blank" rel="noopener">See the code</a> <span class="m">Version 0.13</span></p>
+<p><b>Designed by Tishuemonster. Coded by Claude, an AI.</b> <a href="https://github.com/Tishuemonster/BiS-Finder" target="_blank" rel="noopener">See the code</a> <span class="m">Version 0.14</span></p>
 <div class="notes">
 <section><h2>Privacy</h2>
 <p>This site has no accounts, ads, cookies or tracking. Searches run on your own PC, and your settings and results are not sent anywhere.</p>

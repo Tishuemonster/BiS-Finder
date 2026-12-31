@@ -108,12 +108,17 @@ const Saved = (() => {
     );
   }
 
-  function isGoodSettings({ build, race, prec, cpu, targets, length, off, talents }) {
+  /* a short name such as "protection_paladin". Whether it exists is checked by the engine. */
+  const isId = (value) => isText(value) && /^[a-z_]{1,40}$/.test(value);
+
+  function isGoodSettings({ spec, build, race, prec, cpu, targets, length, off, talents }) {
     return (
       /* searches from before version 0.9 have no race. The visitor is told that they cannot be continued. */
-      (race === undefined || (isText(race) && /^[a-z_]+$/.test(race))) &&
+      (race === undefined || isId(race)) &&
       (talents === undefined || isTalentText(talents)) &&
-      ['sanlayn', 'deathbringer'].includes(build) &&
+      /* searches from before version 0.14 have no spec. They cannot be continued either. */
+      (spec === undefined || isId(spec)) &&
+      isId(build) &&
       ['quick', 'full'].includes(prec) &&
       ['quiet', 'balanced', 'full'].includes(cpu) &&
       Number.isInteger(targets) &&

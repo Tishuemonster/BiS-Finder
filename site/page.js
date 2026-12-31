@@ -10,7 +10,6 @@
 
   /* ---------- names ---------- */
 
-  const BUILD_NAMES = { sanlayn: "San'layn", deathbringer: 'Deathbringer' };
   const SLOT_NAMES = {
     head: 'Head',
     neck: 'Neck',
@@ -31,6 +30,7 @@
     flask: 'Flask',
     potion: 'Potion',
     runes: 'Stat rune',
+    weapon_enchant: 'Weapon enchant',
     gems: 'Gems',
   };
   /* The sides are like the character sheet in the game, with the weapons at the bottom left. A spec without an
@@ -38,10 +38,13 @@
   const LEFT_SLOTS = ['head', 'neck', 'shoulders', 'back', 'chest', 'wrists', 'main_hand', 'off_hand'];
   const RIGHT_SLOTS = ['hands', 'waist', 'legs', 'feet', 'finger1', 'finger2', 'trinket1', 'trinket2'];
   /* these are not gear, so they are below it */
-  const EXTRA_SLOTS = ['flask', 'potion', 'runes', 'gems'];
+  const EXTRA_SLOTS = ['flask', 'potion', 'runes', 'weapon_enchant', 'gems'];
   const ALL_SLOTS = [...LEFT_SLOTS, ...RIGHT_SLOTS, ...EXTRA_SLOTS];
 
-  const buildName = (build, isOwn) => BUILD_NAMES[build] + (isOwn ? ' with your talents' : '');
+  /* A result, or the settings of a search. Everything from before version 0.14 is Blood. */
+  const specOf = ({ spec }) => setup.specs[spec] || setup.specs.blood;
+  const buildName = (spec, build, isOwn) =>
+    (spec.builds.find(({ id }) => id === build)?.name || '') + (isOwn ? ' with your talents' : '');
   const raceName = (id) => setup.races.find((race) => race.id === id)?.name || '';
   /* results from before version 0.9 only have the race of SimC's profile, in the text for Raidbots */
   const raceOfResult = ({ race, paste }) => raceName(race || /^race=(\w+)/m.exec(paste)?.[1]);
@@ -57,6 +60,7 @@
   const CONSUMABLE_DRAWINGS = {
     flask: lineDrawing('M9 3h6M10 3v6L5 19q-1 2 2 2h10q3 0 2-2L14 9V3M8 15h8'),
     potion: lineDrawing('M10 3h4v5a7 7 0 1 1-4 0zM6 15h12'),
+    weapon_enchant: lineDrawing('M5 21l3-3M6 15l3 3M8 16 19 5V3h-2L6 14M18 12v4M16 14h4M8 4v4M6 6h4'),
     runes: lineDrawing('M12 2 20 8v8l-8 6-8-6V8zM12 7v10M12 7l4 4M12 12l-4 4'),
     gems: lineDrawing('M7 4h10l4 6-9 11L3 10zM3 10h18M12 21 8 10l4-6 4 6z'),
   };
@@ -101,37 +105,74 @@
   /* ---------- the row of tanks ---------- */
 
   const TANKS = [
-    { name: 'Blood Death Knight', picture: 'drop' },
-    { name: 'Vengeance', picture: 'blades', color: '#c46be0' },
-    { name: 'Guardian', picture: 'paw', color: '#ff7c0a' },
-    { name: 'Brewmaster', picture: 'mug', color: '#00ff98' },
-    { name: 'Protection Paladin', picture: 'star', color: '#f48cba' },
-    { name: 'Protection Warrior', picture: 'split', color: '#c69b6d' },
+    { id: 'blood', name: 'Blood Death Knight', picture: 'drop', color: '#ff5c74' },
+    { id: 'vengeance', name: 'Vengeance Demon Hunter', picture: 'blades', color: '#c46be0' },
+    { id: 'guardian', name: 'Guardian Druid', picture: 'paw', color: '#ff7c0a' },
+    { id: 'brewmaster', name: 'Brewmaster Monk', picture: 'mug', color: '#00ff98' },
+    { id: 'protection_paladin', name: 'Protection Paladin', picture: 'star', color: '#f48cba' },
+    { id: 'protection_warrior', name: 'Protection Warrior', picture: 'split', color: '#c69b6d' },
   ];
 
+  /* The tank that the page is about: the one of the search or result on the page, or else the chosen one. */
+  function shownTank() {
+    if (view === 'run') return run.settings.spec;
+    if (view === 'res') return TANKS.find(({ id }) => id === result.spec)?.id || 'blood';
+    return choices.spec;
+  }
+
+  /* The colors of the page follow the tank, see style.css. */
   function drawTanks() {
-    const [active, ...later] = TANKS;
-    const activeButton = `<button class="on" aria-pressed="true">${icon(active.name, TANK_DRAWINGS[active.picture])}<span>${active.name}</span></button>`;
-    const laterButtons = later.map(
-      ({ name, picture, color }) =>
-        `<button class="off" aria-disabled="true" title="${name}: coming later" data-color="${color}">${icon(name, TANK_DRAWINGS[picture])}<span><b>${name}</b><span>Coming later</span></span></button>`,
-    );
-    byId('tanks').innerHTML = activeButton + laterButtons.join('');
+    const shownId = shownTank();
+    if (shownId) document.documentElement.dataset.tank = shownId;
+    else delete document.documentElement.dataset.tank;
+    const isLocked = Boolean(isBusy());
+    const isChoosing = !shownId && view === 'setup';
+    byId('tanks').classList.toggle('choosing', isChoosing);
+    const title = isChoosing ? '<h1>Pick your tank</h1>' : '';
+    const buttons = TANKS.map(({ id, name, picture, color }) => {
+      const drawn = icon(name, TANK_DRAWINGS[picture]);
+      if (id === shownId)
+        return `<button class="on" data-tank="${id}" aria-pressed="true" ${isLocked ? 'aria-disabled="true"' : ''}>${drawn}<span>${name}</span></button>`;
+      const isReady = Boolean(setup.specs[id]);
+      const note = isReady ? (isLocked ? 'Wait for the search' : 'Ready') : 'Coming later';
+      return `<button class="off${isReady ? ' ready' : ''}" data-tank="${id}" data-color="${color}" aria-pressed="false" ${isReady && !isLocked ? '' : 'aria-disabled="true"'}>${drawn}<span><b>${name}</b><span>${note}</span></span></button>`;
+    });
+    byId('tanks').innerHTML = title + buttons.join('');
     /* the security settings do not allow styles inside the text, so the colors are set here */
     for (const button of document.querySelectorAll('#tanks [data-color]'))
       button.style.setProperty('--c', button.dataset.color);
   }
 
+  /* Another tank keeps the fight and the loot sources. Race and talents may not fit it, so those are cleared. */
+  function pickTank(id) {
+    if (!setup.specs[id] || choices.spec === id) return;
+    if (!choices.spec) choices.off = new Set(setup.specs[id].off);
+    Object.assign(choices, { spec: id, race: null, build: setup.specs[id].builds[0].id });
+    byId('own-t').value = '';
+    readOwnTalents();
+    drawPickers();
+    drawSources();
+    prepareRaces();
+    drawRaceNote();
+  }
+
+  function onTankClick(event) {
+    const button = event.target.closest('button');
+    if (!button || button.getAttribute('aria-disabled')) return;
+    const { tank } = button.dataset;
+    Engine.cancelTask();
+    pickTank(tank);
+    show('setup');
+    /* drawing the buttons again loses the keyboard position, so put it back */
+    byId('tanks').querySelector(`[data-tank=${tank}]`).focus({ preventScroll: true });
+  }
+
   /* ---------- setup ---------- */
 
-  let setup = {
-    sources: [],
-    off: [],
-    races: [],
-    unusedRacials: {},
-    last: null,
-  }; /* filled in by Engine.setup() */
-  const choices = { race: null, build: 'sanlayn', prec: 'quick', cpu: 'balanced', off: new Set() };
+  let setup = { specs: {}, races: [], last: null }; /* filled in by Engine.setup() */
+  const NO_SPEC = { name: '', builds: [], sources: [], races: [], unusedRacials: {}, talents: {} };
+  const chosenSpec = () => setup.specs[choices.spec] || NO_SPEC;
+  const choices = { spec: null, race: null, build: null, prec: 'quick', cpu: 'balanced', off: new Set() };
   const fight = { enemies: 1, seconds: 300 };
   const isValid = { enemies: true, seconds: true };
   let own = { error: 'Paste your talent string' }; /* what readTalents() says about the pasted talents */
@@ -166,9 +207,10 @@
     return parts ? Number(parts[1]) * 60 + Number(parts[2]) : null;
   }
 
-  const allSources = () => setup.sources.flatMap(([, sources]) => sources);
+  const allSources = () => chosenSpec().sources.flatMap(([, sources]) => sources);
 
   function whyNotReady() {
+    if (!choices.spec) return 'Pick your tank to start';
     if (usesOwn() && own.error) return own.error;
     if (!isValid.enemies) return 'Enter 1 to 20 enemies';
     if (!isValid.seconds) return 'Enter a fight length from 0:30 to 30:00';
@@ -189,15 +231,15 @@
     if (problem) showInBar(problem);
     else
       byId('sum').innerHTML =
-        `<b>${safe(raceName(choices.race))}</b>, <b>${usesOwn() ? buildName(own.build, true) : buildName(choices.build)}</b>, <b>${fightName(fight.enemies)}</b>, <b>${minutesSeconds(fight.seconds)}</b>. ${choices.prec === 'quick' ? 'Quick' : 'Full'} search`;
+        `<b>${safe(raceName(choices.race))}</b>, <b>${safe(buildName(chosenSpec(), usesOwn() ? own.build : choices.build, usesOwn()))}</b>, <b>${fightName(fight.enemies)}</b>, <b>${minutesSeconds(fight.seconds)}</b>. ${choices.prec === 'quick' ? 'Quick' : 'Full'} search`;
   }
   const showInBar = (problem) => {
     byId('sum').innerHTML = `<b class="your">${safe(problem)}</b>`;
   };
 
   function drawSources() {
-    byId('srcs').innerHTML = setup.sources
-      .map(([group, sources]) => {
+    byId('srcs').innerHTML = chosenSpec()
+      .sources.map(([group, sources]) => {
         const boxes = sources.map(([source, count]) => {
           const hint = source === 'Delves' ? ' <span class="s m">(usually too low)</span>' : '';
           const checked = choices.off.has(source) ? '' : 'checked';
@@ -229,6 +271,7 @@
     startWith(() =>
       Engine.start({
         ...(usesOwn() ? { build: own.build, talents: own.talents } : { build: choices.build }),
+        spec: choices.spec,
         race: choices.race,
         prec: choices.prec,
         cpu: choices.cpu,
@@ -248,10 +291,10 @@
       byId('cont-old').hidden = false;
       return;
     }
-    const { race, build, talents, targets, length, prec } = search.settings;
+    const { spec, race, build, talents, targets, length, prec } = search.settings;
     const kind = prec === 'quick' ? 'Quick' : 'Full';
     byId('cont-t').textContent =
-      `${raceName(race)}, ${buildName(build, talents)}, ${fightName(targets)}, ${minutesSeconds(length)}. ${kind} search. ` +
+      `${specOf({ spec }).name}, ${raceName(race)}, ${buildName(specOf({ spec }), build, talents)}, ${fightName(targets)}, ${minutesSeconds(length)}. ${kind} search. ` +
       `About ${whole(search.sims)} gear sets tried in ${duration(search.elapsed)}, last saved ${dateAndTime(search.savedAt)}. ` +
       `If you start a new search, this one is deleted.`;
     byId('cont').hidden = false;
@@ -259,10 +302,10 @@
 
   /* SimC never uses some races' damage ability, so their DPS is too low */
   function drawRaceNote() {
-    const racial = setup.unusedRacials[choices.race];
+    const racial = chosenSpec().unusedRacials[choices.race];
     byId('race-n').hidden = !racial;
     byId('race-n').innerHTML = racial
-      ? `<b>${safe(raceName(choices.race))} may come out a little too low.</b> SimC never uses the damage racial, ${safe(racial)}, in its Blood rotation.`
+      ? `<b>${safe(raceName(choices.race))} may come out a little too low.</b> SimC never uses the damage racial, ${safe(racial)}, in its rotation for ${safe(chosenSpec().name)}.`
       : '';
   }
 
@@ -270,7 +313,7 @@
     makeRaceList({
       box: byId('race'),
       list: byId('race-list'),
-      races: setup.races,
+      races: chosenSpec().races,
       onPick: (id) => {
         choices.race = id;
         drawRaceNote();
@@ -279,17 +322,29 @@
     });
   }
 
-  function prepareSetup() {
+  /* how long a Quick search takes. It is only known for tanks that were tried on a real PC. */
+  function quickTime() {
+    const { quickMinutes } = chosenSpec();
+    return quickMinutes
+      ? `About ${Number(quickMinutes)} minutes on a fast desktop PC. Varies a lot by processor`
+      : 'Probably about 100 minutes on a fast desktop PC. Not measured for this tank yet';
+  }
+
+  function drawPickers() {
+    const { name, builds } = chosenSpec();
     drawPicker('builds', 'build', [
-      { value: 'sanlayn', title: "San'layn", text: "SimC's default build" },
-      { value: 'deathbringer', title: 'Deathbringer', text: "SimC's second build" },
-      { value: 'mine', title: 'Paste my own', text: 'Any Blood build' },
+      ...builds.map((build, index) => ({
+        value: build.id,
+        title: safe(build.name),
+        text: index ? "SimC's second build" : "SimC's default build",
+      })),
+      { value: 'mine', title: 'Paste my own', text: `Any ${safe(name)} build` },
     ]);
     drawPicker('prec', 'prec', [
       {
         value: 'quick',
         title: 'Quick',
-        text: 'About 100 minutes on a fast desktop PC. Varies a lot by processor',
+        text: quickTime(),
       },
       { value: 'full', title: 'Full', text: 'About 3 to 4 times as long, with a smaller margin of error' },
     ]);
@@ -298,18 +353,25 @@
       { value: 'balanced', title: 'Balanced', text: 'About half of your CPU' },
       { value: 'full', title: 'Full', text: 'All of it. PC may feel slow' },
     ]);
+  }
 
-    byId('own-t').oninput = (event) => {
-      const text = event.target.value;
-      own = readTalents(text, setup.talents);
-      const isWrong = Boolean(own.error && text.trim());
-      event.target.setAttribute('aria-invalid', isWrong);
-      byId('own-s').className = isWrong ? 's your' : 's m';
-      byId('own-s').textContent = own.error
-        ? isWrong
-          ? own.error + '.'
-          : ''
-        : `${BUILD_NAMES[own.build]} talents.`;
+  function readOwnTalents() {
+    const text = byId('own-t').value;
+    own = readTalents(text, chosenSpec().talents);
+    const isWrong = Boolean(own.error && text.trim());
+    byId('own-t').setAttribute('aria-invalid', isWrong);
+    byId('own-s').className = isWrong ? 's your' : 's m';
+    byId('own-s').textContent = own.error
+      ? isWrong
+        ? own.error + '.'
+        : ''
+      : `${buildName(chosenSpec(), own.build)} talents.`;
+  }
+
+  function prepareSetup() {
+    byId('tanks').onclick = onTankClick;
+    byId('own-t').oninput = () => {
+      readOwnTalents();
       drawSummary();
     };
     byId('f-t').value = fight.enemies;
@@ -380,7 +442,7 @@
     return `<button class="sl${picture ? ' con' : ''}${state}${isTwo ? ' twin' : ''}${pick ? ' mine' : ''}" data-slot="${slot}">${icon(item.n, picture)}<span><b>${safe(item.n)}</b><small>${facts.join(', ')}</small>${extras.join('')}</span>${secondItem}</button>`;
   }
 
-  const ORB = `<div class="orb"><div class="fill"><svg viewBox="0 0 200 8" preserveAspectRatio="none"><path fill="#d3203f" d="M0 8V4Q12.500 0 25 4T50 4T75 4T100 4T125 4T150 4T175 4T200 4V8Z"/></svg></div><div><strong class="n"></strong><span class="o1"></span><span class="o2 s"></span></div></div>`;
+  const ORB = `<div class="orb"><div class="fill"><svg viewBox="0 0 200 8" preserveAspectRatio="none"><path d="M0 8V4Q12.500 0 25 4T50 4T75 4T100 4T125 4T150 4T175 4T200 4V8Z"/></svg></div><div><strong class="n"></strong><span class="o1"></span><span class="o2 s"></span></div></div>`;
 
   function drawBoard(
     board,
@@ -405,7 +467,7 @@
       `<div class="col">${column(LEFT_SLOTS)}</div>` +
       `<div class="mid">${ORB}${below}</div>` +
       `<div class="col rt">${column(RIGHT_SLOTS)}</div>` +
-      `<div class="extras" role="group" aria-label="Flask, potion, runes and gems">${column(EXTRA_SLOTS)}</div>`;
+      `<div class="extras" role="group" aria-label="Flask, potion, runes, enchant and gems">${column(EXTRA_SLOTS)}</div>`;
   }
 
   function fillOrb(board, { filled, dps, label, note }) {
@@ -426,7 +488,7 @@
   const STEPS = [
     { name: 'Every item' } /* one slot at a time, so the engine says which */,
     { name: 'Best swaps together' },
-    { name: 'Flask, potion and runes', slots: ['flask', 'potion', 'runes'] },
+    { name: 'Flask, potion and runes', slots: ['flask', 'potion', 'runes', 'weapon_enchant'] },
     { name: 'Gems', slots: ['gems'] },
     { name: 'Tier layouts', slots: ['head', 'shoulders', 'chest', 'hands', 'legs'] },
     { name: 'Trinkets and weapons', slots: ['trinket1', 'trinket2', 'main_hand'] },
@@ -575,7 +637,7 @@
     chart.innerHTML =
       `<line x1="4" x2="${width - 4}" y1="${y(baselineDps)}" y2="${y(baselineDps)}" stroke="#8d7b80" stroke-dasharray="4 4"/>` +
       `<text x="4" y="${y(baselineDps) + 18}" fill="#bba9ab" font-size="13">Baseline ${whole(baselineDps)}</text>` +
-      `<path d="${line}" fill="none" stroke="#e8405d" stroke-width="3"/>` +
+      `<path d="${line}" class="line" fill="none" stroke-width="3"/>` +
       `<circle cx="${x(lastSecond)}" cy="${y(now)}" r="5" fill="#f3eae7"/>` +
       `<text x="${width - 4}" y="${y(now) - 11}" text-anchor="end" fill="#f3eae7" font-size="14" font-weight="600">${whole(now)}</text>`;
   }
@@ -638,6 +700,11 @@
     byId('cmp-out').hidden = true;
   }
 
+  /* what "Sim my set" chooses for a set */
+  const tunedInWords = () =>
+    shown.gear.weapon_enchant
+      ? 'gems, flask, potion, stat rune and weapon enchant'
+      : 'gems, flask, potion and stat rune';
   const rounded = (dps) => whole(Math.round(dps / 100) * 100);
   const percentOf = (dps) => ((dps / shown.dps) * 100).toFixed(1) + '%';
 
@@ -666,6 +733,7 @@
     if (!found) return;
     result = found;
     shown = result;
+    if (!shown.gear[chosenSlot]) chosenSlot = 'main_hand'; /* another tank can have fewer slots */
     forgetMySet();
     drawResult();
     byId('unsaved').hidden = saved;
@@ -717,7 +785,7 @@
     if (!GEAR_ONLY.includes(slot)) {
       const { n } = myGear()[slot];
       byId('det').innerHTML =
-        `<h3>${SLOT_NAMES[slot]}</h3><p class="gap"><b>${safe(n)}</b></p><p class="m s gap">"Sim my set" picks the best gems, flask, potion and stat rune for your set, so you cannot change them here.</p>`;
+        `<h3>${SLOT_NAMES[slot]}</h3><p class="gap"><b>${safe(n)}</b></p><p class="m s gap">"Sim my set" picks the best ${tunedInWords()} for your set, so you cannot change them here.</p>`;
       return;
     }
     const gear = myGear();
@@ -791,7 +859,11 @@
       out.hidden = false;
       out.innerHTML = `<p class="your">${safe(problem)}.</p>`;
     };
-    const { gear, error } = readGearText(byId('cmp-t').value, 'deathknight');
+    const { gear, error } = readGearText(byId('cmp-t').value, {
+      className: specOf(result).className,
+      specName: specOf(result).simcSpec,
+      slots: specOf(result).slots,
+    });
     if (error) return showProblem(error);
     out.hidden = true;
     return runTask({ type: 'compare', gear }, (answer) => {
@@ -991,8 +1063,8 @@
     const text = !count
       ? 'Click a slot and pick another item.'
       : mySim?.gear
-        ? 'Simmed with the best gems, flask, potion and stat rune for your set.'
-        : 'Changes can cost more together than they do one by one. Sim your set to see its real value. This can take 5 to 10 minutes, because it also finds the best gems, flask, potion and stat rune for it.';
+        ? `Simmed with the best ${tunedInWords()} for your set.`
+        : `Changes can cost more together than they do one by one. Sim your set to see its real value. This can take 5 to 10 minutes, because it also finds the best ${tunedInWords()} for it.`;
     const error = mySim?.error ? `<p class="your" role="alert">${safe(mySim.error)}</p>` : '';
     return `<div class="est"><button class="btn go" data-my="sim" ${!count || mySim?.gear ? 'disabled' : ''}>Sim my set</button><p>${text}</p>${error}<button class="btn" data-my="undo" ${count ? '' : 'disabled'}>Undo all swaps</button></div>`;
   }
@@ -1158,6 +1230,7 @@
     };
     byId('again').onclick = () => {
       Engine.cancelTask();
+      pickTank(shownTank());
       show('setup');
     };
     byId('last').onclick = () => setup.last && openResult(setup.last);
@@ -1169,7 +1242,13 @@
   let openRow = null; /* the run that is being renamed or deleted: { id, action } */
 
   const settingsInWords = (past) =>
-    [raceOfResult(past), buildName(past.hero, past.own), fightName(past.targets), minutesSeconds(past.length)]
+    [
+      specOf(past).name,
+      raceOfResult(past),
+      buildName(specOf(past), past.hero, past.own),
+      fightName(past.targets),
+      minutesSeconds(past.length),
+    ]
       .filter(Boolean)
       .join(', ');
 
@@ -1306,7 +1385,10 @@
     byId('tab-res').disabled = !result;
     byId('tab-res').setAttribute('aria-current', name === 'res');
     byId('tab-past').setAttribute('aria-current', name === 'past');
+    drawTanks();
     if (name === 'setup') {
+      byId('s-title').hidden = !choices.spec;
+      for (const part of document.querySelectorAll('[data-needs-tank]')) part.hidden = !choices.spec;
       byId('last').hidden = !setup.last;
       byId('topast').hidden = !setup.last;
       drawSummary();
@@ -1368,9 +1450,6 @@
     } catch (error) {
       return showBlocked(`The loot list could not be loaded. Refresh the page. (${error.message})`);
     }
-    choices.off = new Set(setup.off);
-    drawSources();
-    prepareRaces();
     Engine.onchange(onEngineChange);
     show('setup');
     /* holding a lock asks the browser not to put this tab to sleep while it is in the background */

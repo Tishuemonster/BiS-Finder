@@ -3,13 +3,13 @@ const { test, before } = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
-const { findBest } = require('../site/search.js');
+const { findBest, seasonFor, slotsOf } = require('../site/search.js');
 const { whyNotWear, estimatedLoss } = require('../site/my-set.js');
 const { readGearText } = require('../site/gear-text.js');
 const { standIn, readItem, readSets } = require('./stand-in.js');
 
 const SITE = path.join(__dirname, '..', 'site');
-const season = JSON.parse(fs.readFileSync(path.join(SITE, 'season.json'), 'utf8'));
+const season = seasonFor(JSON.parse(fs.readFileSync(path.join(SITE, 'season.json'), 'utf8')), 'blood');
 const profile = fs.readFileSync(path.join(SITE, season.profiles.sanlayn), 'utf8');
 const settings = { build: 'sanlayn', race: 'orc', prec: 'quick', off: ['Delves'], targets: 1, length: 300 };
 const keysOf = (gear) => Object.fromEntries(Object.entries(gear).map(([slot, item]) => [slot, item.k]));
@@ -105,11 +105,18 @@ test('the rules for swaps', () => {
   assert.equal(estimatedLoss({ a: { d: -500 }, b: { d: -200, close: true }, c: { d: 40 } }), 500);
 });
 
+const wantedGear = ({ spec }) => ({
+  className: spec.class,
+  specName: spec.simc_spec,
+  slots: slotsOf(spec).gear,
+});
+const BLOOD = wantedGear(season);
+
 test('pasted gear: only the numbers of the worn items are read', async () => {
   const text = `# My name - Blood\ndeathknight="My name"\nserver=somewhere\noutput=/etc/x\n${profile}\n# head=,id=999`;
   const { gear, error } = readGearText(
     text.replace('id=271474', 'id=271474,html=/x,name=<b>,source=5'),
-    'deathknight',
+    BLOOD,
   );
   assert.equal(error, undefined);
   assert.equal(Object.keys(gear).length, 15);
@@ -130,11 +137,12 @@ test('pasted gear: only the numbers of the worn items are read', async () => {
 });
 
 test('pasted gear: problems are explained', () => {
-  const problem = (text) => readGearText(text, 'deathknight').error;
+  const problem = (text) => readGearText(text, BLOOD).error;
   assert.match(problem('  '), /Paste/);
   assert.match(problem('hello'), /no gear/);
   assert.match(problem('head=,id=1'), /missing: neck/);
   assert.match(problem('druid="Bear"\n' + profile), /another class/);
+  assert.match(problem(profile.replace('spec=blood', 'spec=frost')), /another spec/);
   assert.match(problem('x'.repeat(300000)), /too long/);
   assert.equal(problem(profile.replace(/\n/g, '\r\n')), undefined);
 });

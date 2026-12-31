@@ -19,7 +19,7 @@ const Engine = (() => {
 
   let run = { phase: 'idle' };
   let tellPage = () => {};
-  let season;
+  let season; /* season.json, for all specs */
   const profiles = {};
   let lastResult = null;
 
@@ -54,6 +54,15 @@ const Engine = (() => {
     const unzipped = response.body.pipeThrough(new DecompressionStream('gzip'));
     const headers = { 'Content-Type': 'application/wasm' };
     return WebAssembly.compileStreaming(new Response(unzipped, { headers }));
+  }
+
+  const hasOwn = (object, name) => Object.prototype.hasOwnProperty.call(object, name);
+  /* the spec and build can come from storage, and storage can have been changed */
+  const isKnown = ({ spec, build }) =>
+    hasOwn(season.specs, spec) && hasOwn(season.specs[spec].profiles, build);
+  async function getProfile({ spec, build }) {
+    const name = season.specs[spec].profiles[build];
+    return (profiles[name] ||= await getFile(name, 'text'));
   }
 
   const addressOf = (...code) => URL.createObjectURL(new Blob(code, { type: 'text/javascript' }));
@@ -263,11 +272,12 @@ const Engine = (() => {
     return answer;
   }
 
-  /* ---------- loot sources, for the setup page ---------- */
+  /* ---------- what the setup page needs to know about one spec ---------- */
 
-  function sourcesForPage() {
+  function specForPage(id) {
+    const own = seasonFor(season, id);
     const counts = {};
-    const all = [...season.items.map((item) => item.source), ...season.crafted.map(() => 'Crafted')];
+    const all = [...own.items.map((item) => item.source), ...own.crafted.map(() => 'Crafted')];
     for (const source of all) counts[source] = (counts[source] || 0) + 1;
     const withCounts = (sources) =>
       sources.filter((source) => counts[source]).map((source) => [source, counts[source]]);
@@ -277,11 +287,17 @@ const Engine = (() => {
     const others = Object.keys(counts).filter((source) => !known.includes(source));
     if (others.length) groups.push(['More', withCounts(others)]);
     return {
+      name: own.spec.name,
+      className: own.spec.class,
+      simcSpec: own.spec.simc_spec,
+      slots: slotsOf(own.spec).gear,
+      quickMinutes: own.spec.quick_minutes,
+      builds: Object.entries(own.spec.build_names).map(([build, name]) => ({ id: build, name })),
       sources: groups.filter(([, sources]) => sources.length),
       off: season.exclude_sources.filter((source) => counts[source]),
-      talents: season.talents,
-      races: racesOf(season, CLASS),
-      unusedRacials: season.unused_racials.blood,
+      talents: own.talents,
+      races: racesOf(season, own.spec.class),
+      unusedRacials: own.spec.unused_racials,
     };
   }
 
@@ -292,8 +308,8 @@ const Engine = (() => {
   async function runSearch(settings, id) {
     try {
       const result = await findBest({
-        season,
-        profile: profiles[settings.build],
+        season: seasonFor(season, settings.spec),
+        profile: await getProfile(settings),
         settings,
         sim: simOrReplay,
         say: (message) => onMessage[message.type](message),
@@ -321,10 +337,11 @@ const Engine = (() => {
     await cancelTask();
     const blocked = whyBlocked();
     if (blocked) return { error: blocked };
+    if (!isKnown(settings)) return { error: 'Pick a tank first.' };
     isStarting = true;
     let gotLock;
     try {
-      profiles[settings.build] ||= await getFile(season.profiles[settings.build], 'text');
+      await getProfile(settings);
       await loadSimc();
       gotLock = await takeLock();
     } catch (error) {
@@ -390,6 +407,7 @@ const Engine = (() => {
     if (isRunning() || isStarting) return { error: 'A search is running.' };
     await cancelTask();
     const settings = {
+      spec: result.spec,
       build: result.hero,
       race: result.race,
       prec: result.quick ? 'quick' : 'full',
@@ -402,7 +420,7 @@ const Engine = (() => {
     /* the result comes from storage, and these end up in the text for SimC */
     let isGood = false;
     try {
-      isGood = Saved.isGoodSettings(settings);
+      isGood = Saved.isGoodSettings(settings) && isKnown(settings);
     } catch {
       /* something is missing */
     }
@@ -414,11 +432,11 @@ const Engine = (() => {
     let part = { from: 0, to: 1 };
     let shownProgress = 0;
     try {
-      profiles[settings.build] ||= await getFile(season.profiles[settings.build], 'text');
+      const profile = await getProfile(settings);
       if (task.type !== 'text') await loadSimc();
       return await findBest({
-        season,
-        profile: profiles[settings.build],
+        season: seasonFor(season, settings.spec),
+        profile,
         settings,
         task,
         sim: (input, count, report) => runBatch(input, count, report, cpu),
@@ -451,7 +469,8 @@ const Engine = (() => {
 
     async setup() {
       season = await getFile('season.json', 'json');
-      return { ...sourcesForPage(), last: this.last() };
+      const specs = Object.fromEntries(Object.keys(season.specs).map((id) => [id, specForPage(id)]));
+      return { specs, races: season.races, last: this.last() };
     },
 
     /* Gives the search that was running when the tab was closed, { outdated } when the website was updated
@@ -464,6 +483,10 @@ const Engine = (() => {
       if (search.version !== PAGE_VERSION) {
         Saved.deleteUnfinished();
         return { outdated: true };
+      }
+      if (!isKnown(search.settings)) {
+        Saved.deleteUnfinished();
+        return null;
       }
       const sims = search.answers.reduce((total, { json }) => total + json.sim.profilesets.results.length, 0);
       return { settings: search.settings, elapsed: search.elapsed, savedAt: search.savedAt, sims };

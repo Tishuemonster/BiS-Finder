@@ -127,6 +127,8 @@ function makeRaceList({ box, list, races, onPick }) {
 
   drawOptions();
   close();
+  box.textContent = 'Pick your race';
+  box.classList.add('need');
   box.onclick = () => (isOpen() ? close() : open());
   box.onkeydown = onKey;
   box.onblur = close;

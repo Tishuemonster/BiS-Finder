@@ -2,11 +2,11 @@
    so a new season does not change them. */
 const fs = require('node:fs');
 const path = require('node:path');
-const { findBest } = require('../site/search.js');
+const { findBest, seasonFor } = require('../site/search.js');
 const { standIn, hash } = require('./stand-in.js');
 
 const FIXTURES = path.join(__dirname, 'fixtures');
-const season = JSON.parse(fs.readFileSync(path.join(FIXTURES, 'season.json'), 'utf8'));
+const season = seasonFor(JSON.parse(fs.readFileSync(path.join(FIXTURES, 'season.json'), 'utf8')), 'blood');
 const allSources = [...new Set([...season.items.map((item) => item.source), 'Crafted'])];
 const allExcept = (...keep) => allSources.filter((source) => !keep.includes(source));
 

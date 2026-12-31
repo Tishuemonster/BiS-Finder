@@ -7,10 +7,14 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { chromium } = require('playwright-core');
 const { serve } = require('./server.js');
+const { seasonFor } = require('../site/search.js');
 const { standIn } = require('./stand-in.js');
 
 const SITE = path.join(__dirname, '..', 'site');
-const season = JSON.parse(fs.readFileSync(path.join(SITE, 'season.json'), 'utf8'));
+const allSpecs = JSON.parse(fs.readFileSync(path.join(SITE, 'season.json'), 'utf8'));
+const season = seasonFor(allSpecs, 'blood');
+const paladin = seasonFor(allSpecs, 'protection_paladin');
+const readProfile = (file) => fs.readFileSync(path.join(SITE, file), 'utf8');
 let site;
 let browser;
 
@@ -55,12 +59,13 @@ function fakeWorker() {
 }
 
 /* the same way a visitor does it */
+const pickTank = (page, id = 'blood') => page.click(`#tanks [data-tank=${id}]`);
 async function pickRace(page, id = 'orc') {
   await page.click('#race');
   await page.click(`#race-list [data-race=${id}]`);
 }
 
-async function openPage({ realWorker = false, race = 'orc' } = {}) {
+async function openPage({ realWorker = false, race = 'orc', tank = 'blood' } = {}) {
   const context = await browser.newContext({ viewport: { width: 1366, height: 850 } });
   const page = await context.newPage();
   const problems = [];
@@ -75,13 +80,14 @@ async function openPage({ realWorker = false, race = 'orc' } = {}) {
   if (!realWorker) {
     await page.exposeFunction('askStandIn', (input) => {
       asked.push(input);
-      return standIn(season).sim(input, 0, () => {});
+      return standIn(/^paladin=/m.test(input) ? paladin : season).sim(input, 0, () => {});
     });
     await page.addInitScript(fakeWorker);
   }
   await page.goto(site.address);
   await page.waitForSelector('#setup:not([hidden])');
-  if (race) await pickRace(page, race);
+  if (tank) await pickTank(page, tank);
+  if (tank && race) await pickRace(page, race);
   return { context, page, problems, outside };
 }
 const finish = ({ problems, outside, context }) => {
@@ -256,7 +262,10 @@ test('a closed search continues, asks nothing twice, and ends the same', async (
     asked.length = 0;
     const page = await secondTab(tab);
     await page.waitForSelector('#cont:not([hidden])');
-    assert.match(await page.innerText('#cont-t'), /^Orc, San'layn, Single target, 5:00\. Quick search/);
+    assert.match(
+      await page.innerText('#cont-t'),
+      /^Blood Death Knight, Orc, San'layn, Single target, 5:00\. Quick search/,
+    );
     await page.click('#cont-y');
     await page.waitForSelector('#res:not([hidden])', { timeout: 60000 });
     assert.deepEqual(await savedResult(page), expected, `closed after ${count} batches`);
@@ -277,6 +286,7 @@ test('a search in one tab is not offered in another tab', async () => {
   await other.waitForTimeout(1500);
   assert.equal(await other.isVisible('#cont'), false);
   await other.evaluate(() => (window.holdAfter = 0));
+  await pickTank(other);
   await pickRace(other);
   await other.click('#start');
   await other.waitForSelector('#run:not([hidden])', { timeout: 60000 });
@@ -701,7 +711,7 @@ test('Start waits for a race, and the race reaches every sim and the result', as
   await page.reload();
   assert.equal(await page.innerText('#race'), 'Pick your race', 'the race is not remembered');
   await page.click('#topast');
-  assert.match(await row(page, 0).innerText(), /^Mechagnome, San'layn/);
+  assert.match(await row(page, 0).innerText(), /^Blood Death Knight, Mechagnome, San'layn/);
   await row(page, 0).locator('.open').click();
   assert.equal(await page.locator('#d-res .sl').count(), 17);
   assert.match(await page.innerText('#d-res .o2'), /SimC's set/);
@@ -794,5 +804,127 @@ test('the real SimC starts in the browser and a pause ends it', { timeout: 30000
   /* A running SimC has at least 4. Now and then Chrome keeps one that does nothing: measured 2026-12-31, the CPU use
      goes from 110% to 1 or 2% then too. */
   assert.ok((await openThreads()).length <= 1, 'SimC still runs during a pause');
+  await finish(tab);
+});
+
+test('the page opens with no tank, and the setup only shows after picking one', async () => {
+  const tab = await openPage({ tank: null });
+  const { page } = tab;
+  assert.equal(await page.innerText('h1:visible'), 'Pick your tank');
+  for (const id of ['#start', '#srcs', '#builds', '#prec']) assert.equal(await page.isVisible(id), false, id);
+  const names = await page
+    .locator('#tanks button')
+    .evaluateAll((all) => all.map(({ innerText }) => innerText));
+  assert.deepEqual(names.map((name) => name.replace(/\s+/g, ' ').trim()).sort(), [
+    'Blood Death Knight Ready',
+    'Brewmaster Monk Coming later',
+    'Guardian Druid Coming later',
+    'Protection Paladin Ready',
+    'Protection Warrior Coming later',
+    'Vengeance Demon Hunter Coming later',
+  ]);
+  await page.click('#tanks [data-tank=guardian]', { force: true });
+  assert.equal(await page.innerText('h1:visible'), 'Pick your tank', 'a tank that is not ready was picked');
+  await pickTank(page, 'protection_paladin');
+  assert.equal(await page.innerText('h1:visible'), 'Set up your search');
+  assert.equal(await page.isVisible('#start'), true);
+  assert.equal(await page.isEnabled('#start'), false);
+  /* the choice is not remembered */
+  await page.reload();
+  await page.waitForSelector('#setup:not([hidden])');
+  assert.equal(await page.innerText('h1:visible'), 'Pick your tank');
+  await finish(tab);
+});
+
+test('another tank keeps the fight and loot sources, and clears race and talents', async () => {
+  const tab = await openPage({ race: 'human' });
+  const { page } = tab;
+  const color = () =>
+    page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--tank'));
+  const red = await color();
+  await page.fill('#f-t', '4');
+  await page.uncheck('[data-source="Crafted"]');
+  await page.check('[data-source="Delves"]');
+  await page.click('#builds [data-value=mine]');
+  await page.fill('#own-t', 'something');
+  await pickTank(page, 'protection_paladin');
+  assert.notEqual(await color(), red);
+  assert.equal(await page.inputValue('#f-t'), '4');
+  assert.equal(await page.isChecked('[data-source="Crafted"]'), false);
+  assert.equal(await page.isChecked('[data-source="Delves"]'), true);
+  assert.equal(await page.innerText('#race'), 'Pick your race');
+  assert.equal(await page.inputValue('#own-t'), '');
+  assert.equal(await page.isVisible('#own-t'), false);
+  assert.match(await page.innerText('#builds'), /Lightsmith[^]*Templar[^]*Any Protection Paladin build/);
+  await page.click('#race');
+  assert.equal(
+    await page.locator('#race-list [data-race]').count(),
+    10 - 1,
+    'Earthen is one race for both sides',
+  );
+  await page.click('#race-list [data-race=earthen]');
+  assert.equal(await page.innerText('#sum'), 'Earthen, Lightsmith, 4 enemies, 5:00. Quick search');
+  /* talents of another spec */
+  await page.click('#builds [data-value=mine]');
+  await page.fill('#own-t', /^talents=(\S+)/m.exec(readProfile(season.profiles.sanlayn))[1]);
+  assert.match(await page.innerText('#own-s'), /another spec, not Protection Paladin/);
+  await page.fill('#own-t', /^talents=(\S+)/m.exec(readProfile(paladin.profiles.templar))[1]);
+  assert.match(await page.innerText('#own-s'), /^Templar talents/);
+  await finish(tab);
+});
+
+test('a whole search for Protection Paladin, and results of two tanks next to each other', async () => {
+  const tab = await openPage({ tank: 'protection_paladin', race: 'tauren' });
+  const { page } = tab;
+  const tankOnPage = () => page.evaluate(() => document.documentElement.dataset.tank);
+  await page.evaluate(() => (window.holdBatches = true));
+  await page.click('#start');
+  await page.waitForSelector('#run:not([hidden])', { timeout: 60000 });
+  await page.click('#tanks [data-tank=blood]', { force: true });
+  assert.equal(await tankOnPage(), 'protection_paladin', 'the tank changed during a search');
+  assert.equal(await page.isVisible('#run'), true);
+  await page.evaluate(() => (window.holdBatches = false));
+  await page.click('#pause'); /* gives the batch again */
+  await page.click('#pause');
+  await page.waitForSelector('#res:not([hidden])', { timeout: 90000 });
+  assert.match(await page.innerText('#s-s'), /Protection Paladin, Tauren, Lightsmith, Single target/);
+  const board = page.locator('#d-res');
+  assert.match(await board.locator('[data-slot=off_hand]').innerText(), /Off hand/);
+  await board.locator('[data-slot=weapon_enchant]').click();
+  assert.match(await page.innerText('#det'), /Weapon enchant/);
+  assert.equal(await page.locator('#det .alt').count(), 7);
+  const enchant = await page.innerText('#det h3');
+  await board.locator('[data-slot=main_hand]').click();
+  assert.ok((await page.innerText('#det .gd')).includes(enchant));
+
+  /* "Good enough" with another shield */
+  await page.click('#mode-mine');
+  await board.locator('[data-slot=off_hand]').click();
+  await page.locator('#det input:not(:checked):not(:disabled)').first().click();
+  await page.click('[data-my=sim]');
+  await page.waitForSelector('#d-res .o1:has-text("DPS")', { timeout: 60000 });
+  assert.match(await page.innerText('#d-res .est'), /stat rune and weapon enchant/);
+
+  /* the page is on the weapon enchant when a result without that slot opens */
+  await page.click('#mode [data-mode=best]');
+  await board.locator('[data-slot=weapon_enchant]').click();
+  await pickTank(page, 'blood');
+  assert.equal(await page.innerText('h1:visible'), 'Set up your search');
+  await pickRace(page, 'orc');
+  await page.click('#start');
+  await page.waitForSelector('#run:not([hidden])', { timeout: 60000 });
+  await page.waitForSelector('#res:not([hidden])', { timeout: 90000 });
+  assert.equal(await tankOnPage(), 'blood');
+  assert.equal(await board.locator('[data-slot=weapon_enchant], [data-slot=off_hand]').count(), 0);
+  assert.match(await page.innerText('#det h3'), /\w/);
+
+  await page.click('#tab-past');
+  assert.match(await page.innerText('#runs li:nth-child(1)'), /^Blood Death Knight, Orc/);
+  assert.match(await page.innerText('#runs li:nth-child(2)'), /^Protection Paladin, Tauren/);
+  await page.click('#runs li:nth-child(2) .open');
+  assert.equal(await tankOnPage(), 'protection_paladin');
+  await page.click('#again');
+  assert.equal(await tankOnPage(), 'protection_paladin', '"New search" starts with the tank of the result');
+  assert.equal(await page.innerText('#race'), 'Pick your race');
   await finish(tab);
 });

@@ -3,14 +3,15 @@ const { test } = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
-const { findBest, racesOf, CLASS } = require('../site/search.js');
+const { findBest, racesOf, seasonFor } = require('../site/search.js');
 const { standIn, readItem, madeUpDps, readSets } = require('./stand-in.js');
 const readLines = (paste) => Object.entries(readSets(paste).reference);
 const { SEARCHES, runSearch } = require('./searches.js');
 
 const SITE = path.join(__dirname, '..', 'site');
 const recording = JSON.parse(fs.readFileSync(path.join(__dirname, 'recording.json'), 'utf8'));
-const liveSeason = JSON.parse(fs.readFileSync(path.join(SITE, 'season.json'), 'utf8'));
+const allSpecs = JSON.parse(fs.readFileSync(path.join(SITE, 'season.json'), 'utf8'));
+const liveSeason = seasonFor(allSpecs, 'blood');
 const liveProfile = (build) => fs.readFileSync(path.join(SITE, liveSeason.profiles[build]), 'utf8');
 
 const plain = (value) => JSON.parse(JSON.stringify(value));
@@ -139,7 +140,7 @@ test('a class can list the races it can be, or the ones it cannot be', () => {
       ['a', 'b', 'c'],
     ],
   );
-  assert.equal(racesOf(liveSeason, CLASS).length, 23);
+  assert.equal(racesOf(liveSeason, 'deathknight').length, 23);
 });
 
 test('gear from a source that is off is never used', async () => {

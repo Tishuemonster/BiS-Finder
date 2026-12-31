@@ -5,7 +5,7 @@ Finds the highest-DPS gear set for a World of Warcraft spec. SimulationCraft run
 > ### Designed by Tishuemonster. Coded by AI (Claude).
 > The ideas and the design are mine. All of the code was written by Claude, Anthropic's AI.
 
-**Early version.** Blood Death Knight only, Midnight Season 2. Other specs come later.
+**Early version.** Blood Death Knight and Protection Paladin, Midnight Season 2. The other tanks come later.
 
 **It only sims damage. It does not measure survival.**
 
@@ -39,12 +39,12 @@ They run by themselves before every publish. If one fails, the website keeps its
 |---|---|
 | `npm ci` | installs the two test tools (once) |
 | `npm test` | the search with a stand-in for SimulationCraft, and the files of the website |
-| `npm run test:simc` | two small batches, the runes and every race with the real SimulationCraft |
+| `npm run test:simc` | small batches for every tank, the runes, races, weapons and weapon enchants with the real SimulationCraft |
 | `npm run test:browser` | clicks through the page in Chrome |
 | `npm run record` | records the search again, only after changing it on purpose |
 
 ## Credits and licenses
-- [SimulationCraft](https://github.com/simulationcraft/simc) does all the simulating. This uses commit `9b6f5f75dcd17aace4447b3a1ef0d7d838d23352`, with its source code unchanged. The two `.simc` profiles are also from there.
+- [SimulationCraft](https://github.com/simulationcraft/simc) does all the simulating. This uses commit `9b6f5f75dcd17aace4447b3a1ef0d7d838d23352`, with its source code unchanged. The `.simc` profiles are also from there.
 - This project is licensed under the GNU General Public License, version 3, the same as SimulationCraft. See `LICENSE`.
 - Fonts: Barlow and Grenze, SIL Open Font License. See `licenses/`.
 - Notices for the libraries inside SimulationCraft and its browser build are in `site/licenses.txt`.

@@ -1,15 +1,44 @@
 {
  "season": "Midnight Season 2 (12.1.7)",
- "profiles": {
-  "sanlayn": "MID2_Death_Knight_Blood.simc",
-  "deathbringer": "MID2_Death_Knight_Blood_Deathbringer.simc"
- },
- "tier": {
-  "head": 271474,
-  "shoulders": 271472,
-  "chest": 271477,
-  "hands": 271475,
-  "legs": 271473
+ "specs": {
+  "blood": {
+   "name": "Blood Death Knight",
+   "class": "deathknight",
+   "simc_spec": "blood",
+   "build_names": {
+    "sanlayn": "San'layn",
+    "deathbringer": "Deathbringer"
+   },
+   "profiles": {
+    "sanlayn": "MID2_Death_Knight_Blood.simc",
+    "deathbringer": "MID2_Death_Knight_Blood_Deathbringer.simc"
+   },
+   "weapons": [
+    "two_hand"
+   ],
+   "tier": {
+    "head": 271474,
+    "shoulders": 271472,
+    "chest": 271477,
+    "hands": 271475,
+    "legs": 271473
+   },
+   "talents": {},
+   "unused_racials": {
+    "vulpera": "Bag of Tricks",
+    "lightforged_draenei": "Light's Judgment",
+    "nightborne": "Arcane Pulse"
+   },
+   "enchants": {
+    "head": "7991",
+    "shoulders": "7973",
+    "chest": "7987",
+    "legs": "8159",
+    "feet": "8019",
+    "finger": "7967",
+    "main_hand": "6241"
+   }
+  }
  },
  "tier_token_ilevel": 334,
  "exclude_sources": [
@@ -29,7 +58,8 @@
    "slot": "main_hand",
    "source": "The Venomous Abyss",
    "ilevel": 341,
-   "effect": "none"
+   "effect": "none",
+   "type": "two_hand"
   },
   {
    "name": "Maze-roa, Warlord's Fury",
@@ -37,7 +67,8 @@
    "slot": "main_hand",
    "source": "The Venomous Abyss",
    "ilevel": 344,
-   "effect": "modelled"
+   "effect": "modelled",
+   "type": "two_hand"
   },
   {
    "name": "Malignant Toothed Edge",
@@ -45,7 +76,8 @@
    "slot": "main_hand",
    "source": "The Venomous Abyss",
    "ilevel": 341,
-   "effect": "none"
+   "effect": "none",
+   "type": "two_hand"
   },
   {
    "name": "Scaleplate Strangulators",
@@ -346,7 +378,8 @@
    "slot": "main_hand",
    "source": "The Unbinding of Kith'ix",
    "ilevel": 341,
-   "effect": "modelled"
+   "effect": "modelled",
+   "type": "two_hand"
   },
   {
    "name": "Ancient General's Obsidian Pillars",
@@ -564,7 +597,8 @@
    "slot": "main_hand",
    "source": "Kings' Rest",
    "ilevel": 341,
-   "effect": "modelled"
+   "effect": "modelled",
+   "type": "two_hand"
   },
   {
    "name": "Scaleguard's Stalwart Greatboots",
@@ -612,7 +646,8 @@
    "slot": "main_hand",
    "source": "Ruby Life Pools",
    "ilevel": 341,
-   "effect": "none"
+   "effect": "none",
+   "type": "two_hand"
   },
   {
    "name": "Greathelm of Temptation",
@@ -680,7 +715,8 @@
    "slot": "main_hand",
    "source": "Murder Row",
    "ilevel": 341,
-   "effect": "none"
+   "effect": "none",
+   "type": "two_hand"
   },
   {
    "name": "Autumn's Boon Belt",
@@ -790,7 +826,8 @@
    "slot": "main_hand",
    "source": "Voidscar Arena",
    "ilevel": 341,
-   "effect": "none"
+   "effect": "none",
+   "type": "two_hand"
   },
   {
    "name": "Bedrock Breeches",
@@ -855,7 +892,8 @@
    "slot": "main_hand",
    "source": "The Blinding Vale",
    "ilevel": 341,
-   "effect": "none"
+   "effect": "none",
+   "type": "two_hand"
   },
   {
    "name": "Darkmoon Dominion: Hunt",
@@ -1012,7 +1050,8 @@
    "slot": "main_hand",
    "source": "Delves",
    "ilevel": 341,
-   "effect": "none"
+   "effect": "none",
+   "type": "two_hand"
   },
   {
    "name": "Exhumed Soul-Cleaver",
@@ -1020,7 +1059,8 @@
    "slot": "main_hand",
    "source": "Delves",
    "ilevel": 341,
-   "effect": "none"
+   "effect": "none",
+   "type": "two_hand"
   }
  ],
  "crafted": [
@@ -1079,25 +1119,29 @@
    "name": "Bloomforged Greataxe",
    "id": 237842,
    "slot": "main_hand",
-   "ilevel": 337
+   "ilevel": 337,
+   "type": "two_hand"
   },
   {
    "name": "Blood Knight's Warblade",
    "id": 237846,
    "slot": "main_hand",
-   "ilevel": 337
+   "ilevel": 337,
+   "type": "two_hand"
   },
   {
    "name": "Blood Knight's Impetus",
    "id": 237847,
    "slot": "main_hand",
-   "ilevel": 337
+   "ilevel": 337,
+   "type": "two_hand"
   },
   {
    "name": "Blood Knight's Mercy",
    "id": 237848,
    "slot": "main_hand",
-   "ilevel": 337
+   "ilevel": 337,
+   "type": "two_hand"
   },
   {
    "name": "Masterwork Sin'dorei Band",
@@ -1430,13 +1474,6 @@
    ]
   }
  },
- "unused_racials": {
-  "blood": {
-   "vulpera": "Bag of Tricks",
-   "lightforged_draenei": "Light's Judgment",
-   "nightborne": "Arcane Pulse"
-  }
- },
  "gems": {
   "default": "240894",
   "diamonds": [
@@ -1464,17 +1501,6 @@
     "240916",
     "240918"
    ]
-  }
- },
- "enchants": {
-  "blood": {
-   "head": "7991",
-   "shoulders": "7973",
-   "chest": "7987",
-   "legs": "8159",
-   "feet": "8019",
-   "finger": "7967",
-   "main_hand": "6241"
   }
  },
  "ring_enchants": [

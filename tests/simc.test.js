@@ -7,9 +7,10 @@ const path = require('node:path');
 const zlib = require('node:zlib');
 
 const SITE = path.join(__dirname, '..', 'site');
-const { findBest, racesOf, CLASS } = require('../site/search.js');
+const { findBest, racesOf, seasonFor } = require('../site/search.js');
 const createSimc = require('../site/simc.js');
-const season = JSON.parse(fs.readFileSync(path.join(SITE, 'season.json'), 'utf8'));
+const allSpecs = JSON.parse(fs.readFileSync(path.join(SITE, 'season.json'), 'utf8'));
+const season = seasonFor(allSpecs, 'blood');
 const code = zlib.gunzipSync(fs.readFileSync(path.join(SITE, 'simc.bin')));
 
 /* SimC's threads would keep the test open */
@@ -37,42 +38,48 @@ async function runSimc(input) {
   return { json: JSON.parse(simc.FS.readFile('/result.json', { encoding: 'utf8' })), log };
 }
 
-test(
-  'SimC runs the first two batches of a real search: the baseline, and 128 swaps',
-  { timeout: 600000 },
-  async () => {
-    const answers = [];
-    const profile = fs.readFileSync(path.join(SITE, season.profiles.sanlayn), 'utf8');
-    const search = findBest({
-      season,
-      profile,
-      settings: { build: 'sanlayn', race: 'orc', prec: 'quick', off: [], targets: 1, length: 30 },
-      say: () => {},
-      sim: async (input) => {
-        if (answers.length === 2) throw new Error('two batches are enough');
-        /* much less precise than a real search, to keep the test short */
-        const quick = input
-          .replace(/target_error=.*/, 'target_error=0')
-          .replace(/iterations=.*/, 'iterations=20');
-        answers.push(await runSimc(quick));
-        return answers.at(-1);
-      },
-    });
-    await assert.rejects(search, /two batches are enough/);
+for (const [spec, race] of [
+  ['blood', 'orc'],
+  ['protection_paladin', 'earthen'],
+])
+  test(
+    `SimC runs the first two batches of a real search, the baseline and 128 swaps: ${spec}`,
+    { timeout: 600000 },
+    async () => {
+      const season = seasonFor(allSpecs, spec);
+      const [build] = Object.keys(season.profiles);
+      const answers = [];
+      const profile = fs.readFileSync(path.join(SITE, season.profiles[build]), 'utf8');
+      const search = findBest({
+        season,
+        profile,
+        settings: { build, race, prec: 'quick', off: [], targets: 1, length: 30 },
+        say: () => {},
+        sim: async (input) => {
+          if (answers.length === 2) throw new Error('two batches are enough');
+          /* much less precise than a real search, to keep the test short */
+          const quick = input
+            .replace(/target_error=.*/, 'target_error=0')
+            .replace(/iterations=.*/, 'iterations=20');
+          answers.push(await runSimc(quick));
+          return answers.at(-1);
+        },
+      });
+      await assert.rejects(search, /two batches are enough/);
 
-    const [baseline, swaps] = answers;
-    const dps = baseline.json.sim.players[0].collected_data.dps.mean;
-    assert.ok(dps > 50000 && dps < 1000000, `strange DPS: ${dps}`);
-    assert.equal(swaps.json.sim.profilesets.results.length, 128);
-    const problems = answers
-      .flatMap(({ log }) => log)
-      .filter((line) =>
-        /^error|\berror:|unknown (item|option|talent)|unsupported|not implemented/i.test(line),
-      );
-    assert.deepEqual(problems, []);
-    console.log(`SimC ${baseline.json.version} ${baseline.json.git_revision}: ${Math.round(dps)} DPS`);
-  },
-);
+      const [baseline, swaps] = answers;
+      const dps = baseline.json.sim.players[0].collected_data.dps.mean;
+      assert.ok(dps > 50000 && dps < 1000000, `strange DPS: ${dps}`);
+      assert.equal(swaps.json.sim.profilesets.results.length, 128);
+      const problems = answers
+        .flatMap(({ log }) => log)
+        .filter((line) =>
+          /^error|\berror:|unknown (item|option|talent)|unsupported|not implemented/i.test(line),
+        );
+      assert.deepEqual(problems, []);
+      console.log(`SimC ${baseline.json.version} ${baseline.json.git_revision}: ${Math.round(dps)} DPS`);
+    },
+  );
 
 test('SimC knows every rune, and a different one changes the DPS', { timeout: 600000 }, async () => {
   const { choices, everyone } = season.omnium_runes;
@@ -103,16 +110,54 @@ test('SimC knows every rune, and a different one changes the DPS', { timeout: 60
   );
 });
 
-test('SimC knows every race that can be picked', { timeout: 600000 }, async () => {
-  const profile = fs.readFileSync(path.join(SITE, season.profiles.sanlayn), 'utf8');
-  for (const { id } of racesOf(season, CLASS)) {
-    const { json, log } = await runSimc(
-      profile.replace(/^race=.*$/m, 'race=' + id) + '\niterations=2\ntarget_error=0\nmax_time=30\n',
+for (const spec of Object.keys(allSpecs.specs))
+  test(`SimC knows every race that can be picked: ${spec}`, { timeout: 600000 }, async () => {
+    const season = seasonFor(allSpecs, spec);
+    const [file] = Object.values(season.profiles);
+    const profile = fs.readFileSync(path.join(SITE, file), 'utf8');
+    for (const { id } of racesOf(season, season.spec.class)) {
+      const { json, log } = await runSimc(
+        profile.replace(/^race=.*$/m, 'race=' + id) + '\niterations=2\ntarget_error=0\nmax_time=30\n',
+      );
+      /* SimC has some races twice, once for each side */
+      assert.equal(json.sim.players[0].race.replace(/_(alliance|horde)$/, ''), id);
+      assert.deepEqual(
+        log.filter((line) => /unknown race|invalid race/i.test(line)),
+        [],
+      );
+    }
+  });
+
+test(
+  'SimC knows every weapon, shield and weapon enchant of Protection Paladin, and all of them count',
+  { timeout: 600000 },
+  async () => {
+    const season = seasonFor(allSpecs, 'protection_paladin');
+    const profile = fs.readFileSync(path.join(SITE, season.profiles.lightsmith), 'utf8');
+    const usual = /^main_hand=.*$/m.exec(profile)[0].replace(/enchant_id=\d+/, 'enchant_id=0');
+    const lines = season.spec.weapon_enchants.map(
+      (id) => `profileset."enchant ${id}"+=${usual.replace('enchant_id=0', 'enchant_id=' + id)}`,
     );
-    assert.equal(json.sim.players[0].race, id);
+    for (const { id, ilevel, slot, type } of [...season.items, ...season.crafted])
+      if (type) lines.push(`profileset."item ${id}"+=${slot}=,id=${id},ilevel=${ilevel}`);
+    const { json, log } = await runSimc(
+      [
+        profile.replace(/^main_hand=.*$/m, usual),
+        'iterations=200\ntarget_error=0\nmax_time=120',
+        ...lines,
+      ].join('\n') + '\n',
+    );
+    const { results } = json.sim.profilesets;
+    assert.equal(results.length, lines.length);
+    const { mean } = json.sim.players[0].collected_data.dps;
+    /* the same random numbers are used, so an enchant that does nothing would give exactly the same DPS */
+    for (const { name, mean: dps } of results) {
+      assert.ok(dps > mean * 0.85, `${name}: ${dps}`);
+      if (name.startsWith('enchant')) assert.notEqual(Math.round(dps), Math.round(mean), name);
+    }
     assert.deepEqual(
-      log.filter((line) => /unknown race|invalid race/i.test(line)),
+      log.filter((line) => /^error|unknown (item|option)|not implemented/i.test(line)),
       [],
     );
-  }
-});
+  },
+);

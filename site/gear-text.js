@@ -17,6 +17,7 @@ const GEAR_TEXT_SLOTS = [
   'trinket1',
   'trinket2',
   'main_hand',
+  'off_hand',
 ];
 /* other names that SimC accepts for the same slot */
 const GEAR_TEXT_NAMES = { shoulder: 'shoulders', wrist: 'wrists' };
@@ -40,8 +41,9 @@ const GEAR_TEXT_CLASSES =
   );
 const MAX_GEAR_TEXT = 200000;
 
-/* Gives { gear: { head: { id: '1', ... }, ... } }, or { error } with the reason in plain words. */
-function readGearText(text, className) {
+/* "slots" are the gear slots that the spec uses, and "specName" is SimC's name for it, such as "protection".
+   Gives { gear: { head: { id: '1', ... }, ... } }, or { error } with the reason in plain words. */
+function readGearText(text, { className, specName, slots }) {
   if (!text.trim()) return { error: 'Paste the text from the SimC addon' };
   if (text.length > MAX_GEAR_TEXT) return { error: 'This text is too long' };
   const gear = {};
@@ -51,8 +53,10 @@ function readGearText(text, className) {
     const [, word, value] = match;
     if (GEAR_TEXT_CLASSES.includes(word) && word !== className)
       return { error: 'This is the gear of another class' };
+    if (word === 'spec' && value.trim() !== specName)
+      return { error: 'This is the gear of another spec. Switch to this spec in the game and copy it again' };
     const slot = GEAR_TEXT_NAMES[word] || word;
-    if (!GEAR_TEXT_SLOTS.includes(slot)) continue;
+    if (!GEAR_TEXT_SLOTS.includes(slot) || !slots.includes(slot)) continue;
     const options = {};
     for (const part of value.split(',').slice(1)) {
       const option = /^\s*([a-z_]+)=([0-9/:]+)\s*$/.exec(part);
@@ -60,8 +64,8 @@ function readGearText(text, className) {
     }
     if (options.id) gear[slot] = options;
   }
-  const missing = GEAR_TEXT_SLOTS.filter((slot) => !gear[slot]);
-  if (missing.length === GEAR_TEXT_SLOTS.length)
+  const missing = slots.filter((slot) => !gear[slot]);
+  if (missing.length === slots.length)
     return { error: 'There is no gear in this text. Copy everything that /simc shows in the game' };
   if (missing.length) return { error: 'Some slots are missing: ' + missing.join(', ') };
   return { gear };

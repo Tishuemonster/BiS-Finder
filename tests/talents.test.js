@@ -4,11 +4,11 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const { readTalents } = require('../site/talents.js');
-const { findBest } = require('../site/search.js');
+const { findBest, seasonFor } = require('../site/search.js');
 const { standIn } = require('./stand-in.js');
 
 const SITE = path.join(__dirname, '..', 'site');
-const season = JSON.parse(fs.readFileSync(path.join(SITE, 'season.json'), 'utf8'));
+const season = seasonFor(JSON.parse(fs.readFileSync(path.join(SITE, 'season.json'), 'utf8')), 'blood');
 const profileOf = (build) => fs.readFileSync(path.join(SITE, season.profiles[build]), 'utf8');
 const talentsOf = (build) => /^talents=(\S+)/m.exec(profileOf(build))[1];
 const read = (text) => readTalents(text, season.talents);

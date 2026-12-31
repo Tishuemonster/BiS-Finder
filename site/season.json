@@ -1,15 +1,107 @@
 {
  "season": "Midnight Season 2 (12.1.7)",
- "profiles": {
-  "sanlayn": "MID2_Death_Knight_Blood.simc",
-  "deathbringer": "MID2_Death_Knight_Blood_Deathbringer.simc"
- },
- "tier": {
-  "head": 271474,
-  "shoulders": 271472,
-  "chest": 271477,
-  "hands": 271475,
-  "legs": 271473
+ "specs": {
+  "blood": {
+   "name": "Blood Death Knight",
+   "class": "deathknight",
+   "simc_spec": "blood",
+   "build_names": {
+    "sanlayn": "San'layn",
+    "deathbringer": "Deathbringer"
+   },
+   "profiles": {
+    "sanlayn": "MID2_Death_Knight_Blood.simc",
+    "deathbringer": "MID2_Death_Knight_Blood_Deathbringer.simc"
+   },
+   "weapons": [
+    "two_hand"
+   ],
+   "tier": {
+    "head": 271474,
+    "shoulders": 271472,
+    "chest": 271477,
+    "hands": 271475,
+    "legs": 271473
+   },
+   "talents": {
+    "spec_id": 250,
+    "count": 206,
+    "hero_tree_position": 163,
+    "hero_trees": [
+     "deathbringer",
+     "sanlayn"
+    ]
+   },
+   "unused_racials": {
+    "vulpera": "Bag of Tricks",
+    "lightforged_draenei": "Light's Judgment",
+    "nightborne": "Arcane Pulse"
+   },
+   "enchants": {
+    "head": "7991",
+    "shoulders": "7973",
+    "chest": "7987",
+    "legs": "8159",
+    "feet": "8019",
+    "finger": "7967",
+    "main_hand": "6241"
+   },
+   "quick_minutes": 100
+  },
+  "protection_paladin": {
+   "name": "Protection Paladin",
+   "class": "paladin",
+   "simc_spec": "protection",
+   "build_names": {
+    "lightsmith": "Lightsmith",
+    "templar": "Templar"
+   },
+   "profiles": {
+    "lightsmith": "MID2_Paladin_Protection.simc",
+    "templar": "MID2_Paladin_Protection_Templar.simc"
+   },
+   "weapons": [
+    "one_hand",
+    "shield"
+   ],
+   "tier": {
+    "head": 271465,
+    "shoulders": 271463,
+    "chest": 271468,
+    "hands": 271466,
+    "legs": 271464
+   },
+   "talents": {
+    "spec_id": 66,
+    "count": 233,
+    "hero_tree_position": 175,
+    "hero_trees": [
+     "lightsmith",
+     "templar"
+    ]
+   },
+   "unused_racials": {
+    "lightforged_draenei": "Light's Judgment"
+   },
+   "enchants": {
+    "head": "7991",
+    "shoulders": "7973",
+    "chest": "7987",
+    "legs": "8159",
+    "feet": "8019",
+    "finger": "7967"
+   },
+   "weapon_enchants": [
+    "8039",
+    "7983",
+    "8041",
+    "7981",
+    "8011",
+    "8037",
+    "7979",
+    "8689"
+   ]
+  }
  },
  "tier_token_ilevel": 334,
  "exclude_sources": [
@@ -29,7 +121,8 @@
    "slot": "main_hand",
    "source": "The Venomous Abyss",
    "ilevel": 341,
-   "effect": "none"
+   "effect": "none",
+   "type": "two_hand"
   },
   {
    "name": "Maze-roa, Warlord's Fury",
@@ -37,7 +130,8 @@
    "slot": "main_hand",
    "source": "The Venomous Abyss",
    "ilevel": 344,
-   "effect": "modelled"
+   "effect": "modelled",
+   "type": "two_hand"
   },
   {
    "name": "Malignant Toothed Edge",
@@ -45,7 +139,8 @@
    "slot": "main_hand",
    "source": "The Venomous Abyss",
    "ilevel": 341,
-   "effect": "none"
+   "effect": "none",
+   "type": "two_hand"
   },
   {
    "name": "Scaleplate Strangulators",
@@ -346,7 +441,8 @@
    "slot": "main_hand",
    "source": "The Unbinding of Kith'ix",
    "ilevel": 341,
-   "effect": "modelled"
+   "effect": "modelled",
+   "type": "two_hand"
   },
   {
    "name": "Ancient General's Obsidian Pillars",
@@ -564,7 +660,8 @@
    "slot": "main_hand",
    "source": "Kings' Rest",
    "ilevel": 341,
-   "effect": "modelled"
+   "effect": "modelled",
+   "type": "two_hand"
   },
   {
    "name": "Scaleguard's Stalwart Greatboots",
@@ -612,7 +709,8 @@
    "slot": "main_hand",
    "source": "Ruby Life Pools",
    "ilevel": 341,
-   "effect": "none"
+   "effect": "none",
+   "type": "two_hand"
   },
   {
    "name": "Greathelm of Temptation",
@@ -680,7 +778,8 @@
    "slot": "main_hand",
    "source": "Murder Row",
    "ilevel": 341,
-   "effect": "none"
+   "effect": "none",
+   "type": "two_hand"
   },
   {
    "name": "Autumn's Boon Belt",
@@ -790,7 +889,8 @@
    "slot": "main_hand",
    "source": "Voidscar Arena",
    "ilevel": 341,
-   "effect": "none"
+   "effect": "none",
+   "type": "two_hand"
   },
   {
    "name": "Bedrock Breeches",
@@ -855,7 +955,8 @@
    "slot": "main_hand",
    "source": "The Blinding Vale",
    "ilevel": 341,
-   "effect": "none"
+   "effect": "none",
+   "type": "two_hand"
   },
   {
    "name": "Darkmoon Dominion: Hunt",
@@ -1012,13 +1113,123 @@
    "slot": "main_hand",
    "source": "Delves",
    "ilevel": 341,
-   "effect": "none"
+   "effect": "none",
+   "type": "two_hand"
   },
   {
    "name": "Exhumed Soul-Cleaver",
    "id": 272280,
    "slot": "main_hand",
    "source": "Delves",
+   "ilevel": 341,
+   "effect": "none",
+   "type": "two_hand"
+  },
+  {
+   "name": "Aman'muso, Warlord's Vengeance",
+   "id": 268209,
+   "slot": "main_hand",
+   "type": "one_hand",
+   "source": "The Venomous Abyss",
+   "ilevel": 344,
+   "effect": "modelled"
+  },
+  {
+   "name": "Jaw of the Shackled Goddess",
+   "id": 268202,
+   "slot": "main_hand",
+   "type": "one_hand",
+   "source": "The Venomous Abyss",
+   "ilevel": 344,
+   "effect": "none"
+  },
+  {
+   "name": "Strongblood's Ceremonial Cleaver",
+   "id": 268208,
+   "slot": "main_hand",
+   "type": "one_hand",
+   "source": "The Venomous Abyss",
+   "ilevel": 341,
+   "effect": "none"
+  },
+  {
+   "name": "Resonating Crystal Scimitar",
+   "id": 158373,
+   "slot": "main_hand",
+   "type": "one_hand",
+   "source": "Temple of Sethraliss",
+   "ilevel": 341,
+   "effect": "none"
+  },
+  {
+   "name": "Thorned Reply",
+   "id": 251195,
+   "slot": "main_hand",
+   "type": "one_hand",
+   "source": "The Blinding Vale",
+   "ilevel": 341,
+   "effect": "none"
+  },
+  {
+   "name": "Taz'Rah's Cosmic Edge",
+   "id": 251218,
+   "slot": "main_hand",
+   "type": "one_hand",
+   "source": "Voidscar Arena",
+   "ilevel": 341,
+   "effect": "none"
+  },
+  {
+   "name": "Venom-Slashed Scuteward",
+   "id": 268196,
+   "slot": "off_hand",
+   "type": "shield",
+   "source": "The Venomous Abyss",
+   "ilevel": 341,
+   "effect": "none"
+  },
+  {
+   "name": "Bubblefin Splash Guard",
+   "id": 268262,
+   "slot": "off_hand",
+   "type": "shield",
+   "source": "The Venomous Abyss",
+   "ilevel": 341,
+   "effect": "none"
+  },
+  {
+   "name": "Bulwark of Brimming Potential",
+   "id": 159664,
+   "slot": "off_hand",
+   "type": "shield",
+   "source": "Temple of Sethraliss",
+   "ilevel": 341,
+   "effect": "none"
+  },
+  {
+   "name": "Drake Rider's Stecktarge",
+   "id": 193754,
+   "slot": "off_hand",
+   "type": "shield",
+   "source": "Ruby Life Pools",
+   "ilevel": 341,
+   "effect": "none"
+  },
+  {
+   "name": "Tempest's Shelter",
+   "id": 251150,
+   "slot": "off_hand",
+   "type": "shield",
+   "source": "Den of Nalorakk",
+   "ilevel": 341,
+   "effect": "none"
+  },
+  {
+   "name": "Teldrassil's Sacrifice",
+   "id": 251196,
+   "slot": "off_hand",
+   "type": "shield",
+   "source": "The Blinding Vale",
    "ilevel": 341,
    "effect": "none"
   }
@@ -1079,25 +1290,29 @@
    "name": "Bloomforged Greataxe",
    "id": 237842,
    "slot": "main_hand",
-   "ilevel": 337
+   "ilevel": 337,
+   "type": "two_hand"
   },
   {
    "name": "Blood Knight's Warblade",
    "id": 237846,
    "slot": "main_hand",
-   "ilevel": 337
+   "ilevel": 337,
+   "type": "two_hand"
   },
   {
    "name": "Blood Knight's Impetus",
    "id": 237847,
    "slot": "main_hand",
-   "ilevel": 337
+   "ilevel": 337,
+   "type": "two_hand"
   },
   {
    "name": "Blood Knight's Mercy",
    "id": 237848,
    "slot": "main_hand",
-   "ilevel": 337
+   "ilevel": 337,
+   "type": "two_hand"
   },
   {
    "name": "Masterwork Sin'dorei Band",
@@ -1118,6 +1333,27 @@
    "id": 239656,
    "slot": "back",
    "ilevel": 331
+  },
+  {
+   "name": "Spellbreaker's Blade",
+   "id": 237839,
+   "slot": "main_hand",
+   "type": "one_hand",
+   "ilevel": 337
+  },
+  {
+   "name": "Spellbreaker's Ultimatum",
+   "id": 237841,
+   "slot": "main_hand",
+   "type": "one_hand",
+   "ilevel": 337
+  },
+  {
+   "name": "Spellbreaker's Rebuke",
+   "id": 237831,
+   "slot": "off_hand",
+   "type": "shield",
+   "ilevel": 337
   }
  ],
  "embellishments": {
@@ -1232,7 +1468,15 @@
    "8021": "Thalassian Haste",
    "8023": "Thalassian Versatility",
    "8025": "Silvermoon's Alacrity",
-   "8027": "Silvermoon's Tenacity"
+   "8027": "Silvermoon's Tenacity",
+   "8039": "Acuity of the Ren'dorei",
+   "7983": "Berserker's Rage",
+   "8041": "Arcane Mastery",
+   "7981": "Jan'alai's Precision",
+   "8011": "Worldsoul Tenacity",
+   "8037": "Flames of the Sin'dorei",
+   "7979": "Strength of Halazzi",
+   "8689": "Rite of the Hash'ey"
   },
   "gems": {
    "240983": "Indecipherable Eversong Diamond",
@@ -1289,15 +1533,6 @@
   "7973",
   "8019"
  ],
- "talents": {
-  "spec_id": 250,
-  "count": 206,
-  "hero_tree_position": 163,
-  "hero_trees": [
-   "deathbringer",
-   "sanlayn"
-  ]
- },
  "races": [
   {
    "id": "dark_iron_dwarf",
@@ -1437,13 +1672,19 @@
     "earthen",
     "haranir"
    ]
-  }
- },
- "unused_racials": {
-  "blood": {
-   "vulpera": "Bag of Tricks",
-   "lightforged_draenei": "Light's Judgment",
-   "nightborne": "Arcane Pulse"
+  },
+  "paladin": {
+   "only": [
+    "human",
+    "dwarf",
+    "draenei",
+    "lightforged_draenei",
+    "dark_iron_dwarf",
+    "earthen",
+    "tauren",
+    "blood_elf",
+    "zandalari_troll"
+   ]
   }
  },
  "gems": {
@@ -1473,17 +1714,6 @@
     "240916",
     "240918"
    ]
-  }
- },
- "enchants": {
-  "blood": {
-   "head": "7991",
-   "shoulders": "7973",
-   "chest": "7987",
-   "legs": "8159",
-   "feet": "8019",
-   "finger": "7967",
-   "main_hand": "6241"
   }
  },
  "ring_enchants": [

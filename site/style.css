@@ -31,17 +31,66 @@
 
 :root {
   color-scheme: dark;
+  /* the colors before a tank is picked. Each tank has its own, below. */
+  --bg: #191919;
+  --pan: #232323;
+  --pan2: #2f2f2f;
+  --line: #474747;
+  --ink: #f0eeea;
+  --mute: #b3b0ab;
+  --field: #131313;
+  --head: #101010;
+  --tank: #8c8880; /* the main color, and the text on it */
+  --on-tank: #101010;
+  --bright: #a5a199;
+  --glow: #8c88802e;
+  --deep: #3b3a37;
+  --icon1: #3b3a38;
+  --icon2: #201f1e;
+  --fill1: #8c8880;
+  --fill2: #3b3a37;
+  --epic: #a335ee;
+  --epict: #cf9bff;
+  --up: #86dd92;
+}
+/* These are also on the buttons of the tanks that are ready, so each has a touch of its own color. */
+[data-tank='blood'] {
   --bg: #1d1518;
   --pan: #291e22;
   --pan2: #35272c;
   --line: #4c393f;
   --ink: #f3eae7;
   --mute: #bba9ab;
-  --blood: #c41e3a;
+  --field: #170f12;
+  --head: #130c0e;
+  --tank: #c41e3a;
+  --on-tank: #f3eae7;
+  --bright: #d92a48;
+  --glow: #c41e3a2e;
   --deep: #5c0f1d;
-  --epic: #a335ee;
-  --epict: #cf9bff;
-  --up: #86dd92;
+  --icon1: #4a2a32;
+  --icon2: #24161a;
+  --fill1: #d3203f;
+  --fill2: #6d0d1e;
+}
+[data-tank='protection_paladin'] {
+  --bg: #1e171b;
+  --pan: #2a2026;
+  --pan2: #372a32;
+  --line: #513d48;
+  --ink: #f6ecf1;
+  --mute: #c4afba;
+  --field: #190f15;
+  --head: #140d11;
+  --tank: #f48cba;
+  --on-tank: #2a0d1b;
+  --bright: #ffa3ca;
+  --glow: #f48cba2e;
+  --deep: #6a2c49;
+  --icon1: #4d2c3c;
+  --icon2: #25171e;
+  --fill1: #c25a8a;
+  --fill2: #5b2440;
 }
 * {
   box-sizing: border-box;
@@ -121,12 +170,13 @@ button {
   border-color: var(--mute);
 }
 .go {
-  background: var(--blood);
-  border-color: var(--blood);
+  background: var(--tank);
+  border-color: var(--tank);
+  color: var(--on-tank);
   font-weight: 600;
 }
 .go:hover {
-  background: #d92a48;
+  background: var(--bright);
 }
 [aria-invalid='true'] {
   border-color: #ffc46b !important;
@@ -134,7 +184,7 @@ button {
 input,
 select {
   min-height: 44px;
-  background: #170f12;
+  background: var(--field);
   border: 1px solid var(--line);
   border-radius: 4px;
   padding: 6px 10px;
@@ -147,7 +197,7 @@ select {
   height: var(--z, 48px);
   border: 2px solid var(--b, #6b5a5f);
   border-radius: 4px;
-  background: linear-gradient(145deg, #4a2a32, #24161a);
+  background: linear-gradient(145deg, var(--icon1), var(--icon2));
   display: grid;
   place-items: center;
   overflow: hidden;
@@ -232,7 +282,7 @@ button:disabled {
 }
 #tabs [aria-current='true'] {
   color: var(--ink);
-  border-color: var(--blood);
+  border-color: var(--tank);
 }
 .lnk {
   border: 0;
@@ -248,9 +298,10 @@ button:disabled {
 }
 .tanks {
   display: grid;
-  grid-template-columns: 2fr repeat(5, 1fr);
-  border-bottom: 4px solid var(--blood);
-  background: #130c0e;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  border-bottom: 4px solid var(--tank);
+  background: var(--head);
 }
 .tanks button {
   display: flex;
@@ -264,8 +315,16 @@ button:disabled {
   line-height: 1.2;
   cursor: default;
 }
+.tanks .ready:not([aria-disabled]) {
+  cursor: pointer;
+}
+.tanks .ready:not([aria-disabled]):hover {
+  background: var(--pan);
+}
 .tanks .on {
-  background: var(--blood);
+  min-width: 270px;
+  background: var(--tank);
+  color: var(--on-tank);
   font:
     600 23px/1.1 Grenze,
     serif;
@@ -273,8 +332,44 @@ button:disabled {
 .tanks .ic {
   --z: 40px;
 }
-.tanks .off .ic {
+.tanks .off:not(.ready) .ic {
   opacity: 0.55;
+}
+/* before a tank is picked, they are big */
+.tanks.choosing {
+  grid-auto-flow: row;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 28px 20px;
+  border: 0;
+  background: none;
+}
+.tanks.choosing h1 {
+  grid-column: 1/-1;
+  margin: 0 0 4px;
+}
+.tanks.choosing button {
+  gap: 16px;
+  min-height: 116px;
+  padding: 18px 20px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--pan);
+  font-size: 19px;
+}
+.tanks.choosing .ready {
+  border: 2px solid var(--c);
+}
+.tanks.choosing .ready:hover {
+  background: var(--pan2);
+}
+.tanks.choosing .ic {
+  --z: 64px;
+}
+.tanks.choosing span span {
+  font-size: 15px;
 }
 .tanks b {
   font-weight: 600;
@@ -287,17 +382,21 @@ button:disabled {
 }
 @media (max-width: 900px) {
   .tanks {
+    grid-auto-flow: row;
     grid-template-columns: repeat(5, 1fr);
+  }
+  .tanks.choosing {
+    grid-template-columns: 1fr;
   }
   .tanks .on {
     grid-column: 1/-1;
   }
-  .tanks .off {
+  .tanks:not(.choosing) .off {
     justify-content: center;
     padding: 8px;
     min-height: 56px;
   }
-  .tanks .off > span:last-child {
+  .tanks:not(.choosing) .off > span:last-child {
     display: none;
   }
 }
@@ -332,8 +431,8 @@ button:disabled {
 }
 .pick[aria-pressed='true'] {
   background: var(--deep);
-  border-color: var(--blood);
-  box-shadow: inset 0 0 0 1px var(--blood);
+  border-color: var(--tank);
+  box-shadow: inset 0 0 0 1px var(--tank);
 }
 .paste {
   display: flex;
@@ -461,7 +560,7 @@ button:disabled {
 .src input {
   width: 20px;
   min-height: 20px;
-  accent-color: var(--blood);
+  accent-color: var(--tank);
   flex: none;
 }
 .src label:not(:has(:checked)) {
@@ -495,8 +594,8 @@ button:disabled {
 .bar {
   position: sticky;
   bottom: 0;
-  background: #130c0e;
-  border-top: 2px solid var(--blood);
+  background: var(--head);
+  border-top: 2px solid var(--tank);
   z-index: 5;
 }
 .bar .w {
@@ -639,11 +738,11 @@ button:disabled {
   text-align: right;
 }
 .sl.test {
-  background: #c41e3a2e;
+  background: var(--glow);
 }
 .sl.new {
   background: var(--deep);
-  border-color: var(--blood);
+  border-color: var(--tank);
 }
 .sl small em {
   font-style: normal;
@@ -679,7 +778,7 @@ button:disabled {
   inset: 0;
   transform: translateY(100%);
   transition: transform 0.25s linear;
-  background: linear-gradient(#d3203f, #6d0d1e);
+  background: linear-gradient(var(--fill1), var(--fill2));
 }
 .fill svg {
   position: absolute;
@@ -716,17 +815,23 @@ button:disabled {
 .extras {
   grid-column: 1/-1;
   display: grid;
-  grid-template-columns: 1fr 1fr 1.15fr 1.45fr;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
   gap: 8px;
   margin-top: 16px;
   padding-top: 14px;
   border-top: 1px solid var(--line);
+}
+/* five of them need a little more room for the words */
+.extras:has(> :nth-child(5)) .ic {
+  --z: 36px;
 }
 .extras .sl b {
   -webkit-line-clamp: 4;
 }
 @media (max-width: 800px) {
   .extras {
+    grid-auto-flow: row;
     grid-template-columns: 1fr 1fr;
   }
 }
@@ -754,7 +859,7 @@ button:disabled {
   width: 10px;
   height: 10px;
   border-radius: 50%;
-  background: var(--blood);
+  background: var(--tank);
   align-self: center;
 }
 .steps .ok::before {
@@ -837,7 +942,7 @@ button:disabled {
 }
 .starts .on {
   background: var(--deep);
-  border-color: var(--blood);
+  border-color: var(--tank);
 }
 @media (max-width: 800px) {
   .starts {
@@ -912,7 +1017,7 @@ label.alt {
   width: 18px;
   min-height: 18px;
   margin: 1px 0 0;
-  accent-color: var(--blood);
+  accent-color: var(--tank);
 }
 .alt > :last-child {
   white-space: nowrap;
@@ -1107,6 +1212,12 @@ label.alt:has(:disabled) {
   width: 74%;
   fill: var(--c, #ffd9dd);
 }
+.fill path {
+  fill: var(--fill1);
+}
+#ch .line {
+  stroke: var(--bright);
+}
 /* ---------- footer ---------- */
 footer {
   border-top: 1px solid var(--line);
@@ -1262,7 +1373,7 @@ footer {
   padding: 6px 34px 6px 10px;
   border: 1px solid var(--line);
   border-radius: 4px;
-  background: #170f12;
+  background: var(--field);
   text-align: left;
   position: relative;
 }
@@ -1291,7 +1402,7 @@ footer {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 8px 14px;
-  background: #170f12;
+  background: var(--field);
   border: 1px solid var(--mute);
   border-radius: 4px;
   box-shadow: 0 10px 30px #000a;
@@ -1318,7 +1429,8 @@ footer {
   background: var(--pan2);
 }
 .race-o.on {
-  background: var(--blood);
+  color: var(--on-tank);
+  background: var(--tank);
 }
 .race-o[aria-selected='true'] {
   font-weight: 600;
@@ -1437,7 +1549,7 @@ footer {
 #cmp-t {
   width: 100%;
   padding: 10px;
-  background: #170f12;
+  background: var(--field);
   color: var(--ink);
   border: 1px solid var(--line);
   border-radius: 4px;

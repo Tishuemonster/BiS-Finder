@@ -4,7 +4,7 @@
 const crypto = require('node:crypto');
 
 const GEAR_LINE =
-  /^(?:profileset\."(\w+)"\+=)?(head|neck|shoulders|back|chest|wrists|hands|waist|legs|feet|finger1|finger2|trinket1|trinket2|main_hand|flask|potion|omnium_talents)=(.*)$/;
+  /^(?:profileset\."(\w+)"\+=)?(head|neck|shoulders|back|chest|wrists|hands|waist|legs|feet|finger1|finger2|trinket1|trinket2|main_hand|off_hand|flask|potion|omnium_talents)=(.*)$/;
 const ENCHANTED = ['head', 'shoulders', 'chest', 'legs', 'feet', 'finger1', 'finger2', 'main_hand'];
 
 const hash = (text) => crypto.createHash('sha256').update(text).digest('hex');
@@ -83,6 +83,10 @@ function brokenRules(set, season) {
   }
   if (withoutTier > 1) problems.push('the 4-piece bonus is broken');
   if (embellished > 2) problems.push('more than 2 embellishments');
+  /* only for season data of one spec: the right kind of weapon in every hand */
+  const kindOf = (value) => value && items.get(readItem(value).id)?.type;
+  const kinds = [set.main_hand, set.off_hand].filter(Boolean).map(kindOf);
+  if (season.spec && String(kinds) !== String(season.spec.weapons)) problems.push(`wrong weapons: ${kinds}`);
   for (const [a, b] of [
     ['finger1', 'finger2'],
     ['trinket1', 'trinket2'],

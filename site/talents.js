@@ -11,7 +11,7 @@ const MAX_TALENT_LENGTH = 300;
 const isTalentText = (text) => typeof text === 'string' && /^[A-Za-z0-9+/]{30,300}$/.test(text);
 
 /* Gives { talents, build }, or { error } with the reason in plain words. */
-function readTalents(pasted, { spec_id, count, hero_tree_position, hero_trees }) {
+function readTalents(pasted, { name, spec_id, count, hero_tree_position, hero_trees }) {
   const talents = pasted
     .trim()
     .replace(/^talents=/, '')
@@ -36,7 +36,7 @@ function readTalents(pasted, { spec_id, count, hero_tree_position, hero_trees })
   const spec = readNumber(16);
   readNumber(128);
   if (version !== 2) return { error: 'This is not a talent string that SimC can read' };
-  if (spec !== spec_id) return { error: 'These talents are for another spec. Only Blood works for now' };
+  if (spec !== spec_id) return { error: `These talents are for another spec, not ${name}` };
 
   let build = null;
   for (let index = 0; index < count; index++) {

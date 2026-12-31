@@ -84,9 +84,10 @@ test('the SimC version is the same in the build script and the README', () => {
 });
 
 test('season.json is complete', () => {
-  const SLOTS = 'head neck shoulders back chest wrists hands waist legs feet finger trinket main_hand'.split(
-    ' ',
-  );
+  const SLOTS =
+    'head neck shoulders back chest wrists hands waist legs feet finger trinket main_hand off_hand'.split(
+      ' ',
+    );
   const all = [...season.items, ...season.crafted];
   assert.equal(new Set(all.map((item) => item.id)).size, all.length, 'an item is listed twice');
   for (const item of all) {
@@ -110,7 +111,7 @@ test('season.json is complete', () => {
     ...only,
     ...except,
   ]);
-  const racials = Object.values(season.unused_racials).flatMap((list) => Object.keys(list));
+  const racials = Object.values(season.specs).flatMap((spec) => Object.keys(spec.unused_racials));
   for (const id of [...lists, ...racials]) assert.ok(races.has(id), `unknown race ${id}`);
   const { count, everyone, choices } = season.omnium_runes;
   assert.deepEqual(Object.keys(choices).sort(), ['defense', 'last', 'main', 'stat'], 'run fill_runes.py');
@@ -121,8 +122,39 @@ test('season.json is complete', () => {
   assert.equal(Object.keys(colors).length, 4);
   assert.ok(Object.values(colors).flat().includes(usual));
   for (const gem of [...diamonds, ...Object.values(colors).flat()]) assert.ok(season.names.gems[gem], gem);
-  for (const enchant of [...Object.values(season.enchants.blood), ...season.ring_enchants])
-    assert.ok(season.names.enchants[enchant], enchant);
-  assert.ok(season.talents.count > 100, 'run fill_talents.py');
-  for (const file of Object.values(season.profiles)) assert.ok(fs.existsSync(path.join(SITE, file)), file);
+  for (const enchant of season.ring_enchants) assert.ok(season.names.enchants[enchant], enchant);
+});
+
+for (const [id, spec] of Object.entries(season.specs))
+  test(`season.json has everything for ${id}`, () => {
+    const enchants = [...Object.values(spec.enchants), ...(spec.weapon_enchants || [])];
+    for (const enchant of enchants) assert.ok(season.names.enchants[enchant], enchant);
+    assert.ok(
+      Boolean(spec.enchants.main_hand) !== Boolean(spec.weapon_enchants),
+      'one weapon enchant, or a choice',
+    );
+    assert.ok(spec.talents.count > 100, 'run fill_talents.py');
+    assert.ok(season.class_races[spec.class]);
+    assert.deepEqual(Object.keys(spec.profiles), Object.keys(spec.build_names));
+    assert.deepEqual([...spec.talents.hero_trees].sort(), Object.keys(spec.profiles).sort());
+    assert.deepEqual(Object.keys(spec.tier).sort(), ['chest', 'hands', 'head', 'legs', 'shoulders']);
+    for (const file of Object.values(spec.profiles)) {
+      const profile = read(SITE, file);
+      assert.match(profile, new RegExp(`^${spec.class}=`, 'm'));
+      assert.match(profile, new RegExp(`^spec=${spec.simc_spec}\\r?$`, 'm'));
+      /* a season has one tier set for each spec, so SimC's own profile must wear ours */
+      for (const tier of Object.values(spec.tier).slice(1, 4))
+        assert.ok(profile.includes(`id=${tier}`), `${tier}`);
+    }
+    const weapons = new Set([...season.items, ...season.crafted].map(({ type }) => type));
+    for (const type of spec.weapons) assert.ok(weapons.has(type), type);
+    assert.match(read(SITE, 'page.js'), new RegExp(`id: '${id}', name: "?'?${spec.name}`));
+    assert.match(read(SITE, 'style.css'), new RegExp(`\\[data-tank='${id}'\\]`), 'no colors');
+  });
+
+test('every weapon and shield says what it is', () => {
+  for (const { name, slot, type } of [...season.items, ...season.crafted]) {
+    const slots = { two_hand: 'main_hand', one_hand: 'main_hand', shield: 'off_hand' };
+    assert.equal(slots[type], ['main_hand', 'off_hand'].includes(slot) ? slot : undefined, name);
+  }
 });
