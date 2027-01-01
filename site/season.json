@@ -104,6 +104,59 @@
    ],
    "quick_guess": 170
   },
+  "guardian": {
+   "name": "Guardian Druid",
+   "class": "druid",
+   "simc_spec": "guardian",
+   "build_names": {
+    "druid_of_the_claw": "Druid of the Claw",
+    "elunes_chosen": "Elune's Chosen"
+   },
+   "profiles": {
+    "druid_of_the_claw": "MID1_Druid_Guardian.simc"
+   },
+   "profile_season": 1,
+   "armor": "leather",
+   "stat": "agility",
+   "weapons": [
+    "two_hand"
+   ],
+   "tier": {
+    "head": 271528,
+    "shoulders": 271526,
+    "chest": 271531,
+    "hands": 271529,
+    "legs": 271527
+   },
+   "talents": {
+    "spec_id": 104,
+    "count": 282,
+    "hero_tree_position": 233,
+    "hero_trees": [
+     "druid_of_the_claw",
+     "elunes_chosen"
+    ]
+   },
+   "unused_racials": {},
+   "enchants": {
+    "head": "7991",
+    "shoulders": "7973",
+    "chest": "7987",
+    "legs": "8159",
+    "feet": "8019",
+    "finger": "7967"
+   },
+   "weapon_enchants": [
+    "8039",
+    "7983",
+    "8041",
+    "7981",
+    "8011",
+    "8037",
+    "7979",
+    "8689"
+   ]
+  },
   "protection_paladin": {
    "name": "Protection Paladin",
    "class": "paladin",
@@ -481,6 +534,7 @@
    "effect": "modelled",
    "specs": [
     "vengeance",
+    "guardian",
     "protection_paladin"
    ]
   },
@@ -501,6 +555,7 @@
    "effect": "modelled",
    "specs": [
     "vengeance",
+    "guardian",
     "protection_paladin"
    ]
   },
@@ -677,6 +732,7 @@
    "effect": "modelled",
    "specs": [
     "vengeance",
+    "guardian",
     "protection_paladin"
    ]
   },
@@ -711,6 +767,16 @@
    "ilevel": 334,
    "effect": "none",
    "armor": "leather"
+  },
+  {
+   "name": "Toxin-Coated Warstaff",
+   "id": 273783,
+   "slot": "main_hand",
+   "source": "Altar of Fangs",
+   "ilevel": 341,
+   "effect": "none",
+   "type": "two_hand",
+   "stat": "agility"
   },
   {
    "name": "Shard-Tipped Vambraces",
@@ -887,6 +953,7 @@
    "effect": "modelled",
    "specs": [
     "vengeance",
+    "guardian",
     "protection_paladin"
    ]
   },
@@ -953,6 +1020,16 @@
    "source": "Kings' Rest",
    "ilevel": 341,
    "effect": "modelled",
+   "stat": "agility"
+  },
+  {
+   "name": "Royal Purifier's Spade",
+   "id": 159642,
+   "slot": "main_hand",
+   "source": "Kings' Rest",
+   "ilevel": 341,
+   "effect": "none",
+   "type": "two_hand",
    "stat": "agility"
   },
   {
@@ -1591,6 +1668,16 @@
    ]
   },
   {
+   "name": "Harrowed Partisan",
+   "id": 272272,
+   "slot": "main_hand",
+   "source": "Delves",
+   "ilevel": 341,
+   "effect": "none",
+   "type": "two_hand",
+   "stat": "agility"
+  },
+  {
    "name": "Aman'muso, Warlord's Vengeance",
    "id": 268209,
    "slot": "main_hand",
@@ -1659,6 +1746,7 @@
    "effect": "modelled",
    "specs": [
     "vengeance",
+    "guardian",
     "protection_paladin"
    ]
   },
@@ -1750,6 +1838,16 @@
    "armor": "leather"
   },
   {
+   "name": "Tidepiercer's Bubble Popper",
+   "id": 268199,
+   "slot": "main_hand",
+   "source": "The Tidebound Grotto",
+   "ilevel": 341,
+   "effect": "none",
+   "type": "two_hand",
+   "stat": "agility"
+  },
+  {
    "name": "Vexhul's Everflowing Gland",
    "id": 270170,
    "slot": "trinket",
@@ -1758,6 +1856,7 @@
    "effect": "missing",
    "specs": [
     "vengeance",
+    "guardian",
     "protection_paladin"
    ]
   },
@@ -1770,6 +1869,7 @@
    "effect": "modelled",
    "specs": [
     "vengeance",
+    "guardian",
     "protection_paladin"
    ]
   },
@@ -1904,6 +2004,16 @@
    "stat": "agility"
   },
   {
+   "name": "Abyssal Broodfiend's Bardiche",
+   "id": 268215,
+   "slot": "main_hand",
+   "source": "The Venomous Abyss",
+   "ilevel": 344,
+   "effect": "none",
+   "type": "two_hand",
+   "stat": "agility"
+  },
+  {
    "name": "Bulwark of Brimming Potential",
    "id": 159664,
    "slot": "off_hand",
@@ -1921,6 +2031,7 @@
    "effect": "missing",
    "specs": [
     "vengeance",
+    "guardian",
     "protection_paladin"
    ]
   },
@@ -1988,6 +2099,16 @@
    "source": "Temple of Sethraliss",
    "ilevel": 341,
    "effect": "modelled",
+   "stat": "agility"
+  },
+  {
+   "name": "Twin-Strike Polearm",
+   "id": 158370,
+   "slot": "main_hand",
+   "source": "Temple of Sethraliss",
+   "ilevel": 341,
+   "effect": "none",
+   "type": "two_hand",
    "stat": "agility"
   },
   {
@@ -2074,6 +2195,16 @@
    "armor": "leather"
   },
   {
+   "name": "Victor's Flashfrozen Blade",
+   "id": 251149,
+   "slot": "main_hand",
+   "source": "Den of Nalorakk",
+   "ilevel": 341,
+   "effect": "none",
+   "type": "two_hand",
+   "stat": "agility"
+  },
+  {
    "name": "Teldrassil's Sacrifice",
    "id": 251196,
    "slot": "off_hand",
@@ -2128,6 +2259,16 @@
    "source": "The Blinding Vale",
    "ilevel": 341,
    "effect": "modelled",
+   "stat": "agility"
+  },
+  {
+   "name": "Branch of Pride",
+   "id": 251192,
+   "slot": "main_hand",
+   "source": "The Blinding Vale",
+   "ilevel": 341,
+   "effect": "none",
+   "type": "two_hand",
    "stat": "agility"
   }
  ],
@@ -2196,7 +2337,10 @@
    "id": 237842,
    "slot": "main_hand",
    "ilevel": 337,
-   "type": "two_hand"
+   "type": "two_hand",
+   "specs": [
+    "blood"
+   ]
   },
   {
    "name": "Blood Knight's Warblade",
@@ -2673,6 +2817,18 @@
     "void_elf",
     "blood_elf"
    ]
+  },
+  "druid": {
+   "only": [
+    "night_elf",
+    "worgen",
+    "kul_tiran",
+    "tauren",
+    "highmountain_tauren",
+    "troll",
+    "zandalari_troll",
+    "haranir"
+   ]
   }
  },
  "gems": {
@@ -2723,6 +2879,7 @@
    "158366": [232, 0, 174, 0],
    "158367": [0, 0, 0, 0],
    "158368": [0, 0, 0, 0],
+   "158370": [81, 125, 0, 0],
    "158373": [58, 45, 0, 0],
    "158374": [0, 0, 0, 0],
    "158714": [0, 0, 43, 60],
@@ -2746,6 +2903,7 @@
    "159459": [0, 266, 0, 139],
    "159617": [0, 0, 0, 0],
    "159618": [0, 0, 0, 0],
+   "159642": [117, 0, 90, 0],
    "159644": [0, 0, 0, 0],
    "159664": [47, 0, 0, 56],
    "162544": [0, 0, 255, 151],
@@ -2795,6 +2953,7 @@
    "251144": [0, 0, 91, 59],
    "251146": [62, 0, 0, 88],
    "251148": [162, 0, 0, 243],
+   "251149": [0, 86, 121, 0],
    "251150": [0, 65, 38, 0],
    "251151": [131, 0, 70, 0],
    "251153": [56, 95, 0, 0],
@@ -2806,6 +2965,7 @@
    "251186": [38, 0, 65, 0],
    "251189": [56, 0, 0, 95],
    "251190": [0, 73, 40, 0],
+   "251192": [134, 0, 0, 72],
    "251193": [0, 126, 0, 75],
    "251194": [0, 0, 272, 133],
    "251195": [43, 60, 0, 0],
@@ -2826,12 +2986,14 @@
    "252258": [0, 278, 127, 0],
    "268196": [34, 69, 0, 0],
    "268198": [141, 65, 0, 0],
+   "268199": [140, 0, 0, 66],
    "268201": [32, 0, 72, 0],
    "268202": [0, 104, 0, 0],
    "268208": [36, 0, 68, 0],
    "268209": [0, 31, 73, 0],
    "268213": [148, 0, 61, 0],
    "268214": [0, 137, 69, 0],
+   "268215": [0, 0, 209, 0],
    "268219": [0, 0, 133, 68],
    "268220": [100, 50, 0, 0],
    "268222": [0, 149, 60, 0],
@@ -2890,6 +3052,11 @@
    "271474": [139, 0, 62, 0],
    "271475": [52, 0, 99, 0],
    "271477": [59, 0, 142, 0],
+   "271526": [104, 0, 47, 0],
+   "271527": [67, 134, 0, 0],
+   "271528": [0, 142, 0, 59],
+   "271529": [0, 0, 44, 106],
+   "271531": [131, 70, 0, 0],
    "271535": [53, 0, 0, 97],
    "271536": [62, 0, 139, 0],
    "271537": [135, 0, 66, 0],
@@ -2919,6 +3086,7 @@
    "272260": [56, 0, 94, 0],
    "272261": [57, 0, 0, 94],
    "272262": [46, 67, 0, 0],
+   "272272": [128, 0, 0, 79],
    "272274": [0, 0, 74, 132],
    "272277": [0, 0, 39, 64],
    "272280": [124, 83, 0, 0],
@@ -2928,6 +3096,7 @@
    "273777": [0, 79, 0, 72],
    "273781": [240, 182, 0, 0],
    "273782": [114, 93, 0, 0],
+   "273783": [0, 120, 87, 0],
    "273787": [105, 0, 0, 96],
    "273791": [86, 115, 0, 0],
    "273792": [147, 258, 0, 0],

@@ -378,13 +378,16 @@
   }
 
   function drawPickers() {
-    const { name, builds } = chosenSpec();
+    const { name, builds, profileSeason } = chosenSpec();
+    const madeBy = profileSeason
+      ? `Made by SimC for Season ${Number(profileSeason)}. It has none for this season yet`
+      : 'Made by SimC';
     drawPicker('builds', 'build', [
       ...builds.map((build) => ({
         group: 'SimC&#39;s default builds',
         value: build.id,
         title: safe(build.name),
-        text: build.isInSimc ? 'Made by SimC' : 'SimC has no default build. Paste your own',
+        text: build.isInSimc ? madeBy : 'SimC has no default build. Paste your own',
         missing: !build.isInSimc,
       })),
       { group: 'Your build', value: 'mine', title: 'Paste my own', text: `Any ${safe(name)} build` },

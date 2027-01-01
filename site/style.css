@@ -92,6 +92,25 @@
   --fill1: #a93bcf;
   --fill2: #4f1862;
 }
+[data-tank='guardian'] {
+  --bg: #1d1712;
+  --pan: #2a2119;
+  --pan2: #382b20;
+  --line: #524030;
+  --ink: #f5ede5;
+  --mute: #c3b1a0;
+  --field: #18110b;
+  --head: #140e09;
+  --tank: #ff7c0a;
+  --on-tank: #231000;
+  --bright: #ff9838;
+  --glow: #ff7c0a2e;
+  --deep: #6b3505;
+  --icon1: #4d3520;
+  --icon2: #251a11;
+  --fill1: #c9620a;
+  --fill2: #5c2c04;
+}
 [data-tank='protection_paladin'] {
   --bg: #1e171b;
   --pan: #2a2026;

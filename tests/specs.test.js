@@ -287,3 +287,28 @@ test('Vengeance: two weapons that are only good together, and two different ench
   const text = await run(VENGEANCE, { task: { type: 'text', mine: keysOf(result.gear) } });
   assert.equal(text.result.paste, result.paste);
 });
+
+const GUARDIAN = 'guardian';
+
+test('Guardian Druid: every weapon is tried, and only kinds that a druid can hold', async () => {
+  const { used, season } = await run(GUARDIAN);
+  const weapons = [...season.items, ...season.crafted].filter(
+    ({ slot, source }) => slot === 'main_hand' && source !== 'Delves',
+  );
+  assert.ok(weapons.length >= 9);
+  assert.ok(weapons.every(({ type }) => type === 'two_hand'));
+  assert.ok(!weapons.some(({ name }) => name === 'Bloomforged Greataxe'));
+  const tried = new Set(used.map((set) => readItem(set.main_hand).id));
+  assert.deepEqual([...tried].sort(), weapons.map(({ id }) => String(id)).sort());
+  for (const set of used) assert.equal(set.off_hand, undefined);
+});
+
+test('Guardian Druid: nothing from the Season 1 gear of the build is used', async () => {
+  const { used, profile, season } = await run(GUARDIAN);
+  assert.doesNotMatch(profile, /^(head|neck|main_hand|flask|potion)=/m);
+  assert.equal(season.spec.profile_season, 1);
+  const known = new Set([...season.items, ...season.crafted].map(({ id }) => String(id)));
+  for (const id of Object.values(season.tier)) known.add(String(id));
+  for (const set of used)
+    for (const slot of slotsOf(season.spec).gear) assert.ok(known.has(readItem(set[slot]).id), slot);
+});

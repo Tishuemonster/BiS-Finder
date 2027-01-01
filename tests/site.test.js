@@ -160,6 +160,11 @@ for (const [id, spec] of Object.entries(season.specs))
       const profile = read(SITE, file);
       assert.match(profile, new RegExp(`^${spec.class}=`, 'm'));
       assert.match(profile, new RegExp(`^spec=${spec.simc_spec}\\r?$`, 'm'));
+      /* a build from an older season only gives talents and rotation. Its gear would be wrong here. */
+      if (spec.profile_season) {
+        assert.doesNotMatch(profile, /^(head|trinket1|main_hand)=/m);
+        continue;
+      }
       /* a season has one tier set for each spec, so SimC's own profile must wear ours */
       const worn = Object.values(spec.tier).filter((tier) => profile.includes(`id=${tier}`));
       assert.ok(worn.length >= 4, `SimC's set only wears ${worn.length} of our tier pieces`);

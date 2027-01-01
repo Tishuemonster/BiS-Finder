@@ -16,8 +16,14 @@ const season = seasonFor(allSpecs, 'blood');
 const paladin = seasonFor(allSpecs, 'protection_paladin');
 const warrior = seasonFor(allSpecs, 'protection_warrior');
 /* the season data for the class in this input for SimC */
-const SEASONS = { deathknight: season, paladin, warrior, demonhunter: seasonFor(allSpecs, 'vengeance') };
-const seasonOf = (input) => SEASONS[/^(deathknight|paladin|warrior|demonhunter)=/m.exec(input)[1]];
+const SEASONS = {
+  deathknight: season,
+  paladin,
+  warrior,
+  demonhunter: seasonFor(allSpecs, 'vengeance'),
+  druid: seasonFor(allSpecs, 'guardian'),
+};
+const seasonOf = (input) => SEASONS[/^(deathknight|paladin|warrior|demonhunter|druid)=/m.exec(input)[1]];
 const readProfile = (file) => fs.readFileSync(path.join(SITE, file), 'utf8');
 let site;
 let browser;
@@ -833,12 +839,12 @@ test('the page opens with no tank, and the setup only shows after picking one', 
   assert.deepEqual(names.map((name) => name.replace(/\s+/g, ' ').trim()).sort(), [
     'Blood Death Knight Ready',
     'Brewmaster Monk Coming later',
-    'Guardian Druid Coming later',
+    'Guardian Druid Ready',
     'Protection Paladin Ready',
     'Protection Warrior Ready',
     'Vengeance Demon Hunter Ready',
   ]);
-  await page.click('#tanks [data-tank=guardian]', { force: true });
+  await page.click('#tanks [data-tank=brewmaster]', { force: true });
   assert.equal(await page.innerText('h1:visible'), 'Pick your tank', 'a tank that is not ready was picked');
   await pickTank(page, 'protection_paladin');
   assert.equal(await page.innerText('h1:visible'), 'Set up your search');
@@ -1238,5 +1244,24 @@ test('a whole search for Vengeance: two weapons, each with its enchant', async (
   await page.locator('#det input:not(:checked):not(:disabled)').first().click();
   await page.click('[data-my=sim]');
   await page.waitForSelector('#d-res .o1:has-text("DPS")', { timeout: 60000 });
+  await finish(tab);
+});
+
+test('a whole search for Guardian Druid: the Season 1 build is marked, and there is no off hand', async () => {
+  const tab = await openPage({ tank: 'guardian', race: 'haranir' });
+  const { page } = tab;
+  assert.match(await page.innerText('#builds'), /Druid of the Claw\s+Made by SimC for Season 1\./);
+  assert.match(await page.innerText('#builds'), /Elune's Chosen\s+SimC has no default build/);
+  await page.click('#start');
+  await page.waitForSelector('#res:not([hidden])', { timeout: 90000 });
+  assert.match(await page.innerText('#s-s'), /Guardian Druid, Haranir, Druid of the Claw, Single target/);
+  const board = page.locator('#d-res');
+  assert.equal(await board.locator('[data-slot=off_hand]').count(), 0);
+  const enchant = await board.locator('[data-slot=weapon_enchant] b').innerText();
+  await board.locator('[data-slot=main_hand]').click();
+  assert.ok((await page.innerText('#det .gd')).includes(enchant));
+  /* the page of another tank does not say "Season 1" */
+  await pickTank(page, 'vengeance');
+  assert.doesNotMatch(await page.innerText('#builds'), /Season 1/);
   await finish(tab);
 });

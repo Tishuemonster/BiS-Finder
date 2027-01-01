@@ -41,6 +41,7 @@ async function runSimc(input) {
 for (const [spec, race] of [
   ['blood', 'orc'],
   ['vengeance', 'void_elf'],
+  ['guardian', 'haranir'],
   ['protection_paladin', 'earthen'],
   ['protection_warrior', 'haranir'],
 ])
@@ -136,14 +137,16 @@ for (const spec of Object.keys(allSpecs.specs))
     );
   });
 
-for (const spec of ['vengeance', 'protection_paladin', 'protection_warrior'])
+for (const spec of ['vengeance', 'guardian', 'protection_paladin', 'protection_warrior'])
   test(
     `SimC knows every weapon, shield and weapon enchant, and all of them count: ${spec}`,
     { timeout: 600000 },
     async () => {
       const season = seasonFor(allSpecs, spec);
       const profile = fs.readFileSync(path.join(SITE, Object.values(season.profiles)[0]), 'utf8');
-      const usual = /^main_hand=.*$/m.exec(profile)[0].replace(/enchant_id=\d+/, 'enchant_id=0');
+      /* SimC's build for Guardian Druid is from another season, so it has no gear here */
+      const own = /^main_hand=.*$/m.exec(profile)?.[0] || 'main_hand=,id=268215,ilevel=344,enchant_id=8039';
+      const usual = own.replace(/enchant_id=\d+/, 'enchant_id=0');
       const lines = season.spec.weapon_enchants.map(
         (id) => `profileset."enchant ${id}"+=${usual.replace('enchant_id=0', 'enchant_id=' + id)}`,
       );
@@ -155,7 +158,8 @@ for (const spec of ['vengeance', 'protection_paladin', 'protection_warrior'])
       }
       const { json, log } = await runSimc(
         [
-          profile.replace(/^main_hand=.*$/m, usual),
+          profile.replace(/^main_hand=.*$/m, ''),
+          usual,
           'iterations=200\ntarget_error=0\nmax_time=120',
           ...lines,
         ].join('\n') + '\n',

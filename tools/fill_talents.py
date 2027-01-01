@@ -17,6 +17,7 @@ HERO_TREE_CHOICE = 3    # the kind of talent where you pick a hero tree
 SPECS = {
     'blood': (6, 250, {31: 'sanlayn', 33: 'deathbringer'}),
     'vengeance': (12, 581, {35: 'aldrachi_reaver', 124: 'annihilator'}),
+    'guardian': (11, 104, {21: 'druid_of_the_claw', 24: 'elunes_chosen'}),
     'protection_paladin': (2, 66, {48: 'templar', 49: 'lightsmith'}),
     'protection_warrior': (1, 73, {61: 'mountain_thane', 62: 'colossus'}),
 }
