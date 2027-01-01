@@ -47,8 +47,9 @@ const GEM_SLOTS = ['finger1', 'finger2', 'waist', 'wrists', 'neck'];
 /* Only for specs that can choose one. The rune of a Death Knight is always the same. It is a slot of its own, because
    like a flask it can change which gear is best. */
 const WEAPON_ENCHANT = 'weapon_enchant';
-/* where a weapon or shield goes: "type" in season.json */
+/* Where a weapon or shield goes: "type" in season.json. A spec with two one-handed weapons has one in each hand. */
 const WEAPON_SLOTS = { two_hand: 'main_hand', one_hand: 'main_hand', shield: 'off_hand' };
+const hasTwoWeapons = ({ weapons }) => weapons.filter((type) => type === 'one_hand').length === 2;
 const PAIRS = [
   ['finger1', 'finger2'],
   ['trinket1', 'trinket2'],
@@ -143,9 +144,13 @@ const statNames = (craftedStats) =>
 function seasonFor(season, specId) {
   if (!has(season.specs, specId)) throw new Error('This spec is not in the tool.');
   const spec = { id: specId, ...season.specs[specId] };
-  /* "specs" is only there when an item is not for everybody who could wear it */
-  const canUse = ({ type, specs }) =>
-    (!type || spec.weapons.includes(type)) && (!specs || specs.includes(specId));
+  /* "armor" is plate or leather. "stat" is only there when an item has strength or agility and nothing else, and
+     "specs" when it is not for everybody who could wear it. */
+  const canUse = ({ type, armor, stat, specs }) =>
+    (!type || spec.weapons.includes(type)) &&
+    (!armor || armor === spec.armor) &&
+    (!stat || stat === spec.stat) &&
+    (!specs || specs.includes(specId));
   return {
     ...season,
     spec,
@@ -158,9 +163,10 @@ function seasonFor(season, specId) {
 }
 
 /* every slot of a spec, and the ones with gear */
-function slotsOf({ weapons, weapon_enchants: weaponEnchants }) {
-  const used = weapons.map((type) => WEAPON_SLOTS[type]);
-  const gear = EVERY_GEAR_SLOT.filter((slot) => slot !== 'off_hand' || used.includes(slot));
+function slotsOf(spec) {
+  const { weapons, weapon_enchants: weaponEnchants } = spec;
+  const usesOffHand = hasTwoWeapons(spec) || weapons.some((type) => WEAPON_SLOTS[type] === 'off_hand');
+  const gear = EVERY_GEAR_SLOT.filter((slot) => slot !== 'off_hand' || usesOffHand);
   const enchant = weaponEnchants ? [WEAPON_ENCHANT] : [];
   return { gear, all: [...gear, ...CONSUMABLES, RUNES, ...enchant, GEMS, RING_ENCHANTS] };
 }
@@ -180,6 +186,9 @@ function gemsIn(slot, set) {
   return others.slice(first, first + sockets);
 }
 const ringEnchant = (slot, set) => set[RING_ENCHANTS].options.id.split('/')[slot === 'finger1' ? 0 : 1];
+/* "main hand/off hand" with two weapons, and otherwise only the main hand. Nothing for other slots, or a shield. */
+const weaponEnchant = (slot, set) =>
+  set[WEAPON_ENCHANT]?.options.id.split('/')[['main_hand', 'off_hand'].indexOf(slot)];
 
 /* The lines SimC reads for a set, one for each slot. An item that already has its own gem or enchant keeps it. */
 function simcLines(set) {
@@ -192,8 +201,8 @@ function simcLines(set) {
     if (gems.length && !options.gem_id && !asItIs) options.gem_id = gems.join('/');
     if (slotType(slot) === 'finger' && !options.enchant_id && !options.enchant && !asItIs)
       options.enchant_id = ringEnchant(slot, set);
-    if (slot === 'main_hand' && set[WEAPON_ENCHANT] && !options.enchant_id && !options.enchant && !asItIs)
-      options.enchant_id = set[WEAPON_ENCHANT].options.id;
+    if (weaponEnchant(slot, set) && !options.enchant_id && !options.enchant && !asItIs)
+      options.enchant_id = weaponEnchant(slot, set);
     const written = Object.entries(options).map(([name, value]) => `${name}=${value}`);
     lines[slot] = `${slot}=,${written.join(',')}`;
   }
@@ -382,11 +391,13 @@ async function findBest({
     candidates[slot] = season.consumables[slot].map((name) => ({ name, options: { id: name } }));
 
   const hasWeaponEnchants = SLOTS.includes(WEAPON_ENCHANT);
+  const twoWeapons = hasTwoWeapons(spec);
+  const weaponEnchantItem = (main, off) => ({
+    name: season.names.enchants[main],
+    options: { id: twoWeapons ? main + '/' + off : main },
+  });
   if (hasWeaponEnchants)
-    candidates[WEAPON_ENCHANT] = spec.weapon_enchants.map((id) => ({
-      name: season.names.enchants[id],
-      options: { id },
-    }));
+    candidates[WEAPON_ENCHANT] = spec.weapon_enchants.map((id) => weaponEnchantItem(id, id));
 
   /* Every main rune with every stat rune and every last rune. The defensive rune adds no damage, so it stays. */
   for (const [main, stat, last] of onePerList(
@@ -400,8 +411,11 @@ async function findBest({
   }
   const runeIn = (item, choice) => runesOf(item)[Object.keys(season.omnium_runes.choices).indexOf(choice)];
 
-  const slotsFor = (loot) =>
-    ['finger', 'trinket'].includes(loot.slot) ? [loot.slot + '1', loot.slot + '2'] : [loot.slot];
+  /* "hand" is only there for a one-handed weapon that the game allows in just one hand */
+  const slotsFor = ({ slot, type, hand }) => {
+    if (['finger', 'trinket'].includes(slot)) return [slot + '1', slot + '2'];
+    return twoWeapons && type === 'one_hand' && hand !== 'main' ? ['main_hand', 'off_hand'] : [slot];
+  };
 
   for (const loot of season.items) {
     if (sourcesOff.includes(loot.source)) continue;
@@ -537,10 +551,13 @@ async function findBest({
       /* the profile leaves out the codes of some special effects */
       const codes = bonusCodes(set[slot]);
       const missing = (loot?.bonus || []).map(String).filter((code) => !codes.includes(code));
-      const { addCode } = socketsOf(slot, loot);
+      const { count, addCode } = socketsOf(slot, loot);
       if (addCode && !codes.includes(addCode)) missing.push(addCode);
       const options = { ...set[slot].options };
       if (missing.length) options.bonus_id = [...codes, ...missing].join('/');
+      /* some profiles have more gems than the item has sockets, and SimC would count them all */
+      const gems = options.gem_id?.split('/') || [];
+      if (gems.length > count) options.gem_id = gems.slice(0, count).join('/');
       set[slot] = { ...set[slot], options };
     }
     return set;
@@ -769,7 +786,10 @@ async function findBest({
         changed,
       };
     }
-    if (slot === WEAPON_ENCHANT) return { n: names.enchants[options.id], changed };
+    if (slot === WEAPON_ENCHANT) {
+      const different = [...new Set(options.id.split('/'))];
+      return { n: different.map((id) => names.enchants[id]).join(', '), changed };
+    }
     const loot = lootOf(item);
     const tier = isTier(slot, item);
     const words = { il: +options.ilevel, changed };
@@ -783,7 +803,7 @@ async function findBest({
     if (set && item.sockets) words.gems = gemsIn(slot, set).map(gemName);
     let enchant = options.enchant_id;
     if (slotType(slot) === 'finger') enchant = set && ringEnchant(slot, set);
-    if (slot === 'main_hand' && hasWeaponEnchants) enchant = set?.[WEAPON_ENCHANT].options.id;
+    if (hasWeaponEnchants && set) enchant ??= weaponEnchant(slot, set);
     if (enchant) {
       words.enchant = names.enchants[enchant] ?? enchant;
       words.choice = season.your_choice_enchants.includes(enchant);
@@ -1120,6 +1140,15 @@ async function findBest({
       .map((item) => change(set, { [RING_ENCHANTS]: item }));
   }
 
+  /* Also once: another enchant on one of two weapons. */
+  function otherWeaponEnchants(set) {
+    if (!twoWeapons || !hasWeaponEnchants) return [];
+    const [main, off] = set[WEAPON_ENCHANT].options.id.split('/');
+    return spec.weapon_enchants
+      .flatMap((enchant) => [weaponEnchantItem(enchant, off), weaponEnchantItem(main, enchant)])
+      .map((item) => change(set, { [WEAPON_ENCHANT]: item }));
+  }
+
   /* All steps once. A starting point keeps its own flask in the first round, so its gear can adapt to it. */
   async function playRound(point, { keepFlask }) {
     let current = point.set;
@@ -1152,10 +1181,15 @@ async function findBest({
     startStep(4);
     current = await pickBest(current, tierLayouts(current, ranking), 8);
 
-    const weapons = [current.main_hand, ...ranking.main_hand.slice(0, 2).map(([, item]) => item)];
+    const bestFor = (slot) => [current[slot], ...ranking[slot].slice(0, 2).map(([, item]) => item)];
+    const weapons = bestFor('main_hand').flatMap((main) =>
+      twoWeapons
+        ? bestFor('off_hand').map((off) => ({ main_hand: main, off_hand: off }))
+        : [{ main_hand: main }],
+    );
     const trinkets = bestForPair(current, ranking, ['trinket1', 'trinket2'], 6);
     const withTrinkets = combinations(trinkets, 2).flatMap(([trinket1, trinket2]) =>
-      weapons.map((weapon) => change(current, { trinket1, trinket2, main_hand: weapon })),
+      weapons.map((weapon) => change(current, { trinket1, trinket2, ...weapon })),
     );
     startStep(5);
     current = await pickBest(current, withTrinkets, 6);
@@ -1424,6 +1458,8 @@ async function findBest({
     for (const point of second ? [main, second] : [main]) {
       startStep(null);
       point.set = await pickBest(point.set, otherRingEnchants(point.set), 4, { from: MIDDLE });
+      if (twoWeapons)
+        point.set = await pickBest(point.set, otherWeaponEnchants(point.set), 4, { from: MIDDLE });
     }
     const shownPoints = [main, ...(second && usesOtherDrinks(second.set) ? [second] : [])];
     /* Stop during this last part does not make the result worse: only the options are missing. */
@@ -1681,8 +1717,14 @@ async function findBest({
     const set = {};
     for (const slot of GEAR_SLOTS)
       set[slot] = find(slot, [...candidates[slot], ...embellishedCandidates[slot], ...itemsNotTicked(slot)]);
-    for (const slot of [...CONSUMABLES, RUNES, ...(hasWeaponEnchants ? [WEAPON_ENCHANT] : [])])
-      set[slot] = find(slot, candidates[slot]);
+    for (const slot of [...CONSUMABLES, RUNES]) set[slot] = find(slot, candidates[slot]);
+    if (hasWeaponEnchants) {
+      const pairs = onePerList([spec.weapon_enchants, spec.weapon_enchants]);
+      set[WEAPON_ENCHANT] = find(
+        WEAPON_ENCHANT,
+        pairs.map(([main, off]) => weaponEnchantItem(main, off)),
+      );
+    }
     const [diamond, ...gems] = String(keys[GEMS]).split('/');
     const enchantIds = String(keys[RING_ENCHANTS]).split('/');
     const areKnown =

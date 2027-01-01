@@ -16,6 +16,7 @@ HERO_TREE_CHOICE = 3    # the kind of talent where you pick a hero tree
 # For every spec in season.json: SimC's numbers for the class, the spec and its hero trees, and our names for the builds
 SPECS = {
     'blood': (6, 250, {31: 'sanlayn', 33: 'deathbringer'}),
+    'vengeance': (12, 581, {35: 'aldrachi_reaver', 124: 'annihilator'}),
     'protection_paladin': (2, 66, {48: 'templar', 49: 'lightsmith'}),
     'protection_warrior': (1, 73, {61: 'mountain_thane', 62: 'colossus'}),
 }

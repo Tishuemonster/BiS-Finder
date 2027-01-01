@@ -4,7 +4,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const { makeLearner, proposeSets, highestStat } = require('../site/learn.js');
-const { findBest, seasonFor } = require('../site/search.js');
+const { findBest, racesOf, seasonFor } = require('../site/search.js');
 const { standIn } = require('./stand-in.js');
 
 const SITE = path.join(__dirname, '..', 'site');
@@ -106,20 +106,35 @@ for (const spec of Object.keys(allSpecs.specs))
     /* specs.test.js checks that every set follows the rules of the game */
     const run = async (changes = {}) => {
       const helper = standIn(season);
+      const parts = []; /* in which part of the search every sim was */
+      let part = '';
       const result = await findBest({
         season: { ...season, ...changes },
         profile: fs.readFileSync(path.join(SITE, season.profiles[build]), 'utf8'),
-        settings: { build, race: 'human', prec: 'quick', off: ['Delves'], targets: 1, length: 300 },
-        sim: helper.sim,
-        say: () => {},
+        settings: {
+          build,
+          race: racesOf(season, season.spec.class)[0].id,
+          prec: 'quick',
+          off: ['Delves'],
+          targets: 1,
+          length: 300,
+        },
+        sim: (...asked) => {
+          parts.push(part);
+          return helper.sim(...asked);
+        },
+        say: (message) => {
+          if (message.type === 'part') part = message.part;
+        },
       });
-      return { result, inputs: helper.inputs };
+      return { result, inputs: helper.inputs, parts };
     };
     const first = await run();
     const again = await run();
     /* "Continue your search?" gives the saved answers to the search again, so it must ask for the same sims */
     assert.deepEqual(again.inputs, first.inputs);
     const without = await run({ stats: undefined });
-    assert.ok(without.inputs.length < first.inputs.length, 'nothing was proposed');
+    assert.ok(first.parts.includes('learn'), 'nothing was proposed');
+    assert.ok(!without.parts.includes('learn'));
     assert.ok(first.result.dps >= without.result.dps, 'learning made the result worse');
   });

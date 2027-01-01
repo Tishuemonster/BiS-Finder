@@ -3,7 +3,7 @@ const { test } = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
-const { findBest, seasonFor, slotsOf } = require('../site/search.js');
+const { findBest, racesOf, seasonFor, slotsOf } = require('../site/search.js');
 const { readTalents } = require('../site/talents.js');
 const { readGearText } = require('../site/gear-text.js');
 const { standIn, readItem, readSets } = require('./stand-in.js');
@@ -30,7 +30,7 @@ async function run(specId, { build, task = null, changes = {}, bonus = null } = 
   const settings = {
     spec: specId,
     build: build || firstBuild,
-    race: 'human',
+    race: racesOf(season, season.spec.class)[0].id,
     prec: 'quick',
     off: ['Delves'],
     targets: 1,
@@ -195,12 +195,13 @@ test('Protection Warrior: the same loot and enchants as Protection Paladin, with
 });
 
 test('an item that is only for some specs is never tried by another one', async () => {
-  const limited = allSpecs.items.filter(({ specs }) => specs);
+  const limited = allSpecs.items.filter(({ specs, source }) => specs && source !== 'Delves');
   for (const { name, specs } of limited)
     for (const id of specs) assert.ok(allSpecs.specs[id], `${name}: unknown spec ${id}`);
   const triedBy = async (id) => {
     const { used } = await run(id);
-    return new Set(used.flatMap((set) => [readItem(set.trinket1).id, readItem(set.trinket2).id]));
+    const slots = ['trinket1', 'trinket2', 'main_hand', 'off_hand'].filter((slot) => used[0][slot]);
+    return new Set(used.flatMap((set) => slots.map((slot) => readItem(set[slot]).id)));
   };
   for (const id of Object.keys(allSpecs.specs)) {
     const tried = await triedBy(id);
@@ -229,4 +230,60 @@ test('Protection Warrior: every race', async () => {
   for (const race of ['dracthyr', 'haranir', 'earthen', 'orc'])
     assert.equal((await run(WARRIOR, { changes: { race } })).result.race, race);
   await assert.rejects(run(WARRIOR, { changes: { race: 'murloc' } }), /Pick a race/);
+});
+
+const VENGEANCE = 'vengeance';
+
+test('Vengeance: every weapon is tried in every hand that it fits, with the same enchant on both', async () => {
+  const { used, season } = await run(VENGEANCE);
+  const tried = (slot) => new Set(used.map((set) => readItem(set[slot]).id));
+  const weapons = [...season.items, ...season.crafted].filter(
+    (item) => item.slot === 'main_hand' && item.source !== 'Delves',
+  );
+  assert.ok(weapons.length >= 11);
+  assert.ok(weapons.every(({ type }) => type === 'one_hand'));
+  const idsOf = (list) => list.map(({ id }) => String(id)).sort();
+  assert.deepEqual([...tried('main_hand')].sort(), idsOf(weapons));
+  assert.deepEqual([...tried('off_hand')].sort(), idsOf(weapons.filter(({ hand }) => hand !== 'main')));
+  const pairs = new Set(
+    used.map((set) =>
+      [set.flask, ...['main_hand', 'off_hand'].map((slot) => readItem(set[slot]).enchant_id)].join(),
+    ),
+  );
+  for (const flask of season.consumables.flask)
+    for (const enchant of season.spec.weapon_enchants) assert.ok(pairs.has([flask, enchant, enchant].join()));
+});
+
+test('Vengeance: only leather and its own weapons', async () => {
+  const { season } = await run(VENGEANCE);
+  const loot = [...season.items, ...season.crafted];
+  assert.ok(loot.every(({ armor }) => !armor || armor === 'leather'));
+  assert.ok(loot.every(({ stat }) => !stat || stat === 'agility'));
+  for (const specId of ['blood', 'protection_paladin', 'protection_warrior']) {
+    const other = seasonFor(allSpecs, specId);
+    const theirs = [...other.items, ...other.crafted];
+    assert.ok(theirs.every(({ armor, stat }) => armor !== 'leather' && stat !== 'agility'));
+  }
+});
+
+test('Vengeance: two weapons that are only good together, and two different enchants, are found', async () => {
+  const bonus = (set) => {
+    const [main, off] = ['main_hand', 'off_hand'].map((slot) => readItem(set[slot]));
+    return (
+      (main.id === '251224' ? 1500 : 0) +
+      (off.id === '268201' ? 1500 : 0) +
+      (main.enchant_id === '7979' ? 2500 : 0) +
+      (off.enchant_id === '8011' ? 2500 : 0)
+    );
+  };
+  const { result } = await run(VENGEANCE, { bonus });
+  assert.equal(result.gear.main_hand.n, 'Hulking Handaxe');
+  assert.equal(result.gear.off_hand.n, 'Venomous Boneglaive');
+  assert.equal(result.gear.main_hand.enchant, 'Strength of Halazzi');
+  assert.equal(result.gear.off_hand.enchant, 'Worldsoul Tenacity');
+  assert.equal(result.gear.weapon_enchant.n, 'Strength of Halazzi, Worldsoul Tenacity');
+  assert.match(result.paste, /^main_hand=,id=251224,.*enchant_id=7979/m);
+  assert.match(result.paste, /^off_hand=,id=268201,.*enchant_id=8011/m);
+  const text = await run(VENGEANCE, { task: { type: 'text', mine: keysOf(result.gear) } });
+  assert.equal(text.result.paste, result.paste);
 });

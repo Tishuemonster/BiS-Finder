@@ -47,6 +47,8 @@ function brokenRules(set, season) {
   for (const item of season.crafted) items.set(String(item.id), { ...item, source: 'Crafted' });
   let withoutTier = 0;
   let embellished = 0;
+  const twoWeapons = String(season.spec?.weapons) === 'one_hand,one_hand';
+  const enchanted = twoWeapons ? [...ENCHANTED, 'off_hand'] : ENCHANTED;
   const embellishments = Object.values(season.embellishments).map(String);
 
   for (const [slot, value] of Object.entries(set)) {
@@ -78,7 +80,7 @@ function brokenRules(set, season) {
     if (gems !== expected) problems.push(`${slot}: ${gems} gems instead of ${expected}`);
     if (addSocketCode && codes.includes(String(addSocketCode)) === craftedSocket)
       problems.push(`${slot}: wrong socket code`);
-    if (ENCHANTED.includes(slot) && !options.enchant_id && !options.enchant)
+    if (enchanted.includes(slot) && !options.enchant_id && !options.enchant)
       problems.push(`${slot}: no enchant`);
   }
   if (withoutTier > 1) problems.push('the 4-piece bonus is broken');
@@ -87,6 +89,7 @@ function brokenRules(set, season) {
   const kindOf = (value) => value && items.get(readItem(value).id)?.type;
   const kinds = [set.main_hand, set.off_hand].filter(Boolean).map(kindOf);
   if (season.spec && String(kinds) !== String(season.spec.weapons)) problems.push(`wrong weapons: ${kinds}`);
+  if (items.get(readItem(set.off_hand || '').id)?.hand === 'main') problems.push('not an off hand weapon');
   for (const [a, b] of [
     ['finger1', 'finger2'],
     ['trinket1', 'trinket2'],

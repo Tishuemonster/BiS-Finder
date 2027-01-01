@@ -40,6 +40,7 @@ async function runSimc(input) {
 
 for (const [spec, race] of [
   ['blood', 'orc'],
+  ['vengeance', 'void_elf'],
   ['protection_paladin', 'earthen'],
   ['protection_warrior', 'haranir'],
 ])
@@ -135,7 +136,7 @@ for (const spec of Object.keys(allSpecs.specs))
     );
   });
 
-for (const spec of ['protection_paladin', 'protection_warrior'])
+for (const spec of ['vengeance', 'protection_paladin', 'protection_warrior'])
   test(
     `SimC knows every weapon, shield and weapon enchant, and all of them count: ${spec}`,
     { timeout: 600000 },
@@ -146,8 +147,12 @@ for (const spec of ['protection_paladin', 'protection_warrior'])
       const lines = season.spec.weapon_enchants.map(
         (id) => `profileset."enchant ${id}"+=${usual.replace('enchant_id=0', 'enchant_id=' + id)}`,
       );
-      for (const { id, ilevel, slot, type } of [...season.items, ...season.crafted])
+      const twoWeapons = spec === 'vengeance';
+      for (const { id, ilevel, slot, type, hand } of [...season.items, ...season.crafted]) {
         if (type) lines.push(`profileset."item ${id}"+=${slot}=,id=${id},ilevel=${ilevel}`);
+        if (twoWeapons && type && hand !== 'main')
+          lines.push(`profileset."off hand ${id}"+=off_hand=,id=${id},ilevel=${ilevel}`);
+      }
       const { json, log } = await runSimc(
         [
           profile.replace(/^main_hand=.*$/m, usual),

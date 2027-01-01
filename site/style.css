@@ -73,6 +73,25 @@
   --fill1: #d3203f;
   --fill2: #6d0d1e;
 }
+[data-tank='vengeance'] {
+  --bg: #1a161e;
+  --pan: #251e2b;
+  --pan2: #312839;
+  --line: #483a53;
+  --ink: #f2ecf5;
+  --mute: #baadc2;
+  --field: #150f19;
+  --head: #110c14;
+  --tank: #a330c9;
+  --on-tank: #f8f0fb;
+  --bright: #c46be0;
+  --glow: #a330c92e;
+  --deep: #4c1a5e;
+  --icon1: #432a4e;
+  --icon2: #211727;
+  --fill1: #a93bcf;
+  --fill2: #4f1862;
+}
 [data-tank='protection_paladin'] {
   --bg: #1e171b;
   --pan: #2a2026;

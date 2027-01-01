@@ -16,8 +16,8 @@ const season = seasonFor(allSpecs, 'blood');
 const paladin = seasonFor(allSpecs, 'protection_paladin');
 const warrior = seasonFor(allSpecs, 'protection_warrior');
 /* the season data for the class in this input for SimC */
-const seasonOf = (input) =>
-  /^paladin=/m.test(input) ? paladin : /^warrior=/m.test(input) ? warrior : season;
+const SEASONS = { deathknight: season, paladin, warrior, demonhunter: seasonFor(allSpecs, 'vengeance') };
+const seasonOf = (input) => SEASONS[/^(deathknight|paladin|warrior|demonhunter)=/m.exec(input)[1]];
 const readProfile = (file) => fs.readFileSync(path.join(SITE, file), 'utf8');
 let site;
 let browser;
@@ -836,7 +836,7 @@ test('the page opens with no tank, and the setup only shows after picking one', 
     'Guardian Druid Coming later',
     'Protection Paladin Ready',
     'Protection Warrior Ready',
-    'Vengeance Demon Hunter Coming later',
+    'Vengeance Demon Hunter Ready',
   ]);
   await page.click('#tanks [data-tank=guardian]', { force: true });
   assert.equal(await page.innerText('h1:visible'), 'Pick your tank', 'a tank that is not ready was picked');
@@ -1207,5 +1207,36 @@ test('several runs go on after the page was closed: in a run, between two, and b
     await page.waitForSelector('#tanks .ready');
     await page.waitForFunction(() => localStorage.getItem('bis-finder-unfinished') === null);
   }
+  await finish(tab);
+});
+
+test('a whole search for Vengeance: two weapons, each with its enchant', async () => {
+  const tab = await openPage({ tank: 'vengeance', race: null });
+  const { page } = tab;
+  await page.click('#race');
+  const races = await page
+    .locator('#race-list [data-race]')
+    .evaluateAll((all) => [...new Set(all.map(({ dataset }) => dataset.race))].sort());
+  assert.deepEqual(races, ['blood_elf', 'night_elf', 'void_elf']);
+  await page.click('#race-list [data-race=void_elf]');
+  await page.click('#start');
+  await page.waitForSelector('#res:not([hidden])', { timeout: 90000 });
+  assert.match(await page.innerText('#s-s'), /Vengeance Demon Hunter, Void Elf, Annihilator, Single target/);
+  const board = page.locator('#d-res');
+  await board.locator('[data-slot=weapon_enchant]').click();
+  const enchants = (await page.innerText('#det h3')).split(', ');
+  for (const [slot, enchant] of [
+    ['main_hand', enchants[0]],
+    ['off_hand', enchants.at(-1)],
+  ]) {
+    await board.locator(`[data-slot=${slot}]`).click();
+    assert.ok((await page.innerText('#det .gd')).includes(enchant), slot);
+  }
+  /* "Good enough" with another weapon in the off hand */
+  await page.click('#mode-mine');
+  await board.locator('[data-slot=off_hand]').click();
+  await page.locator('#det input:not(:checked):not(:disabled)').first().click();
+  await page.click('[data-my=sim]');
+  await page.waitForSelector('#d-res .o1:has-text("DPS")', { timeout: 60000 });
   await finish(tab);
 });

@@ -46,7 +46,62 @@
     "finger": "7967",
     "main_hand": "6241"
    },
-   "quick_minutes": 120
+   "quick_minutes": 120,
+   "armor": "plate",
+   "stat": "strength"
+  },
+  "vengeance": {
+   "name": "Vengeance Demon Hunter",
+   "class": "demonhunter",
+   "simc_spec": "vengeance",
+   "build_names": {
+    "annihilator": "Annihilator",
+    "aldrachi_reaver": "Aldrachi Reaver"
+   },
+   "profiles": {
+    "annihilator": "MID2_Demon_Hunter_Vengeance.simc"
+   },
+   "armor": "leather",
+   "stat": "agility",
+   "weapons": [
+    "one_hand",
+    "one_hand"
+   ],
+   "tier": {
+    "head": 271537,
+    "shoulders": 271535,
+    "chest": 271540,
+    "hands": 271538,
+    "legs": 271536
+   },
+   "talents": {
+    "spec_id": 581,
+    "count": 227,
+    "hero_tree_position": 141,
+    "hero_trees": [
+     "aldrachi_reaver",
+     "annihilator"
+    ]
+   },
+   "unused_racials": {},
+   "enchants": {
+    "head": "7991",
+    "shoulders": "7973",
+    "chest": "7987",
+    "legs": "8159",
+    "feet": "8019",
+    "finger": "7967"
+   },
+   "weapon_enchants": [
+    "8039",
+    "7983",
+    "8041",
+    "7981",
+    "8011",
+    "8037",
+    "7979",
+    "8689"
+   ]
   },
   "protection_paladin": {
    "name": "Protection Paladin",
@@ -101,7 +156,9 @@
     "7979",
     "8689"
    ],
-   "quick_minutes": 100
+   "quick_minutes": 100,
+   "armor": "plate",
+   "stat": "strength"
   },
   "protection_warrior": {
    "name": "Protection Warrior",
@@ -155,7 +212,9 @@
     "7979",
     "8689"
    ],
-   "quick_minutes": 60
+   "quick_minutes": 60,
+   "armor": "plate",
+   "stat": "strength"
   }
  },
  "tier_token_ilevel": 334,
@@ -177,7 +236,8 @@
    "source": "The Venomous Abyss",
    "ilevel": 341,
    "effect": "none",
-   "type": "two_hand"
+   "type": "two_hand",
+   "stat": "strength"
   },
   {
    "name": "Maze-roa, Warlord's Fury",
@@ -186,7 +246,8 @@
    "source": "The Venomous Abyss",
    "ilevel": 344,
    "effect": "modelled",
-   "type": "two_hand"
+   "type": "two_hand",
+   "stat": "strength"
   },
   {
    "name": "Malignant Toothed Edge",
@@ -195,7 +256,8 @@
    "source": "The Venomous Abyss",
    "ilevel": 341,
    "effect": "none",
-   "type": "two_hand"
+   "type": "two_hand",
+   "stat": "strength"
   },
   {
    "name": "Scaleplate Strangulators",
@@ -203,7 +265,8 @@
    "slot": "hands",
    "source": "The Venomous Abyss",
    "ilevel": 334,
-   "effect": "none"
+   "effect": "none",
+   "armor": "plate"
   },
   {
    "name": "Reckless Spirit Breastplate",
@@ -211,7 +274,8 @@
    "slot": "chest",
    "source": "The Venomous Abyss",
    "ilevel": 344,
-   "effect": "none"
+   "effect": "none",
+   "armor": "plate"
   },
   {
    "name": "Venom Warden's Greaves",
@@ -219,7 +283,8 @@
    "slot": "legs",
    "source": "The Venomous Abyss",
    "ilevel": 334,
-   "effect": "none"
+   "effect": "none",
+   "armor": "plate"
   },
   {
    "name": "Swelling Sea Spaulders",
@@ -227,7 +292,8 @@
    "slot": "shoulders",
    "source": "The Tidebound Grotto",
    "ilevel": 334,
-   "effect": "none"
+   "effect": "none",
+   "armor": "plate"
   },
   {
    "name": "Skullguard of the Risen Sacrifice",
@@ -236,7 +302,8 @@
    "source": "The Venomous Abyss",
    "ilevel": 334,
    "effect": "none",
-   "built_in_sockets": 0
+   "built_in_sockets": 0,
+   "armor": "plate"
   },
   {
    "name": "Shellbound Bracers",
@@ -245,7 +312,8 @@
    "source": "The Venomous Abyss",
    "ilevel": 334,
    "effect": "none",
-   "built_in_sockets": 0
+   "built_in_sockets": 0,
+   "armor": "plate"
   },
   {
    "name": "Forgotten Grotto Girdle",
@@ -254,7 +322,8 @@
    "source": "The Tidebound Grotto",
    "ilevel": 334,
    "effect": "none",
-   "built_in_sockets": 0
+   "built_in_sockets": 0,
+   "armor": "plate"
   },
   {
    "name": "Entombed Cultist's Sabatons",
@@ -262,7 +331,8 @@
    "slot": "feet",
    "source": "The Venomous Abyss",
    "ilevel": 334,
-   "effect": "none"
+   "effect": "none",
+   "armor": "plate"
   },
   {
    "name": "Amani Summoning Shawl",
@@ -323,7 +393,8 @@
    "source": "The Venomous Abyss",
    "ilevel": 344,
    "effect": "none",
-   "built_in_sockets": 0
+   "built_in_sockets": 0,
+   "armor": "plate"
   },
   {
    "name": "Scaled Fiend's Warboots",
@@ -331,7 +402,8 @@
    "slot": "feet",
    "source": "The Venomous Abyss",
    "ilevel": 334,
-   "effect": "none"
+   "effect": "none",
+   "armor": "plate"
   },
   {
    "name": "Aqirbane Reliquary",
@@ -363,7 +435,8 @@
    "effect": "modelled",
    "bonus": [
     13708
-   ]
+   ],
+   "armor": "plate"
   },
   {
    "name": "First Mate's Shellward",
@@ -379,7 +452,8 @@
    "slot": "trinket",
    "source": "The Venomous Abyss",
    "ilevel": 341,
-   "effect": "modelled"
+   "effect": "modelled",
+   "stat": "strength"
   },
   {
    "name": "Gebbo's Bottomless Bag",
@@ -405,6 +479,7 @@
    "ilevel": 341,
    "effect": "modelled",
    "specs": [
+    "vengeance",
     "protection_paladin"
    ]
   },
@@ -424,6 +499,7 @@
    "ilevel": 344,
    "effect": "modelled",
    "specs": [
+    "vengeance",
     "protection_paladin"
    ]
   },
@@ -470,7 +546,8 @@
    "bonus": [
     14049
    ],
-   "built_in_sockets": 0
+   "built_in_sockets": 0,
+   "armor": "plate"
   },
   {
    "name": "Lightbearer's Shield Fragment",
@@ -495,7 +572,20 @@
    "source": "The Unbinding of Kith'ix",
    "ilevel": 341,
    "effect": "modelled",
-   "type": "two_hand"
+   "type": "two_hand",
+   "stat": "strength"
+  },
+  {
+   "name": "Chestwrap of Palpable Terror",
+   "id": 281236,
+   "slot": "chest",
+   "source": "The Unbinding of Kith'ix",
+   "ilevel": 334,
+   "effect": "modelled",
+   "armor": "leather",
+   "bonus": [
+    14049
+   ]
   },
   {
    "name": "Ancient General's Obsidian Pillars",
@@ -503,7 +593,8 @@
    "slot": "legs",
    "source": "Altar of Fangs",
    "ilevel": 334,
-   "effect": "none"
+   "effect": "none",
+   "armor": "plate"
   },
   {
    "name": "Poison-Proof Stompers",
@@ -511,7 +602,8 @@
    "slot": "feet",
    "source": "Altar of Fangs",
    "ilevel": 334,
-   "effect": "none"
+   "effect": "none",
+   "armor": "plate"
   },
   {
    "name": "Strand of Warding Fangs",
@@ -528,7 +620,8 @@
    "slot": "chest",
    "source": "Altar of Fangs",
    "ilevel": 334,
-   "effect": "none"
+   "effect": "none",
+   "armor": "plate"
   },
   {
    "name": "Band of the Amani Warlord",
@@ -545,7 +638,8 @@
    "slot": "trinket",
    "source": "Altar of Fangs",
    "ilevel": 341,
-   "effect": "modelled"
+   "effect": "modelled",
+   "stat": "strength"
   },
   {
    "name": "Vile Vial of Volatile Venom",
@@ -562,7 +656,8 @@
    "source": "Altar of Fangs",
    "ilevel": 341,
    "effect": "none",
-   "type": "two_hand"
+   "type": "two_hand",
+   "stat": "strength"
   },
   {
    "name": "Tattered Amani War Banner",
@@ -580,8 +675,41 @@
    "ilevel": 341,
    "effect": "modelled",
    "specs": [
+    "vengeance",
     "protection_paladin"
    ]
+  },
+  {
+   "name": "Hydraspine Twinblade",
+   "id": 273793,
+   "slot": "main_hand",
+   "source": "Altar of Fangs",
+   "ilevel": 341,
+   "effect": "none",
+   "type": "one_hand",
+   "stat": "agility",
+   "specs": [
+    "vengeance"
+   ]
+  },
+  {
+   "name": "Spare Speaker's Hood",
+   "id": 273791,
+   "slot": "head",
+   "source": "Altar of Fangs",
+   "ilevel": 334,
+   "effect": "none",
+   "armor": "leather",
+   "built_in_sockets": 0
+  },
+  {
+   "name": "Snakeskin Spaulders",
+   "id": 273774,
+   "slot": "shoulders",
+   "source": "Altar of Fangs",
+   "ilevel": 334,
+   "effect": "none",
+   "armor": "leather"
   },
   {
    "name": "Shard-Tipped Vambraces",
@@ -590,7 +718,8 @@
    "source": "Temple of Sethraliss",
    "ilevel": 334,
    "effect": "none",
-   "built_in_sockets": 0
+   "built_in_sockets": 0,
+   "armor": "plate"
   },
   {
    "name": "Legplates of Charged Duality",
@@ -598,7 +727,8 @@
    "slot": "legs",
    "source": "Temple of Sethraliss",
    "ilevel": 334,
-   "effect": "none"
+   "effect": "none",
+   "armor": "plate"
   },
   {
    "name": "Sand-Scoured Greatbelt",
@@ -607,7 +737,8 @@
    "source": "Temple of Sethraliss",
    "ilevel": 334,
    "effect": "none",
-   "built_in_sockets": 0
+   "built_in_sockets": 0,
+   "armor": "plate"
   },
   {
    "name": "C'thraxxi Binders Pauldrons",
@@ -615,7 +746,8 @@
    "slot": "shoulders",
    "source": "Temple of Sethraliss",
    "ilevel": 334,
-   "effect": "none"
+   "effect": "none",
+   "armor": "plate"
   },
   {
    "name": "Desert Guardian's Breastplate",
@@ -623,7 +755,8 @@
    "slot": "chest",
    "source": "Temple of Sethraliss",
    "ilevel": 334,
-   "effect": "none"
+   "effect": "none",
+   "armor": "plate"
   },
   {
    "name": "Jade Ophidian Band",
@@ -649,7 +782,8 @@
    "slot": "trinket",
    "source": "Temple of Sethraliss",
    "ilevel": 341,
-   "effect": "modelled"
+   "effect": "modelled",
+   "stat": "strength"
   },
   {
    "name": "Gauntlets of the Avian Sentinel",
@@ -657,7 +791,8 @@
    "slot": "hands",
    "source": "Kings' Rest",
    "ilevel": 334,
-   "effect": "none"
+   "effect": "none",
+   "armor": "plate"
   },
   {
    "name": "Auric Puddle Stompers",
@@ -665,7 +800,8 @@
    "slot": "feet",
    "source": "Kings' Rest",
    "ilevel": 334,
-   "effect": "none"
+   "effect": "none",
+   "armor": "plate"
   },
   {
    "name": "Embalmer's Steadying Bracers",
@@ -674,7 +810,8 @@
    "source": "Kings' Rest",
    "ilevel": 334,
    "effect": "none",
-   "built_in_sockets": 0
+   "built_in_sockets": 0,
+   "armor": "plate"
   },
   {
    "name": "Girdle of Pestilent Purification",
@@ -683,7 +820,8 @@
    "source": "Kings' Rest",
    "ilevel": 334,
    "effect": "none",
-   "built_in_sockets": 0
+   "built_in_sockets": 0,
+   "armor": "plate"
   },
   {
    "name": "Helm of the Raptor King",
@@ -692,7 +830,8 @@
    "source": "Kings' Rest",
    "ilevel": 334,
    "effect": "none",
-   "built_in_sockets": 0
+   "built_in_sockets": 0,
+   "armor": "plate"
   },
   {
    "name": "Pauldrons of the Great Unifier",
@@ -700,7 +839,8 @@
    "slot": "shoulders",
    "source": "Kings' Rest",
    "ilevel": 334,
-   "effect": "none"
+   "effect": "none",
+   "armor": "plate"
   },
   {
    "name": "Cloak of the Restless Tribes",
@@ -734,7 +874,8 @@
    "source": "Kings' Rest",
    "ilevel": 341,
    "effect": "modelled",
-   "type": "two_hand"
+   "type": "two_hand",
+   "stat": "strength"
   },
   {
    "name": "Stormbound Emblem of Dazar",
@@ -744,8 +885,74 @@
    "ilevel": 341,
    "effect": "modelled",
    "specs": [
+    "vengeance",
     "protection_paladin"
    ]
+  },
+  {
+   "name": "Vest of Reverent Adoration",
+   "id": 239048,
+   "slot": "chest",
+   "source": "Kings' Rest",
+   "ilevel": 334,
+   "effect": "none",
+   "armor": "leather"
+  },
+  {
+   "name": "Kula's Butchering Wristwraps",
+   "id": 159300,
+   "slot": "wrists",
+   "source": "Kings' Rest",
+   "ilevel": 334,
+   "effect": "none",
+   "armor": "leather",
+   "built_in_sockets": 0
+  },
+  {
+   "name": "Desiccator's Blessed Gloves",
+   "id": 159312,
+   "slot": "hands",
+   "source": "Kings' Rest",
+   "ilevel": 334,
+   "effect": "none",
+   "armor": "leather"
+  },
+  {
+   "name": "Primal Dinomancer's Belt",
+   "id": 159301,
+   "slot": "waist",
+   "source": "Kings' Rest",
+   "ilevel": 334,
+   "effect": "none",
+   "armor": "leather",
+   "built_in_sockets": 0
+  },
+  {
+   "name": "Breeches of the Sacred Hall",
+   "id": 159313,
+   "slot": "legs",
+   "source": "Kings' Rest",
+   "ilevel": 334,
+   "effect": "none",
+   "armor": "leather"
+  },
+  {
+   "name": "Goldfeather Boots",
+   "id": 159304,
+   "slot": "feet",
+   "source": "Kings' Rest",
+   "ilevel": 334,
+   "effect": "none",
+   "armor": "leather"
+  },
+  {
+   "name": "Lustrous Golden Plumage",
+   "id": 159617,
+   "slot": "trinket",
+   "source": "Kings' Rest",
+   "ilevel": 341,
+   "effect": "modelled",
+   "stat": "agility"
   },
   {
    "name": "Scaleguard's Stalwart Greatboots",
@@ -753,7 +960,8 @@
    "slot": "feet",
    "source": "Ruby Life Pools",
    "ilevel": 334,
-   "effect": "none"
+   "effect": "none",
+   "armor": "plate"
   },
   {
    "name": "Breastplate of Soaring Terror",
@@ -761,7 +969,8 @@
    "slot": "chest",
    "source": "Ruby Life Pools",
    "ilevel": 334,
-   "effect": "none"
+   "effect": "none",
+   "armor": "plate"
   },
   {
    "name": "Fireproof Drape",
@@ -785,7 +994,8 @@
    "slot": "trinket",
    "source": "Ruby Life Pools",
    "ilevel": 341,
-   "effect": "modelled"
+   "effect": "modelled",
+   "stat": "strength"
   },
   {
    "name": "Backdraft Cleaver",
@@ -794,7 +1004,8 @@
    "source": "Ruby Life Pools",
    "ilevel": 341,
    "effect": "none",
-   "type": "two_hand"
+   "type": "two_hand",
+   "stat": "strength"
   },
   {
    "name": "Greathelm of Temptation",
@@ -803,7 +1014,8 @@
    "source": "Murder Row",
    "ilevel": 334,
    "effect": "none",
-   "built_in_sockets": 0
+   "built_in_sockets": 0,
+   "armor": "plate"
   },
   {
    "name": "Overseer's Vambraces",
@@ -812,7 +1024,8 @@
    "source": "Murder Row",
    "ilevel": 334,
    "effect": "none",
-   "built_in_sockets": 0
+   "built_in_sockets": 0,
+   "armor": "plate"
   },
   {
    "name": "Cinderfury Shoulderguards",
@@ -820,7 +1033,8 @@
    "slot": "shoulders",
    "source": "Murder Row",
    "ilevel": 334,
-   "effect": "none"
+   "effect": "none",
+   "armor": "plate"
   },
   {
    "name": "Speakeasy Shroud",
@@ -871,7 +1085,55 @@
    "source": "Murder Row",
    "ilevel": 341,
    "effect": "none",
-   "type": "two_hand"
+   "type": "two_hand",
+   "stat": "strength"
+  },
+  {
+   "name": "Vilefiend's Guise",
+   "id": 251140,
+   "slot": "head",
+   "source": "Murder Row",
+   "ilevel": 334,
+   "effect": "none",
+   "armor": "leather",
+   "built_in_sockets": 0
+  },
+  {
+   "name": "Fury-fletched Armlets",
+   "id": 251135,
+   "slot": "wrists",
+   "source": "Murder Row",
+   "ilevel": 334,
+   "effect": "none",
+   "armor": "leather",
+   "built_in_sockets": 0
+  },
+  {
+   "name": "Gauntlets of Fevered Defense",
+   "id": 251124,
+   "slot": "hands",
+   "source": "Murder Row",
+   "ilevel": 334,
+   "effect": "none",
+   "armor": "leather"
+  },
+  {
+   "name": "Breeches of Deft Deals",
+   "id": 251130,
+   "slot": "legs",
+   "source": "Murder Row",
+   "ilevel": 334,
+   "effect": "none",
+   "armor": "leather"
+  },
+  {
+   "name": "Freightrunner's Flask",
+   "id": 250215,
+   "slot": "trinket",
+   "source": "Murder Row",
+   "ilevel": 341,
+   "effect": "modelled",
+   "stat": "agility"
   },
   {
    "name": "Autumn's Boon Belt",
@@ -880,7 +1142,8 @@
    "source": "Den of Nalorakk",
    "ilevel": 334,
    "effect": "none",
-   "built_in_sockets": 0
+   "built_in_sockets": 0,
+   "armor": "plate"
   },
   {
    "name": "Sentinel Challenger's Prize",
@@ -888,7 +1151,8 @@
    "slot": "chest",
    "source": "Den of Nalorakk",
    "ilevel": 334,
-   "effect": "none"
+   "effect": "none",
+   "armor": "plate"
   },
   {
    "name": "Bonds of the Hash'ura",
@@ -896,7 +1160,8 @@
    "slot": "hands",
    "source": "Den of Nalorakk",
    "ilevel": 334,
-   "effect": "none"
+   "effect": "none",
+   "armor": "plate"
   },
   {
    "name": "Yoke of the Charging Bear",
@@ -930,7 +1195,8 @@
    "slot": "trinket",
    "source": "Den of Nalorakk",
    "ilevel": 341,
-   "effect": "modelled"
+   "effect": "modelled",
+   "stat": "strength"
   },
   {
    "name": "Despondent's Gauntlets",
@@ -938,7 +1204,8 @@
    "slot": "hands",
    "source": "Voidscar Arena",
    "ilevel": 334,
-   "effect": "none"
+   "effect": "none",
+   "armor": "plate"
   },
   {
    "name": "Visor of the Predator",
@@ -947,7 +1214,8 @@
    "source": "Voidscar Arena",
    "ilevel": 334,
    "effect": "none",
-   "built_in_sockets": 0
+   "built_in_sockets": 0,
+   "armor": "plate"
   },
   {
    "name": "Graft of the Domanaar",
@@ -982,7 +1250,8 @@
    "source": "Voidscar Arena",
    "ilevel": 341,
    "effect": "none",
-   "type": "two_hand"
+   "type": "two_hand",
+   "stat": "strength"
   },
   {
    "name": "Bedrock Breeches",
@@ -990,7 +1259,8 @@
    "slot": "legs",
    "source": "The Blinding Vale",
    "ilevel": 334,
-   "effect": "none"
+   "effect": "none",
+   "armor": "plate"
   },
   {
    "name": "Taproot Ribs",
@@ -998,7 +1268,8 @@
    "slot": "chest",
    "source": "The Blinding Vale",
    "ilevel": 334,
-   "effect": "none"
+   "effect": "none",
+   "armor": "plate"
   },
   {
    "name": "Thornspike Gauntlets",
@@ -1006,7 +1277,8 @@
    "slot": "hands",
    "source": "The Blinding Vale",
    "ilevel": 334,
-   "effect": "none"
+   "effect": "none",
+   "armor": "plate"
   },
   {
    "name": "Bloodthorn Burnous",
@@ -1031,7 +1303,8 @@
    "slot": "trinket",
    "source": "The Blinding Vale",
    "ilevel": 341,
-   "effect": "modelled"
+   "effect": "modelled",
+   "stat": "strength"
   },
   {
    "name": "Sapling of the Dawnroot",
@@ -1048,7 +1321,8 @@
    "source": "The Blinding Vale",
    "ilevel": 341,
    "effect": "none",
-   "type": "two_hand"
+   "type": "two_hand",
+   "stat": "strength"
   },
   {
    "name": "Darkmoon Dominion: Hunt",
@@ -1138,7 +1412,8 @@
    "slot": "chest",
    "source": "Delves",
    "ilevel": 334,
-   "effect": "none"
+   "effect": "none",
+   "armor": "plate"
   },
   {
    "name": "Pledgebearer's Sabatons",
@@ -1146,7 +1421,8 @@
    "slot": "feet",
    "source": "Delves",
    "ilevel": 334,
-   "effect": "none"
+   "effect": "none",
+   "armor": "plate"
   },
   {
    "name": "Pledgebearer's Gauntlets",
@@ -1154,7 +1430,8 @@
    "slot": "hands",
    "source": "Delves",
    "ilevel": 334,
-   "effect": "none"
+   "effect": "none",
+   "armor": "plate"
   },
   {
    "name": "Pledgebearer's Mask",
@@ -1163,7 +1440,8 @@
    "source": "Delves",
    "ilevel": 334,
    "effect": "none",
-   "built_in_sockets": 0
+   "built_in_sockets": 0,
+   "armor": "plate"
   },
   {
    "name": "Pledgebearer's Poleyns",
@@ -1171,7 +1449,8 @@
    "slot": "legs",
    "source": "Delves",
    "ilevel": 334,
-   "effect": "none"
+   "effect": "none",
+   "armor": "plate"
   },
   {
    "name": "Pledgebearer's Pauldrons",
@@ -1179,7 +1458,8 @@
    "slot": "shoulders",
    "source": "Delves",
    "ilevel": 334,
-   "effect": "none"
+   "effect": "none",
+   "armor": "plate"
   },
   {
    "name": "Pledgebearer's Girdle",
@@ -1188,7 +1468,8 @@
    "source": "Delves",
    "ilevel": 334,
    "effect": "none",
-   "built_in_sockets": 0
+   "built_in_sockets": 0,
+   "armor": "plate"
   },
   {
    "name": "Pledgebearer's Splints",
@@ -1197,7 +1478,8 @@
    "source": "Delves",
    "ilevel": 334,
    "effect": "none",
-   "built_in_sockets": 0
+   "built_in_sockets": 0,
+   "armor": "plate"
   },
   {
    "name": "Realm Splitter",
@@ -1206,7 +1488,8 @@
    "source": "Delves",
    "ilevel": 341,
    "effect": "none",
-   "type": "two_hand"
+   "type": "two_hand",
+   "stat": "strength"
   },
   {
    "name": "Exhumed Soul-Cleaver",
@@ -1215,7 +1498,96 @@
    "source": "Delves",
    "ilevel": 341,
    "effect": "none",
-   "type": "two_hand"
+   "type": "two_hand",
+   "stat": "strength"
+  },
+  {
+   "name": "Miststalker's Cowl",
+   "id": 272242,
+   "slot": "head",
+   "source": "Delves",
+   "ilevel": 334,
+   "effect": "none",
+   "armor": "leather",
+   "built_in_sockets": 0
+  },
+  {
+   "name": "Miststalker's Spaulders",
+   "id": 272244,
+   "slot": "shoulders",
+   "source": "Delves",
+   "ilevel": 334,
+   "effect": "none",
+   "armor": "leather"
+  },
+  {
+   "name": "Miststalker's Brigandine",
+   "id": 272239,
+   "slot": "chest",
+   "source": "Delves",
+   "ilevel": 334,
+   "effect": "none",
+   "armor": "leather"
+  },
+  {
+   "name": "Miststalker's Wristbands",
+   "id": 272246,
+   "slot": "wrists",
+   "source": "Delves",
+   "ilevel": 334,
+   "effect": "none",
+   "armor": "leather",
+   "built_in_sockets": 0
+  },
+  {
+   "name": "Miststalker's Grips",
+   "id": 272241,
+   "slot": "hands",
+   "source": "Delves",
+   "ilevel": 334,
+   "effect": "none",
+   "armor": "leather"
+  },
+  {
+   "name": "Miststalker's Cinch",
+   "id": 272245,
+   "slot": "waist",
+   "source": "Delves",
+   "ilevel": 334,
+   "effect": "none",
+   "armor": "leather",
+   "built_in_sockets": 0
+  },
+  {
+   "name": "Miststalker's Cuisses",
+   "id": 272243,
+   "slot": "legs",
+   "source": "Delves",
+   "ilevel": 334,
+   "effect": "none",
+   "armor": "leather"
+  },
+  {
+   "name": "Miststalker's Striders",
+   "id": 272240,
+   "slot": "feet",
+   "source": "Delves",
+   "ilevel": 334,
+   "effect": "none",
+   "armor": "leather"
+  },
+  {
+   "name": "Spirit-Reaver",
+   "id": 272277,
+   "slot": "main_hand",
+   "source": "Delves",
+   "ilevel": 341,
+   "effect": "none",
+   "type": "one_hand",
+   "stat": "agility",
+   "specs": [
+    "vengeance"
+   ]
   },
   {
    "name": "Aman'muso, Warlord's Vengeance",
@@ -1224,7 +1596,8 @@
    "type": "one_hand",
    "source": "The Venomous Abyss",
    "ilevel": 344,
-   "effect": "modelled"
+   "effect": "modelled",
+   "hand": "main"
   },
   {
    "name": "Jaw of the Shackled Goddess",
@@ -1233,7 +1606,8 @@
    "type": "one_hand",
    "source": "The Venomous Abyss",
    "ilevel": 344,
-   "effect": "none"
+   "effect": "none",
+   "stat": "strength"
   },
   {
    "name": "Strongblood's Ceremonial Cleaver",
@@ -1242,7 +1616,8 @@
    "type": "one_hand",
    "source": "The Venomous Abyss",
    "ilevel": 341,
-   "effect": "none"
+   "effect": "none",
+   "stat": "strength"
   },
   {
    "name": "Resonating Crystal Scimitar",
@@ -1251,7 +1626,8 @@
    "type": "one_hand",
    "source": "Temple of Sethraliss",
    "ilevel": 341,
-   "effect": "none"
+   "effect": "none",
+   "stat": "strength"
   },
   {
    "name": "Thorned Reply",
@@ -1260,7 +1636,8 @@
    "type": "one_hand",
    "source": "The Blinding Vale",
    "ilevel": 341,
-   "effect": "none"
+   "effect": "none",
+   "stat": "strength"
   },
   {
    "name": "Taz'Rah's Cosmic Edge",
@@ -1269,7 +1646,8 @@
    "type": "one_hand",
    "source": "Voidscar Arena",
    "ilevel": 341,
-   "effect": "none"
+   "effect": "none",
+   "stat": "strength"
   },
   {
    "name": "Mindpiercer's Sigil",
@@ -1279,8 +1657,69 @@
    "ilevel": 341,
    "effect": "modelled",
    "specs": [
+    "vengeance",
     "protection_paladin"
    ]
+  },
+  {
+   "name": "Singularity Slicer",
+   "id": 251231,
+   "slot": "main_hand",
+   "source": "Voidscar Arena",
+   "ilevel": 341,
+   "effect": "none",
+   "type": "one_hand",
+   "stat": "agility",
+   "specs": [
+    "vengeance"
+   ]
+  },
+  {
+   "name": "Hulking Handaxe",
+   "id": 251224,
+   "slot": "main_hand",
+   "source": "Voidscar Arena",
+   "ilevel": 341,
+   "effect": "none",
+   "type": "one_hand",
+   "stat": "agility"
+  },
+  {
+   "name": "Somber Spaulders",
+   "id": 251223,
+   "slot": "shoulders",
+   "source": "Voidscar Arena",
+   "ilevel": 334,
+   "effect": "none",
+   "armor": "leather"
+  },
+  {
+   "name": "Hide of Pestilence",
+   "id": 251226,
+   "slot": "chest",
+   "source": "Voidscar Arena",
+   "ilevel": 334,
+   "effect": "none",
+   "armor": "leather"
+  },
+  {
+   "name": "Gravitic Girdle",
+   "id": 251235,
+   "slot": "waist",
+   "source": "Voidscar Arena",
+   "ilevel": 334,
+   "effect": "none",
+   "armor": "leather",
+   "built_in_sockets": 0
+  },
+  {
+   "name": "Void Execution Mandate",
+   "id": 250225,
+   "slot": "trinket",
+   "source": "Voidscar Arena",
+   "ilevel": 341,
+   "effect": "modelled",
+   "stat": "agility"
   },
   {
    "name": "Venom-Slashed Scuteward",
@@ -1301,6 +1740,15 @@
    "effect": "none"
   },
   {
+   "name": "Breakwater Boots",
+   "id": 268247,
+   "slot": "feet",
+   "source": "The Tidebound Grotto",
+   "ilevel": 334,
+   "effect": "none",
+   "armor": "leather"
+  },
+  {
    "name": "Vexhul's Everflowing Gland",
    "id": 270170,
    "slot": "trinket",
@@ -1308,6 +1756,7 @@
    "ilevel": 341,
    "effect": "missing",
    "specs": [
+    "vengeance",
     "protection_paladin"
    ]
   },
@@ -1319,8 +1768,139 @@
    "ilevel": 341,
    "effect": "modelled",
    "specs": [
+    "vengeance",
     "protection_paladin"
    ]
+  },
+  {
+   "name": "Tomb-Creeper's Claw",
+   "id": 270930,
+   "slot": "main_hand",
+   "source": "The Venomous Abyss",
+   "ilevel": 341,
+   "effect": "none",
+   "type": "one_hand",
+   "stat": "agility"
+  },
+  {
+   "name": "Venomous Boneglaive",
+   "id": 268201,
+   "slot": "main_hand",
+   "source": "The Venomous Abyss",
+   "ilevel": 341,
+   "effect": "none",
+   "type": "one_hand",
+   "stat": "agility",
+   "specs": [
+    "vengeance"
+   ]
+  },
+  {
+   "name": "Gaze of the Coiled Watcher",
+   "id": 271875,
+   "slot": "head",
+   "source": "The Venomous Abyss",
+   "ilevel": 344,
+   "effect": "modelled",
+   "armor": "leather",
+   "bonus": [
+    13847
+   ],
+   "built_in_sockets": 0
+  },
+  {
+   "name": "Shadow Hunter's Warmask",
+   "id": 268219,
+   "slot": "head",
+   "source": "The Venomous Abyss",
+   "ilevel": 334,
+   "effect": "none",
+   "armor": "leather",
+   "built_in_sockets": 0
+  },
+  {
+   "name": "Frothing Venom Spaulders",
+   "id": 268246,
+   "slot": "shoulders",
+   "source": "The Venomous Abyss",
+   "ilevel": 334,
+   "effect": "none",
+   "armor": "leather"
+  },
+  {
+   "name": "Vestment of the Awakening",
+   "id": 268235,
+   "slot": "chest",
+   "source": "The Venomous Abyss",
+   "ilevel": 334,
+   "effect": "none",
+   "armor": "leather"
+  },
+  {
+   "name": "Restless Spirit Shackles",
+   "id": 268240,
+   "slot": "wrists",
+   "source": "The Venomous Abyss",
+   "ilevel": 334,
+   "effect": "none",
+   "armor": "leather",
+   "built_in_sockets": 0
+  },
+  {
+   "name": "Ruthless Slaughtergrips",
+   "id": 268234,
+   "slot": "hands",
+   "source": "The Venomous Abyss",
+   "ilevel": 334,
+   "effect": "none",
+   "armor": "leather"
+  },
+  {
+   "name": "Sash of the Forlorn Vessel",
+   "id": 268256,
+   "slot": "waist",
+   "source": "The Venomous Abyss",
+   "ilevel": 344,
+   "effect": "none",
+   "armor": "leather",
+   "built_in_sockets": 0
+  },
+  {
+   "name": "Unpossessed Skullsash",
+   "id": 268227,
+   "slot": "waist",
+   "source": "The Venomous Abyss",
+   "ilevel": 334,
+   "effect": "none",
+   "armor": "leather",
+   "built_in_sockets": 0
+  },
+  {
+   "name": "Coiled Hex Legguards",
+   "id": 268225,
+   "slot": "legs",
+   "source": "The Venomous Abyss",
+   "ilevel": 344,
+   "effect": "none",
+   "armor": "leather"
+  },
+  {
+   "name": "Bespittled Slitherslippers",
+   "id": 268261,
+   "slot": "feet",
+   "source": "The Venomous Abyss",
+   "ilevel": 334,
+   "effect": "none",
+   "armor": "leather"
+  },
+  {
+   "name": "Vashnik's Sanguine Rancor",
+   "id": 270166,
+   "slot": "trinket",
+   "source": "The Venomous Abyss",
+   "ilevel": 341,
+   "effect": "modelled",
+   "stat": "agility"
   },
   {
    "name": "Bulwark of Brimming Potential",
@@ -1339,8 +1919,75 @@
    "ilevel": 341,
    "effect": "missing",
    "specs": [
+    "vengeance",
     "protection_paladin"
    ]
+  },
+  {
+   "name": "Swarm's Edge",
+   "id": 158714,
+   "slot": "main_hand",
+   "source": "Temple of Sethraliss",
+   "ilevel": 341,
+   "effect": "none",
+   "type": "one_hand",
+   "stat": "agility"
+  },
+  {
+   "name": "Hood of the Slithering Loa",
+   "id": 239033,
+   "slot": "head",
+   "source": "Temple of Sethraliss",
+   "ilevel": 334,
+   "effect": "none",
+   "armor": "leather",
+   "built_in_sockets": 0
+  },
+  {
+   "name": "Grips of Electrified Defense",
+   "id": 159337,
+   "slot": "hands",
+   "source": "Temple of Sethraliss",
+   "ilevel": 334,
+   "effect": "none",
+   "armor": "leather"
+  },
+  {
+   "name": "Whirling Dervish Sash",
+   "id": 159317,
+   "slot": "waist",
+   "source": "Temple of Sethraliss",
+   "ilevel": 334,
+   "effect": "none",
+   "armor": "leather",
+   "built_in_sockets": 0
+  },
+  {
+   "name": "Leggings of the Galeforce Viper",
+   "id": 159329,
+   "slot": "legs",
+   "source": "Temple of Sethraliss",
+   "ilevel": 334,
+   "effect": "none",
+   "armor": "leather"
+  },
+  {
+   "name": "Sand-Shined Snakeskin Sandals",
+   "id": 159327,
+   "slot": "feet",
+   "source": "Temple of Sethraliss",
+   "ilevel": 334,
+   "effect": "none",
+   "armor": "leather"
+  },
+  {
+   "name": "Tiny Electromental in a Jar",
+   "id": 158374,
+   "slot": "trinket",
+   "source": "Temple of Sethraliss",
+   "ilevel": 341,
+   "effect": "modelled",
+   "stat": "agility"
   },
   {
    "name": "Drake Rider's Stecktarge",
@@ -1352,6 +1999,34 @@
    "effect": "none"
   },
   {
+   "name": "Crown of Roaring Storms",
+   "id": 193751,
+   "slot": "head",
+   "source": "Ruby Life Pools",
+   "ilevel": 334,
+   "effect": "none",
+   "armor": "leather",
+   "built_in_sockets": 0
+  },
+  {
+   "name": "Invader's Firestorm Chestguard",
+   "id": 193764,
+   "slot": "chest",
+   "source": "Ruby Life Pools",
+   "ilevel": 334,
+   "effect": "none",
+   "armor": "leather"
+  },
+  {
+   "name": "Subjugator's Chilling Grips",
+   "id": 193758,
+   "slot": "hands",
+   "source": "Ruby Life Pools",
+   "ilevel": 334,
+   "effect": "none",
+   "armor": "leather"
+  },
+  {
    "name": "Tempest's Shelter",
    "id": 251150,
    "slot": "off_hand",
@@ -1361,6 +2036,43 @@
    "effect": "none"
   },
   {
+   "name": "Grim Harvest Gloves",
+   "id": 251143,
+   "slot": "main_hand",
+   "source": "Den of Nalorakk",
+   "ilevel": 341,
+   "effect": "none",
+   "type": "one_hand",
+   "stat": "agility"
+  },
+  {
+   "name": "Scavenger's Spaulders",
+   "id": 251146,
+   "slot": "shoulders",
+   "source": "Den of Nalorakk",
+   "ilevel": 334,
+   "effect": "none",
+   "armor": "leather"
+  },
+  {
+   "name": "War Trial Vestments",
+   "id": 251159,
+   "slot": "chest",
+   "source": "Den of Nalorakk",
+   "ilevel": 334,
+   "effect": "none",
+   "armor": "leather"
+  },
+  {
+   "name": "Arctic Explorer's Legwraps",
+   "id": 251153,
+   "slot": "feet",
+   "source": "Den of Nalorakk",
+   "ilevel": 334,
+   "effect": "none",
+   "armor": "leather"
+  },
+  {
    "name": "Teldrassil's Sacrifice",
    "id": 251196,
    "slot": "off_hand",
@@ -1368,6 +2080,54 @@
    "source": "The Blinding Vale",
    "ilevel": 341,
    "effect": "none"
+  },
+  {
+   "name": "Thorntalon Edge",
+   "id": 251186,
+   "slot": "main_hand",
+   "source": "The Blinding Vale",
+   "ilevel": 341,
+   "effect": "none",
+   "type": "one_hand",
+   "stat": "agility"
+  },
+  {
+   "name": "Rootwarden Wraps",
+   "id": 251183,
+   "slot": "wrists",
+   "source": "The Blinding Vale",
+   "ilevel": 334,
+   "effect": "none",
+   "armor": "leather",
+   "built_in_sockets": 0
+  },
+  {
+   "name": "Rootwalker Harness",
+   "id": 251189,
+   "slot": "waist",
+   "source": "The Blinding Vale",
+   "ilevel": 334,
+   "effect": "none",
+   "armor": "leather",
+   "built_in_sockets": 0
+  },
+  {
+   "name": "Lightspore Leggings",
+   "id": 251198,
+   "slot": "legs",
+   "source": "The Blinding Vale",
+   "ilevel": 334,
+   "effect": "none",
+   "armor": "leather"
+  },
+  {
+   "name": "Lightspire Core",
+   "id": 250214,
+   "slot": "trinket",
+   "source": "The Blinding Vale",
+   "ilevel": 341,
+   "effect": "modelled",
+   "stat": "agility"
   }
  ],
  "crafted": [
@@ -1375,52 +2135,60 @@
    "name": "Spellbreaker's March",
    "id": 237828,
    "slot": "feet",
-   "ilevel": 331
+   "ilevel": 331,
+   "armor": "plate"
   },
   {
    "name": "Spellbreaker's Shelter",
    "id": 237829,
    "slot": "chest",
-   "ilevel": 331
+   "ilevel": 331,
+   "armor": "plate"
   },
   {
    "name": "Spellbreaker's Girdle",
    "id": 237830,
    "slot": "waist",
    "ilevel": 331,
-   "built_in_sockets": 0
+   "built_in_sockets": 0,
+   "armor": "plate"
   },
   {
    "name": "Spellbreaker's Cover",
    "id": 237832,
    "slot": "head",
    "ilevel": 331,
-   "built_in_sockets": 0
+   "built_in_sockets": 0,
+   "armor": "plate"
   },
   {
    "name": "Spellbreaker's Legguards",
    "id": 237833,
    "slot": "legs",
-   "ilevel": 331
+   "ilevel": 331,
+   "armor": "plate"
   },
   {
    "name": "Spellbreaker's Bracers",
    "id": 237834,
    "slot": "wrists",
    "ilevel": 331,
-   "built_in_sockets": 0
+   "built_in_sockets": 0,
+   "armor": "plate"
   },
   {
    "name": "Spellbreaker's Mantle",
    "id": 237835,
    "slot": "shoulders",
-   "ilevel": 331
+   "ilevel": 331,
+   "armor": "plate"
   },
   {
    "name": "Spellbreaker's Resolve",
    "id": 237836,
    "slot": "hands",
-   "ilevel": 331
+   "ilevel": 331,
+   "armor": "plate"
   },
   {
    "name": "Bloomforged Greataxe",
@@ -1434,7 +2202,8 @@
    "id": 237846,
    "slot": "main_hand",
    "ilevel": 337,
-   "type": "two_hand"
+   "type": "two_hand",
+   "stat": "strength"
   },
   {
    "name": "Blood Knight's Impetus",
@@ -1482,7 +2251,11 @@
    "id": 237841,
    "slot": "main_hand",
    "type": "one_hand",
-   "ilevel": 337
+   "ilevel": 337,
+   "specs": [
+    "protection_paladin",
+    "protection_warrior"
+   ]
   },
   {
    "name": "Spellbreaker's Rebuke",
@@ -1490,6 +2263,75 @@
    "slot": "off_hand",
    "type": "shield",
    "ilevel": 337
+  },
+  {
+   "name": "Silvermoon Agent's Sneakers",
+   "id": 244569,
+   "slot": "feet",
+   "ilevel": 331,
+   "armor": "leather"
+  },
+  {
+   "name": "Silvermoon Agent's Coat",
+   "id": 244570,
+   "slot": "chest",
+   "ilevel": 331,
+   "armor": "leather"
+  },
+  {
+   "name": "Silvermoon Agent's Cover",
+   "id": 244571,
+   "slot": "head",
+   "ilevel": 331,
+   "armor": "leather",
+   "built_in_sockets": 0
+  },
+  {
+   "name": "Silvermoon Agent's Mantle",
+   "id": 244572,
+   "slot": "shoulders",
+   "ilevel": 331,
+   "armor": "leather"
+  },
+  {
+   "name": "Silvermoon Agent's Utility Belt",
+   "id": 244573,
+   "slot": "waist",
+   "ilevel": 331,
+   "armor": "leather",
+   "built_in_sockets": 0
+  },
+  {
+   "name": "Silvermoon Agent's Leggings",
+   "id": 244574,
+   "slot": "legs",
+   "ilevel": 331,
+   "armor": "leather"
+  },
+  {
+   "name": "Silvermoon Agent's Handwraps",
+   "id": 244575,
+   "slot": "hands",
+   "ilevel": 331,
+   "armor": "leather"
+  },
+  {
+   "name": "Silvermoon Agent's Deflectors",
+   "id": 244576,
+   "slot": "wrists",
+   "ilevel": 331,
+   "armor": "leather",
+   "built_in_sockets": 0
+  },
+  {
+   "name": "Spellbreaker's Warglaive",
+   "id": 237840,
+   "slot": "main_hand",
+   "type": "one_hand",
+   "ilevel": 337,
+   "specs": [
+    "vengeance"
+   ]
   }
  ],
  "embellishments": {
@@ -1823,7 +2665,14 @@
     "zandalari_troll"
    ]
   },
-  "warrior": {}
+  "warrior": {},
+  "demonhunter": {
+   "only": [
+    "night_elf",
+    "void_elf",
+    "blood_elf"
+   ]
+  }
  },
  "gems": {
   "default": "240894",
@@ -1874,7 +2723,18 @@
    "158367": [0, 0, 0, 0],
    "158368": [0, 0, 0, 0],
    "158373": [58, 45, 0, 0],
+   "158374": [0, 0, 0, 0],
+   "158714": [0, 0, 43, 60],
    "159288": [0, 0, 52, 61],
+   "159300": [71, 0, 0, 42],
+   "159301": [85, 66, 0, 0],
+   "159304": [0, 0, 66, 85],
+   "159312": [91, 0, 59, 0],
+   "159313": [0, 83, 0, 118],
+   "159317": [0, 59, 91, 0],
+   "159327": [88, 0, 62, 0],
+   "159329": [0, 0, 109, 92],
+   "159337": [0, 0, 82, 69],
    "159409": [69, 44, 0, 0],
    "159412": [62, 0, 0, 88],
    "159413": [50, 0, 101, 0],
@@ -1883,26 +2743,35 @@
    "159435": [75, 0, 0, 126],
    "159442": [0, 0, 56, 95],
    "159459": [0, 266, 0, 139],
+   "159617": [0, 0, 0, 0],
    "159618": [0, 0, 0, 0],
    "159644": [0, 0, 0, 0],
    "159664": [47, 0, 0, 56],
    "162544": [0, 0, 255, 151],
    "193728": [0, 0, 53, 98],
+   "193751": [75, 0, 0, 126],
    "193753": [0, 75, 126, 0],
    "193754": [0, 0, 41, 63],
    "193755": [77, 130, 0, 0],
    "193757": [0, 0, 0, 0],
+   "193758": [88, 0, 0, 62],
    "193762": [0, 148, 0, 0],
    "193763": [42, 71, 0, 0],
+   "193764": [0, 0, 122, 79],
+   "239033": [118, 83, 0, 0],
    "239036": [79, 0, 122, 0],
    "239037": [50, 101, 0, 0],
+   "239048": [113, 0, 88, 0],
    "239050": [0, 83, 0, 118],
    "239051": [0, 0, 66, 85],
    "246304": [0, 0, 0, 0],
    "246305": [0, 0, 0, 0],
    "246306": [0, 0, 0, 0],
    "246307": [0, 0, 0, 0],
+   "250214": [0, 0, 0, 0],
+   "250215": [0, 0, 0, 0],
    "250224": [0, 0, 0, 0],
+   "250225": [0, 0, 0, 0],
    "250228": [0, 0, 0, 0],
    "250229": [148, 0, 0, 0],
    "250238": [0, 0, 0, 0],
@@ -1910,56 +2779,84 @@
    "250244": [0, 0, 0, 0],
    "250245": [0, 0, 0, 0],
    "250259": [0, 0, 0, 0],
+   "251124": [98, 53, 0, 0],
    "251126": [75, 0, 126, 0],
+   "251130": [118, 0, 83, 0],
    "251132": [66, 0, 47, 0],
    "251133": [44, 69, 0, 0],
    "251134": [121, 86, 0, 0],
+   "251135": [42, 71, 0, 0],
    "251136": [249, 0, 156, 0],
    "251138": [0, 95, 56, 0],
+   "251140": [0, 118, 83, 0],
    "251142": [0, 132, 289, 0],
+   "251143": [0, 60, 0, 43],
    "251144": [0, 0, 91, 59],
+   "251146": [62, 0, 0, 88],
    "251148": [162, 0, 0, 243],
    "251150": [0, 65, 38, 0],
    "251151": [131, 0, 70, 0],
+   "251153": [56, 95, 0, 0],
+   "251159": [0, 75, 126, 0],
    "251173": [144, 277, 0, 0],
    "251181": [0, 121, 0, 86],
    "251182": [122, 0, 0, 79],
+   "251183": [73, 0, 40, 0],
+   "251186": [38, 0, 65, 0],
+   "251189": [56, 0, 0, 95],
    "251190": [0, 73, 40, 0],
    "251193": [0, 126, 0, 75],
    "251194": [0, 0, 272, 133],
    "251195": [43, 60, 0, 0],
    "251196": [63, 0, 0, 41],
    "251197": [0, 0, 98, 53],
+   "251198": [0, 0, 75, 126],
    "251214": [59, 91, 0, 0],
    "251218": [0, 60, 43, 0],
    "251221": [0, 0, 59, 91],
+   "251223": [95, 56, 0, 0],
+   "251224": [0, 36, 67, 0],
+   "251226": [118, 0, 0, 83],
    "251229": [131, 0, 70, 0],
    "251230": [0, 0, 81, 125],
+   "251231": [60, 43, 0, 0],
    "251234": [271, 0, 150, 0],
+   "251235": [0, 0, 53, 98],
    "252258": [0, 278, 127, 0],
    "268196": [34, 69, 0, 0],
    "268198": [141, 65, 0, 0],
+   "268201": [32, 0, 72, 0],
    "268202": [0, 104, 0, 0],
    "268208": [36, 0, 68, 0],
    "268209": [0, 31, 73, 0],
    "268213": [148, 0, 61, 0],
    "268214": [0, 137, 69, 0],
+   "268219": [0, 0, 133, 68],
    "268220": [100, 50, 0, 0],
    "268222": [0, 149, 60, 0],
    "268224": [0, 136, 65, 0],
+   "268225": [0, 66, 143, 0],
    "268226": [107, 0, 44, 0],
+   "268227": [107, 0, 43, 0],
    "268229": [61, 140, 0, 0],
+   "268234": [48, 0, 102, 0],
+   "268235": [0, 139, 62, 0],
    "268239": [34, 0, 79, 0],
+   "268240": [74, 39, 0, 0],
    "268244": [0, 106, 0, 44],
    "268245": [105, 46, 0, 0],
+   "268246": [99, 0, 52, 0],
+   "268247": [0, 99, 0, 52],
    "268248": [78, 0, 0, 35],
    "268249": [73, 0, 332, 0],
    "268250": [99, 323, 0, 0],
    "268251": [0, 64, 357, 0],
    "268252": [338, 67, 0, 0],
    "268253": [0, 35, 83, 0],
+   "268256": [0, 49, 108, 0],
    "268259": [110, 0, 46, 0],
    "268260": [0, 47, 104, 0],
+   "268261": [105, 46, 0, 0],
    "268262": [0, 34, 69, 0],
    "268265": [107, 107, 107, 107],
    "268266": [0, 316, 0, 89],
@@ -1968,6 +2865,7 @@
    "270163": [0, 0, 0, 0],
    "270164": [0, 0, 0, 0],
    "270165": [0, 0, 0, 0],
+   "270166": [0, 0, 0, 0],
    "270167": [0, 148, 0, 0],
    "270168": [0, 0, 149, 0],
    "270169": [0, 149, 0, 0],
@@ -1975,6 +2873,7 @@
    "270173": [0, 0, 0, 0],
    "270174": [0, 0, 148, 0],
    "270175": [149, 0, 0, 0],
+   "270930": [32, 72, 0, 0],
    "271454": [46, 0, 105, 0],
    "271455": [0, 0, 66, 135],
    "271456": [140, 61, 0, 0],
@@ -1990,6 +2889,12 @@
    "271474": [139, 0, 62, 0],
    "271475": [52, 0, 99, 0],
    "271477": [59, 0, 142, 0],
+   "271535": [53, 0, 0, 97],
+   "271536": [62, 0, 139, 0],
+   "271537": [135, 0, 66, 0],
+   "271538": [104, 0, 47, 0],
+   "271540": [0, 138, 0, 63],
+   "271875": [0, 209, 0, 0],
    "271878": [209, 0, 0, 0],
    "272225": [42, 71, 0, 0],
    "272226": [71, 0, 0, 42],
@@ -1997,6 +2902,14 @@
    "272228": [0, 0, 247, 175],
    "272229": [247, 175, 0, 0],
    "272230": [42, 71, 0, 0],
+   "272239": [83, 0, 118, 0],
+   "272240": [56, 0, 0, 94],
+   "272241": [0, 96, 0, 54],
+   "272242": [0, 0, 75, 126],
+   "272243": [0, 80, 121, 0],
+   "272244": [57, 93, 0, 0],
+   "272245": [88, 0, 0, 62],
+   "272246": [73, 0, 40, 0],
    "272255": [0, 75, 0, 126],
    "272256": [88, 62, 0, 0],
    "272257": [0, 97, 54, 0],
@@ -2006,14 +2919,18 @@
    "272261": [57, 0, 0, 94],
    "272262": [46, 67, 0, 0],
    "272274": [0, 0, 74, 132],
+   "272277": [0, 0, 39, 64],
    "272280": [124, 83, 0, 0],
    "273649": [0, 0, 0, 0],
+   "273774": [88, 0, 0, 62],
    "273776": [108, 93, 0, 0],
    "273777": [0, 79, 0, 72],
    "273781": [240, 182, 0, 0],
    "273782": [114, 93, 0, 0],
    "273787": [105, 0, 0, 96],
+   "273791": [86, 115, 0, 0],
    "273792": [147, 258, 0, 0],
+   "273793": [0, 0, 58, 46],
    "273794": [0, 0, 0, 0],
    "273795": [0, 0, 0, 0],
    "273796": [0, 0, 0, 0],
@@ -2022,6 +2939,7 @@
    "280799": [0, 0, 0, 0],
    "281029": [0, 110, 295, 0],
    "281215": [0, 0, 0, 0],
+   "281236": [58, 143, 0, 0],
    "281239": [0, 60, 141, 0]
   },
   "crafted": {
@@ -2035,6 +2953,7 @@
    "237835": 74,
    "237836": 74,
    "237839": 51,
+   "237840": 51,
    "237841": 51,
    "237842": 102,
    "237846": 102,
@@ -2042,7 +2961,15 @@
    "237848": 102,
    "239656": 56,
    "240949": 199,
-   "240950": 206
+   "240950": 206,
+   "244569": 74,
+   "244570": 99,
+   "244571": 99,
+   "244572": 74,
+   "244573": 74,
+   "244574": 99,
+   "244575": 74,
+   "244576": 56
   },
   "gems": {
    "240890": [7, 16, 0, 0],

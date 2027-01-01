@@ -545,7 +545,7 @@
     { name: 'Flask, potion and runes', slots: ['flask', 'potion', 'runes', 'weapon_enchant'] },
     { name: 'Gems', slots: ['gems'] },
     { name: 'Tier layouts', slots: ['head', 'shoulders', 'chest', 'hands', 'legs'] },
-    { name: 'Trinkets and weapons', slots: ['trinket1', 'trinket2', 'main_hand'] },
+    { name: 'Trinkets and weapons', slots: ['trinket1', 'trinket2', 'main_hand', 'off_hand'] },
     { name: 'Ring pairs', slots: ['finger1', 'finger2'] },
     { name: 'Embellishments', slots: ['wrists', 'waist', 'feet', 'finger1', 'finger2'] },
   ];
