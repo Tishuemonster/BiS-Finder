@@ -99,6 +99,9 @@ test('season.json is complete', () => {
       assert.ok(Number.isInteger(item.built_in_sockets), `${item.name}: run fill_sockets.py`);
   }
   for (const item of season.items) assert.ok(item.source, item.name);
+  const knownSources = season.source_groups.flatMap(([, sources]) => sources);
+  for (const item of season.items)
+    assert.ok(knownSources.includes(item.source), `${item.name}: ${item.source} has no group`);
   const { stats } = season;
   const isStats = (list) => Array.isArray(list) && list.length === 4 && list.every(Number.isInteger);
   for (const item of season.items)

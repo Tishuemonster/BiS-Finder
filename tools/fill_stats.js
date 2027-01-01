@@ -84,12 +84,13 @@ function main() {
   const season = JSON.parse(fs.readFileSync(SEASON, 'utf8'));
   const stats = { items: {}, crafted: {}, gems: {}, flasks: {} };
   const specs = Object.values(season.specs);
+  const { seasonFor } = require(path.join(SITE, 'search.js'));
   const profileOf = (spec) => fs.readFileSync(path.join(SITE, Object.values(spec.profiles)[0]), 'utf8');
 
-  for (const spec of specs) {
-    const canUse = ({ type }) => !type || spec.weapons.includes(type);
+  for (const [specId, spec] of Object.entries(season.specs)) {
+    const usable = seasonFor(season, specId); /* only what this spec can use */
     const isNew = ({ id }) => !(id in stats.items) && !(id in stats.crafted);
-    const dropped = season.items.filter((item) => canUse(item) && isNew(item));
+    const dropped = usable.items.filter(isNew);
     const tier = Object.entries(spec.tier).map(([slot, id]) => ({
       name: `tier piece ${id}`,
       slot,
@@ -104,7 +105,7 @@ function main() {
     ).forEach((found, index) => (stats.items[things[index].id] = found));
 
     /* a crafted item has the same amount of both stats that the crafter picks */
-    const crafted = season.crafted.filter((item) => canUse(item) && isNew(item));
+    const crafted = usable.crafted.filter(isNew);
     statsOfItems(
       profileOf(spec),
       crafted.map((item) => ({

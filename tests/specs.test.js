@@ -177,14 +177,36 @@ test('an unknown spec is refused', () => {
 
 const WARRIOR = 'protection_warrior';
 
-test('Protection Warrior: the same loot and enchants as Protection Paladin, but its own tier', () => {
+test('Protection Warrior: the same loot and enchants as Protection Paladin, without caster trinkets', () => {
   const [warrior, paladin] = [WARRIOR, PALADIN].map((id) => seasonFor(allSpecs, id));
-  assert.deepEqual(warrior.items, paladin.items);
+  assert.deepEqual(
+    warrior.items,
+    paladin.items.filter(({ specs }) => !specs),
+  );
+  /* decided by the owner: caster trinkets sometimes work in unexpected ways for a Paladin */
+  const extra = paladin.items.filter(({ specs }) => specs);
+  assert.equal(extra.length, 8);
+  for (const item of extra) assert.equal(item.slot, 'trinket', item.name);
   assert.deepEqual(warrior.crafted, paladin.crafted);
   assert.deepEqual(warrior.spec.weapon_enchants, paladin.spec.weapon_enchants);
   assert.deepEqual(warrior.spec.enchants, paladin.spec.enchants);
   const both = [...Object.values(warrior.tier), ...Object.values(paladin.tier)];
   assert.equal(new Set(both).size, 10);
+});
+
+test('an item that is only for some specs is never tried by another one', async () => {
+  const limited = allSpecs.items.filter(({ specs }) => specs);
+  for (const { name, specs } of limited)
+    for (const id of specs) assert.ok(allSpecs.specs[id], `${name}: unknown spec ${id}`);
+  const triedBy = async (id) => {
+    const { used } = await run(id);
+    return new Set(used.flatMap((set) => [readItem(set.trinket1).id, readItem(set.trinket2).id]));
+  };
+  for (const id of Object.keys(allSpecs.specs)) {
+    const tried = await triedBy(id);
+    for (const item of limited)
+      assert.equal(tried.has(String(item.id)), item.specs.includes(id), `${id}: ${item.name}`);
+  }
 });
 
 test('Protection Warrior: talents for the hero tree that SimC has no build for', async () => {

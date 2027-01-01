@@ -143,7 +143,9 @@ const statNames = (craftedStats) =>
 function seasonFor(season, specId) {
   if (!has(season.specs, specId)) throw new Error('This spec is not in the tool.');
   const spec = { id: specId, ...season.specs[specId] };
-  const canUse = ({ type }) => !type || spec.weapons.includes(type);
+  /* "specs" is only there when an item is not for everybody who could wear it */
+  const canUse = ({ type, specs }) =>
+    (!type || spec.weapons.includes(type)) && (!specs || specs.includes(specId));
   return {
     ...season,
     spec,

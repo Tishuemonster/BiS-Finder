@@ -225,7 +225,7 @@
    "name": "Swelling Sea Spaulders",
    "id": 268226,
    "slot": "shoulders",
-   "source": "The Venomous Abyss",
+   "source": "The Tidebound Grotto",
    "ilevel": 334,
    "effect": "none"
   },
@@ -251,7 +251,7 @@
    "name": "Forgotten Grotto Girdle",
    "id": 268244,
    "slot": "waist",
-   "source": "The Venomous Abyss",
+   "source": "The Tidebound Grotto",
    "ilevel": 334,
    "effect": "none",
    "built_in_sockets": 0
@@ -349,7 +349,7 @@
    "name": "Alluring Bubbleband",
    "id": 268266,
    "slot": "finger",
-   "source": "The Venomous Abyss",
+   "source": "The Tidebound Grotto",
    "ilevel": 334,
    "effect": "none",
    "built_in_sockets": 0
@@ -401,9 +401,12 @@
    "name": "Wavecaller's Seastone",
    "id": 270167,
    "slot": "trinket",
-   "source": "The Venomous Abyss",
+   "source": "The Tidebound Grotto",
    "ilevel": 341,
-   "effect": "modelled"
+   "effect": "modelled",
+   "specs": [
+    "protection_paladin"
+   ]
   },
   {
    "name": "Font of Venomous Rage",
@@ -419,15 +422,10 @@
    "slot": "trinket",
    "source": "The Venomous Abyss",
    "ilevel": 344,
-   "effect": "modelled"
-  },
-  {
-   "name": "Preternatural Antivenom",
-   "id": 270171,
-   "slot": "trinket",
-   "source": "The Venomous Abyss",
-   "ilevel": 341,
-   "effect": "missing"
+   "effect": "modelled",
+   "specs": [
+    "protection_paladin"
+   ]
   },
   {
    "name": "Zul'jin's Guillotine Technique",
@@ -558,12 +556,32 @@
    "effect": "modelled"
   },
   {
+   "name": "Vile Writhefang Glaive",
+   "id": 273782,
+   "slot": "main_hand",
+   "source": "Altar of Fangs",
+   "ilevel": 341,
+   "effect": "none",
+   "type": "two_hand"
+  },
+  {
    "name": "Tattered Amani War Banner",
    "id": 273797,
    "slot": "trinket",
    "source": "Altar of Fangs",
    "ilevel": 341,
    "effect": "modelled"
+  },
+  {
+   "name": "Knot of Writhing Serpents",
+   "id": 273794,
+   "slot": "trinket",
+   "source": "Altar of Fangs",
+   "ilevel": 341,
+   "effect": "modelled",
+   "specs": [
+    "protection_paladin"
+   ]
   },
   {
    "name": "Shard-Tipped Vambraces",
@@ -719,6 +737,17 @@
    "type": "two_hand"
   },
   {
+   "name": "Stormbound Emblem of Dazar",
+   "id": 273649,
+   "slot": "trinket",
+   "source": "Kings' Rest",
+   "ilevel": 341,
+   "effect": "modelled",
+   "specs": [
+    "protection_paladin"
+   ]
+  },
+  {
    "name": "Scaleguard's Stalwart Greatboots",
    "id": 193728,
    "slot": "feet",
@@ -822,6 +851,14 @@
   {
    "name": "Resonant Bellowstone",
    "id": 250228,
+   "slot": "trinket",
+   "source": "Murder Row",
+   "ilevel": 341,
+   "effect": "modelled"
+  },
+  {
+   "name": "Manaheart's Binding Flame",
+   "id": 250243,
    "slot": "trinket",
    "source": "Murder Row",
    "ilevel": 341,
@@ -1235,6 +1272,17 @@
    "effect": "none"
   },
   {
+   "name": "Mindpiercer's Sigil",
+   "id": 250224,
+   "slot": "trinket",
+   "source": "Voidscar Arena",
+   "ilevel": 341,
+   "effect": "modelled",
+   "specs": [
+    "protection_paladin"
+   ]
+  },
+  {
    "name": "Venom-Slashed Scuteward",
    "id": 268196,
    "slot": "off_hand",
@@ -1248,9 +1296,31 @@
    "id": 268262,
    "slot": "off_hand",
    "type": "shield",
-   "source": "The Venomous Abyss",
+   "source": "The Tidebound Grotto",
    "ilevel": 341,
    "effect": "none"
+  },
+  {
+   "name": "Vexhul's Everflowing Gland",
+   "id": 270170,
+   "slot": "trinket",
+   "source": "The Venomous Abyss",
+   "ilevel": 341,
+   "effect": "missing",
+   "specs": [
+    "protection_paladin"
+   ]
+  },
+  {
+   "name": "Fang of Umbral Malignance",
+   "id": 270161,
+   "slot": "trinket",
+   "source": "The Venomous Abyss",
+   "ilevel": 341,
+   "effect": "modelled",
+   "specs": [
+    "protection_paladin"
+   ]
   },
   {
    "name": "Bulwark of Brimming Potential",
@@ -1260,6 +1330,17 @@
    "source": "Temple of Sethraliss",
    "ilevel": 341,
    "effect": "none"
+  },
+  {
+   "name": "Sethraliss' Defiled Relic",
+   "id": 158368,
+   "slot": "trinket",
+   "source": "Temple of Sethraliss",
+   "ilevel": 341,
+   "effect": "missing",
+   "specs": [
+    "protection_paladin"
+   ]
   },
   {
    "name": "Drake Rider's Stecktarge",
@@ -1479,6 +1560,7 @@
    "Raid",
    [
     "The Venomous Abyss",
+    "The Tidebound Grotto",
     "The Unbinding of Kith'ix"
    ]
   ],
@@ -1790,6 +1872,7 @@
   "items": {
    "158366": [232, 0, 174, 0],
    "158367": [0, 0, 0, 0],
+   "158368": [0, 0, 0, 0],
    "158373": [58, 45, 0, 0],
    "159288": [0, 0, 52, 61],
    "159409": [69, 44, 0, 0],
@@ -1819,9 +1902,11 @@
    "246305": [0, 0, 0, 0],
    "246306": [0, 0, 0, 0],
    "246307": [0, 0, 0, 0],
+   "250224": [0, 0, 0, 0],
    "250228": [0, 0, 0, 0],
    "250229": [148, 0, 0, 0],
    "250238": [0, 0, 0, 0],
+   "250243": [0, 0, 0, 0],
    "250244": [0, 0, 0, 0],
    "250245": [0, 0, 0, 0],
    "250259": [0, 0, 0, 0],
@@ -1879,13 +1964,14 @@
    "268265": [107, 107, 107, 107],
    "268266": [0, 316, 0, 89],
    "270160": [0, 0, 0, 0],
+   "270161": [0, 0, 0, 0],
    "270163": [0, 0, 0, 0],
    "270164": [0, 0, 0, 0],
    "270165": [0, 0, 0, 0],
    "270167": [0, 148, 0, 0],
    "270168": [0, 0, 149, 0],
    "270169": [0, 149, 0, 0],
-   "270171": [148, 0, 0, 0],
+   "270170": [0, 0, 0, 0],
    "270173": [0, 0, 0, 0],
    "270174": [0, 0, 148, 0],
    "270175": [149, 0, 0, 0],
@@ -1921,11 +2007,14 @@
    "272262": [46, 67, 0, 0],
    "272274": [0, 0, 74, 132],
    "272280": [124, 83, 0, 0],
+   "273649": [0, 0, 0, 0],
    "273776": [108, 93, 0, 0],
    "273777": [0, 79, 0, 72],
    "273781": [240, 182, 0, 0],
+   "273782": [114, 93, 0, 0],
    "273787": [105, 0, 0, 96],
    "273792": [147, 258, 0, 0],
+   "273794": [0, 0, 0, 0],
    "273795": [0, 0, 0, 0],
    "273796": [0, 0, 0, 0],
    "273797": [0, 0, 0, 0],
