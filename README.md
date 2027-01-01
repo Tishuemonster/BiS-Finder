@@ -5,7 +5,7 @@ Finds the highest-DPS gear set for a World of Warcraft spec. SimulationCraft run
 > ### Designed by Tishuemonster. Coded by AI (Claude).
 > The ideas and the design are mine. All of the code was written by Claude, Anthropic's AI.
 
-**Early version.** Blood Death Knight, Protection Paladin and Protection Warrior, Midnight Season 2. The other tanks come later.
+**Early version.** Blood Death Knight, Vengeance Demon Hunter, Protection Paladin and Protection Warrior, Midnight Season 2. The other tanks come later.
 
 **It only sims damage. It does not measure survival.**
 

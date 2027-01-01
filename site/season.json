@@ -46,7 +46,7 @@
     "finger": "7967",
     "main_hand": "6241"
    },
-   "quick_minutes": 120,
+   "quick_minutes": 130,
    "armor": "plate",
    "stat": "strength"
   },
@@ -101,7 +101,8 @@
     "8037",
     "7979",
     "8689"
-   ]
+   ],
+   "quick_guess": 170
   },
   "protection_paladin": {
    "name": "Protection Paladin",

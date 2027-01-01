@@ -256,8 +256,9 @@
     const box = byId('many-w');
     box.hidden = !isValid.runs || runCount < 2;
     if (box.hidden) return;
-    const { quickMinutes } = chosenSpec();
-    const each = Number(quickMinutes || GUESSED_MINUTES) * (choices.prec === 'quick' ? 1 : FULL_TAKES);
+    const { quickMinutes, quickGuess } = chosenSpec();
+    const each =
+      Number(quickMinutes || quickGuess || GUESSED_MINUTES) * (choices.prec === 'quick' ? 1 : FULL_TAKES);
     const hours = Math.round((each * runCount) / 60);
     const isGuess = !quickMinutes || choices.prec !== 'quick';
     const { results: saved, kept } = Engine.saved();
@@ -370,10 +371,10 @@
 
   /* how long a Quick search takes. It is only known for tanks that were tried on a real PC. */
   function quickTime() {
-    const { quickMinutes } = chosenSpec();
+    const { quickMinutes, quickGuess } = chosenSpec();
     return quickMinutes
       ? `About ${Number(quickMinutes)} minutes on a fast desktop PC. Varies a lot by processor`
-      : 'Probably about 110 minutes on a fast desktop PC. Not measured for this tank yet';
+      : `Probably about ${Number(quickGuess || GUESSED_MINUTES)} minutes on a fast desktop PC. Not measured for this tank yet`;
   }
 
   function drawPickers() {

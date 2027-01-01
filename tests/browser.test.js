@@ -994,7 +994,7 @@ test('three runs in a row: warning, progress, comparison, summary, past runs', a
   await page.fill('#many', '11');
   assert.equal(await page.innerText('#sum'), 'Enter 1 to 10 runs');
   await page.fill('#many', '3');
-  assert.match(await page.innerText('#many-w'), /3 runs take about 6 hours[^]*Keep your PC on and awake/);
+  assert.match(await page.innerText('#many-w'), /3 runs take about 7 hours[^]*Keep your PC on and awake/);
   assert.match(await page.innerText('#sum'), /3 runs$/);
   await page.evaluate((liked) => (window.liked = liked), LIKED);
   const first = asked.length;

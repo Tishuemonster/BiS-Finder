@@ -298,6 +298,7 @@ const Engine = (() => {
       simcSpec: own.spec.simc_spec,
       slots: slotsOf(own.spec).gear,
       quickMinutes: own.spec.quick_minutes,
+      quickGuess: own.spec.quick_guess,
       builds: Object.entries(own.spec.build_names).map(([build, name]) => ({
         id: build,
         name,
