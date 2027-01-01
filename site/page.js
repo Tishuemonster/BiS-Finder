@@ -637,6 +637,7 @@
     if (isFinishing()) return 'Final check against the baseline';
     const { name, about } = run.part || {};
     if (name === 'round') return `${about}: round ${run.round}`;
+    if (name === 'learn') return `${about}: trying sets that look promising from all sims so far`;
     if (name === 'check') return `${about}: double-checking the best items`;
     if (name === 'compare') return 'Comparing the best sets';
     if (name === 'options') return `${about}: checking every option`;

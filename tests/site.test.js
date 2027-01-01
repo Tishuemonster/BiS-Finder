@@ -20,6 +20,7 @@ const OUR_CODE = [
   'gear-text.js',
   'batch.js',
   'search.js',
+  'learn.js',
   'worker.js',
 ];
 
@@ -98,6 +99,17 @@ test('season.json is complete', () => {
       assert.ok(Number.isInteger(item.built_in_sockets), `${item.name}: run fill_sockets.py`);
   }
   for (const item of season.items) assert.ok(item.source, item.name);
+  const { stats } = season;
+  const isStats = (list) => Array.isArray(list) && list.length === 4 && list.every(Number.isInteger);
+  for (const item of season.items)
+    assert.ok(isStats(stats.items[item.id]), `${item.name}: run fill_stats.js`);
+  for (const item of season.crafted) assert.ok(stats.crafted[item.id] > 0, `${item.name}: run fill_stats.js`);
+  for (const id of Object.values(season.specs).flatMap(({ tier }) => Object.values(tier)))
+    assert.ok(isStats(stats.items[id]), `tier piece ${id}: run fill_stats.js`);
+  for (const gem of [...season.gems.diamonds, ...Object.values(season.gems.colors).flat()])
+    assert.ok(isStats(stats.gems[gem]), `gem ${gem}: run fill_stats.js`);
+  for (const flask of season.consumables.flask)
+    assert.ok(isStats(stats.flasks[flask]), `${flask}: run fill_stats.js`);
   for (const drink of [...season.consumables.flask, ...season.consumables.potion]) {
     assert.ok(season.names.consumables[drink], `${drink} has no name`);
     assert.ok(season.consumable_item_ids[drink], `${drink} has no item number`);

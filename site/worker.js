@@ -57,7 +57,9 @@ function readResult(simc, exitCode) {
 
 /* SimC's full answer is very large, and the page saves it after every batch. The search only needs this. */
 function onlyWhatIsNeeded({ version, git_revision, sim }) {
-  const { mean, mean_std_dev } = sim.players[0].collected_data.dps;
+  const { dps, buffed_stats } = sim.players[0].collected_data;
+  const { mean, mean_std_dev } = dps;
+  const { crit_rating, haste_rating, mastery_rating, versatility_rating } = buffed_stats.stats;
   const others = sim.profilesets?.results || [];
   const results = others.map((set) => ({
     name: set.name,
@@ -68,7 +70,17 @@ function onlyWhatIsNeeded({ version, git_revision, sim }) {
   return {
     version,
     git_revision,
-    sim: { players: [{ collected_data: { dps: { mean, mean_std_dev } } }], profilesets: { results } },
+    sim: {
+      players: [
+        {
+          collected_data: {
+            dps: { mean, mean_std_dev },
+            buffed_stats: { stats: { crit_rating, haste_rating, mastery_rating, versatility_rating } },
+          },
+        },
+      ],
+      profilesets: { results },
+    },
   };
 }
 

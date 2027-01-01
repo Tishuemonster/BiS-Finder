@@ -10,6 +10,10 @@
      set      a full set of gear: { head: item, neck: item, ... }
      season   everything from season.json, made ready for one spec by seasonFor() */
 
+/* The website loads learn.js before this file, the automatic tests do not. */
+const LEARN =
+  typeof module !== 'undefined' ? require('./learn.js') : { makeLearner, proposeSets, highestStat };
+
 class Stopped extends Error {}
 
 /* The off hand is only there when the spec uses one, see slotsOf() */
@@ -93,6 +97,11 @@ const MAX_SECOND_ITEMS = 6;
 const MIX_LIMIT = 0.005;
 /* after the first round, only this many of the 12 gems are tried in all sockets again */
 const GEMS_TRIED_AGAIN = 5;
+/* learning from the search's own sims, see learn.js: so many sets are proposed, and the best few get very precise
+   sims. That is repeated until nothing is better, but not more often than this. */
+const PROPOSED = 40;
+const PROPOSED_LAST = 6;
+const MAX_LEARNING = 4;
 
 /* ---------- small helpers ---------- */
 
@@ -481,6 +490,7 @@ async function findBest({
     return { name: 'Gems', options: { id: [diamond, ...ordered].join('/') } };
   }
   const allTheSame = (gem) => Array(GEM_COUNT).fill(gem);
+  const colorOfGem = (gem) => Object.keys(GEM_COLORS).find((color) => GEM_COLORS[color].includes(gem));
   const ringEnchantsItem = (first, second) => ({
     name: 'Ring enchants',
     options: { id: first + '/' + second },
@@ -604,8 +614,9 @@ async function findBest({
       simcVersion = `${answer.json.version} git ${answer.json.git_revision ?? '?'}`;
 
       if (first === 1) {
-        const { mean, mean_std_dev: deviation } = answer.json.sim.players[0].collected_data.dps;
-        results.push([mean, (deviation || 0) * 1.96]);
+        const { dps, buffed_stats: total } = answer.json.sim.players[0].collected_data;
+        results.push([dps.mean, (dps.mean_std_dev || 0) * 1.96]);
+        if (total) noteOwnRatings(reference, total.stats);
         setsSimmed += 1;
       }
       const byName = {};
@@ -617,8 +628,95 @@ async function findBest({
       });
       setsSimmed += others.length;
     }
+    if (isLearning) sets.forEach((set, index) => learner.remember(set, ...results[index]));
     return results;
   }
+
+  /* ----- what learn.js needs to know about a set ----- */
+
+  let isLearning = false; /* only the big search learns, not "Sim my set" and the like */
+  const { stats } = season;
+  const STAT_ORDER = ['32', '36', '49', '40']; /* Crit, Haste, Mastery, Versatility, as in season.stats */
+  const plus = (a, b) => a.map((value, index) => value + b[index]);
+
+  /* what the character has without any gear, gems and flask: mostly from the race. Measured by SimC. */
+  let ownRatings = [0, 0, 0, 0];
+  function noteOwnRatings(set, total) {
+    const about = ratingsOf(set);
+    if (!about) return;
+    const ratings = [total.crit_rating, total.haste_rating, total.mastery_rating, total.versatility_rating];
+    ownRatings = ratings.map((value, index) => value - about.ratings[index]);
+  }
+
+  /* the stats and effects of one item, null when season.json does not know its stats */
+  const aboutItems = new WeakMap();
+  function aboutItem(slot, item) {
+    if (!aboutItems.has(item)) aboutItems.set(item, readItem(slot, item));
+    return aboutItems.get(item);
+  }
+  function readItem(slot, item) {
+    const nothing = [0, 0, 0, 0];
+    if (slot === RUNES) return { ratings: nothing, effects: runesOf(item).map((rune) => 'rune:' + rune) };
+    const effect = `${slotType(slot)}:${item.options.redirected_base_stats ?? item.options.id}`;
+    if (slot === 'flask')
+      return stats.flasks[item.options.id] && { ratings: stats.flasks[item.options.id], effects: [effect] };
+    if (!GEAR_SLOTS.includes(slot)) return { ratings: nothing, effects: [effect] };
+
+    const id = item.options.redirected_base_stats ?? item.options.id;
+    const { crafted_stats: picked } = item.options;
+    const ratings = picked
+      ? has(stats.crafted, id) &&
+        STAT_ORDER.map((stat) => (picked.split('/').includes(stat) ? stats.crafted[id] : 0))
+      : stats.items[id];
+    const embellishments = embellishmentsOn(item).map((name) => 'embellishment:' + name);
+    return ratings ? { ratings, effects: [effect, ...embellishments] } : null;
+  }
+
+  /* the gems of a set that has this many sockets */
+  const aboutGems = new Map();
+  function readGems(id, sockets) {
+    const key = id + '|' + sockets;
+    if (!aboutGems.has(key)) {
+      const [diamond, ...all] = id.split('/');
+      const used = all.slice(0, sockets);
+      aboutGems.set(key, {
+        ratings: used.map((gem) => stats.gems[gem]).reduce(plus, [0, 0, 0, 0]),
+        /* some effects get stronger with every color */
+        colors: new Set(used.map(colorOfGem)).size,
+        diamond,
+      });
+    }
+    return aboutGems.get(key);
+  }
+
+  /* only from gear, gems and flask */
+  function ratingsOf(set) {
+    let ratings = [0, 0, 0, 0];
+    let sockets = 0;
+    const effects = [];
+    for (const slot of SLOTS) {
+      if (slot === GEMS || slot === RING_ENCHANTS) continue;
+      const about = aboutItem(slot, set[slot]);
+      if (!about) return null;
+      ratings = plus(ratings, about.ratings);
+      effects.push(...about.effects);
+      if (GEM_SLOTS.includes(slot)) sockets += set[slot].sockets || 0;
+    }
+    const gems = readGems(set[GEMS].options.id, sockets);
+    effects.push('diamond:' + gems.diamond, `colors:${gems.diamond}/${gems.colors}`);
+    if (effects.includes('embellishment:focusing_iris')) effects.push('colors:iris/' + gems.colors);
+    return { ratings: plus(ratings, gems.ratings), effects };
+  }
+
+  const learner = LEARN.makeLearner((set) => {
+    const about = ratingsOf(set);
+    if (!about) return null;
+    const ratings = plus(about.ratings, ownRatings);
+    return {
+      ratings,
+      effects: [...about.effects, `highest:${set.potion.options.id}/${LEARN.highestStat(ratings)}`],
+    };
+  });
 
   /* ----- items in words, for the page -----
      These short names are also in the results that visitors have saved, so they must not change. */
@@ -973,13 +1071,12 @@ async function findBest({
     const order = plain.sort(highestFirst(({ dps }) => dps)).map(({ gem }) => gem);
     point.gemOrder ||= order;
 
-    const colorOf = (gem) => Object.keys(GEM_COLORS).find((color) => GEM_COLORS[color].includes(gem));
     const bestOfColor = Object.keys(GEM_COLORS).map((color) =>
-      [...order, ...point.gemOrder].find((gem) => colorOf(gem) === color),
+      [...order, ...point.gemOrder].find((gem) => colorOfGem(gem) === color),
     );
     const mixes = [];
     for (const main of order.slice(0, 2)) {
-      const otherColors = bestOfColor.filter((gem) => colorOf(gem) !== colorOf(main));
+      const otherColors = bestOfColor.filter((gem) => colorOfGem(gem) !== colorOfGem(main));
       for (const count of [1, 2, 3])
         for (const others of combinations(otherColors, count)) {
           const gems = [...others, ...allTheSame(main)].slice(0, GEM_COUNT);
@@ -1145,6 +1242,82 @@ async function findBest({
     }
   }
 
+  /* every mix of gems that learn.js may propose: one kind, half and half, and one kind with one of other colors */
+  function everyGemMix() {
+    const mixes = new Map();
+    const add = (diamond, gems) => {
+      const item = gemsItem(diamond, gems.slice(0, GEM_COUNT));
+      mixes.set(item.options.id, item);
+    };
+    for (const diamond of DIAMONDS) {
+      for (const main of ALL_GEMS) {
+        const otherColors = Object.keys(GEM_COLORS).filter((color) => color !== colorOfGem(main));
+        for (const count of [0, 1, 2, 3])
+          for (const colors of combinations(otherColors, count))
+            for (const others of onePerList(colors.map((color) => GEM_COLORS[color])))
+              add(diamond, [...others, ...allTheSame(main)]);
+      }
+      for (const [a, b] of combinations(ALL_GEMS, 2))
+        add(
+          diamond,
+          allTheSame(a).map((gem, index) => (index % 2 ? b : gem)),
+        );
+    }
+    return [...mixes.values()];
+  }
+
+  /* The same two rings or trinkets the other way around are the same set. */
+  const nameOfSet = (set) => {
+    const lines = simcLines(set);
+    for (const [first, second] of PAIRS) {
+      const both = [lines[first], lines[second]].map((line) => line.slice(line.indexOf('=')));
+      [lines[first], lines[second]] = both.sort();
+    }
+    return Object.values(lines).join();
+  };
+
+  /* Learns from all sims so far, and sims the sets that should be the best. */
+  let learningChoices = null;
+  async function learnAndPropose(point) {
+    if (!stats) return;
+    learningChoices ??= {
+      ...Object.fromEntries(
+        SLOTS.filter((slot) => slot !== RING_ENCHANTS).map((slot) => [
+          slot,
+          [...candidates[slot], ...embellishedCandidates[slot]],
+        ]),
+      ),
+      [GEMS]: everyGemMix(),
+    };
+    for (let turn = 0; turn < MAX_LEARNING; turn++) {
+      startStep(null);
+      learner.learn();
+      const proposed = LEARN.proposeSets(learner, point.set, {
+        choices: learningChoices,
+        isAllowed,
+        nameOf: nameOfSet,
+        count: PROPOSED,
+      });
+      const sets = onlyAllowed([point.set, ...proposed]);
+      if (sets.length === 1) return;
+      progressSpan = [0, 0.5];
+      const results = await simAll(sets, MIDDLE);
+      const ranked = upTo(sets.length)
+        .slice(1)
+        .sort(highestFirst((index) => results[index][0]))
+        .slice(0, PROPOSED_LAST);
+      progressSpan = [0.5, 1];
+      const finalists = [point.set, ...ranked.map((index) => sets[index])];
+      const precise = await simAll(finalists, FINAL);
+      const [winner] = upTo(finalists.length).sort(highestFirst((index) => precise[index][0]));
+      /* Half the margin is enough here. It only decides which set the search goes on with. */
+      const gain = precise[winner][0] - precise[0][0];
+      if (winner === 0 || gain <= marginOf(precise[winner], precise[0]) / 2) return;
+      point.set = finalists[winner];
+      rememberBest(point.set, precise[winner][0]);
+    }
+  }
+
   /* The parts of a search. "from" and "to" say which part of the whole search it is, from 0 to 1. In an
      "open" part nobody knows how many rounds are left. */
   const startPart = (part, from, to, { open = false, about = '' } = {}) =>
@@ -1158,6 +1331,7 @@ async function findBest({
   async function search(plain) {
     /* The plain set is far from good. One round first makes the choice between the flasks much fairer: without it,
        good starting points were dropped too early. */
+    isLearning = true;
     startPart('choose', 0, 0.1);
     const warmUp = { set: plain, rounds: 0, hopeless: new Set() };
     await playRound(warmUp, { keepFlask: false });
@@ -1212,8 +1386,16 @@ async function findBest({
       (point, index) => finished.findIndex((other) => sameSet(other.set, point.set)) === index,
     );
     for (const [index, point] of different.entries()) {
-      startPart('check', ...piece(0.75, 0.84, index, different.length), { open: true, about: nameOf(point) });
+      const [from, to] = piece(0.75, 0.84, index, different.length);
+      const part = (number) => piece(from, to, number, 3);
+      const about = nameOf(point);
+      /* learning before the double-check, which then starts from a better set, and after it, with all that was learned */
+      startPart('learn', ...part(0), { open: true, about });
+      await learnAndPropose(point);
+      startPart('check', ...part(1), { open: true, about });
       await doubleCheck(point);
+      startPart('learn', ...part(2), { open: true, about });
+      await learnAndPropose(point);
     }
     startPart('compare', 0.84, 0.88);
     startStep(null);
@@ -1229,6 +1411,7 @@ async function findBest({
       results[winner][0] - results[index][0] <= marginOf(results[winner], results[index]);
     const tied = order.filter(isTied);
 
+    isLearning = false;
     for (const point of different) point.checkedSet = { ...point.set };
     const main = different[winner];
     main.set = await settleTies(main);

@@ -4,10 +4,10 @@
   "license": "GPL-3.0-only",
   "description": "Only used for the automatic tests. The website itself needs no installation.",
   "scripts": {
-    "test": "node --test tests/search.test.js tests/talents.test.js tests/site.test.js tests/my-set.test.js tests/specs.test.js tests/batch.test.js",
+    "test": "node --test tests/search.test.js tests/learn.test.js tests/talents.test.js tests/site.test.js tests/my-set.test.js tests/specs.test.js tests/batch.test.js",
     "test:simc": "node --test tests/simc.test.js",
     "test:browser": "node --test tests/browser.test.js",
-    "format": "prettier --write site/search.js site/engine.js site/storage.js site/talents.js site/race-list.js site/my-set.js site/batch.js site/gear-text.js site/worker.js site/page.js site/style.css tests/*.js",
+    "format": "prettier --write site/search.js site/learn.js site/engine.js site/storage.js site/talents.js site/race-list.js site/my-set.js site/batch.js site/gear-text.js site/worker.js site/page.js site/style.css tests/*.js",
     "record": "node tests/record.js"
   },
   "devDependencies": {
