@@ -297,6 +297,7 @@ const Engine = (() => {
       className: own.spec.class,
       simcSpec: own.spec.simc_spec,
       slots: slotsOf(own.spec).gear,
+      canBeEmpty: canChooseWeapons(own.spec) ? ['off_hand'] : [],
       quickMinutes: own.spec.quick_minutes,
       /* only there when SimC's build is from an older season */
       profileSeason: own.spec.profile_season,

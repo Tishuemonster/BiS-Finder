@@ -50,6 +50,10 @@ const WEAPON_ENCHANT = 'weapon_enchant';
 /* Where a weapon or shield goes: "type" in season.json. A spec with two one-handed weapons has one in each hand. */
 const WEAPON_SLOTS = { two_hand: 'main_hand', one_hand: 'main_hand', shield: 'off_hand' };
 const hasTwoWeapons = ({ weapons }) => weapons.filter((type) => type === 'one_hand').length === 2;
+/* This spec can also use one two-handed weapon instead. Then this "item" is in the off hand. */
+const canChooseWeapons = (spec) => hasTwoWeapons(spec) && spec.weapons.includes('two_hand');
+const NOTHING = { name: 'Nothing', options: { id: 'empty' } };
+const isNothing = (item) => item.options.id === NOTHING.options.id;
 const PAIRS = [
   ['finger1', 'finger2'],
   ['trinket1', 'trinket2'],
@@ -195,6 +199,10 @@ function simcLines(set) {
   const lines = {};
   for (const slot of EVERY_GEAR_SLOT) {
     if (!set[slot]) continue; /* no off hand */
+    if (isNothing(set[slot])) {
+      lines[slot] = `${slot}=empty`;
+      continue;
+    }
     const options = { ...set[slot].options };
     const { asItIs } = set[slot]; /* gear that the visitor pasted */
     const gems = gemsIn(slot, set);
@@ -261,6 +269,7 @@ function readProfile(profile, season) {
     gear[slot] = { name, options: { id: name } };
   }
   const runes = runesItem(readRunes(lines.find((text) => text.startsWith(RUNES_LINE)) || RUNES_LINE, season));
+  if (canChooseWeapons(season.spec)) gear.off_hand ??= NOTHING;
   const isComplete = [...gearSlots, ...CONSUMABLES].every((slot) => gear[slot]);
 
   const otherLines = lines
@@ -373,11 +382,21 @@ async function findBest({
       .filter(([, code]) => bonusCodes(item).includes(String(code)))
       .map(([name]) => name);
 
+  /* Either a two-handed weapon and nothing else, or two one-handed ones. */
+  const isTwoHanded = (item) => lootOf(item)?.type === 'two_hand';
+  const weaponsFit = (set) =>
+    !canChooseWeapons(spec) || isTwoHanded(set.main_hand) === isNothing(set.off_hand);
+
   function isAllowed(set) {
     const withoutTier = TIER_SLOTS.filter((slot) => !isTier(slot, set[slot])).length;
     const embellished = sum(SLOTS.map((slot) => embellishmentsOn(set[slot]).length));
     const noDoubles = PAIRS.every(([a, b]) => idOf(set[a]) !== idOf(set[b]));
-    return withoutTier <= 1 /* the 4-piece bonus is always on */ && noDoubles && embellished <= 2;
+    return (
+      withoutTier <= 1 /* the 4-piece bonus is always on */ &&
+      noDoubles &&
+      embellished <= 2 &&
+      weaponsFit(set)
+    );
   }
 
   /* what can go in each slot: plain items, and crafted items with an embellishment */
@@ -392,6 +411,7 @@ async function findBest({
 
   const hasWeaponEnchants = SLOTS.includes(WEAPON_ENCHANT);
   const twoWeapons = hasTwoWeapons(spec);
+  const choosesWeapons = canChooseWeapons(spec);
   const weaponEnchantItem = (main, off) => ({
     name: season.names.enchants[main],
     options: { id: twoWeapons ? main + '/' + off : main },
@@ -433,6 +453,7 @@ async function findBest({
       candidates[slot].push(item);
     }
   }
+  if (choosesWeapons) candidates.off_hand.push(NOTHING);
   for (const slot of TIER_SLOTS)
     candidates[slot].push(
       makeItem(slot, { name: 'Tier drop', id: tierIds[slot], ilevel: season.tier_token_ilevel }),
@@ -467,7 +488,9 @@ async function findBest({
     b.options.ilevel - a.options.ilevel || (preference(a.slot, a) < preference(b.slot, b) ? -1 : 1);
 
   function plainItems(slot, count) {
-    const possible = candidates[slot].filter((item) => !isTierSlot(slot) || isTier(slot, item));
+    const possible = candidates[slot].filter(
+      (item) => !isNothing(item) && (!isTierSlot(slot) || isTier(slot, item)),
+    );
     const listed = possible.length ? possible : itemsNotTicked(slot);
     if (!possible.length) keptSlots.push(slot);
     const seen = new Set();
@@ -524,7 +547,9 @@ async function findBest({
     };
     for (const slot of GEAR_SLOTS) {
       const other = OTHER_OF_PAIR[slot];
-      if (!other) [set[slot]] = plainItems(slot, 1);
+      /* the main hand comes first in the list, so it is known here */
+      if (slot === 'off_hand' && choosesWeapons && isTwoHanded(set.main_hand)) set[slot] = NOTHING;
+      else if (!other) [set[slot]] = plainItems(slot, 1);
       else if (slot.endsWith('1')) {
         [set[slot], set[other]] = plainItems(slot, 2);
         if (keptSlots.includes(slot)) keptSlots.push(other);
@@ -681,6 +706,7 @@ async function findBest({
       return stats.flasks[item.options.id] && { ratings: stats.flasks[item.options.id], effects: [effect] };
     if (!GEAR_SLOTS.includes(slot)) return { ratings: nothing, effects: [effect] };
 
+    if (isNothing(item)) return { ratings: nothing, effects: [effect] };
     const id = item.options.redirected_base_stats ?? item.options.id;
     const { crafted_stats: picked } = item.options;
     const ratings = picked
@@ -787,9 +813,13 @@ async function findBest({
       };
     }
     if (slot === WEAPON_ENCHANT) {
-      const different = [...new Set(options.id.split('/'))];
+      const ids = options.id.split('/');
+      const different = [
+        ...new Set(set && choosesWeapons && isNothing(set.off_hand) ? ids.slice(0, 1) : ids),
+      ];
       return { n: different.map((id) => names.enchants[id]).join(', '), changed };
     }
+    if (isNothing(item)) return { n: 'Nothing', none: 1, changed };
     const loot = lootOf(item);
     const tier = isTier(slot, item);
     const words = { il: +options.ilevel, changed };
@@ -810,13 +840,14 @@ async function findBest({
       if (season.enchant_notes[enchant]) words.enchant_note = season.enchant_notes[enchant];
     }
     if (keptSlots.includes(slot) && !changed) words.kept = 1;
+    if (choosesWeapons && loot?.type === 'two_hand') words.two = 1; /* nothing goes in the off hand */
     if (loot?.effect === 'missing') words.miss = 1; /* SimC cannot sim its effect */
     return words;
   }
   /* A short name for an item, so the page can ask for the same one later: "268245", or "237834/36-49/gemstone_bandolier".
      The page never keeps or gives SimC's own options, because saved results could have been changed. */
   function keyFor(slot, item) {
-    if (!GEAR_SLOTS.includes(slot)) return item.options.id;
+    if (!GEAR_SLOTS.includes(slot) || isNothing(item)) return item.options.id;
     const stats = item.options.crafted_stats?.replace('/', '-') || '';
     return [lootOf(item)?.id ?? 'tier', stats, embellishmentsOn(item).join('+')]
       .join('/')
@@ -901,10 +932,26 @@ async function findBest({
 
   /* ----- the steps of one round ----- */
 
+  /* Another kind of weapon in one hand also changes the other hand, to the best one for it so far. */
+  function fitWeapons(set, slot, ranking) {
+    if (weaponsFit(set) || !['main_hand', 'off_hand'].includes(slot)) return set;
+    const other = slot === 'main_hand' ? 'off_hand' : 'main_hand';
+    const ranked = (ranking?.[other] || []).map(([, item]) => item);
+    const fitting = [...ranked, ...candidates[other], ...itemsNotTicked(other)];
+    return fitting.map((item) => change(set, { [other]: item })).find(weaponsFit);
+  }
+  /* several swaps at once, as [slot, item] */
+  function wearAll(set, swaps, ranking) {
+    const worn = change(set, Object.fromEntries(swaps));
+    const weapon =
+      swaps.find(([slot]) => slot === 'main_hand') || swaps.find(([slot]) => slot === 'off_hand');
+    return weapon ? fitWeapons(worn, weapon[0], ranking) : worn;
+  }
+
   /* Puts an item on. Only one tier slot can be without tier, so when a second one would lose it, the first one
      gets its best tier piece back. Without this, the search never finds out that another slot is better for it. */
   function wear(set, slot, item, ranking) {
-    const worn = change(set, { [slot]: item });
+    const worn = fitWeapons(change(set, { [slot]: item }), slot, ranking);
     if (!isTierSlot(slot) || isTier(slot, item)) return worn;
     for (const other of TIER_SLOTS) {
       if (other === slot || isTier(other, set[other])) continue;
@@ -982,7 +1029,13 @@ async function findBest({
     const mixes = [1, 2, 3, 4, 5].flatMap((count) =>
       combinations(worthTrying, count)
         .filter((swaps) => new Set(swaps.map(({ slot }) => slot)).size === count)
-        .map((swaps) => change(current, Object.fromEntries(swaps.map(({ slot, item }) => [slot, item])))),
+        .map((swaps) =>
+          wearAll(
+            current,
+            swaps.map(({ slot, item }) => [slot, item]),
+            ranking,
+          ),
+        ),
     );
     /* also all the best ones at once: the best 2, the best 3 and so on, one for each slot */
     const bestOfEachSlot = SLOTS.filter((slot) => ranking[slot][0]?.[0] > 0)
@@ -990,9 +1043,10 @@ async function findBest({
       .sort(highestFirst(([, [gain]]) => gain));
     for (let count = 6; count <= bestOfEachSlot.length; count++)
       mixes.push(
-        change(
+        wearAll(
           current,
-          Object.fromEntries(bestOfEachSlot.slice(0, count).map(([slot, [, item]]) => [slot, item])),
+          bestOfEachSlot.slice(0, count).map(([slot, [, item]]) => [slot, item]),
+          ranking,
         ),
       );
     return [current, ...mixes].flatMap((set) => flasks.map((flask) => change(set, { flask })));
@@ -1142,7 +1196,7 @@ async function findBest({
 
   /* Also once: another enchant on one of two weapons. */
   function otherWeaponEnchants(set) {
-    if (!twoWeapons || !hasWeaponEnchants) return [];
+    if (!twoWeapons || !hasWeaponEnchants || isNothing(set.off_hand)) return [];
     const [main, off] = set[WEAPON_ENCHANT].options.id.split('/');
     return spec.weapon_enchants
       .flatMap((enchant) => [weaponEnchantItem(enchant, off), weaponEnchantItem(main, enchant)])
@@ -1181,12 +1235,19 @@ async function findBest({
     startStep(4);
     current = await pickBest(current, tierLayouts(current, ranking), 8);
 
-    const bestFor = (slot) => [current[slot], ...ranking[slot].slice(0, 2).map(([, item]) => item)];
-    const weapons = bestFor('main_hand').flatMap((main) =>
+    const bestFor = (slot, fits = () => true) => {
+      const ranked = ranking[slot].map(([, item]) => item).filter(fits);
+      return [...(fits(current[slot]) ? [current[slot]] : []), ...ranked].slice(0, 3);
+    };
+    const oneHanded = (item) => !choosesWeapons || (!isTwoHanded(item) && !isNothing(item));
+    const weapons = bestFor('main_hand', oneHanded).flatMap((main) =>
       twoWeapons
-        ? bestFor('off_hand').map((off) => ({ main_hand: main, off_hand: off }))
+        ? bestFor('off_hand', oneHanded).map((off) => ({ main_hand: main, off_hand: off }))
         : [{ main_hand: main }],
     );
+    if (choosesWeapons)
+      for (const main of bestFor('main_hand', isTwoHanded))
+        weapons.push({ main_hand: main, off_hand: NOTHING });
     const trinkets = bestForPair(current, ranking, ['trinket1', 'trinket2'], 6);
     const withTrinkets = combinations(trinkets, 2).flatMap(([trinket1, trinket2]) =>
       weapons.map((weapon) => change(current, { trinket1, trinket2, ...weapon })),
@@ -1271,7 +1332,13 @@ async function findBest({
       const mixes = [1, 2, 3, 4].flatMap((count) =>
         combinations(promising, count)
           .filter((swaps) => new Set(swaps.map(({ slot }) => slot)).size === count)
-          .map((swaps) => change(point.set, Object.fromEntries(swaps.map(({ slot, item }) => [slot, item])))),
+          .map((swaps) =>
+            wearAll(
+              point.set,
+              swaps.map(({ slot, item }) => [slot, item]),
+              point.ranking,
+            ),
+          ),
       );
       point.set = await pickBest(point.set, mixes, 8, { span: [0.7, 1], from: MIDDLE });
       if (sameSet(point.set, before)) return;
@@ -1702,7 +1769,7 @@ async function findBest({
   const pasteText = (set) =>
     [
       ...profileLines.filter((line) => line && !/^(#|actions)/.test(line)),
-      ...Object.values(simcLines(set)),
+      ...Object.values(simcLines(set)).filter((line) => line !== 'off_hand=empty'),
     ].join('\n');
 
   /* ----- small tasks for the results page ----- */
@@ -1792,7 +1859,8 @@ async function findBest({
     if (task.type === 'mine') mine = await tuneExtras(setFromKeys(task.mine));
     else {
       mine = { ...bestSet };
-      for (const slot of GEAR_SLOTS) mine[slot] = { name: slot, options: task.gear[slot], asItIs: true };
+      for (const slot of GEAR_SLOTS)
+        mine[slot] = task.gear[slot] ? { name: slot, options: task.gear[slot], asItIs: true } : NOTHING;
     }
     startPart('final', task.type === 'mine' ? 0.86 : 0, 1);
     startStep(null);
@@ -1882,12 +1950,13 @@ async function findBest({
       const nameOf = ({ n, stats }) => (slot === GEMS ? n + stats : n);
       const seen = new Set();
       rivals[slot] = [];
-      for (const { gain, item, margin, isRough, also } of [...list].sort(
+      for (const { gain, item, margin, isRough, also, set: changed } of [...list].sort(
         highestFirst((entry) => entry.gain),
       )) {
         const words = describe(slot, item, slot === GEMS ? set : undefined);
         if (seen.has(nameOf(words)) || sameItem(item, set[slot])) continue;
         seen.add(nameOf(words));
+        const withSet = (other) => describe(other, changed[other]).n; /* the weapon that it was simmed with */
         rivals[slot].push({
           ...words,
           k: keyFor(slot, item),
@@ -1895,6 +1964,7 @@ async function findBest({
           close: !isRough && gain >= -margin,
           ...(isRough && { rough: 1 }),
           ...(also && { also }),
+          ...(also === 'off_hand' || also === 'main_hand' ? { with: withSet(also) } : {}),
         });
       }
     }

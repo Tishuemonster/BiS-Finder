@@ -42,8 +42,9 @@ const GEAR_TEXT_CLASSES =
 const MAX_GEAR_TEXT = 200000;
 
 /* "slots" are the gear slots that the spec uses, and "specName" is SimC's name for it, such as "protection".
+   "canBeEmpty" are the slots without which a set is complete too: the off hand, next to a two-handed weapon.
    Gives { gear: { head: { id: '1', ... }, ... } }, or { error } with the reason in plain words. */
-function readGearText(text, { className, specName, slots }) {
+function readGearText(text, { className, specName, slots, canBeEmpty = [] }) {
   if (!text.trim()) return { error: 'Paste the text from the SimC addon' };
   if (text.length > MAX_GEAR_TEXT) return { error: 'This text is too long' };
   const gear = {};
@@ -64,9 +65,9 @@ function readGearText(text, { className, specName, slots }) {
     }
     if (options.id) gear[slot] = options;
   }
-  const missing = slots.filter((slot) => !gear[slot]);
-  if (missing.length === slots.length)
+  if (!Object.keys(gear).length)
     return { error: 'There is no gear in this text. Copy everything that /simc shows in the game' };
+  const missing = slots.filter((slot) => !gear[slot] && !canBeEmpty.includes(slot));
   if (missing.length) return { error: 'Some slots are missing: ' + missing.join(', ') };
   return { gear };
 }

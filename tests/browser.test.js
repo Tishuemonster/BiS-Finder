@@ -22,8 +22,9 @@ const SEASONS = {
   warrior,
   demonhunter: seasonFor(allSpecs, 'vengeance'),
   druid: seasonFor(allSpecs, 'guardian'),
+  monk: seasonFor(allSpecs, 'brewmaster'),
 };
-const seasonOf = (input) => SEASONS[/^(deathknight|paladin|warrior|demonhunter|druid)=/m.exec(input)[1]];
+const seasonOf = (input) => SEASONS[/^(deathknight|paladin|warrior|demonhunter|druid|monk)=/m.exec(input)[1]];
 const readProfile = (file) => fs.readFileSync(path.join(SITE, file), 'utf8');
 let site;
 let browser;
@@ -838,14 +839,12 @@ test('the page opens with no tank, and the setup only shows after picking one', 
     .evaluateAll((all) => all.map(({ innerText }) => innerText));
   assert.deepEqual(names.map((name) => name.replace(/\s+/g, ' ').trim()).sort(), [
     'Blood Death Knight Ready',
-    'Brewmaster Monk Coming later',
+    'Brewmaster Monk Ready',
     'Guardian Druid Ready',
     'Protection Paladin Ready',
     'Protection Warrior Ready',
     'Vengeance Demon Hunter Ready',
   ]);
-  await page.click('#tanks [data-tank=brewmaster]', { force: true });
-  assert.equal(await page.innerText('h1:visible'), 'Pick your tank', 'a tank that is not ready was picked');
   await pickTank(page, 'protection_paladin');
   assert.equal(await page.innerText('h1:visible'), 'Set up your search');
   assert.equal(await page.isVisible('#start'), true);
@@ -1263,5 +1262,29 @@ test('a whole search for Guardian Druid: the Season 1 build is marked, and there
   /* the page of another tank does not say "Season 1" */
   await pickTank(page, 'vengeance');
   assert.doesNotMatch(await page.innerText('#builds'), /Season 1/);
+  await finish(tab);
+});
+
+test('a whole search for Brewmaster Monk: an empty off hand, and both weapon setups in the list', async () => {
+  const tab = await openPage({ tank: 'brewmaster', race: 'pandaren' });
+  const { page } = tab;
+  await page.evaluate(() => (window.liked = { NaN: '268215' }));
+  await page.click('#start');
+  await page.waitForSelector('#res:not([hidden])', { timeout: 120000 });
+  assert.match(await page.innerText('#s-s'), /Brewmaster Monk, Pandaren, Master of Harmony, Single target/);
+  const board = page.locator('#d-res');
+  assert.equal(await board.locator('[data-slot=main_hand] b').innerText(), "Abyssal Broodfiend's Bardiche");
+  assert.equal(await board.locator('[data-slot=off_hand] b').innerText(), 'Nothing');
+  await board.locator('[data-slot=main_hand]').click();
+  assert.match(await page.innerText('#det'), /Aman'muso[^]*Together with .+ in the off hand\./);
+  await board.locator('[data-slot=off_hand]').click();
+  assert.match(await page.innerText('#det'), /Together with .+ in the main hand\./);
+  /* "Good enough": one swap cannot change both hands */
+  await page.click('#mode-mine');
+  await board.locator('[data-slot=main_hand]').click();
+  assert.match(await page.innerText('#det'), /needs another weapon in the other hand too/);
+  await page.locator('#det input:not(:checked):not(:disabled)').first().click();
+  await page.click('[data-my=sim]');
+  await page.waitForSelector('#d-res .o1:has-text("DPS")', { timeout: 60000 });
   await finish(tab);
 });

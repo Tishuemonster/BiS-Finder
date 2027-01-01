@@ -15,6 +15,11 @@ function whyNotWear(gear, slot, item) {
       return 'This would break your 4-piece bonus: another tier slot already has no tier piece.';
   const other = MY_PAIRS[slot];
   if (other && gear[other].id === item.id) return 'You already wear this one in the other slot.';
+  /* "two" is a two-handed weapon, and "none" is an empty off hand. Only for a tank that can choose. */
+  const main = slot === 'main_hand' ? item : gear.main_hand;
+  const off = slot === 'off_hand' ? item : gear.off_hand;
+  if (off && Boolean(main.two) !== Boolean(off.none))
+    return 'This needs another weapon in the other hand too. "True BiS" shows what that costs.';
   const embellished = Object.entries(gear)
     .filter(([place]) => place !== slot)
     .reduce((total, [, worn]) => total + countEmbellishments(worn), countEmbellishments(item));

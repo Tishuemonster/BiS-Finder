@@ -111,6 +111,25 @@
   --fill1: #c9620a;
   --fill2: #5c2c04;
 }
+[data-tank='brewmaster'] {
+  --bg: #121c18;
+  --pan: #192822;
+  --pan2: #21352d;
+  --line: #315045;
+  --ink: #e6f4ed;
+  --mute: #a3bfb2;
+  --field: #0c1612;
+  --head: #09120e;
+  --tank: #00ff98;
+  --on-tank: #00210f;
+  --bright: #5cffbd;
+  --glow: #00ff982e;
+  --deep: #05593a;
+  --icon1: #1f4a3a;
+  --icon2: #11241d;
+  --fill1: #08a466;
+  --fill2: #054a30;
+}
 [data-tank='protection_paladin'] {
   --bg: #1e171b;
   --pan: #2a2026;

@@ -18,6 +18,7 @@ SPECS = {
     'blood': (6, 250, {31: 'sanlayn', 33: 'deathbringer'}),
     'vengeance': (12, 581, {35: 'aldrachi_reaver', 124: 'annihilator'}),
     'guardian': (11, 104, {21: 'druid_of_the_claw', 24: 'elunes_chosen'}),
+    'brewmaster': (10, 268, {65: 'shado_pan', 66: 'master_of_harmony'}),
     'protection_paladin': (2, 66, {48: 'templar', 49: 'lightsmith'}),
     'protection_warrior': (1, 73, {61: 'mountain_thane', 62: 'colossus'}),
 }

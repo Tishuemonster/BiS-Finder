@@ -42,6 +42,7 @@ for (const [spec, race] of [
   ['blood', 'orc'],
   ['vengeance', 'void_elf'],
   ['guardian', 'haranir'],
+  ['brewmaster', 'pandaren'],
   ['protection_paladin', 'earthen'],
   ['protection_warrior', 'haranir'],
 ])
@@ -137,7 +138,7 @@ for (const spec of Object.keys(allSpecs.specs))
     );
   });
 
-for (const spec of ['vengeance', 'guardian', 'protection_paladin', 'protection_warrior'])
+for (const spec of ['vengeance', 'guardian', 'brewmaster', 'protection_paladin', 'protection_warrior'])
   test(
     `SimC knows every weapon, shield and weapon enchant, and all of them count: ${spec}`,
     { timeout: 600000 },
@@ -150,9 +151,14 @@ for (const spec of ['vengeance', 'guardian', 'protection_paladin', 'protection_w
       const lines = season.spec.weapon_enchants.map(
         (id) => `profileset."enchant ${id}"+=${usual.replace('enchant_id=0', 'enchant_id=' + id)}`,
       );
-      const twoWeapons = spec === 'vengeance';
+      const twoWeapons = spec === 'vengeance' || spec === 'brewmaster';
       for (const { id, ilevel, slot, type, hand } of [...season.items, ...season.crafted]) {
         if (type) lines.push(`profileset."item ${id}"+=${slot}=,id=${id},ilevel=${ilevel}`);
+        /* the build has a two-handed weapon, so a one-handed one needs another one next to it */
+        if (spec === 'brewmaster' && type === 'one_hand')
+          lines.push(`profileset."item ${id}"+=off_hand=,id=251186,ilevel=341`);
+        if (spec === 'brewmaster' && type === 'one_hand' && hand !== 'main')
+          lines.push(`profileset."off hand ${id}"+=main_hand=,id=268209,ilevel=344`);
         if (twoWeapons && type && hand !== 'main')
           lines.push(`profileset."off hand ${id}"+=off_hand=,id=${id},ilevel=${ilevel}`);
       }
@@ -165,7 +171,8 @@ for (const spec of ['vengeance', 'guardian', 'protection_paladin', 'protection_w
         ].join('\n') + '\n',
       );
       const { results } = json.sim.profilesets;
-      assert.equal(results.length, lines.length);
+      const names = new Set(lines.map((line) => /"(.+?)"/.exec(line)[1]));
+      assert.equal(results.length, names.size);
       const { mean } = json.sim.players[0].collected_data.dps;
       /* the same random numbers are used, so an enchant that does nothing would give exactly the same DPS */
       for (const { name, mean: dps } of results) {

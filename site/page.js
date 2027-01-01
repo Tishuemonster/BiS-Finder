@@ -834,9 +834,11 @@
     const warning = rival.miss
       ? '<br><span class="s your">SimC cannot sim its effect. It may be better than shown.</span>'
       : '';
-    const also = rival.also
-      ? `<br><span class="s your">Only with a tier piece in the ${safe(SLOT_NAMES[rival.also] || '').toLowerCase()} slot, to keep the 4-piece bonus.</span>`
-      : '';
+    const also = rival.with
+      ? `<br><span class="s your">${rival.with === 'Nothing' ? 'With nothing in the off hand' : `Together with ${safe(rival.with)} in the ${rival.also === 'off_hand' ? 'off' : 'main'} hand`}.</span>`
+      : rival.also
+        ? `<br><span class="s your">Only with a tier piece in the ${safe(SLOT_NAMES[rival.also] || '').toLowerCase()} slot, to keep the 4-piece bonus.</span>`
+        : '';
     const isSecond = shown.seconds?.[slot] && shown.seconds[slot].n === rival.n && !rival.also;
     const loss = rival.close
       ? `<span class="tie">${isSecond ? 'Also BiS' : 'Tie'}</span>`
@@ -947,6 +949,7 @@
       className: specOf(result).className,
       specName: specOf(result).simcSpec,
       slots: specOf(result).slots,
+      canBeEmpty: specOf(result).canBeEmpty,
     });
     if (error) return showProblem(error);
     out.hidden = true;

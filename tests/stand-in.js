@@ -47,12 +47,14 @@ function brokenRules(set, season) {
   for (const item of season.crafted) items.set(String(item.id), { ...item, source: 'Crafted' });
   let withoutTier = 0;
   let embellished = 0;
-  const twoWeapons = String(season.spec?.weapons) === 'one_hand,one_hand';
+  const choosesWeapons = String(season.spec?.weapons) === 'two_hand,one_hand,one_hand';
+  const nothing = set.off_hand === 'empty';
+  const twoWeapons = (String(season.spec?.weapons) === 'one_hand,one_hand' || choosesWeapons) && !nothing;
   const enchanted = twoWeapons ? [...ENCHANTED, 'off_hand'] : ENCHANTED;
   const embellishments = Object.values(season.embellishments).map(String);
 
   for (const [slot, value] of Object.entries(set)) {
-    if (slot === 'flask' || slot === 'potion') continue;
+    if (slot === 'flask' || slot === 'potion' || (slot === 'off_hand' && nothing)) continue;
     if (slot === 'omnium_talents') {
       const runes = value.split('/');
       if (runes.length !== season.omnium_runes.count) problems.push('not a full folio of runes');
@@ -87,8 +89,9 @@ function brokenRules(set, season) {
   if (embellished > 2) problems.push('more than 2 embellishments');
   /* only for season data of one spec: the right kind of weapon in every hand */
   const kindOf = (value) => value && items.get(readItem(value).id)?.type;
-  const kinds = [set.main_hand, set.off_hand].filter(Boolean).map(kindOf);
-  if (season.spec && String(kinds) !== String(season.spec.weapons)) problems.push(`wrong weapons: ${kinds}`);
+  const kinds = [set.main_hand, !nothing && set.off_hand].filter(Boolean).map(kindOf);
+  const setups = choosesWeapons ? ['two_hand', 'one_hand,one_hand'] : [String(season.spec?.weapons)];
+  if (season.spec && !setups.includes(String(kinds))) problems.push(`wrong weapons: ${kinds}`);
   if (items.get(readItem(set.off_hand || '').id)?.hand === 'main') problems.push('not an off hand weapon');
   for (const [a, b] of [
     ['finger1', 'finger2'],

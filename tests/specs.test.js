@@ -312,3 +312,62 @@ test('Guardian Druid: nothing from the Season 1 gear of the build is used', asyn
   for (const set of used)
     for (const slot of slotsOf(season.spec).gear) assert.ok(known.has(readItem(set[slot]).id), slot);
 });
+
+const BREWMASTER = 'brewmaster';
+const weaponsOf = (set) => [
+  readItem(set.main_hand),
+  set.off_hand === 'empty' ? null : readItem(set.off_hand),
+];
+
+test('Brewmaster: every weapon is tried in every hand, in both setups', async () => {
+  const { used, season } = await run(BREWMASTER);
+  const weapons = [...season.items, ...season.crafted].filter(
+    ({ slot, source }) => slot === 'main_hand' && source !== 'Delves',
+  );
+  const idsOf = (list) => list.map(({ id }) => String(id)).sort();
+  const pairs = used.map(weaponsOf);
+  const mains = new Set(pairs.map(([main]) => main.id));
+  const offs = new Set(pairs.filter(([, off]) => off).map(([, off]) => off.id));
+  assert.deepEqual([...mains].sort(), idsOf(weapons));
+  assert.deepEqual(
+    [...offs].sort(),
+    idsOf(weapons.filter(({ type, hand }) => type === 'one_hand' && hand !== 'main')),
+  );
+});
+
+test('Brewmaster: two one-handed weapons win when they are better', async () => {
+  const bonus = (set) => {
+    const [main, off] = weaponsOf(set);
+    return (off ? 1000 : 0) + (main.id === '268206' ? 1500 : 0) + (off?.id === '251143' ? 1500 : 0);
+  };
+  const { result, problems } = await run(BREWMASTER, { bonus });
+  assert.deepEqual([...problems], []);
+  assert.equal(result.gear.main_hand.n, "Slithering Savage's Gavel");
+  assert.equal(result.gear.off_hand.n, 'Grim Harvest Gloves');
+  assert.ok(result.gear.off_hand.enchant);
+  const twoHanded = result.alts.main_hand.find(({ n }) => n === 'Branch of Pride');
+  assert.equal(twoHanded.also, 'off_hand');
+  assert.equal(twoHanded.with, 'Nothing');
+});
+
+test('Brewmaster: a two-handed weapon wins when it is better, and the off hand is empty', async () => {
+  const bonus = (set) => (weaponsOf(set)[0].id === '251192' ? 4000 : 0);
+  const { result, problems } = await run(BREWMASTER, { bonus });
+  assert.deepEqual([...problems], []);
+  assert.equal(result.gear.main_hand.n, 'Branch of Pride');
+  assert.equal(result.gear.off_hand.none, 1);
+  assert.equal(result.gear.off_hand.enchant, undefined);
+  assert.doesNotMatch(result.gear.weapon_enchant.n, /,/);
+  assert.doesNotMatch(result.paste, /^off_hand=/m);
+  const text = await run(BREWMASTER, { task: { type: 'text', mine: keysOf(result.gear) } });
+  assert.equal(text.result.paste, result.paste);
+
+  /* gear from the game with a two-handed weapon has no off hand, and that is fine only for this spec */
+  const pasted = result.paste.replace(/^monk=.*$/m, 'monk="Somebody"');
+  const settings = { className: 'monk', specName: 'brewmaster', slots: slotsOf(text.season.spec).gear };
+  assert.match(readGearText(pasted, settings).error, /off_hand/);
+  const { gear } = readGearText(pasted, { ...settings, canBeEmpty: ['off_hand'] });
+  const compared = await run(BREWMASTER, { task: { type: 'compare', gear, best: keysOf(result.gear) } });
+  assert.ok(compared.result.dps > 0);
+  assert.deepEqual([...compared.problems], []);
+});
