@@ -155,7 +155,8 @@
     "8037",
     "7979",
     "8689"
-   ]
+   ],
+   "quick_guess": 90
   },
   "brewmaster": {
    "name": "Brewmaster Monk",
@@ -211,7 +212,8 @@
     "8037",
     "7979",
     "8689"
-   ]
+   ],
+   "quick_guess": 65
   },
   "protection_paladin": {
    "name": "Protection Paladin",
