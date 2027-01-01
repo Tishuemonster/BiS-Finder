@@ -46,7 +46,7 @@
     "finger": "7967",
     "main_hand": "6241"
    },
-   "quick_minutes": 110
+   "quick_minutes": 120
   },
   "protection_paladin": {
    "name": "Protection Paladin",
@@ -101,7 +101,7 @@
     "7979",
     "8689"
    ],
-   "quick_minutes": 90
+   "quick_minutes": 100
   },
   "protection_warrior": {
    "name": "Protection Warrior",
@@ -154,7 +154,8 @@
     "8037",
     "7979",
     "8689"
-   ]
+   ],
+   "quick_minutes": 60
   }
  },
  "tier_token_ilevel": 334,
