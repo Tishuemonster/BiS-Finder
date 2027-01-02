@@ -528,8 +528,14 @@
       `<div class="extras" role="group" aria-label="Flask, potion, runes, enchant and gems">${column(EXTRA_SLOTS)}</div>`;
   }
 
-  function fillOrb(board, { filled, dps, label, note }) {
+  /* While a search runs, the orb never looks quite full: above this the moving wave could not be seen any more.
+     The last part takes long and changes little, so the orb glows then, to show that it still works. */
+  const FULL_WHILE_BUSY = 0.93;
+  const isLastPart = () => isFinishing() || run.part?.name === 'options';
+
+  function fillOrb(board, { filled, dps, label, note, isLast = false }) {
     board.querySelector('.fill').style.transform = `translateY(${100 - filled * 100}%)`;
+    board.querySelector('.orb').classList.toggle('last', isLast);
     board.querySelector('strong').textContent = dps == null ? '…' : whole(dps);
     board.querySelector('.o1').textContent = label;
     board.querySelector('.o2').textContent = note;
@@ -611,7 +617,8 @@
     }
     const hasDps = run.dps != null;
     fillOrb(board, {
-      filled: run.overall,
+      filled: run.overall * FULL_WHILE_BUSY,
+      isLast: isLastPart(),
       dps: run.dps,
       label: hasDps ? 'DPS so far' : 'Simming the baseline',
       note: hasDps ? comparedWith(run.dps, run.baselineDps) : '',

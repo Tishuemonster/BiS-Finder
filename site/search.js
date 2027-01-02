@@ -1545,7 +1545,7 @@ async function findBest({
     let optionsStopped = false;
     try {
       for (const [index, point] of shownPoints.entries()) {
-        startPart('options', ...piece(0.88, 1, index, shownPoints.length), { about: nameOf(point) });
+        startPart('options', ...piece(0.88, 0.97, index, shownPoints.length), { about: nameOf(point) });
         await tryEveryOption(point);
         await chooseSecondItems(point);
       }

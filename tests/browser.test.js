@@ -587,7 +587,8 @@ test('the orb never drops, and every starting point is shown', async () => {
   }));
   assert.ok(levels.length > 20);
   levels.forEach((level, index) => assert.ok(!index || level >= levels[index - 1] - 0.01, 'the orb dropped'));
-  assert.ok(levels.at(-1) >= 95, String(levels.at(-1)));
+  /* full, but with room for the moving wave on top */
+  assert.ok(levels.at(-1) >= 90 && levels.at(-1) <= 94, String(levels.at(-1)));
   assert.ok(names >= 4, 'not every starting point was shown');
   await finish(tab);
 });
@@ -1286,5 +1287,34 @@ test('a whole search for Brewmaster Monk: an empty off hand, and both weapon set
   await page.locator('#det input:not(:checked):not(:disabled)').first().click();
   await page.click('[data-my=sim]');
   await page.waitForSelector('#d-res .o1:has-text("DPS")', { timeout: 60000 });
+  await finish(tab);
+});
+
+test('the orb glows in the last part of a search, and there is always something left to fill', async () => {
+  const tab = await openPage();
+  const { page } = tab;
+  await page.evaluate(() => {
+    window.seen = [];
+    new MutationObserver(() => {
+      const orb = document.querySelector('#d-run .orb');
+      if (!orb) return;
+      const title = document.getElementById('r-r').textContent;
+      const level = 100 - parseFloat(orb.querySelector('.fill').style.transform.slice('translateY('.length));
+      window.seen.push({ title, level, glows: orb.classList.contains('last') });
+    }).observe(document.querySelector('#r-r'), { subtree: true, childList: true, characterData: true });
+  });
+  await page.click('#start');
+  await page.waitForSelector('#res:not([hidden])', { timeout: 60000 });
+  const seen = await page.evaluate(() => window.seen);
+  const during = (words) => seen.filter(({ title }) => title.includes(words));
+  assert.ok(during('checking every option').length > 0);
+  assert.ok(during('checking every option').every(({ glows }) => glows));
+  assert.ok(during('Final check').every(({ glows }) => glows));
+  assert.ok(during(': round').length > 0);
+  assert.ok(during(': round').every(({ glows }) => !glows));
+  /* before the final check the orb used to be full already */
+  const [final] = during('Final check');
+  assert.ok(final.level < 92, String(final.level));
+  assert.equal(await page.locator('#d-res .orb.last').count(), 0, 'the finished result still glows');
   await finish(tab);
 });

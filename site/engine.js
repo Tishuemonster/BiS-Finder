@@ -181,7 +181,7 @@ const Engine = (() => {
     'final-check': () =>
       update({
         phase: 'final',
-        part: { name: 'final', from: 0.95, to: 1 },
+        part: { name: 'final', from: 0.97, to: 1 },
         step: null,
         stepDone: 0,
         slot: null,

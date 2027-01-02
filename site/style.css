@@ -914,6 +914,22 @@ button:disabled {
 .pz .fill svg {
   animation-play-state: paused;
 }
+/* the last part of a search */
+.orb.last {
+  animation: glow 1.6s ease-in-out infinite alternate;
+}
+@keyframes glow {
+  to {
+    border-color: var(--bright);
+    box-shadow:
+      inset 0 0 0 2px #17100f,
+      0 0 0 2px #130c0e,
+      0 0 34px 6px var(--tank);
+  }
+}
+.pz .orb.last {
+  animation-play-state: paused;
+}
 .orb div:last-child {
   position: absolute;
   inset: 0;
