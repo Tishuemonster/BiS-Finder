@@ -55,9 +55,7 @@ const ratingsOf = (stats) => RATINGS.map((rating) => Math.round(stats[rating] ||
 /* the profile with other lines for some slots */
 function withLines(profile, lines) {
   const replaced = Object.keys(lines);
-  const kept = profile
-    .split(/\r?\n/)
-    .filter((line) => !replaced.some((slot) => line.startsWith(slot + '=')));
+  const kept = profile.split(/\r?\n/).filter((line) => !replaced.some((slot) => line.startsWith(slot + '=')));
   return [...kept, ...Object.entries(lines).map(([slot, value]) => `${slot}=${value}`)].join('\n') + '\n';
 }
 
@@ -90,7 +88,8 @@ function main() {
   for (const [specId, spec] of Object.entries(season.specs)) {
     const usable = seasonFor(season, specId); /* only what this spec can use */
     const isNew = ({ id }) => !(id in stats.items) && !(id in stats.crafted);
-    const dropped = usable.items.filter(isNew);
+    /* a crafted item with an embellishment of its own has fixed stats, like a dropped one */
+    const dropped = [...usable.items, ...usable.crafted.filter((item) => item.embellished)].filter(isNew);
     const tier = Object.entries(spec.tier).map(([slot, id]) => ({
       name: `tier piece ${id}`,
       slot,
@@ -105,7 +104,7 @@ function main() {
     ).forEach((found, index) => (stats.items[things[index].id] = found));
 
     /* a crafted item has the same amount of both stats that the crafter picks */
-    const crafted = usable.crafted.filter(isNew);
+    const crafted = usable.crafted.filter((item) => !item.embellished && isNew(item));
     statsOfItems(
       profileOf(spec),
       crafted.map((item) => ({

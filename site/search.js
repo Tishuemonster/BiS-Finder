@@ -377,10 +377,14 @@ async function findBest({
     return { name, options, sockets: count };
   }
 
-  const embellishmentsOn = (item) =>
-    Object.entries(season.embellishments)
+  /* "embellished" in season.json is for a crafted item that always has an embellishment of its own */
+  const embellishmentsOn = (item) => {
+    const added = Object.entries(season.embellishments)
       .filter(([, code]) => bonusCodes(item).includes(String(code)))
       .map(([name]) => name);
+    const own = lootOf(item)?.embellished;
+    return own ? [...added, own] : added;
+  };
 
   /* Either a two-handed weapon and nothing else, or two one-handed ones. */
   const isTwoHanded = (item) => lootOf(item)?.type === 'two_hand';
@@ -460,7 +464,13 @@ async function findBest({
     );
   if (!sourcesOff.includes('Crafted'))
     for (const loot of crafted)
-      for (const slot of slotsFor(loot))
+      for (const slot of slotsFor(loot)) {
+        /* its stats are fixed too, so there is only one of it */
+        if (loot.embellished) {
+          const { name, id, ilevel } = loot;
+          embellishedCandidates[slot].push(makeItem(slot, { name, id, ilevel, loot, codes: [EMBELLISHED] }));
+          continue;
+        }
         for (const stats of CRAFTED_STATS) {
           const name = `${loot.name} [${statNames(stats)}]`;
           const common = { id: loot.id, ilevel: loot.ilevel, loot, more: { crafted_stats: stats } };
@@ -475,6 +485,7 @@ async function findBest({
               );
           candidates[slot].push(makeItem(slot, { ...common, name }));
         }
+      }
 
   /* ----- the baseline -----
      A plain set that needs nothing but the loot list, so it also works when SimC has no gear for a new season yet:
@@ -750,6 +761,7 @@ async function findBest({
     const gems = readGems(set[GEMS].options.id, sockets);
     effects.push('diamond:' + gems.diamond, `colors:${gems.diamond}/${gems.colors}`);
     if (effects.includes('embellishment:focusing_iris')) effects.push('colors:iris/' + gems.colors);
+    if (effects.includes('embellishment:loa_worshipers_band')) effects.push('colors:loa/' + gems.colors);
     return { ratings: plus(ratings, gems.ratings), effects };
   }
 

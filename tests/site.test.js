@@ -106,7 +106,11 @@ test('season.json is complete', () => {
   const isStats = (list) => Array.isArray(list) && list.length === 4 && list.every(Number.isInteger);
   for (const item of season.items)
     assert.ok(isStats(stats.items[item.id]), `${item.name}: run fill_stats.js`);
-  for (const item of season.crafted) assert.ok(stats.crafted[item.id] > 0, `${item.name}: run fill_stats.js`);
+  for (const item of season.crafted) {
+    /* one with an embellishment of its own has fixed stats, like a dropped item */
+    const isFilled = item.embellished ? isStats(stats.items[item.id]) : stats.crafted[item.id] > 0;
+    assert.ok(isFilled, `${item.name}: run fill_stats.js`);
+  }
   for (const id of Object.values(season.specs).flatMap(({ tier }) => Object.values(tier)))
     assert.ok(isStats(stats.items[id]), `tier piece ${id}: run fill_stats.js`);
   for (const gem of [...season.gems.diamonds, ...Object.values(season.gems.colors).flat()])

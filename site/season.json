@@ -2473,6 +2473,14 @@
    "built_in_sockets": 1
   },
   {
+   "name": "Loa Worshiper's Band",
+   "id": 251513,
+   "slot": "finger",
+   "ilevel": 331,
+   "embellished": "loa_worshipers_band",
+   "built_in_sockets": 1
+  },
+  {
    "name": "Masterwork Sin'dorei Amulet",
    "id": 240950,
    "slot": "neck",
@@ -2724,7 +2732,8 @@
    "gemstone_bandolier": "Stabilizing Gemstone Bandolier",
    "focusing_iris": "Prismatic Focusing Iris",
    "arcanoweave": "Arcanoweave Lining",
-   "adorned_fang": "Adorned Fang"
+   "adorned_fang": "Adorned Fang",
+   "loa_worshipers_band": "Built-in embellishment"
   },
   "consumables": {
    "flask_of_the_blood_knights_2": "Flask of the Blood Knights",
@@ -3092,6 +3101,7 @@
    "251231": [60, 43, 0, 0],
    "251234": [271, 0, 150, 0],
    "251235": [0, 0, 53, 98],
+   "251513": [228, 0, 171, 0],
    "252258": [0, 278, 127, 0],
    "268196": [34, 69, 0, 0],
    "268198": [141, 65, 0, 0],

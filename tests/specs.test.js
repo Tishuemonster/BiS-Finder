@@ -371,3 +371,24 @@ test('Brewmaster: a two-handed weapon wins when it is better, and the off hand i
   assert.ok(compared.result.dps > 0);
   assert.deepEqual([...compared.problems], []);
 });
+
+test("Loa Worshiper's Band: tried by every tank, with its own stats, and it counts as an embellishment", async () => {
+  const LOA = '251513';
+  const wears = (set, id) => ['finger1', 'finger2'].some((slot) => readItem(set[slot]).id === id);
+  for (const specId of Object.keys(allSpecs.specs)) {
+    const { used, problems } = await run(specId, { bonus: (set) => (wears(set, LOA) ? 4000 : 0) });
+    assert.ok(![...problems].some((problem) => /embellishments/.test(problem)), specId);
+    const rings = used.flatMap((set) => [readItem(set.finger1), readItem(set.finger2)]);
+    const loa = rings.filter(({ id }) => id === LOA);
+    assert.ok(loa.length > 0, specId);
+    assert.ok(
+      loa.every((ring) => !ring.crafted_stats),
+      specId,
+    );
+  }
+  const { result } = await run('blood', { bonus: (set) => (wears(set, LOA) ? 4000 : 0) });
+  const ring = [result.gear.finger1, result.gear.finger2].find(({ n }) => n === "Loa Worshiper's Band");
+  assert.equal(ring.emb, 'Built-in embellishment');
+  const text = await run('blood', { task: { type: 'text', mine: keysOf(result.gear) } });
+  assert.equal(text.result.paste, result.paste);
+});

@@ -66,7 +66,7 @@ function brokenRules(set, season) {
     const codes = (options.bonus_id || '').split('/');
     const item = items.get(options.redirected_base_stats ?? options.id);
     if (season.tier[slot] && options.id !== String(season.tier[slot])) withoutTier++;
-    if (embellishments.some((code) => codes.includes(code))) embellished++;
+    if (embellishments.some((code) => codes.includes(code)) || item?.embellished) embellished++;
 
     const addSocketCode = season.add_socket[withoutNumber(slot)];
     const gems = options.gem_id ? options.gem_id.split('/').length : 0;
